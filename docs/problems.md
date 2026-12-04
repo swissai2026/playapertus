@@ -326,3 +326,74 @@ A/B arena (problem 3) as the measurement for the Apertus prize.
   for this track?
 - Can one project enter both the TCS and Public AI challenges?
 - Who are the Public AI judges, and have they seen Hack Apertus?
+
+---
+
+- childcare
+- elderly
+- environement
+- volenteering
+
+- effective altruism
+- ai governance
+
+---
+
+- vulnerable demographic
+- something that the judges care
+- off the radar
+
+---
+
+- problem specific to a canton or insititution
+
+---
+
+## flip it
+
+- games on the phone for elderly to improve apertus
+- gameify
+- how can the person give the data also gain?
+- majority voting
+- open changelog
+
+- make it easier
+  - contribute data to public commons
+  - understanding the benefits
+  - voice data from specific regions making sure the data is labelleded as such
+
+1. you don't need to use ai in the application (maybe too much interating with
+   AI), KISS, help them connect with other people, keep their habits and routine
+
+- what data is or is not useful:
+  - a lot of generic data is not useful
+  - larger patterns are useful
+  - useful super specific knowledge (maintain deeper dataset)
+    - history of place and people and families
+    - support local data sources
+
+- family wikipedia
+
+- what about targetting not only ederly
+
+- instead of a software, build a methodology to make it easy
+  - think about the whole lifecycle
+
+- gameify: skeptical, you design bad products, they are not actually fun
+  - designing first the fun site
+  - don't start from the data, make something fun then add data contributing to
+    it
+
+- "come togeather to offer and alternative"
+
+## effective altruism
+
+- donations flows
+- donate money or contribute time
+- contribution pannel, show the quantitative
+  - "help save pandas" vs "saving pandas with help with X..."
+- use quantitative to build metrics
+
+- EA people
+
+out of topic
