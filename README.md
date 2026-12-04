@@ -17,3 +17,5 @@ Swiss {ai} Weeks 2026 - Lausanne Hackathon (4-5 Dec 2026).
 
 - [Hackathon info](docs/HACKATHON.md) - schedule, challenges, prizes, judging
 - [Notes](docs/notes.md)
+- [Questions](docs/questions.md)
+- [Problem space](docs/problems.md) - ranked problems for the Public AI track
