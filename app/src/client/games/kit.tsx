@@ -159,11 +159,11 @@ export function Waiting({ children, title }: { children?: ReactNode; title?: Rea
 	);
 }
 
-/** Each reaction is an icon on its own colour, the same in every style. */
-const REACTION_LOOK: Record<Reaction, { icon: IconName; bg: string; fg: string }> = {
+/** Each reaction is an icon on its own colour, the same in every style. Apertus reacts with its own mark. */
+const REACTION_LOOK: Record<Reaction, { icon: IconName | "apertus"; bg: string; fg: string }> = {
 	laugh: { icon: "laugh", bg: "bg-sun", fg: "text-on-sun" },
 	wow: { icon: "wow", bg: "bg-pop", fg: "text-on-pop" },
-	bot: { icon: "bot", bg: "bg-bot", fg: "text-on-bot" },
+	apertus: { icon: "apertus", bg: "bg-bot", fg: "text-on-bot" },
 	heart: { icon: "heart", bg: "bg-bad", fg: "text-on-bad" },
 	fire: { icon: "fire", bg: "bg-accent", fg: "text-on-accent" },
 };
@@ -172,7 +172,11 @@ export function ReactionBadge({ reaction, size = "md" }: { reaction: Reaction; s
 	const look = REACTION_LOOK[reaction];
 	return (
 		<span className={cx("grid place-items-center rounded-pill", look.bg, look.fg, size === "lg" ? "size-14" : "size-11")}>
-			<Icon name={look.icon} className={size === "lg" ? "size-8" : "size-6"} />
+			{look.icon === "apertus" ? (
+				<ApertusMark className={size === "lg" ? "w-9" : "w-7"} />
+			) : (
+				<Icon name={look.icon} className={size === "lg" ? "size-8" : "size-6"} />
+			)}
 		</span>
 	);
 }

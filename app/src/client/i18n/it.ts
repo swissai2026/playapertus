@@ -847,7 +847,7 @@ export const it: Messages = {
 	reactions: {
 		laugh: "Ahah",
 		wow: "Wow",
-		bot: "Che robot",
+		apertus: "Che Apertus",
 		heart: "Adoro",
 		fire: "Top",
 	},

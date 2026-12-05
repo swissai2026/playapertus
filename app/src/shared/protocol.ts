@@ -18,7 +18,7 @@ export interface Profile {
 	share: boolean;
 }
 
-export const REACTIONS = ["laugh", "wow", "bot", "heart", "fire"] as const;
+export const REACTIONS = ["laugh", "wow", "apertus", "heart", "fire"] as const;
 export type Reaction = (typeof REACTIONS)[number];
 
 export type ClientMessage =

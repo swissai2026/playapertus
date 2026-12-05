@@ -846,7 +846,7 @@ export const fr: Messages = {
 	reactions: {
 		laugh: "Haha",
 		wow: "Waouh",
-		bot: "Trop robot",
+		apertus: "Trop Apertus",
 		heart: "J'adore",
 		fire: "Ça chauffe",
 	},

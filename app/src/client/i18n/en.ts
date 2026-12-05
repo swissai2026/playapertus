@@ -833,7 +833,7 @@ export const en = {
 	reactions: {
 		laugh: "Haha",
 		wow: "Wow",
-		bot: "So robot",
+		apertus: "So Apertus",
 		heart: "Love it",
 		fire: "Fire",
 	},
