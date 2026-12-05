@@ -480,7 +480,7 @@ export const fr: Messages = {
 			guess: "Cantons cités par Apertus, avec le nombre de fois",
 			border: "Frontière linguistique entre cantons (selon la langue officielle principale)",
 			misses: "Confusions les plus fréquentes",
-			finding: (name: string, n: number, total: number) => `Apertus répond ${name} pour ${n} locuteurs sur ${total}`,
+			finding: (name: string, n: number, total: number) => `Apertus répond « ${name} » pour ${n} locuteurs sur ${total}`,
 		},
 		lensesTitle: "Six façons de la tester",
 		lensesHelp: "Chaque jeu regarde Apertus sous un autre angle, avec sa propre mesure de réussite.",
@@ -558,7 +558,7 @@ export const fr: Messages = {
 		knowledgeTitle: "Ce qu'Apertus sait",
 		tapCanton: "Touchez un canton pour voir chaque domaine.",
 		thin: (n: number) => `* moins de ${n} manches pour l'instant, à lire avec prudence.`,
-		representationTop: (name: string) => `${name} joue le plus pour sa taille`,
+		representationTop: (name: string) => `Le plus de joueurs pour sa taille : ${name}`,
 		representationMissing: (k: number) =>
 			k === 0
 				? "Tous les cantons sont sur la carte."

@@ -481,7 +481,7 @@ export const it: Messages = {
 			guess: "Cantoni nominati da Apertus, con il numero di volte",
 			border: "Confine linguistico tra cantoni (secondo la lingua ufficiale principale)",
 			misses: "Confusioni più frequenti",
-			finding: (name: string, n: number, total: number) => `Apertus dice ${name} per ${n} parlanti su ${total}`,
+			finding: (name: string, n: number, total: number) => `Apertus dice «${name}» per ${n} parlanti su ${total}`,
 		},
 		lensesTitle: "Sei modi per metterlo alla prova",
 		lensesHelp: "Ogni gioco guarda Apertus da un'altra angolazione, con la sua misura di successo.",
@@ -559,7 +559,7 @@ export const it: Messages = {
 		knowledgeTitle: "Cosa sa Apertus",
 		tapCanton: "Tocca un cantone per vedere ogni ambito.",
 		thin: (n: number) => `* meno di ${n} round finora, da leggere con cautela.`,
-		representationTop: (name: string) => `${name} gioca di più in proporzione`,
+		representationTop: (name: string) => `Più giocatori in proporzione: ${name}`,
 		representationMissing: (k: number) =>
 			k === 0
 				? "Tutti i cantoni sono sulla mappa."

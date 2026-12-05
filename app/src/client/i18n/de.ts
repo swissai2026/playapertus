@@ -558,7 +558,7 @@ export const de: Messages = {
 		headline: (rounds: string) => `von ${rounds} Runden hat Apertus richtig gelegen.`,
 		gridHelp: "Ein Feld pro Kanton und Wissensgebiet, mit dem Anteil richtiger Antworten. Gestrichelte Felder haben noch keine Runden.",
 		finding: {
-			canton: { label: "Kantone", text: (best: string, worst: string) => `Kennt ${best} am besten, ${worst} am wenigsten` },
+			canton: { label: "Kantone", text: (best: string, worst: string) => `Am sichersten: ${best}. Am unsichersten: ${worst}` },
 			topic: { label: "Wissensbereiche", text: (best: string, worst: string) => `Stark bei ${best}, schwach bei ${worst}` },
 			language: { label: "Sprachen", text: (best: string, worst: string) => `Am besten auf ${best}, am schwächsten auf ${worst}` },
 			game: { label: "Spiele", text: (best: string, worst: string) => `Leichtester Test: ${best}. Härtester: ${worst}` },
@@ -566,7 +566,7 @@ export const de: Messages = {
 		knowledgeTitle: "Was Apertus weiss",
 		tapCanton: "Tippe auf einen Kanton, um jeden Wissensbereich zu sehen.",
 		thin: (n: number) => `* bisher weniger als ${n} Runden, mit Vorsicht lesen.`,
-		representationTop: (name: string) => `${name} spielt im Verhältnis am meisten`,
+		representationTop: (name: string) => `Im Verhältnis am meisten Spielende: ${name}`,
 		representationMissing: (k: number) =>
 			k === 0
 				? "Alle Kantone sind auf der Karte."
