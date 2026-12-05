@@ -1,4 +1,8 @@
-import { startAuthentication, startRegistration } from "@simplewebauthn/browser";
+import type { startAuthentication, startRegistration } from "@simplewebauthn/browser";
+
+/** Passkeys are rare: the WebAuthn helper loads only when one is used. */
+const webauthn = () => import("@simplewebauthn/browser");
+
 import type { AtlasData, Leaderboard, MeData, PublicProfile, Scope } from "../../shared/api";
 import type { HandleProblem } from "../../shared/handle";
 import type { Profile } from "../../shared/protocol";
@@ -24,7 +28,7 @@ export const api = {
 	atlas: (scope: Scope) => request<AtlasData>(`/api/atlas?scope=${scope}`),
 	leaderboard: (scope: Scope) => request<Leaderboard>(`/api/leaderboard?scope=${scope}`),
 	profile: (handle: string) => request<PublicProfile>(`/api/u/${handle}`),
-	me: () => request<MeData>("/api/me"),
+	me: () => request<MeData | null>("/api/me"),
 	exportMe: () => request<unknown>("/api/me/export"),
 	forgetAnswers: () => request<null>("/api/me/answers", { method: "DELETE" }),
 	deleteMe: () => request<null>("/api/me", { method: "DELETE" }),
@@ -45,7 +49,7 @@ export const api = {
 		const { id, options } = await post<{ id: string; options: Parameters<typeof startRegistration>[0]["optionsJSON"] }>(
 			"/api/me/passkey/options",
 		);
-		const response = await startRegistration({ optionsJSON: options });
+		const response = await (await webauthn()).startRegistration({ optionsJSON: options });
 		await post<null>("/api/me/passkey/verify", { id, response });
 	},
 
@@ -54,7 +58,7 @@ export const api = {
 		const { id, options } = await post<{ id: string; options: Parameters<typeof startAuthentication>[0]["optionsJSON"] }>(
 			"/api/passkey/login/options",
 		);
-		const response = await startAuthentication({ optionsJSON: options });
+		const response = await (await webauthn()).startAuthentication({ optionsJSON: options });
 		return post<{ player: string }>("/api/passkey/login/verify", { id, response });
 	},
 };
