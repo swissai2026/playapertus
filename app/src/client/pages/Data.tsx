@@ -53,7 +53,9 @@ export default function DataPage() {
 				<p className="mt-3 max-w-2xl text-lg text-muted">{t.data.subtitle}</p>
 				{models.length > 1 && (
 					<div className="mt-5">
+						{/* On a phone the models stay on one row that scrolls out to the screen edge. */}
 						<Segmented
+							className="min-w-0 max-sm:-mx-4 max-sm:flex-nowrap max-sm:overflow-x-auto max-sm:px-4 max-sm:pb-1 max-sm:[scrollbar-width:none] [&>*]:shrink-0 [&>*]:whitespace-nowrap"
 							label={t.party.model}
 							value={model ?? "all"}
 							onChange={(v) => setModel(v === "all" ? null : v)}

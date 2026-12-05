@@ -255,14 +255,16 @@ export function Segmented<T extends string>({
 	value,
 	onChange,
 	label,
+	className,
 }: {
 	options: { value: T; label: ReactNode }[];
 	value: T;
 	onChange: (value: T) => void;
 	label: string;
+	className?: string;
 }) {
 	return (
-		<fieldset aria-label={label} className="flex flex-wrap gap-2">
+		<fieldset aria-label={label} className={cx("flex flex-wrap gap-2", className)}>
 			{options.map((o) => (
 				<button
 					key={o.value}
