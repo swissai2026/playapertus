@@ -4,7 +4,7 @@ What we say, not how we show it. Each part: one line to remember, then the point
 
 ## One line
 
-> Facts are online. Feelings are not. We turn Apertus's mistakes into a party game, and every round gives Apertus Swiss human judgment it never had.
+> Apertus is missing the one kind of data you cannot download. We turn its mistakes into a party game, and every round gives it Swiss human judgment it never had.
 
 ## Hook
 
@@ -14,8 +14,9 @@ What we say, not how we show it. Each part: one line to remember, then the point
 
 ## Problem
 
-**Apertus has read what Switzerland writes. It never learned what Switzerland does not write down.**
+**Apertus is missing the one kind of data you cannot download: how Swiss people sound, joke and judge.**
 
+- Why it cannot be scraped: Apertus learned from the web, and this data is not on the web.
 - Two kinds of knowledge:
   - **Facts** (what a word means, where a festival takes place): already online, in Wikipedia and dictionaries. Pre-training picks them up, and it gets better with each version.
   - **Subtlety** (how we sound, joke, judge; what feels natural; what gives a region away): not written anywhere. It lives in people.
@@ -84,7 +85,7 @@ What we say, not how we show it. Each part: one line to remember, then the point
 
 ## Key points to hit
 
-1. The gap: no Swiss human judgment in Apertus training.
+1. The gap: Apertus is missing the one kind of data you cannot download, Swiss human judgment.
 2. The distinction: we do not catalogue facts; we capture subtlety.
 3. The flip: model errors are the feature.
 4. It works: live, real Apertus, model ID visible.

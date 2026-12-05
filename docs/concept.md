@@ -4,7 +4,9 @@ Where we are after one day of brainstorming. The direction is clear; the exact p
 
 ## Problem
 
-> Sovereign AI is accessible to the people, but it is not yet built by the people.
+> Apertus is missing the one kind of data you cannot download: how Swiss people sound, joke and judge. Sovereign AI is accessible to the people, but it is not yet built by the people.
+
+The pitch version, with numbers and sources, is in [pitch.md](pitch.md).
 
 People can use Apertus, but they have no simple and enjoyable way to shape it, or even to see where it fails for them.
 

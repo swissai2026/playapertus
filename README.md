@@ -6,7 +6,7 @@
 
 <p align="center">
   <b>Party games where one player is an AI.</b><br>
-  Facts are online. Feelings are not. Every round gives Apertus the Swiss human judgment it never had.
+  Apertus is missing the one kind of data you cannot download. Every round gives it the Swiss human judgment it never had.
 </p>
 
 <p align="center">
@@ -19,8 +19,9 @@
 
 ## The problem
 
-**Apertus has read what Switzerland writes. It never learned what Switzerland does not write down.**
+**Apertus is missing the one kind of data you cannot download: how Swiss people sound, joke and judge.**
 
+- Apertus learned from the web, and this data is not on the web.
 - **Facts** (what a word means, where a festival takes place) are online. Pre-training picks them up.
 - **Subtlety** (how we sound, joke and judge, what gives a region away) is not written anywhere. It lives in
   people, and a model only learns it from human judgment.
