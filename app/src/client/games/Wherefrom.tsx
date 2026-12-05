@@ -169,12 +169,22 @@ function RevealPhase({ view, room, screen, me }: GameViewProps<Extract<Wherefrom
 		return [x + (i % 3) * 10 - 10, y + Math.floor(i / 3) * 10];
 	};
 	const target = cantonCentroid(view.canton);
+	// The answer goes first so guesses that land on it stay visible on top.
 	const pins: MapPin[] = [
+		{ id: "truth", at: target, tone: "good", size: 18, label: cantonName(view.canton) },
 		...view.guesses.map((g, i) => ({ id: g.player, at: at(g.canton, i), tone: "pop" as const, size: 10 })),
 		...(view.apertus
-			? [{ id: "apertus", at: at(view.apertus.canton, view.guesses.length), tone: "bot" as const, size: 12, label: t.party.apertus }]
+			? [
+					{
+						id: "apertus",
+						at: at(view.apertus.canton, view.guesses.length),
+						tone: "bot" as const,
+						size: 12,
+						label: t.party.apertus,
+						labelAt: "below" as const,
+					},
+				]
 			: []),
-		{ id: "truth", at: target, tone: "good", size: 18, label: cantonName(view.canton) },
 	];
 	const links = [
 		...view.guesses.filter((g) => g.km > 0).map((g, i) => ({ from: at(g.canton, i), to: target, tone: "pop" as const })),

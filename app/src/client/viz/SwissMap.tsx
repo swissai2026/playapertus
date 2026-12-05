@@ -51,6 +51,8 @@ export interface MapPin {
 	id: string;
 	at: [number, number];
 	label?: ReactNode;
+	/** Where the label sits; "below" keeps two labels on one spot apart. */
+	labelAt?: "above" | "below";
 	tone: "accent" | "pop" | "bot" | "good" | "ink";
 	size?: number;
 }
@@ -219,7 +221,12 @@ export function SwissMap({
 					>
 						<circle cx={p.at[0]} cy={p.at[1]} r={p.size ?? 14} fill={TONES[p.tone]} stroke="var(--s-bg)" strokeWidth={4} />
 						{p.label && (
-							<foreignObject x={p.at[0] - 80} y={p.at[1] - (p.size ?? 14) - 44} width={160} height={40}>
+							<foreignObject
+								x={p.at[0] - 80}
+								y={p.labelAt === "below" ? p.at[1] + (p.size ?? 14) + 4 : p.at[1] - (p.size ?? 14) - 44}
+								width={160}
+								height={40}
+							>
 								<div className="flex justify-center">
 									<span className="chip bg-raised text-sm">{p.label}</span>
 								</div>
