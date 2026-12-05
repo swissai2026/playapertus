@@ -144,16 +144,16 @@ export function weekGrid(week: WeekDay[]): string {
 	return week.map((d) => SQUARE[d]).join("");
 }
 
-/** Milliseconds until the next Swiss midnight, when the next puzzle opens. */
+/** Milliseconds until the next Swiss midnight, when the next puzzle opens. Exact on daylight-saving days. */
 export function msUntilNextDay(now: number): number {
-	const parts = new Intl.DateTimeFormat("en-GB", {
-		timeZone: "Europe/Zurich",
-		hourCycle: "h23",
-		hour: "numeric",
-		minute: "numeric",
-		second: "numeric",
-	}).formatToParts(now);
-	const at = (type: string) => Number(parts.find((p) => p.type === type)?.value ?? 0);
-	const since = ((at("hour") * 60 + at("minute")) * 60 + at("second")) * 1000;
-	return DAY_MS - since - (((now % 1000) + 1000) % 1000);
+	const today = dayKey(now);
+	// The Swiss day changes within 25 hours; find the first millisecond of the next one.
+	let lo = now;
+	let hi = now + 25 * 3600 * 1000;
+	while (hi - lo > 1) {
+		const mid = Math.floor((lo + hi) / 2);
+		if (dayKey(mid) === today) lo = mid;
+		else hi = mid;
+	}
+	return hi - now;
 }

@@ -31,6 +31,10 @@ describe("daily pick", () => {
 		expect(msUntilNextDay(Date.UTC(2026, 11, 5, 23, 0, 0))).toBe(24 * 3600 * 1000);
 	});
 
+	it("counts a 23-hour day when the clocks go forward", () => {
+		expect(msUntilNextDay(Date.UTC(2027, 2, 27, 23, 0, 0))).toBe(23 * 3600 * 1000);
+	});
+
 	it("uses the Swiss calendar day", () => {
 		expect(dayKey(Date.UTC(2026, 11, 5, 23, 30))).toBe("2026-12-06");
 	});
