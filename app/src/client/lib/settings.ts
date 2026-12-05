@@ -57,7 +57,7 @@ function load(): Settings {
 		style: "fete",
 		scheme: "system",
 		sound: true,
-		musicOn: false,
+		musicOn: true,
 		soundVolume: 0.8,
 		musicVolume: 0.6,
 		onboarded: false,
