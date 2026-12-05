@@ -325,7 +325,7 @@ export function VoteOptions({
 	const t = useT();
 	const spec = useStyle();
 	return (
-		<div className={cx("grid gap-3", screen && "grid-cols-2 gap-5")}>
+		<div className={optionGrid(options.length, screen)}>
 			{options.map((o, i) => {
 				const isOwn = o.key === own;
 				const chosen = o.key === mine;
@@ -352,13 +352,19 @@ export function VoteOptions({
 						)}
 					>
 						<OptionKey letter={o.key} active={chosen} />
-						<span className={cx("flex-1 pt-1.5 text-lg", screen && "text-3xl")}>{o.text}</span>
+						<span className={cx("min-w-0 flex-1 break-words pt-1.5 text-lg", screen && "text-3xl")}>{o.text}</span>
 						{isOwn && <Chip>{t.games.impostor.yours}</Chip>}
 					</motion.button>
 				);
 			})}
 		</div>
 	);
+}
+
+/** Options as a grid; the big screen goes to three columns for many, and shrinks to fit beyond that. */
+export function optionGrid(count: number, screen: boolean): string {
+	if (!screen) return "grid gap-3";
+	return count > 4 ? "grid grid-cols-3 gap-4" : "grid grid-cols-2 gap-5";
 }
 
 export function OptionKey({ letter, active = false }: { letter: string; active?: boolean }) {

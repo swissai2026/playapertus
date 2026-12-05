@@ -15,6 +15,7 @@ import {
 	AvatarStack,
 	type GameViewProps,
 	OptionKey,
+	optionGrid,
 	PointsBadge,
 	Progress,
 	playerById,
@@ -174,7 +175,7 @@ function RevealPhase({ view, room, screen, me }: GameViewProps<Extract<BluffView
 					<PointsBadge points={myPoints} />
 				</div>
 			)}
-			<div className={cx("grid gap-3", screen && "grid-cols-2 gap-5")}>
+			<div className={optionGrid(options.length, screen)}>
 				{options.map((o, i) => {
 					const truth = o.author === TRUTH;
 					const author = truth ? null : playerById(room, o.author);
@@ -189,7 +190,9 @@ function RevealPhase({ view, room, screen, me }: GameViewProps<Extract<BluffView
 						>
 							<div className="flex items-start gap-3">
 								<OptionKey letter={o.key} />
-								<p className={cx("flex-1 pt-1.5 text-lg", screen && "text-2xl")}>{shown && truth ? pick(view.meaning, locale) : o.text}</p>
+								<p className={cx("min-w-0 flex-1 break-words pt-1.5 text-lg", screen && "text-2xl")}>
+									{shown && truth ? pick(view.meaning, locale) : o.text}
+								</p>
 							</div>
 							{shown && truth && view.example && (
 								<p className="mt-3 border-white/40 border-t pt-3 italic">

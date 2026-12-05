@@ -5,7 +5,10 @@ import {
 	type InputHTMLAttributes,
 	type ReactNode,
 	type TextareaHTMLAttributes,
+	useLayoutEffect,
 	useMemo,
+	useRef,
+	useState,
 } from "react";
 import { type Cue, sound } from "../sound/engine";
 import { useStyle } from "../styles/StyleProvider";
@@ -89,6 +92,35 @@ export function ScrollX({ label, className, children }: { label: string; classNa
 		<section tabIndex={0} aria-label={label} className={cx("overflow-x-auto", className)}>
 			{children}
 		</section>
+	);
+}
+
+/**
+ * Shrinks its content to the height it is given, never grows it: a big screen
+ * shows everything at once instead of hiding the end below the fold.
+ */
+export function FitHeight({ className, children }: { className?: string; children: ReactNode }) {
+	const outer = useRef<HTMLDivElement>(null);
+	const inner = useRef<HTMLDivElement>(null);
+	const [scale, setScale] = useState(1);
+	useLayoutEffect(() => {
+		const box = outer.current;
+		const content = inner.current;
+		if (!box || !content) return;
+		// A transform leaves layout alone, so the content's height stays its natural one and this never loops.
+		const measure = () => setScale(Math.min(1, box.clientHeight / Math.max(1, content.offsetHeight)));
+		const observer = new ResizeObserver(measure);
+		observer.observe(box);
+		observer.observe(content);
+		measure();
+		return () => observer.disconnect();
+	}, []);
+	return (
+		<div ref={outer} className={cx("overflow-hidden", className)}>
+			<div ref={inner} style={{ transform: scale < 1 ? `scale(${scale})` : undefined, transformOrigin: "top center" }}>
+				{children}
+			</div>
+		</div>
 	);
 }
 

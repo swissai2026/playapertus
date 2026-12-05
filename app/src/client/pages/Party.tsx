@@ -14,7 +14,7 @@ import { getSettings } from "../lib/settings";
 import { sound } from "../sound/engine";
 import { useStyle } from "../styles/StyleProvider";
 import { Avatar } from "../ui/Avatar";
-import { Button, Card, Chip, cx, Spinner, Swap } from "../ui/core";
+import { Button, Card, Chip, cx, FitHeight, Spinner, Swap } from "../ui/core";
 import { CountUp, celebrate, QrCode, Toast } from "../ui/feedback";
 import { Icon } from "../ui/icons";
 import { ProfileSheet } from "../ui/ProfileSheet";
@@ -176,12 +176,17 @@ function ScreenLayout({ room, party }: { room: RoomView; party: PartyHandle }) {
 	const spec = useStyle();
 	const playing = room.stage.kind === "game";
 	return (
-		<div lang={room.locale} className="grid min-h-dvh grid-cols-[1fr_22rem] gap-8 p-8 tv:grid-cols-[1fr_28rem] tv:p-12">
-			<main className="min-w-0">
-				<Swap id={stageKey(room)}>
-					<StageContent room={room} party={party} me={null} screen />
-				</Swap>
-			</main>
+		<div
+			lang={room.locale}
+			className="grid h-dvh grid-cols-[1fr_22rem] grid-rows-[minmax(0,1fr)] gap-8 p-8 tv:grid-cols-[1fr_28rem] tv:p-12"
+		>
+			<FitHeight className="min-w-0">
+				<main>
+					<Swap id={stageKey(room)}>
+						<StageContent room={room} party={party} me={null} screen />
+					</Swap>
+				</main>
+			</FitHeight>
 			<aside className="flex flex-col gap-6">
 				<Card className="p-5 text-center" title="LINK">
 					<div className="label">{t.party.joinAt}</div>

@@ -16,6 +16,7 @@ import {
 	AvatarStack,
 	type GameViewProps,
 	OptionKey,
+	optionGrid,
 	PointsBadge,
 	Progress,
 	playerById,
@@ -145,7 +146,7 @@ function RevealPhase({ view, room, screen, me }: GameViewProps<Extract<ImpostorV
 				animate={unmasked ? { scale: 1, opacity: 1 } : { scale: 0.6, opacity: 0 }}
 				transition={spec.motion.enter}
 			>
-				<h2 className={cx("text-5xl", screen && "text-8xl", view.caught ? "text-good" : "text-bot")}>
+				<h2 className={cx("text-balance text-5xl", screen && "text-7xl", view.caught ? "text-good" : "text-bot")}>
 					{view.caught ? t.games.impostor.caught : t.games.impostor.escaped}
 				</h2>
 				{unmasked && myPoints > 0 && (
@@ -155,7 +156,7 @@ function RevealPhase({ view, room, screen, me }: GameViewProps<Extract<ImpostorV
 				)}
 			</motion.div>
 
-			<div className={cx("grid gap-3", screen && "grid-cols-2 gap-5")}>
+			<div className={optionGrid(options.length, screen)}>
 				{options.map((o, i) => {
 					const bot = o.author === APERTUS;
 					const author = bot ? null : playerById(room, o.author);
@@ -175,7 +176,7 @@ function RevealPhase({ view, room, screen, me }: GameViewProps<Extract<ImpostorV
 						>
 							<div className="flex items-start gap-3">
 								<OptionKey letter={o.key} />
-								<p className={cx("flex-1 pt-1 text-lg", screen && "text-2xl")}>{o.text}</p>
+								<p className={cx("min-w-0 flex-1 break-words pt-1 text-lg", screen && "text-2xl")}>{o.text}</p>
 							</div>
 							<div className="mt-3 flex flex-wrap items-center gap-2">
 								{unmasked ? (
