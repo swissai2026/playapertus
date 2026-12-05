@@ -3,8 +3,8 @@ import PartySocket from "partysocket";
 import { useEffect } from "react";
 import type { PulseEvent } from "../../shared/api";
 
-/** A busy room finishes several rounds at once; the data page aggregates reload once per this window. */
-const REFRESH_WINDOW_MS = 5000;
+/** The server keeps the aggregates for a minute, so the page reloads them at most once per minute. */
+const REFRESH_WINDOW_MS = 60_000;
 
 /** Reloads the data page as rounds finish anywhere, so the page stays live without polling. */
 export function useLiveData() {

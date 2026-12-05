@@ -4,8 +4,8 @@ import type { Evidence } from "../shared/evidence";
 import { isModel } from "../shared/models";
 import { dataStats, realRounds } from "./db/queries";
 
-/** Longest an aggregate is kept: flags, reactions and deleted accounts change it without new evidence. */
-const MAX_AGE_MS = 5 * 60_000;
+/** How long an aggregate is kept. D1 is read at most once per this window and filter, however busy the site. */
+const MAX_AGE_MS = 60_000;
 
 interface Cached<T> {
 	at: number;
@@ -13,19 +13,17 @@ interface Cached<T> {
 }
 
 /**
- * The data page's single source: fans out new evidence to everyone watching live, and keeps the
- * aggregates it last computed until new evidence arrives. D1 is read once per change, not once per view.
+ * The data page's single source: fans out new evidence to everyone watching live, and serves the
+ * aggregates from memory, at most a minute old. Reads grow with time, never with players or viewers.
  */
 export class Pulse extends Server<Env> {
 	static override options = { hibernate: true };
 
-	/** Aggregates per model filter ("" for every model), each computed once since the last evidence. */
+	/** Aggregates per model filter ("" for every model). */
 	#stats = new Map<string, Cached<DataStats>>();
 	#rounds: Cached<number> | null = null;
 
 	announce(evidence: Evidence) {
-		this.#stats.clear();
-		this.#rounds = null;
 		const { answers: _answers, contributions, ...rest } = evidence;
 		this.broadcast(JSON.stringify({ t: "evidence", evidence: { ...rest, players: contributions.length } }));
 	}
