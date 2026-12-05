@@ -83,6 +83,18 @@ CREATE TABLE `players` (
 	`canton` text,
 	`locale` text NOT NULL,
 	`share` integer DEFAULT false NOT NULL,
+	`handle` text,
+	`credit` integer DEFAULT false NOT NULL,
 	`created_at` integer NOT NULL,
 	`last_seen` integer NOT NULL
 );
+--> statement-breakpoint
+CREATE UNIQUE INDEX `players_handle_unique` ON `players` (`handle`);--> statement-breakpoint
+CREATE TABLE `sessions` (
+	`token_hash` text PRIMARY KEY NOT NULL,
+	`player_id` text NOT NULL,
+	`created_at` integer NOT NULL,
+	`last_seen` integer NOT NULL
+);
+--> statement-breakpoint
+CREATE INDEX `sessions_player` ON `sessions` (`player_id`);

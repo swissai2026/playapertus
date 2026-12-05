@@ -16,8 +16,8 @@ import { type Apertus, createApertus } from "./apertus";
 import { amendEvidence, recordCall, recordEvidence, recordGame, upsertPlayer } from "./db/store";
 import type { EvidenceDraft, EvidencePatch, GamePlayer, Viewer } from "./engine";
 import { GAME_SERVERS } from "./games";
-import { playerIdFromSecret } from "./identity";
 import { type GameEvent, GameRunner } from "./runner";
+import { PLAYER_HEADER } from "./session";
 
 interface PlayerRecord extends Profile {
 	id: string;
@@ -86,8 +86,7 @@ export class Party extends Server<Env> {
 
 	override async onConnect(connection: Connection<ConnState>, { request }: ConnectionContext) {
 		const url = new URL(request.url);
-		const secret = url.searchParams.get("secret");
-		const player = secret && url.searchParams.get("role") !== "screen" ? await playerIdFromSecret(secret) : null;
+		const player = url.searchParams.get("role") !== "screen" ? request.headers.get(PLAYER_HEADER) : null;
 		if (player && this.room.kicked.includes(player)) {
 			this.send(connection, { t: "error", code: "kicked" });
 			connection.close(4003, "kicked");

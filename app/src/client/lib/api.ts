@@ -1,10 +1,8 @@
 import type { AtlasData, MeData } from "../../shared/api";
-import { getSettings } from "./settings";
 
 async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
 	const res = await fetch(path, {
 		...init,
-		headers: { "x-player-secret": getSettings().secret, ...init.headers },
 	});
 	if (!res.ok) throw new Error(`${res.status} ${await res.text()}`);
 	return (res.status === 204 ? null : await res.json()) as T;

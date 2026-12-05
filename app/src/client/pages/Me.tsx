@@ -8,7 +8,8 @@ import { pick } from "../../shared/locale";
 import { GameIcon } from "../games/icons";
 import { useFormat, useLocale, useT } from "../i18n";
 import { api } from "../lib/api";
-import { resetIdentity } from "../lib/settings";
+import { renewSession } from "../lib/identity";
+import { resetProfile } from "../lib/settings";
 import { Avatar } from "../ui/Avatar";
 import { Button, Card, Chip, Spinner } from "../ui/core";
 import { CountUp, Sheet, Toast } from "../ui/feedback";
@@ -216,7 +217,8 @@ function DataControls() {
 		mutationFn: api.deleteMe,
 		onSuccess: () => {
 			setConfirm(false);
-			resetIdentity();
+			resetProfile();
+			void renewSession();
 			setToast(t.me.deleted);
 			queries.removeQueries({ queryKey: ["me"] });
 		},

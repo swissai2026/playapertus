@@ -6,7 +6,6 @@ import { isStyleId, type StyleId } from "../styles/styles";
 
 /** Everything this device remembers. Nothing here leaves the device except the profile. */
 export interface Settings {
-	secret: string;
 	name: string;
 	canton: CantonCode | null;
 	locale: Locale;
@@ -20,10 +19,6 @@ export interface Settings {
 
 const KEY = "apertus-party";
 
-function randomSecret(): string {
-	return [...crypto.getRandomValues(new Uint8Array(24))].map((b) => b.toString(16).padStart(2, "0")).join("");
-}
-
 function browserLocale(): Locale {
 	for (const lang of navigator.languages ?? [navigator.language]) {
 		const code = lang.slice(0, 2);
@@ -34,7 +29,6 @@ function browserLocale(): Locale {
 
 function load(): Settings {
 	const defaults: Settings = {
-		secret: randomSecret(),
 		name: "",
 		canton: null,
 		locale: browserLocale(),
@@ -73,9 +67,9 @@ export function updateSettings(patch: Partial<Settings>) {
 	for (const l of listeners) l();
 }
 
-/** Start over as a brand new anonymous player on this device. */
-export function resetIdentity() {
-	updateSettings({ secret: randomSecret(), name: "", canton: null, share: false, onboarded: false });
+/** Forget the profile this device remembers, for a fresh start. */
+export function resetProfile() {
+	updateSettings({ name: "", canton: null, share: false, onboarded: false });
 }
 
 function subscribe(listener: () => void) {

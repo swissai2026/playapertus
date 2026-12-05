@@ -25,8 +25,21 @@ const timeoutMs = Number(args.get("timeout") ?? 600_000);
 
 const NAMES = ["Heidi", "Luca", "Noémie", "Ueli", "Chiara", "Mattia", "Léa", "Reto", "Giulia", "Jonas"];
 
-function secret(): string {
-	return [...crypto.getRandomValues(new Uint8Array(24))].map((b) => b.toString(16).padStart(2, "0")).join("");
+/** A fresh guest session, as a browser gets on its first visit: the cookie to send with the socket. */
+async function sessionCookie(): Promise<string> {
+	const res = await fetch(`http://${host}/api/session`);
+	const cookie = res.headers.get("set-cookie")?.split(";")[0];
+	if (!cookie) throw new Error("no session cookie");
+	return cookie;
+}
+
+/** Bun's WebSocket takes headers, so bots can present their cookie like a browser does. */
+function socketWithCookie(cookie: string) {
+	return class extends WebSocket {
+		constructor(url: string | URL, protocols?: string | string[]) {
+			super(url, { headers: { cookie }, protocols } as unknown as string[]);
+		}
+	};
 }
 
 interface Bot {
@@ -47,8 +60,8 @@ async function main() {
 	let finished = false;
 	const bots: Bot[] = [];
 
-	const connect = (name: string, canton: CantonCode, key: string): Bot => {
-		const ws = new PartySocket({ host, party: "party", room: code, query: { secret: key, role: "player" } });
+	const connect = (name: string, canton: CantonCode, cookie: string): Bot => {
+		const ws = new PartySocket({ host, party: "party", room: code, query: { role: "player" }, WebSocket: socketWithCookie(cookie) });
 		const bot: Bot = { name, ws, room: null, acted: new Set() };
 		ws.addEventListener("open", () => {
 			const profile = { name, canton, locale: "en" as const, share: Math.random() < 0.5 };
@@ -106,7 +119,7 @@ async function main() {
 	};
 
 	for (let i = 0; i < count; i++) {
-		bots.push(connect(NAMES[i % NAMES.length] as string, BOT_CANTONS[i % BOT_CANTONS.length] as CantonCode, secret()));
+		bots.push(connect(NAMES[i % NAMES.length] as string, BOT_CANTONS[i % BOT_CANTONS.length] as CantonCode, await sessionCookie()));
 		await new Promise((r) => setTimeout(r, 150));
 	}
 

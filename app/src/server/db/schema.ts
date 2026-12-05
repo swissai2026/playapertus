@@ -6,9 +6,25 @@ export const players = sqliteTable("players", {
 	canton: text("canton"),
 	locale: text("locale").notNull(),
 	share: integer("share", { mode: "boolean" }).notNull().default(false),
+	/** Public handle (`leo` for @leo), claimed optionally; unique, lower case. */
+	handle: text("handle").unique(),
+	/** Credit the handle in the dataset and on leaderboards. */
+	credit: integer("credit", { mode: "boolean" }).notNull().default(false),
 	createdAt: integer("created_at").notNull(),
 	lastSeen: integer("last_seen").notNull(),
 });
+
+/** A signed-in browser. Only a hash of the cookie token is stored. */
+export const sessions = sqliteTable(
+	"sessions",
+	{
+		tokenHash: text("token_hash").primaryKey(),
+		playerId: text("player_id").notNull(),
+		createdAt: integer("created_at").notNull(),
+		lastSeen: integer("last_seen").notNull(),
+	},
+	(t) => [index("sessions_player").on(t.playerId)],
+);
 
 /** One played game with its full event log, enough to replay it exactly. */
 export const games = sqliteTable("games", {

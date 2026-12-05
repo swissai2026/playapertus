@@ -1,7 +1,7 @@
 import { routePartykitRequest } from "partyserver";
 import { isRoomCode, ROOM_ALPHABET, ROOM_CODE_LENGTH } from "../shared/protocol";
 import { atlas, dataset, deletePlayer, evidencePage, exportPlayer, forgetAnswers, me } from "./db/queries";
-import { playerIdFromSecret } from "./identity";
+import { endAllSessions, endSession, existingSession, PLAYER_HEADER, session } from "./session";
 
 export { Party } from "./party";
 export { Pulse } from "./pulse";
@@ -9,11 +9,6 @@ export { Pulse } from "./pulse";
 function newRoomCode(): string {
 	const bytes = crypto.getRandomValues(new Uint8Array(ROOM_CODE_LENGTH));
 	return [...bytes].map((b) => ROOM_ALPHABET[b % ROOM_ALPHABET.length]).join("");
-}
-
-async function playerFrom(request: Request): Promise<string | null> {
-	const secret = request.headers.get("x-player-secret");
-	return secret ? playerIdFromSecret(secret) : null;
 }
 
 async function api(request: Request, env: Env, path: string): Promise<Response> {
@@ -41,9 +36,16 @@ async function api(request: Request, env: Env, path: string): Promise<Response> 
 			headers: { "Content-Disposition": 'attachment; filename="apertus-party-dataset.json"' },
 		});
 	}
+	if (path === "/api/session") {
+		if (request.method === "DELETE") {
+			return new Response(null, { status: 204, headers: { "Set-Cookie": await endSession(env.DB, request) } });
+		}
+		const s = await session(env.DB, request);
+		return Response.json({ player: s.player }, { headers: s.setCookie ? { "Set-Cookie": s.setCookie } : {} });
+	}
 	if (path.startsWith("/api/me")) {
-		const player = await playerFrom(request);
-		if (!player) return new Response("missing player", { status: 401 });
+		const player = await existingSession(env.DB, request);
+		if (!player) return new Response("no session", { status: 401 });
 		if (path === "/api/me" && request.method === "GET") {
 			const data = await me(env.DB, player);
 			return data ? Response.json(data) : new Response("unknown player", { status: 404 });
@@ -57,7 +59,8 @@ async function api(request: Request, env: Env, path: string): Promise<Response> 
 		}
 		if (path === "/api/me" && request.method === "DELETE") {
 			await deletePlayer(env.DB, player);
-			return new Response(null, { status: 204 });
+			await endAllSessions(env.DB, player);
+			return new Response(null, { status: 204, headers: { "Set-Cookie": await endSession(env.DB, request) } });
 		}
 	}
 	return new Response("not found", { status: 404 });
@@ -68,8 +71,15 @@ export default {
 		const url = new URL(request.url);
 		if (url.pathname.startsWith("/api/")) return api(request, env, url.pathname);
 		const party = await routePartykitRequest(request, env, {
-			onBeforeConnect: (_req, lobby) => {
-				if (lobby.className === "Party" && !isRoomCode(lobby.name)) return new Response("bad room", { status: 400 });
+			onBeforeConnect: async (req, lobby) => {
+				if (lobby.className !== "Party") return;
+				if (!isRoomCode(lobby.name)) return new Response("bad room", { status: 400 });
+				// The party learns who connects from the session cookie, resolved here.
+				const headers = new Headers(req.headers);
+				headers.delete(PLAYER_HEADER);
+				const player = await existingSession(env.DB, req);
+				if (player) headers.set(PLAYER_HEADER, player);
+				return new Request(req, { headers });
 			},
 		});
 		return party ?? new Response("not found", { status: 404 });

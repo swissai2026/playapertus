@@ -1,6 +1,7 @@
 import PartySocket from "partysocket";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { ClientMessage, ErrorCode, Reaction, RoomView, ServerMessage } from "../../shared/protocol";
+import { usePlayerId } from "./identity";
 import { getSettings, profileOf, useSettings } from "./settings";
 
 export type Connection = "connecting" | "open" | "closed" | "offline";
@@ -34,15 +35,17 @@ export function useParty(code: string, role: "player" | "screen"): PartyHandle {
 	const [reactions, setReactions] = useState<ReactionEvent[]>([]);
 	const [skew, setSkew] = useState(0);
 	const socket = useRef<PartySocket | null>(null);
-	const secret = useSettings((s) => s.secret);
+	// Players connect once their session cookie exists; the big screen needs none.
+	const player = usePlayerId();
 	const profileKey = useSettings((s) => JSON.stringify(profileOf(s)));
 
 	useEffect(() => {
+		if (role === "player" && player === null) return;
 		const ws = new PartySocket({
 			host: window.location.host,
 			party: "party",
 			room: code,
-			query: { secret, role },
+			query: { role },
 		});
 		socket.current = ws;
 		let reactionId = 0;
@@ -83,7 +86,7 @@ export function useParty(code: string, role: "player" | "screen"): PartyHandle {
 			ws.close();
 			socket.current = null;
 		};
-	}, [code, role, secret]);
+	}, [code, role, player]);
 
 	// Profile edits while connected.
 	useEffect(() => {
