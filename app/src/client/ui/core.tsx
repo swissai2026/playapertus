@@ -105,7 +105,7 @@ export function Chip({
 		accent: "bg-accent text-on-accent",
 		pop: "bg-pop text-on-pop",
 		bot: "bg-bot text-on-bot",
-		good: "bg-good text-white",
+		good: "bg-good text-bg",
 		bad: "bg-bad text-bg",
 	};
 	return <span className={cx("chip", tone && tones[tone], className)}>{children}</span>;

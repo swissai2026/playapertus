@@ -11,6 +11,7 @@
 	--s-pop: #0d0d0d;
 	--s-on-pop: #f2f1ec;
 	--s-sun: #d90612;
+	--s-on-sun: #fff;
 	--s-bot: #0047ff;
 	--s-on-bot: #fff;
 	--s-good: #007d38;
@@ -59,6 +60,7 @@
 	--s-pop: #f2f1ec;
 	--s-on-pop: #121211;
 	--s-sun: #ff3b3b;
+	--s-on-sun: #121211;
 	--s-bot: #6b8cff;
 	--s-on-bot: #121211;
 	--s-good: #2fc06e;

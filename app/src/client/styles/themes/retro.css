@@ -12,6 +12,7 @@
 	--s-pop: #63f2c9;
 	--s-on-pop: #04140f;
 	--s-sun: #ff6a3d;
+	--s-on-sun: #120d05;
 	--s-bot: #63f2c9;
 	--s-on-bot: #04140f;
 	--s-good: #63f2c9;
@@ -60,6 +61,7 @@
 	--s-pop: #006b5c;
 	--s-on-pop: #f3e8cf;
 	--s-sun: #b8400f;
+	--s-on-sun: #fff;
 	--s-bot: #006b5c;
 	--s-on-bot: #f3e8cf;
 	--s-good: #006b5c;
@@ -87,22 +89,22 @@
 [data-scheme="light"][data-style="retro"] body::after {
 	background: repeating-linear-gradient(to bottom, rgb(74 44 0 / 0.06) 0 1px, transparent 1px 3px);
 }
-/* The brackets frame the label, so the button needs less padding of its own. */
+/* The brackets frame the label, so the button needs less padding of its own. They are decoration: empty alt text keeps them out of the accessible name. */
 [data-style="retro"] .btn {
 	padding-inline: 0.8em;
 }
 [data-style="retro"] .btn::before {
-	content: "[";
+	content: "[" / "";
 }
 [data-style="retro"] .btn::after {
-	content: "]";
+	content: "]" / "";
 }
 [data-style="retro"] .btn:not(:disabled):hover {
 	background: var(--s-ink);
 	color: var(--s-bg);
 }
 [data-style="retro"] .card::before {
-	content: attr(data-title);
+	content: attr(data-title) / "";
 	position: absolute;
 	top: -0.8em;
 	left: 1em;

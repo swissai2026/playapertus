@@ -112,7 +112,7 @@ export function Progress({ room, done, ids }: { room: RoomView; done: string[]; 
 						<AnimatePresence>
 							{finished && (
 								<motion.span
-									className="absolute -right-1 -bottom-1 grid size-4 place-items-center rounded-full bg-good text-[10px] text-white"
+									className="absolute -right-1 -bottom-1 grid size-4 place-items-center rounded-full bg-good text-[10px] text-bg"
 									initial={{ scale: 0 }}
 									animate={{ scale: 1 }}
 									exit={{ scale: 0 }}
@@ -141,10 +141,10 @@ export function Waiting({ children, title }: { children?: ReactNode; title?: Rea
 
 /** Each reaction is an icon on its own colour, the same in every style. */
 const REACTION_LOOK: Record<Reaction, { icon: IconName; bg: string; fg: string }> = {
-	laugh: { icon: "laugh", bg: "bg-sun", fg: "text-ink" },
+	laugh: { icon: "laugh", bg: "bg-sun", fg: "text-on-sun" },
 	wow: { icon: "wow", bg: "bg-pop", fg: "text-on-pop" },
 	bot: { icon: "bot", bg: "bg-bot", fg: "text-on-bot" },
-	heart: { icon: "heart", bg: "bg-bad", fg: "text-white" },
+	heart: { icon: "heart", bg: "bg-bad", fg: "text-bg" },
 	fire: { icon: "fire", bg: "bg-accent", fg: "text-on-accent" },
 };
 
@@ -216,7 +216,7 @@ export function PointsBadge({ points, delay = 0.6 }: { points: number; delay?: n
 	if (!points) return null;
 	return (
 		<motion.span
-			className="chip bg-sun font-bold text-ink"
+			className="chip bg-sun font-bold text-on-sun"
 			initial={{ scale: 0, rotate: -20 }}
 			animate={{ scale: 1, rotate: spec.motion.tilt ? -4 : 0 }}
 			transition={{ ...spec.motion.snap, delay }}
@@ -246,7 +246,7 @@ export function ApertusSays({
 			<motion.div className="card max-w-md px-4 py-3" initial={{ opacity: 0, scale: 0.8, x: -10 }} animate={{ opacity: 1, scale: 1, x: 0 }}>
 				<div className="label mb-1 flex items-baseline gap-2 text-bot">
 					{t.party.apertus}
-					{model && <span className="font-mono text-[10px] normal-case tracking-normal opacity-70">{model}</span>}
+					{model && <span className="font-mono text-[10px] text-muted normal-case tracking-normal">{model}</span>}
 				</div>
 				{thinking ? <span className="text-muted">{t.party.apertusThinking}</span> : children}
 			</motion.div>
@@ -348,7 +348,7 @@ export function VoteOptions({
 							"card flex items-start gap-4 p-4 text-left",
 							screen && "p-6",
 							chosen && "shadow-glow ring-4 ring-pop",
-							isOwn && "opacity-60",
+							isOwn && "bg-raised",
 						)}
 					>
 						<OptionKey letter={o.key} active={chosen} />

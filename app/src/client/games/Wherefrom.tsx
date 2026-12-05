@@ -188,7 +188,7 @@ function RevealPhase({ view, room, screen, me }: GameViewProps<Extract<Wherefrom
 			<Said room={room} subject={view.subject} answer={view.answer} screen={screen} />
 			<div className="text-center">
 				{myPoints > 0 && <PointsBadge points={myPoints} />}{" "}
-				{beatApertus && <span className="chip bg-good text-white">{t.games.wherefrom.beatApertus}</span>}
+				{beatApertus && <span className="chip bg-good text-bg">{t.games.wherefrom.beatApertus}</span>}
 			</div>
 			<div className={cx(screen && "grid grid-cols-[3fr_2fr] items-start gap-6")}>
 				<SwissMap

@@ -12,9 +12,10 @@
 	--s-pop: #3d5afe;
 	--s-on-pop: #fff;
 	--s-sun: #ffd23f;
+	--s-on-sun: #1f1b2e;
 	--s-bot: #844dff;
 	--s-on-bot: #fff;
-	--s-good: #10834f;
+	--s-good: #0f7e4c;
 	--s-bad: #d91c4b;
 
 	--s-font-display: "Bagel Fat One", "Nunito Variable", system-ui, sans-serif;
@@ -56,6 +57,7 @@
 	--s-pop: #7d8fff;
 	--s-on-pop: #12142a;
 	--s-sun: #ffd23f;
+	--s-on-sun: #1c1828;
 	--s-bot: #ad8bff;
 	--s-on-bot: #1c1828;
 	--s-good: #3ddc8f;

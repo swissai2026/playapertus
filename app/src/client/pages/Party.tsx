@@ -183,13 +183,13 @@ function ScreenLayout({ room, party }: { room: RoomView; party: PartyHandle }) {
 				</Swap>
 			</main>
 			<aside className="flex flex-col gap-6">
-				<Card className="p-5 text-center" title="JOIN">
+				<Card className="p-5 text-center" title="LINK">
 					<div className="label">{t.party.joinAt}</div>
 					<div className="font-mono text-lg">{window.location.host}</div>
 					<div className="display my-2 text-6xl tracking-[0.2em] tv:text-7xl">{room.code}</div>
 					{!playing && <QrCode value={joinUrl(room.code)} className="mx-auto w-48 tv:w-64" />}
 				</Card>
-				<Card className="flex-1 p-5" title="PLAYERS">
+				<Card className="flex-1 p-5" title="ROSTER">
 					<div className="label mb-3">{t.party.players}</div>
 					<ul className="space-y-2">
 						<AnimatePresence>

@@ -11,9 +11,10 @@
 	--s-pop: #c64e2c;
 	--s-on-pop: #fff;
 	--s-sun: #f5b94a;
+	--s-on-sun: #0d1a20;
 	--s-bot: #6a5acd;
 	--s-on-bot: #fff;
-	--s-good: #257d55;
+	--s-good: #247a53;
 	--s-bad: #bf3a35;
 
 	--s-font-display: "Fraunces Variable", Georgia, serif;
@@ -65,6 +66,7 @@
 	--s-pop: #f2917a;
 	--s-on-pop: #1f0e09;
 	--s-sun: #f5b94a;
+	--s-on-sun: #0d1a20;
 	--s-bot: #a598ff;
 	--s-on-bot: #120e26;
 	--s-good: #52c98f;
