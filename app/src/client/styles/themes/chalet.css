@@ -118,3 +118,12 @@ html[data-scheme="dark"][data-style="chalet"] {
 	border-radius: 4px 12px 4px 12px;
 	font-weight: 700;
 }
+
+/* The logo is painted on the sign: "Play" in brush, the name carved below the robot. */
+[data-style="chalet"] .logo-play {
+	display: inline-block;
+	font-family: var(--s-font-hand);
+	font-size: 1.15em;
+	color: var(--s-sun);
+	transform: rotate(-6deg);
+}

@@ -26,6 +26,7 @@ import { GROUND } from "../ui/Backdrop";
 import { Button, Card, Chip, cx, DOT, FitHeight, Label, Segmented, Spinner, Swap } from "../ui/core";
 import { CountUp, QrCode, Toast } from "../ui/feedback";
 import { Icon } from "../ui/icons";
+import { Logo } from "../ui/Logo";
 import { ProfileSheet } from "../ui/ProfileSheet";
 import { SettingsSheet, Shell } from "../ui/Shell";
 
@@ -641,7 +642,9 @@ function ScreenLobby({ room }: { room: RoomView }) {
 	return (
 		<div className="space-y-10">
 			<div>
-				<h1 className="text-7xl tv:text-9xl">{t.app.name}</h1>
+				<h1 aria-label={t.app.name}>
+					<Logo big />
+				</h1>
 				<p className="mt-4 max-w-3xl text-2xl">
 					{t.app.headline} {t.app.lede}
 				</p>

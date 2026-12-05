@@ -12,6 +12,7 @@ import { Backdrop } from "./Backdrop";
 import { Button, cx, DOT, Segmented, Toggle as Switch } from "./core";
 import { Sheet } from "./feedback";
 import { Icon, type IconName, SwissFlag } from "./icons";
+import { Logo } from "./Logo";
 
 const NAV = [
 	{ to: "/", key: "play" },
@@ -46,26 +47,6 @@ export function Shell({ children, bare = false }: { children: ReactNode; bare?: 
 			</div>
 		</div>
 	);
-}
-
-function Wordmark() {
-	const spec = useStyle();
-	const t = useT();
-	if (spec.shell === "terminal") return <span className="display text-2xl">&gt; PLAY_APERTUS</span>;
-	if (spec.shell === "grid")
-		return (
-			<span className="display flex items-baseline gap-1 font-black text-2xl">
-				<span className="inline-block size-4 bg-accent" />
-				{t.app.name}
-			</span>
-		);
-	if (spec.shell === "scatter")
-		return (
-			<motion.span className="display text-2xl" whileHover={{ rotate: -3 }}>
-				{t.app.name}
-			</motion.span>
-		);
-	return <span className="wordmark display text-2xl">{t.app.name}</span>;
 }
 
 const NAV_ICONS: Record<(typeof NAV)[number]["key"], IconName> = { play: "star", daily: "fire", atlas: "map", me: "bot" };
@@ -129,7 +110,7 @@ function Header() {
 				)}
 			>
 				<Link to="/" className="site-brand mr-auto">
-					<Wordmark />
+					<Logo />
 				</Link>
 				{spec.nav === "inline" && (
 					<nav className={cx("site-nav hidden items-center sm:flex", spec.shell === "grid" ? "gap-6" : "gap-1")}>

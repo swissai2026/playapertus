@@ -143,3 +143,12 @@ html[data-scheme="dark"][data-style="advent"] {
 [data-style="advent"] .chip {
 	border-radius: 10px;
 }
+
+/* The logo is lettered like a card front: an upright "Play", the name in italic. */
+[data-style="advent"] .logo-play {
+	font-style: normal;
+	font-weight: 400;
+}
+[data-style="advent"] .logo-name {
+	font-style: italic;
+}

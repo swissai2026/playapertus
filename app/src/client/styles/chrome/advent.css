@@ -42,7 +42,7 @@
 [data-scheme="dark"][data-style="advent"] .site-settings {
 	border-color: rgb(245 235 215 / 0.3);
 }
-[data-style="advent"] .wordmark {
+[data-style="advent"] .site-brand .logo {
 	display: inline-flex;
 	align-items: center;
 	gap: 0.6rem;
@@ -51,8 +51,8 @@
 	font-weight: 600;
 	letter-spacing: 0;
 }
-[data-style="advent"] .wordmark::before,
-[data-style="advent"] .wordmark::after {
+[data-style="advent"] .site-brand .logo::before,
+[data-style="advent"] .site-brand .logo::after {
 	content: "";
 	width: 1.05rem;
 	height: 1.05rem;
@@ -107,7 +107,7 @@
 	[data-style="advent"] .site-bar {
 		padding-top: 0.9rem;
 	}
-	[data-style="advent"] .wordmark {
+	[data-style="advent"] .site-brand .logo {
 		font-size: 1.6rem;
 	}
 	[data-style="advent"] .site-nav {

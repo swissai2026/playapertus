@@ -125,6 +125,32 @@
 		font-size: 1rem;
 	}
 
+	/* The logo: the robot beside the name. Each style sets the two words in its own sheet. */
+	.logo {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45em;
+		font-size: 1.5rem;
+		line-height: 1;
+		white-space: nowrap;
+	}
+	.logo-robot {
+		height: 1.5em;
+		width: auto;
+		flex-shrink: 0;
+	}
+	.logo-big {
+		font-size: clamp(3rem, 7vw, 6.5rem);
+	}
+	.logo-big .logo-robot {
+		height: 2.1em;
+	}
+	.logo-big .logo-words {
+		display: flex;
+		flex-direction: column;
+		gap: 0.05em;
+	}
+
 	.rule {
 		border: 0;
 		border-top: var(--s-rule, 1px solid var(--s-line));

@@ -127,3 +127,7 @@
 [data-style="retro"] .card:not([data-title])::before {
 	display: none;
 }
+
+[data-style="retro"] .logo-name {
+	color: var(--s-accent);
+}
