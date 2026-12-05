@@ -92,16 +92,11 @@ html[data-scheme="dark"][data-style="fete"] {
 	transform: rotate(-1.5deg) scale(1.03);
 }
 
-/* The logo keeps its sticker look: the name in coral, both words on a sunny offset. */
-[data-style="fete"] .logo-words {
-	text-shadow: 0.07em 0.07em 0 var(--s-sun);
-}
-[data-style="fete"] .logo-name {
-	color: var(--s-accent);
-	-webkit-text-stroke: 0.025em var(--s-ink);
-	paint-order: stroke fill;
-}
-[data-scheme="dark"] [data-style="fete"] .logo-words,
-[data-scheme="dark"][data-style="fete"] .logo-words {
-	text-shadow: 0.07em 0.07em 0 var(--s-bot);
+/* The logo scribbles "Play" in coral brush, tilted, beside the name. */
+[data-style="fete"] .logo-play {
+	display: inline-block;
+	font-family: var(--s-font-hand);
+	font-size: 1.12em;
+	color: var(--s-accent-ink);
+	transform: rotate(-6deg) translateY(-0.04em);
 }
