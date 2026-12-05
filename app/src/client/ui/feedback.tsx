@@ -17,7 +17,7 @@ export function Timer({ deadline, skew, total, size = 56 }: { deadline: number |
 		const tick = () => {
 			const left = Math.max(0, Math.ceil((deadline - Date.now() - skew) / 1000));
 			setClock((c) => (c.seconds === left ? c : { ...c, seconds: left }));
-			if (left !== lastSecond.current && left <= 5 && left > 0) sound.play(left <= 3 ? "urgent" : "tick");
+			if (left !== lastSecond.current && left <= 5 && left > 0) sound.play(left % 2 ? "tick" : "tock");
 			lastSecond.current = left;
 		};
 		tick();

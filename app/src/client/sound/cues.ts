@@ -13,7 +13,7 @@ export type Cue =
 	| "leave"
 	| "submit"
 	| "tick"
-	| "urgent"
+	| "tock"
 	| "phase"
 	| "reveal"
 	| "caught"
@@ -120,7 +120,7 @@ interface Hit {
 	swell?: boolean;
 }
 
-/** Packs whose taps and ticks come with a short burst of noise: a key snapping down, a sleigh bell shaken once. */
+/** Packs whose taps come with a short burst of noise: a key snapping down, a sleigh bell shaken once. */
 const SCRATCH: Partial<Record<Pack, Hit>> = {
 	click: { at: 0, length: 0.02, gain: 0.4, from: 800, to: 4000 },
 	bell: { at: 0, length: 0.09, gain: 0.12, from: 7000, to: 9500 },
@@ -161,14 +161,9 @@ const CUES: Record<Cue, CueSpec> = {
 		],
 		duck: 0.55,
 	},
-	tick: { notes: [[24, 0, 0.1]], duck: 1 },
-	urgent: {
-		notes: [
-			[24, 0, 0.1],
-			[24, 0.15, 0.1],
-		],
-		duck: 1,
-	},
+	// The last seconds: a clock's tick and tock, a click of wood with no pitch, so it counts down without alarm.
+	tick: { notes: [], hits: [{ at: 0, length: 0.025, gain: 0.3, from: 3200, to: 2200 }], duck: 1 },
+	tock: { notes: [], hits: [{ at: 0, length: 0.03, gain: 0.3, from: 2000, to: 1300 }], duck: 1 },
 	phase: {
 		notes: [
 			[0, 0, 0.3],
@@ -444,7 +439,7 @@ export function renderCue(ctx: BaseAudioContext, out: AudioNode, pack: Pack, cue
 	trim.gain.value = SFX_TRIM[pack];
 	trim.connect(out);
 	const scratch = SCRATCH[pack];
-	if (scratch && (cue === "tap" || cue === "tick")) hit(ctx, trim, scratch, at);
+	if (scratch && cue === "tap") hit(ctx, trim, scratch, at);
 	for (const h of spec.hits ?? []) hit(ctx, trim, h, at + h.at);
 	for (const [semi, start, length, level = 1] of spec.notes) {
 		note(ctx, trim, ROOT[pack] * 2 ** ((semi + shift) / 12), at + start * beat, length * beat, VOICES[pack], level);

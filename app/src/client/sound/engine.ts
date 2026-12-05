@@ -7,7 +7,7 @@
  *
  * Effects, by name (`sound.play(name)`; `sound.play(name, shift)` raises the pitch by `shift` semitones):
  * - UI: tap, pop, join, leave, submit, error, whoosh, type
- * - Timers: tick, urgent (the last five seconds), timeup (the deadline passed)
+ * - Timers: tick and tock (the last five seconds), timeup (the deadline passed)
  * - Phases: phase (a new phase begins), reveal (answers are shown)
  * - Answers: locked (an answer is in), correct, wrong, point (a score counts up)
  * - Scoreboard: overtake (someone passes someone), streak (a run of right answers; raise `shift` as the run grows)
