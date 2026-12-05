@@ -21,6 +21,8 @@ Rules for every stage:
 - Tests stay fast (the unit suite runs in seconds) and simple. Few regression
   tests while the code moves quickly; refactor and speed up tests together
   with the code at every checkpoint.
+- Commit as we go: one commit per meaningful step (a feature, a game, a
+  checkpoint), large commits are fine. Typecheck, lint and tests green first.
 - Checkpoint at the end of each stage: step back, run the reflect skill, and
   implement the recommendations that are worth it before moving on.
 - UX for everyone, checked at every stage: a fun activity with colleagues, for

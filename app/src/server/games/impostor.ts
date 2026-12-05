@@ -11,7 +11,10 @@ const WRITE_MS = 75 * SECOND;
 const VOTE_MS = 40 * SECOND;
 const REVEAL_MS = 14 * SECOND;
 const FIND_POINTS = 100;
+/** Apertus scores per voter it fooled. */
 const FOOL_POINTS = 50;
+/** A writer scores when nobody took their answer for Apertus: the room trusts it as human. */
+const TRUSTED_POINTS = 50;
 
 interface Round {
 	place: Place;
@@ -128,10 +131,12 @@ function reveal(state: State, ctx: Ctx): State {
 	const votes = Object.entries(round.votes);
 	const finders = votes.filter(([, option]) => option === botKey).map(([id]) => id);
 	const fooled = votes.length - finders.length;
+	const suspected = new Set(votes.map(([, option]) => round.keys[option]));
 	for (const id of finders) round.points[id] = FIND_POINTS;
-	for (const [, option] of votes) {
-		const author = round.keys[option];
-		if (author && author !== APERTUS) round.points[author] = (round.points[author] ?? 0) + FOOL_POINTS;
+	if (votes.length > 0) {
+		for (const id of Object.keys(round.answers)) {
+			if (!suspected.has(id)) round.points[id] = (round.points[id] ?? 0) + TRUSTED_POINTS;
+		}
 	}
 	for (const [id, points] of Object.entries(round.points)) ctx.award(id, points);
 	ctx.awardApertus(fooled * FOOL_POINTS);

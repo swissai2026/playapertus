@@ -101,6 +101,7 @@ export const en = {
 			foundBy: (n: number) => (n === 1 ? "1 player found it" : `${n} players found it`),
 			fooled: "fooled",
 			robotAward: "More robotic than the robot",
+			trusted: "Trusted as human +50",
 		},
 		bluff: {
 			title: "What does it mean?",

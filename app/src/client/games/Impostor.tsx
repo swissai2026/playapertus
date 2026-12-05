@@ -257,6 +257,11 @@ function RevealPhase({ view, room, screen, me }: GameViewProps<Extract<ImpostorV
 										)
 									)
 								) : null}
+								{unmasked && !bot && o.voters.length === 0 && view.options.some((x) => x.voters.length > 0) && (
+									<Chip tone="good">
+										<Icon name="check" className="size-4" /> {t.games.impostor.trusted}
+									</Chip>
+								)}
 								{robotAward && unmasked && (
 									<Chip tone="bot">
 										<Icon name="medal" className="size-4" /> {t.games.impostor.robotAward}
