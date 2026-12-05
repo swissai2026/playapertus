@@ -194,33 +194,36 @@ function ScreenLayout({ room, party }: { room: RoomView; party: PartyHandle }) {
 					<div className="display my-2 text-6xl tracking-[0.2em] tv:text-7xl">{room.code}</div>
 					{!playing && <QrCode value={joinUrl(room.code)} className="mx-auto w-48 tv:w-64" />}
 				</Card>
-				<Card className="flex-1 p-5" title="ROSTER">
-					<div className="label mb-3">{t.party.players}</div>
-					<ul className="space-y-2">
-						<AnimatePresence>
-							{[...room.players]
-								.sort((a, b) => b.score - a.score)
-								.map((p) => (
-									<motion.li
-										key={p.id}
-										layout
-										className="flex items-center gap-3"
-										initial={{ opacity: 0, x: 30 }}
-										animate={{ opacity: 1, x: 0 }}
-										exit={{ opacity: 0 }}
-										transition={spec.motion.enter}
-									>
-										<Avatar id={p.id} name={p.name} size={40} dim={!p.connected} />
-										<span className={cx("flex-1 truncate font-bold text-lg", !p.connected && "text-muted")}>{p.name}</span>
-										{p.canton && <span className="font-mono text-muted text-sm">{p.canton}</span>}
-										<span className="display text-xl tabular-nums">
-											<CountUp value={p.score} />
-										</span>
-									</motion.li>
-								))}
-						</AnimatePresence>
-					</ul>
-				</Card>
+				{/* Between games the main area already shows everyone; the side keeps the way in. */}
+				{playing && (
+					<Card className="flex-1 p-5" title="ROSTER">
+						<div className="label mb-3">{t.party.players}</div>
+						<ul className="space-y-2">
+							<AnimatePresence>
+								{[...room.players]
+									.sort((a, b) => b.score - a.score)
+									.map((p) => (
+										<motion.li
+											key={p.id}
+											layout
+											className="flex items-center gap-3"
+											initial={{ opacity: 0, x: 30 }}
+											animate={{ opacity: 1, x: 0 }}
+											exit={{ opacity: 0 }}
+											transition={spec.motion.enter}
+										>
+											<Avatar id={p.id} name={p.name} size={40} dim={!p.connected} />
+											<span className={cx("flex-1 truncate font-bold text-lg", !p.connected && "text-muted")}>{p.name}</span>
+											{p.canton && <span className="font-mono text-muted text-sm">{p.canton}</span>}
+											<span className="display text-xl tabular-nums">
+												<CountUp value={p.score} />
+											</span>
+										</motion.li>
+									))}
+							</AnimatePresence>
+						</ul>
+					</Card>
+				)}
 			</aside>
 		</div>
 	);
