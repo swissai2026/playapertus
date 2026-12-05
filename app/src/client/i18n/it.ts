@@ -524,7 +524,7 @@ export const it: Messages = {
 			misses: "Confusioni più frequenti",
 			finding: (name: string, n: number, total: number) => `Apertus dice «${name}» per ${n} parlanti su ${total}`,
 		},
-		lensesTitle: "Sette modi per metterlo alla prova",
+		lensesTitle: "Un test per gioco",
 		lensesHelp: "Ogni gioco guarda Apertus da un'altra angolazione, con la sua misura di successo.",
 		lens: {
 			impostor: "passato per umano",

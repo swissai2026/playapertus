@@ -531,7 +531,7 @@ export const de: Messages = {
 			misses: "Häufigste Verwechslungen",
 			finding: (name: string, n: number, total: number) => `Apertus tippt bei ${n} von ${total} Sprechenden auf ${name}`,
 		},
-		lensesTitle: "Sieben Arten, sie zu testen",
+		lensesTitle: "Ein Test pro Spiel",
 		lensesHelp: "Jedes Spiel schaut Apertus aus einem anderen Blickwinkel an, mit seinem eigenen Mass für Erfolg.",
 		lens: {
 			impostor: "als Mensch durchgegangen",

@@ -520,7 +520,7 @@ export const en = {
 			misses: "Most common mix-ups",
 			finding: (name: string, n: number, total: number) => `Apertus says ${name} for ${n} of ${total} speakers`,
 		},
-		lensesTitle: "Seven ways to test it",
+		lensesTitle: "One test per game",
 		lensesHelp: "Each game looks at Apertus from another angle, with its own measure of success.",
 		lens: {
 			impostor: "passed as human",
