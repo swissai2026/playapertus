@@ -640,9 +640,9 @@
     "id": "sit-transport-50",
     "prompt": {
       "en": "A stranger sits in your reserved seat on the train. Say something.",
-      "fr": "Quelqu'un est assis sur ta place réservée dans le train. Dis-lui quelque chose.",
+      "fr": "Quelqu'un s'est assis à ta place réservée dans le train. Réagis.",
       "de": "Jemand sitzt im Zug auf deinem reservierten Platz. Sag etwas.",
-      "it": "Qualcuno è seduto al tuo posto prenotato sul treno. Digli qualcosa."
+      "it": "Qualcuno si è seduto al tuo posto prenotato sul treno. Che gli dici?"
     },
     "topic": "transport",
     "source": "original",
@@ -653,7 +653,7 @@
     "id": "sit-transport-51",
     "prompt": {
       "en": "Text a friend which platform to meet you at.",
-      "fr": "Écris à un·e ami·e sur quel quai il ou elle doit te retrouver.",
+      "fr": "Écris à un·e ami·e à quel quai vous vous retrouvez.",
       "de": "Schreib einem Freund, auf welchem Gleis ihr euch trefft.",
       "it": "Scrivi a un amico su quale binario vi incontrate."
     },
@@ -718,9 +718,9 @@
     "id": "sit-transport-56",
     "prompt": {
       "en": "Ask a stranger at the ticket machine how to buy a day pass.",
-      "fr": "Demande à quelqu'un devant le distributeur de billets comment acheter un abonnement journalier.",
+      "fr": "Demande à quelqu'un devant le distributeur de billets comment acheter une carte journalière.",
       "de": "Frag jemanden am Billettautomaten, wie man eine Tageskarte kauft.",
-      "it": "Chiedi a qualcuno alla biglietteria automatica come si compra un abbonamento giornaliero."
+      "it": "Chiedi a qualcuno alla biglietteria automatica come si compra una carta giornaliera."
     },
     "topic": "transport",
     "source": "original",
@@ -797,7 +797,7 @@
     "prompt": {
       "en": "Order a round of drinks for the whole table.",
       "fr": "Commande une tournée pour toute la table.",
-      "de": "Bestell eine Runde Getränke für den ganzen Tisch.",
+      "de": "Bestell eine Runde für den ganzen Tisch.",
       "it": "Ordina un giro di bevande per tutto il tavolo."
     },
     "topic": "food",
@@ -809,7 +809,7 @@
     "id": "sit-food-63",
     "prompt": {
       "en": "Ask the butcher for sausages for the grill.",
-      "fr": "Demande au boucher des saucisses pour le gril.",
+      "fr": "Demande au boucher des saucisses pour le grill.",
       "de": "Frag den Metzger nach Würsten für den Grill.",
       "it": "Chiedi al macellaio delle salsicce per la griglia."
     },
@@ -863,7 +863,7 @@
       "en": "Ask the baker what is still warm from the oven.",
       "fr": "Demande au boulanger ce qui sort tout juste du four.",
       "de": "Frag den Beck, was noch ofenwarm ist.",
-      "it": "Chiedi al fornaio cosa è ancora caldo di forno."
+      "it": "Chiedi al fornaio cosa è appena uscito dal forno."
     },
     "topic": "food",
     "source": "original",
@@ -913,8 +913,8 @@
     "id": "sit-work-71",
     "prompt": {
       "en": "Ask your boss for next Friday off.",
-      "fr": "Demande à ton ou ta chef·fe de congé vendredi prochain.",
-      "de": "Frag deine Chefin nach dem nächsten Freitag frei.",
+      "fr": "Demande un congé vendredi prochain à ton ou ta chef·fe.",
+      "de": "Bitte deine Chefin um den nächsten Freitag frei.",
       "it": "Chiedi al tuo capo di avere libero venerdì prossimo."
     },
     "topic": "work",
@@ -978,7 +978,7 @@
     "id": "sit-work-76",
     "prompt": {
       "en": "Introduce yourself on your first day at a new job.",
-      "fr": "Présente-toi le premier jour dans ton nouveau travail.",
+      "fr": "Présente-toi à tes collègues pour ton premier jour dans ton nouveau travail.",
       "de": "Stell dich an deinem ersten Tag im neuen Job vor.",
       "it": "Presentati il primo giorno nel tuo nuovo lavoro."
     },
@@ -991,7 +991,7 @@
     "id": "sit-work-77",
     "prompt": {
       "en": "Tell a colleague, kindly, that they are sitting at your desk.",
-      "fr": "Dis gentiment à un·e collègue qu'il ou elle est assis·e à ta place.",
+      "fr": "Dis gentiment à un·e collègue qu'il ou elle est assis·e à ton bureau.",
       "de": "Sag einer Kollegin freundlich, dass sie an deinem Pult sitzt.",
       "it": "Di' gentilmente a un collega che è seduto alla tua scrivania."
     },
@@ -1004,9 +1004,9 @@
     "id": "sit-family-78",
     "prompt": {
       "en": "Tell your sibling to stop borrowing your clothes.",
-      "fr": "Dis à ton frère ou ta sœur d'arrêter de te prendre tes habits.",
-      "de": "Sag deiner Schwester, sie soll aufhören, deine Kleider auszuleihen.",
-      "it": "Di' a tuo fratello di smettere di prenderti i vestiti."
+      "fr": "Dis à ton frère ou ta sœur d'arrêter de te piquer tes vêtements.",
+      "de": "Sag deiner Schwester, sie soll aufhören, ungefragt deine Kleider zu tragen.",
+      "it": "Di' a tuo fratello di smettere di metterti i vestiti senza chiedere."
     },
     "topic": "family",
     "source": "original",
@@ -1134,7 +1134,7 @@
     "id": "sit-tone-88",
     "prompt": {
       "en": "Compliment a friend on the dinner they cooked.",
-      "fr": "Complimente un·e ami·e pour le repas qu'il ou elle a cuisiné.",
+      "fr": "Complimente un·e ami·e pour le repas qu'il ou elle a préparé.",
       "de": "Mach einer Freundin ein Kompliment für das Essen, das sie gekocht hat.",
       "it": "Fai un complimento a un amico per la cena che ha cucinato."
     },
@@ -1147,9 +1147,9 @@
     "id": "sit-tone-89",
     "prompt": {
       "en": "Agree strongly with something a friend just said.",
-      "fr": "Sois tout à fait d'accord avec ce qu'un·e ami·e vient de dire.",
-      "de": "Stimme dem, was ein Freund gerade gesagt hat, voll zu.",
-      "it": "Sii pienamente d'accordo con ciò che un'amica ha appena detto."
+      "fr": "Dis à un·e ami·e que tu es tout à fait d'accord avec lui ou elle.",
+      "de": "Sag einer Freundin, dass du genau ihrer Meinung bist.",
+      "it": "Di' a un'amica che sei assolutamente d'accordo con lei."
     },
     "topic": "tone",
     "source": "original",
@@ -1238,9 +1238,9 @@
     "id": "sit-bureaucracy-96",
     "prompt": {
       "en": "Tell the post office clerk you are here to pick up a parcel.",
-      "fr": "Dis à l'employé·e de la poste que tu viens chercher un colis.",
-      "de": "Sag dem Mann am Postschalter, dass du ein Paket abholen willst.",
-      "it": "Di' all'impiegata della posta che vieni a ritirare un pacco."
+      "fr": "Dis à la personne au guichet de la poste que tu viens chercher un colis.",
+      "de": "Sag der Person am Postschalter, dass du ein Paket abholen willst.",
+      "it": "Di' alla persona allo sportello della posta che vieni a ritirare un pacco."
     },
     "topic": "bureaucracy",
     "source": "original",
@@ -1251,7 +1251,7 @@
     "id": "sit-bureaucracy-97",
     "prompt": {
       "en": "Text a friend that your tax return is due and you haven't started.",
-      "fr": "Écris à un·e ami·e que ta déclaration d'impôts est à rendre et que tu n'as pas commencé.",
+      "fr": "Écris à un·e ami·e que le délai pour ta déclaration d'impôts approche et que tu n'as pas commencé.",
       "de": "Schreib einer Freundin, dass die Steuererklärung fällig ist und du noch nicht angefangen hast.",
       "it": "Scrivi a un amico che la dichiarazione delle imposte è in scadenza e non l'hai ancora cominciata."
     },
@@ -1264,7 +1264,7 @@
     "id": "sit-bureaucracy-98",
     "prompt": {
       "en": "Complain about the long wait at the counter.",
-      "fr": "Râle à cause de la longue attente au guichet.",
+      "fr": "Râle : l'attente au guichet est interminable.",
       "de": "Beschwer dich über die lange Wartezeit am Schalter.",
       "it": "Lamentati per la lunga attesa allo sportello."
     },
@@ -1277,9 +1277,9 @@
     "id": "sit-bureaucracy-99",
     "prompt": {
       "en": "Tell your landlord the heating is not working.",
-      "fr": "Dis à ton ou ta propriétaire que le chauffage ne marche pas.",
-      "de": "Sag deinem Vermieter, dass die Heizung nicht funktioniert.",
-      "it": "Di' al tuo padrone di casa che il riscaldamento non funziona."
+      "fr": "Dis à ta régie que le chauffage ne marche plus.",
+      "de": "Sag deiner Hausverwaltung, dass die Heizung nicht funktioniert.",
+      "it": "Di' all'amministrazione dello stabile che il riscaldamento non funziona."
     },
     "topic": "bureaucracy",
     "source": "original",
@@ -1316,9 +1316,9 @@
     "id": "sit-bureaucracy-102",
     "prompt": {
       "en": "You forgot to sort the rubbish on the right day. Apologise to the caretaker.",
-      "fr": "Tu as oublié de trier les déchets le bon jour. Excuse-toi auprès du concierge.",
+      "fr": "Tu as sorti les déchets le mauvais jour. Excuse-toi auprès du concierge.",
       "de": "Du hast den Abfall am falschen Tag rausgestellt. Entschuldige dich beim Abwart.",
-      "it": "Hai dimenticato di separare i rifiuti nel giorno giusto. Scusati con il portinaio."
+      "it": "Hai messo fuori i rifiuti nel giorno sbagliato. Scusati con il portinaio."
     },
     "topic": "bureaucracy",
     "source": "original",
@@ -1368,7 +1368,7 @@
     "id": "sit-sport-106",
     "prompt": {
       "en": "Dare a friend to jump into the lake with you.",
-      "fr": "Lance un défi à un·e ami·e : sauter dans le lac avec toi.",
+      "fr": "Défie un·e ami·e de sauter dans le lac avec toi.",
       "de": "Fordere einen Freund heraus, mit dir in den See zu springen.",
       "it": "Sfida un'amica a tuffarsi nel lago con te."
     },
@@ -1395,7 +1395,7 @@
     "prompt": {
       "en": "Ask a friend to come for a run tomorrow morning.",
       "fr": "Propose à un·e ami·e d'aller courir demain matin.",
-      "de": "Frag eine Freundin, ob sie morgen früh mit joggen kommt.",
+      "de": "Frag eine Freundin, ob sie morgen früh mit dir joggen geht.",
       "it": "Chiedi a un amico di venire a correre domani mattina."
     },
     "topic": "sport",
@@ -1409,7 +1409,7 @@
       "en": "Tell a friend you are sore after yesterday's workout.",
       "fr": "Dis à un·e ami·e que tu as des courbatures après l'entraînement d'hier.",
       "de": "Sag einem Freund, dass du nach dem gestrigen Training Muskelkater hast.",
-      "it": "Di' a un'amica che hai i dolori muscolari dopo l'allenamento di ieri."
+      "it": "Di' a un'amica che ti fanno male i muscoli dopo l'allenamento di ieri."
     },
     "topic": "sport",
     "source": "original",
@@ -1615,7 +1615,7 @@
     "id": "sit-humour-125",
     "prompt": {
       "en": "A friend says they are on a diet while eating cake. Respond.",
-      "fr": "Un·e ami·e dit qu'il ou elle fait un régime en mangeant un gâteau. Réponds.",
+      "fr": "Un·e ami·e dit qu'il ou elle est au régime, une part de gâteau à la main. Réponds.",
       "de": "Eine Freundin sagt, sie sei auf Diät, und isst dabei Kuchen. Antworte.",
       "it": "Un'amica dice di essere a dieta mentre mangia una torta. Rispondi."
     },

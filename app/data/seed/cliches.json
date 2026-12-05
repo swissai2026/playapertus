@@ -731,10 +731,10 @@
     "id": "cliche-be-53",
     "canton": "BE",
     "prompt": {
-      "en": "When you ask a Bernese person for directions, they start with ___.",
-      "fr": "Quand tu demandes ton chemin à un·e Bernois·e, il ou elle commence par ___.",
-      "de": "Wenn du einen Berner nach dem Weg fragst, fängt er mit ___ an.",
-      "it": "Quando chiedi la strada a un bernese, comincia con ___."
+      "en": "Ask a Bernese person for directions and they start with ___.",
+      "fr": "Demande ton chemin à un·e Bernois·e : il ou elle commence par ___.",
+      "de": "Frag einen Berner nach dem Weg, und er beginnt mit ___.",
+      "it": "Chiedi la strada a un bernese e comincerà con ___."
     },
     "topic": "habits",
     "source": "original",
@@ -746,9 +746,9 @@
     "canton": "BE",
     "prompt": {
       "en": "At Bern's onion market, the one thing you cannot avoid is ___.",
-      "fr": "Au marché aux oignons de Berne, impossible d'échapper à ___.",
+      "fr": "Au marché aux oignons de Berne, on n'échappe pas à ___.",
       "de": "Am Berner Zibelemärit kommt man um eines nicht herum: ___.",
-      "it": "Al mercato delle cipolle di Berna non si può sfuggire a ___."
+      "it": "Al mercato delle cipolle di Berna non si scappa da ___."
     },
     "topic": "habits",
     "source": "original",
@@ -774,9 +774,9 @@
     "canton": "AR",
     "prompt": {
       "en": "If you hear yodelling in Appenzell, it is probably coming from ___.",
-      "fr": "Si tu entends du yodel à Appenzell, il vient probablement de ___.",
-      "de": "Wenn du in Appenzell jodeln hörst, kommt es wahrscheinlich aus ___.",
-      "it": "Se senti uno jodel ad Appenzello, probabilmente viene da ___."
+      "fr": "Un yodel retentit à Appenzell : il vient sûrement de ___.",
+      "de": "Wenn es in Appenzell jodelt, kommt es bestimmt aus ___.",
+      "it": "Se ad Appenzello senti uno jodel, viene di sicuro da ___."
     },
     "topic": "habits",
     "source": "original",
@@ -787,10 +787,10 @@
     "id": "cliche-sg-57",
     "canton": "SG",
     "prompt": {
-      "en": "The OLMA fair in St. Gallen is best known for ___.",
-      "fr": "La foire OLMA de Saint-Gall est surtout connue pour ___.",
-      "de": "Die OLMA in St. Gallen ist vor allem bekannt für ___.",
-      "it": "La fiera OLMA di San Gallo è soprattutto nota per ___."
+      "en": "People go to the OLMA fair in St. Gallen mainly for ___.",
+      "fr": "À la foire OLMA de Saint-Gall, on va surtout pour ___.",
+      "de": "An die OLMA in St. Gallen geht man vor allem wegen ___.",
+      "it": "Alla fiera OLMA di San Gallo si va soprattutto per ___."
     },
     "topic": "places",
     "source": "original",
@@ -801,10 +801,10 @@
     "id": "cliche-ur-58",
     "canton": "UR",
     "prompt": {
-      "en": "In the Gotthard tunnel, the passengers are usually busy ___.",
-      "fr": "Dans le tunnel du Gothard, les passagers sont en général occupés à ___.",
-      "de": "Im Gotthardtunnel sind die Passagiere meistens damit beschäftigt, ___.",
-      "it": "Nel tunnel del San Gottardo i passeggeri sono di solito occupati a ___."
+      "en": "In the Gotthard tunnel, everyone in the car is busy ___.",
+      "fr": "Dans le tunnel du Gothard, tout le monde est occupé à ___.",
+      "de": "Im Gotthardtunnel sind im Auto alle damit beschäftigt, ___.",
+      "it": "Nel tunnel del San Gottardo, in macchina, tutti sono occupati a ___."
     },
     "topic": "habits",
     "source": "original",
@@ -844,9 +844,9 @@
     "canton": "SH",
     "prompt": {
       "en": "Schaffhausen sticks out so far north that people there feel closer to ___.",
-      "fr": "Schaffhouse avance si loin vers le nord que ses habitants se sentent plus proches de ___.",
-      "de": "Schaffhausen ragt so weit nach Norden, dass sich die Leute dort näher bei ___ fühlen.",
-      "it": "Sciaffusa si spinge così a nord che la gente si sente più vicina a ___."
+      "fr": "Schaffhouse est si loin au nord que ses habitants se sentent plus proches de ___.",
+      "de": "Schaffhausen liegt so weit im Norden, dass man sich dort näher bei ___ fühlt.",
+      "it": "Sciaffusa è così a nord che lì ci si sente più vicini a ___."
     },
     "topic": "places",
     "source": "original",
@@ -858,8 +858,8 @@
     "canton": "TG",
     "prompt": {
       "en": "People go on holiday to Lake Constance in Thurgau to ___.",
-      "fr": "On va en vacances au bord du lac de Constance, en Thurgovie, pour ___.",
-      "de": "Man macht am Bodensee im Thurgau Ferien, um ___.",
+      "fr": "Au bord du lac de Constance, en Thurgovie, on prend des vacances pour ___.",
+      "de": "Am Bodensee im Thurgau macht man Ferien, um ___.",
       "it": "Si va in vacanza sul Lago di Costanza, in Turgovia, per ___."
     },
     "topic": "places",
@@ -872,9 +872,9 @@
     "canton": "AG",
     "prompt": {
       "en": "Driving through Aargau on the motorway, you are almost always stuck in ___.",
-      "fr": "En traversant l'Argovie sur l'autoroute, on est presque toujours coincé dans ___.",
+      "fr": "Sur l'autoroute en Argovie, on est presque toujours coincé dans ___.",
       "de": "Wer auf der Autobahn durch den Aargau fährt, steckt fast immer in ___ fest.",
-      "it": "Chi attraversa l'Argovia in autostrada resta quasi sempre bloccato in ___."
+      "it": "In autostrada in Argovia si resta quasi sempre bloccati in ___."
     },
     "topic": "habits",
     "source": "original",
@@ -886,9 +886,9 @@
     "canton": "SO",
     "prompt": {
       "en": "The baroque town of Solothurn is so charming that visitors forget ___.",
-      "fr": "La ville baroque de Soleure est si charmante que les visiteurs en oublient ___.",
-      "de": "Die Barockstadt Solothurn ist so charmant, dass Besucher ___ vergessen.",
-      "it": "La città barocca di Soletta è così affascinante che i visitatori dimenticano ___."
+      "fr": "Soleure est si charmante que les visiteurs en oublient ___.",
+      "de": "Solothurn ist so charmant, dass man darüber ___ vergisst.",
+      "it": "Soletta è così affascinante che i visitatori dimenticano ___."
     },
     "topic": "places",
     "source": "original",
@@ -900,9 +900,9 @@
     "canton": "BL",
     "prompt": {
       "en": "A person from Basel-Landschaft says the city of Basel is nice, as long as you don't have to ___ there.",
-      "fr": "Un·e Bâlois·e de la campagne dit que la ville de Bâle est jolie, tant qu'on n'a pas à y ___.",
-      "de": "Ein Baselbieter sagt, die Stadt Basel sei schön, solange man dort nicht ___ muss.",
-      "it": "Un abitante di Basilea Campagna dice che la città di Basilea è bella, purché non si debba ___."
+      "fr": "À Bâle-Campagne, on dit que la ville de Bâle est charmante, tant qu'on n'a pas à y ___.",
+      "de": "Im Baselbiet heisst es: Die Stadt Basel ist schön, solange man dort nicht ___ muss.",
+      "it": "A Basilea Campagna dicono che la città di Basilea è bella, purché lì non si debba ___."
     },
     "topic": "habits",
     "source": "original",
@@ -914,9 +914,9 @@
     "canton": "BL",
     "prompt": {
       "en": "At the Chienbäse parade in Liestal, the fire brigade is probably ___.",
-      "fr": "Au cortège du Chienbäse à Liestal, les pompiers sont probablement ___.",
+      "fr": "Au Chienbäse de Liestal, les pompiers sont probablement ___.",
       "de": "Beim Chienbäse-Umzug in Liestal ist die Feuerwehr wahrscheinlich ___.",
-      "it": "Alla sfilata del Chienbäse a Liestal i pompieri sono probabilmente ___."
+      "it": "Al Chienbäse di Liestal i pompieri sono probabilmente ___."
     },
     "topic": "habits",
     "source": "original",
@@ -943,7 +943,7 @@
     "prompt": {
       "en": "Tiny Nidwalden still has its own ___.",
       "fr": "Le minuscule Nidwald a quand même son propre ___.",
-      "de": "Das winzige Nidwalden hat trotzdem sein eigenes ___.",
+      "de": "Das winzige Nidwalden hat trotzdem sogar ein eigenes ___.",
       "it": "Il minuscolo Nidvaldo ha comunque il suo ___."
     },
     "topic": "character",
@@ -956,9 +956,9 @@
     "canton": "ZH",
     "prompt": {
       "en": "In Zurich, the exploding head of the Böögg is supposed to tell how ___ the summer will be.",
-      "fr": "À Zurich, la tête explosive du Böögg est censée prédire à quel point l'été sera ___.",
-      "de": "In Zürich soll der explodierende Kopf des Böögg verraten, wie ___ der Sommer wird.",
-      "it": "A Zurigo la testa esplosiva del Böögg dovrebbe predire quanto sarà ___ l'estate."
+      "fr": "À Zurich, la tête du Böögg qui explose prédit à quel point l'été sera ___.",
+      "de": "In Zürich verrät der explodierende Böögg-Kopf, wie ___ der Sommer wird.",
+      "it": "A Zurigo la testa del Böögg che esplode predice quanto sarà ___ l'estate."
     },
     "topic": "habits",
     "source": "original",
@@ -970,9 +970,9 @@
     "canton": "TI",
     "prompt": {
       "en": "If you stand near a carnival Guggen band in Bellinzona, you will need ___.",
-      "fr": "Si tu te tiens près d'une guggen au carnaval de Bellinzone, il te faudra ___.",
-      "de": "Wer am Karneval in Bellinzona neben einer Guggenmusik steht, braucht ___.",
-      "it": "Se ti trovi vicino a una guggen al carnevale di Bellinzona, ti servirà ___."
+      "fr": "Au carnaval de Bellinzone, près d'une guggen, on a besoin de ___.",
+      "de": "Wer an der Fasnacht in Bellinzona neben einer Guggenmusik steht, braucht ___.",
+      "it": "Al carnevale di Bellinzona, vicino a una guggen, ti serve ___."
     },
     "topic": "habits",
     "source": "original",
@@ -985,7 +985,7 @@
     "prompt": {
       "en": "At the Saint-Martin feast in Ajoie, a diet is something you start ___.",
       "fr": "À la Saint-Martin en Ajoie, le régime, on le commence ___.",
-      "de": "Am Sankt-Martins-Fest in der Ajoie fängt man die Diät ___ an.",
+      "de": "Am Martinsfest in der Ajoie fängt man die Diät ___ an.",
       "it": "Alla festa di San Martino in Ajoie la dieta si comincia ___."
     },
     "topic": "food",
@@ -998,9 +998,9 @@
     "canton": "VD",
     "prompt": {
       "en": "The Fête des Vignerons only happens about four times a century, so most people see it ___ times in their life.",
-      "fr": "La Fête des Vignerons n'a lieu qu'environ quatre fois par siècle : la plupart des gens la voient ___ fois dans leur vie.",
-      "de": "Das Winzerfest findet nur etwa viermal pro Jahrhundert statt, darum sehen es die meisten ___ Mal in ihrem Leben.",
-      "it": "La Festa dei Vignaioli si tiene solo circa quattro volte per secolo, così la maggior parte della gente la vede ___ volte nella vita."
+      "fr": "La Fête des Vignerons n'a lieu que quatre fois par siècle : la plupart des gens la voient ___ fois dans leur vie.",
+      "de": "Das Winzerfest in Vevey gibt es nur etwa viermal pro Jahrhundert: Die meisten erleben es ___ Mal im Leben.",
+      "it": "La Festa dei Vignaioli si tiene solo quattro volte per secolo: la maggior parte delle persone la vede ___ volte nella vita."
     },
     "topic": "habits",
     "source": "original",
@@ -1012,8 +1012,8 @@
     "canton": "GR",
     "prompt": {
       "en": "On the first of March, Romansh children try to chase away winter with ___.",
-      "fr": "Le premier mars, les enfants romanches essaient de chasser l'hiver avec ___.",
-      "de": "Am ersten März versuchen Bündner Kinder, den Winter mit ___ zu vertreiben.",
+      "fr": "Le premier mars, les enfants romanches chassent l'hiver à coups de ___.",
+      "de": "Am 1. März vertreiben Bündner Kinder den Winter mit ___.",
       "it": "Il primo marzo i bambini romanci cercano di scacciare l'inverno con ___."
     },
     "topic": "habits",
@@ -1026,9 +1026,9 @@
     "canton": null,
     "prompt": {
       "en": "The first thing a Swiss person says when the train is two minutes late is ___.",
-      "fr": "La première chose que dit un·e Suisse quand le train a deux minutes de retard, c'est ___.",
-      "de": "Das Erste, was ein Schweizer sagt, wenn der Zug zwei Minuten Verspätung hat, ist ___.",
-      "it": "La prima cosa che dice uno svizzero quando il treno ha due minuti di ritardo è ___."
+      "fr": "Le train a deux minutes de retard : la première chose que dit un·e Suisse, c'est ___.",
+      "de": "Der Zug hat zwei Minuten Verspätung. Das Erste, was ein Schweizer sagt: ___.",
+      "it": "Il treno ha due minuti di ritardo: la prima cosa che dice uno svizzero è ___."
     },
     "topic": "habits",
     "source": "original",
@@ -1039,10 +1039,10 @@
     "id": "cliche-ch-75",
     "canton": null,
     "prompt": {
-      "en": "The one thing the Swiss never talk about is their ___.",
-      "fr": "La seule chose dont les Suisses ne parlent jamais, c'est ___.",
-      "de": "Das Einzige, worüber Schweizer nie sprechen, ist ___.",
-      "it": "L'unica cosa di cui gli svizzeri non parlano mai è ___."
+      "en": "The Swiss talk about everything except ___.",
+      "fr": "Les Suisses parlent de tout, sauf de ___.",
+      "de": "Schweizer reden über alles, ausser über ___.",
+      "it": "Gli svizzeri parlano di tutto, tranne di ___."
     },
     "topic": "character",
     "source": "original",
@@ -1054,9 +1054,9 @@
     "canton": null,
     "prompt": {
       "en": "When a Swiss person says 'we should have a coffee sometime', they mean ___.",
-      "fr": "Quand un·e Suisse dit « on devrait boire un café un jour », il ou elle veut dire ___.",
-      "de": "Wenn ein Schweizer sagt «wir sollten mal einen Kaffee trinken», meint er ___.",
-      "it": "Quando uno svizzero dice «dovremmo bere un caffè una volta o l'altra», intende ___."
+      "fr": "Quand un·e Suisse dit « on devrait boire un café un de ces jours », ça veut dire ___.",
+      "de": "Wenn ein Schweizer sagt «Wir sollten mal einen Kaffee trinken», heisst das: ___.",
+      "it": "Quando uno svizzero dice «dovremmo bere un caffè uno di questi giorni», in realtà vuol dire ___."
     },
     "topic": "habits",
     "source": "original",
@@ -1068,9 +1068,9 @@
     "canton": null,
     "prompt": {
       "en": "At a Swiss apéro, there is always a bowl of ___.",
-      "fr": "À un apéro suisse, il y a toujours un bol de ___.",
-      "de": "An einem Schweizer Apéro steht immer eine Schale mit ___.",
-      "it": "A un aperitivo svizzero c'è sempre una ciotola di ___."
+      "fr": "Sur la table de tout apéro suisse, il y a un bol de ___.",
+      "de": "Auf jedem Apéro-Tisch steht eine Schale mit ___.",
+      "it": "Su ogni tavolo da aperitivo svizzero c'è una ciotola di ___."
     },
     "topic": "food",
     "source": "original",
@@ -1082,9 +1082,9 @@
     "canton": null,
     "prompt": {
       "en": "On a mountain path, hikers greet each other by saying ___.",
-      "fr": "Sur un sentier de montagne, les randonneurs se saluent en disant ___.",
-      "de": "Auf dem Bergweg grüssen sich die Wanderer mit ___.",
-      "it": "Su un sentiero di montagna gli escursionisti si salutano dicendo ___."
+      "fr": "Sur un sentier de montagne, on se salue en disant ___.",
+      "de": "Auf dem Bergweg grüsst man sich mit ___.",
+      "it": "Sul sentiero di montagna ci si saluta dicendo ___."
     },
     "topic": "habits",
     "source": "original",
@@ -1096,9 +1096,9 @@
     "canton": null,
     "prompt": {
       "en": "On a Swiss hiking trail, the one thing you can always count on is ___.",
-      "fr": "Sur un sentier de randonnée suisse, il y a une chose sur laquelle on peut toujours compter : ___.",
-      "de": "Auf einem Schweizer Wanderweg kann man sich immer auf eines verlassen: ___.",
-      "it": "Su un sentiero escursionistico svizzero c'è una cosa su cui si può sempre contare: ___."
+      "fr": "Sur un sentier de randonnée suisse, une chose est certaine : ___.",
+      "de": "Auf einem Schweizer Wanderweg ist eines sicher: ___.",
+      "it": "Su un sentiero svizzero una cosa è certa: ___."
     },
     "topic": "places",
     "source": "original",
@@ -1110,9 +1110,9 @@
     "canton": null,
     "prompt": {
       "en": "The card every Swiss person carries in their wallet is the ___.",
-      "fr": "La carte que chaque Suisse a dans son porte-monnaie, c'est ___.",
-      "de": "Die Karte, die jeder Schweizer im Portemonnaie hat, ist ___.",
-      "it": "La carta che ogni svizzero ha nel portafoglio è ___."
+      "fr": "La carte qu'on a tous dans son porte-monnaie, en Suisse, c'est ___.",
+      "de": "Die Karte, die in jedem Schweizer Portemonnaie steckt, ist ___.",
+      "it": "La carta che c'è nel portafoglio di ogni svizzero è ___."
     },
     "topic": "habits",
     "source": "original",
@@ -1124,9 +1124,9 @@
     "canton": null,
     "prompt": {
       "en": "On the first of August, the Swiss light ___.",
-      "fr": "Le premier août, les Suisses allument ___.",
-      "de": "Am ersten August zünden die Schweizer ___ an.",
-      "it": "Il primo agosto gli svizzeri accendono ___."
+      "fr": "Le 1er août, on allume ___.",
+      "de": "Am 1. August zündet man ___ an.",
+      "it": "Il 1° agosto si accende ___."
     },
     "topic": "habits",
     "source": "original",
@@ -1137,10 +1137,10 @@
     "id": "cliche-ch-82",
     "canton": null,
     "prompt": {
-      "en": "The sound of a Sunday morning in a Swiss village is ___.",
-      "fr": "Le bruit d'un dimanche matin dans un village suisse, c'est ___.",
-      "de": "Der Klang eines Sonntagmorgens in einem Schweizer Dorf ist ___.",
-      "it": "Il suono di una domenica mattina in un villaggio svizzero è ___."
+      "en": "On a Sunday morning in a Swiss village, you hear ___.",
+      "fr": "Dimanche matin dans un village suisse, on entend ___.",
+      "de": "Sonntagmorgen im Schweizer Dorf hört man ___.",
+      "it": "La domenica mattina in un villaggio svizzero si sente ___."
     },
     "topic": "places",
     "source": "original",
@@ -1152,8 +1152,8 @@
     "canton": null,
     "prompt": {
       "en": "Swiss people suddenly become very loud when ___.",
-      "fr": "Les Suisses deviennent soudain très bruyants quand ___.",
-      "de": "Schweizer werden plötzlich sehr laut, wenn ___.",
+      "fr": "Les Suisses deviennent soudain bruyants quand ___.",
+      "de": "Schweizer werden plötzlich laut, wenn ___.",
       "it": "Gli svizzeri diventano all'improvviso molto rumorosi quando ___."
     },
     "topic": "character",
@@ -1167,8 +1167,8 @@
     "prompt": {
       "en": "Tourists think all Swiss people yodel, but they mostly ___.",
       "fr": "Les touristes croient que tous les Suisses font du yodel, mais en réalité ils ___ surtout.",
-      "de": "Touristen glauben, alle Schweizer jodeln, aber meistens ___ sie.",
-      "it": "I turisti pensano che tutti gli svizzeri facciano lo jodel, ma per lo più ___."
+      "de": "Touristen glauben, alle Schweizer jodeln. In Wahrheit ___ sie meistens.",
+      "it": "I turisti pensano che tutti gli svizzeri facciano lo jodel, ma in realtà per lo più ___."
     },
     "topic": "language",
     "source": "original",
@@ -1179,10 +1179,10 @@
     "id": "cliche-ch-85",
     "canton": null,
     "prompt": {
-      "en": "A Swiss pedestrian waits at the red light even when ___.",
-      "fr": "Un·e piéton·ne suisse attend au feu rouge même quand ___.",
-      "de": "Ein Schweizer Fussgänger wartet am roten Licht, auch wenn ___.",
-      "it": "Un pedone svizzero aspetta al semaforo rosso anche quando ___."
+      "en": "In Switzerland, people wait at a red light even when ___.",
+      "fr": "En Suisse, on attend au feu rouge même quand ___.",
+      "de": "Ein Schweizer wartet am Rotlicht, auch wenn ___.",
+      "it": "In Svizzera si aspetta al semaforo rosso anche quando ___."
     },
     "topic": "habits",
     "source": "original",

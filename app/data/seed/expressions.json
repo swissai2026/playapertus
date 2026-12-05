@@ -4452,10 +4452,10 @@
       "JU"
     ],
     "meaning": {
-      "en": "to grumble, mutter",
-      "fr": "grogner, grommeler",
-      "de": "knurren, brummen",
-      "it": "brontolare, grugnire"
+      "en": "to growl or grumble (of dogs, pigs, grumpy people)",
+      "fr": "grogner, gronder (chiens, porcs, personnes ronchonnes)",
+      "de": "knurren, brummen (Hunde, Schweine, Muffel)",
+      "it": "grugnire, brontolare (cani, maiali, persone brontolone)"
     },
     "example": "Le chien ronne dans son coin.",
     "category": "vocabulary",
@@ -5608,7 +5608,6 @@
       "de": "ungezogenes Kind, Göre",
       "it": "bambino vivace, monello"
     },
-    "example": "Dä Gof het scho wieder d Vase umgschosse.",
     "category": "vocabulary",
     "source": "https://en.wiktionary.org/wiki/Gof#Alemannic German",
     "licence": "CC BY-SA 4.0",
@@ -6262,10 +6261,10 @@
       "TI"
     ],
     "meaning": {
-      "en": "soft fresh cheese from the Muggio valley and the Lario hills",
-      "fr": "fromage frais de la vallée de Muggio et du Lario",
-      "de": "Frischkäse aus dem Muggiotal und den Lario-Bergen",
-      "it": "formaggio fresco della Valle di Muggio e del Lario"
+      "en": "cross-border cheese from the Muggio valley (Ticino) and the Como and Varese hills",
+      "fr": "fromage transfrontalier du Val de Muggio (Tessin) et des collines de Côme et de Varese",
+      "de": "grenzüberschreitender Käse aus dem Muggiotal (Tessin) und den Hügeln von Como und Varese",
+      "it": "formaggio transfrontaliero della Valle di Muggio (Ticino) e delle colline di Como e Varese"
     },
     "category": "food",
     "source": "https://it.wikipedia.org/wiki/Zincarlin",
