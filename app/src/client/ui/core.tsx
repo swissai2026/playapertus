@@ -155,18 +155,32 @@ export interface TextAreaProps extends TextareaHTMLAttributes<HTMLTextAreaElemen
 	maxLength: number;
 }
 
-export const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(function TextArea({ className, value, maxLength, ...rest }, ref) {
+/** A text box with a countdown of characters left. One row keeps the count beside the text instead of under it. */
+export const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(function TextArea(
+	{ className, value, maxLength, rows, ...rest },
+	ref,
+) {
 	const left = maxLength - value.length;
+	const single = rows === 1;
 	return (
 		<div className="relative">
 			<textarea
 				ref={ref}
-				className={cx("field min-h-28 resize-none pb-7 text-lg", className)}
+				className={cx("field resize-none text-lg", single ? "pr-12" : "min-h-28 pb-7", className)}
 				value={value}
 				maxLength={maxLength}
+				rows={rows}
 				{...rest}
 			/>
-			<span className={cx("absolute right-3 bottom-2 font-mono text-xs", left < 15 ? "text-bad" : "text-muted")}>{left}</span>
+			<span
+				className={cx(
+					"absolute right-3 font-mono text-xs",
+					single ? "top-1/2 -translate-y-1/2" : "bottom-2",
+					left < 15 ? "text-bad" : "text-muted",
+				)}
+			>
+				{left}
+			</span>
 		</div>
 	);
 });

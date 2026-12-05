@@ -290,6 +290,8 @@ export function AnswerForm({
 			)}
 			<TextArea
 				autoFocus
+				// A word or two fits one row; sentences get room to wrap.
+				rows={maxLength <= 40 ? 1 : undefined}
 				value={text}
 				maxLength={maxLength}
 				placeholder={placeholder}
