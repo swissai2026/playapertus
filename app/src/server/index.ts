@@ -7,7 +7,6 @@ import { isRoomCode, ROOM_ALPHABET, ROOM_CODE_LENGTH } from "../shared/protocol"
 import { authenticationOptions, claimHandle, registrationOptions, verifyAuthentication, verifyRegistration } from "./auth";
 import { answerDaily, dailyState } from "./daily";
 import {
-	dataStats,
 	dataset,
 	deletePlayer,
 	evidencePage,
@@ -16,7 +15,6 @@ import {
 	leaderboard,
 	me,
 	publicProfile,
-	realRounds,
 	reportHandle,
 } from "./db/queries";
 import { upsertPlayer } from "./db/store";
@@ -82,12 +80,12 @@ async function api(request: Request, env: Env, ctx: ExecutionContext, path: stri
 		return state ? Response.json(state, { headers }) : new Response("bad request", { status: 400, headers });
 	}
 	if (path === "/api/data" && request.method === "GET") {
-		return Response.json(await dataStats(env.DB, new URL(request.url).searchParams.get("model")), {
+		return Response.json(await env.Pulse.getByName("data").stats(new URL(request.url).searchParams.get("model")), {
 			headers: { "Cache-Control": "no-store" },
 		});
 	}
 	if (path === "/api/rounds" && request.method === "GET") {
-		return Response.json({ rounds: await realRounds(env.DB) }, { headers: { "Cache-Control": "no-store" } });
+		return Response.json({ rounds: await env.Pulse.getByName("data").rounds() }, { headers: { "Cache-Control": "no-store" } });
 	}
 	if (path === "/api/leaderboard" && request.method === "GET") {
 		return Response.json(await leaderboard(env.DB, await existingSession(env.DB, request)));
