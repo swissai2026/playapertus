@@ -83,22 +83,28 @@ export function trapsFor(pool: Trap[], players: Who[], levels: RoundLevel[], ran
 }
 
 /**
- * Clichés for a game, one per round level. Easy rounds are about what anyone
- * can answer. Harder rounds are about a canton someone in the room is from.
+ * Clichés for a game, one per round level. Easy rounds are about Switzerland as a whole.
+ * Harder rounds are about a canton someone in the room is from, then a canton that speaks
+ * the room's languages, then Switzerland as a whole.
  */
 export function clichesFor(cliches: Cliche[], players: Who[], levels: RoundLevel[], random: () => number): Cliche[] {
 	const home = new Set(players.map((p) => p.canton).filter((c) => c !== null));
+	const spoken = new Set(players.flatMap((p) => p.languages).map((l) => (l === "gsw" ? "de" : l)));
+	const region = new Set(CANTONS.filter((c) => spoken.has(c.languages[0] ?? "")).map((c) => c.code));
 	const shuffled = shuffle(cliches, random);
 	const chosen: Cliche[] = [];
 	for (const level of levels) {
 		const free = shuffled.filter((c) => !chosen.includes(c));
+		const national = free.filter((c) => c.canton === null);
 		const atHome = free.filter((c) => c.canton !== null && home.has(c.canton));
+		const nearby = free.filter((c) => c.canton !== null && region.has(c.canton));
 		chosen.push(
 			firstOf(
-				level === "easy" ? free.filter((c) => c.outsider) : [],
+				level === "easy" ? national : [],
 				atHome.filter((c) => !c.outsider),
 				atHome,
-				free.filter((c) => c.outsider),
+				nearby,
+				national,
 				free,
 			),
 		);

@@ -8,6 +8,7 @@ import { GAME_SERVERS } from "../src/server/games";
 import { canKnow, clichesFor, fairExpressions, personasFor, situationsFor } from "../src/server/games/coverage";
 import { worksFor } from "../src/server/games/painter";
 import { GameRunner } from "../src/server/runner";
+import { CANTONS } from "../src/shared/cantons";
 import { GAME_IDS, type GameId } from "../src/shared/games";
 import type { PainterView } from "../src/shared/games/painter";
 import { defaultLanguages } from "../src/shared/languages";
@@ -215,19 +216,22 @@ describe("impostor personas", () => {
 describe("clichés and situations by level", () => {
 	const mixed = roundLevels("mixed", 4);
 
-	it("start with what anyone can answer, then go home", () => {
+	it("start with Switzerland as a whole, then go home", () => {
 		const room = [person("a", "VD", "fr"), person("b", null)];
 		for (let seed = 1; seed <= 50; seed++) {
 			const order = clichesFor(CLICHES, room, mixed, mulberry32(seed));
 			expect(new Set(order).size).toBe(4);
-			expect(order[0]?.outsider).toBe(true);
-			expect(order.slice(1).every((c) => c.canton === "VD" || c.outsider)).toBe(true);
+			expect(order[0]?.canton).toBeNull();
+			expect(order.slice(1).every((c) => c.canton === "VD")).toBe(true);
 		}
 	});
 
-	it("a player without a canton does not make every general cliché a home one", () => {
-		const order = clichesFor(CLICHES, [person("a", null)], roundLevels("expert", 4), mulberry32(1));
-		expect(order.every((c) => c.outsider)).toBe(true);
+	it("a room without a canton stays in a canton that speaks its language", () => {
+		const french = new Set(CANTONS.filter((c) => c.languages[0] === "fr").map((c) => c.code));
+		for (let seed = 1; seed <= 50; seed++) {
+			const order = clichesFor(CLICHES, [person("a", null, "fr")], roundLevels("expert", 4), mulberry32(seed));
+			expect(order.every((c) => c.canton === null || french.has(c.canton))).toBe(true);
+		}
 	});
 
 	it("situations open with everyday ones", () => {
