@@ -24,6 +24,7 @@ import {
 	playerById,
 	RoundBar,
 	TypingDots,
+	useHelp,
 	VoteOptions,
 	Waiting,
 } from "./kit";
@@ -105,10 +106,11 @@ function Thinking({ view, screen, room }: GameViewProps<Extract<ImpostorView, { 
 
 function Vote({ view, room, stage, party, screen, me }: GameViewProps<Extract<ImpostorView, { phase: "vote" }>>) {
 	const t = useT();
+	const help = useHelp(stage, screen, t.games.impostor.voteHelp);
 	return (
 		<div className="space-y-4">
 			<RoundBar stage={stage} party={party} me={me} title={t.games.impostor.voteTitle} />
-			<p className="text-muted">{t.games.impostor.voteHelp}</p>
+			{help && <p className="text-muted">{help}</p>}
 			<VoteOptions
 				options={view.options}
 				own={view.own}

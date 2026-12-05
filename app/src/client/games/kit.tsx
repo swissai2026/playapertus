@@ -506,16 +506,28 @@ export function TypingDots() {
 
 export type GameViews = Record<GameId, (props: GameViewProps<never>) => ReactNode>;
 
-/** A one-line nudge for the current phase in a game's first round; gone once the player knows the game. */
-export function PhaseHint({ game, phase, screen }: { game: GameId; phase: string; screen: boolean }) {
+/** The first-round nudge for the current phase, or null once the player knows the game. */
+function usePhaseHint(stage: GameStage, screen: boolean): string | null {
 	const t = useT();
-	const known = useSettings((s) => s.known.includes(game));
-	const hints: Partial<Record<string, string>> = t.howTo.games[game].hints;
-	const hint = hints[phase];
-	if (!hint || (known && !screen)) return null;
+	const known = useSettings((s) => s.known.includes(stage.game));
+	const hints: Partial<Record<string, string>> = t.howTo.games[stage.game].hints;
+	const hint = hints[stage.phase];
+	return stage.round === 1 && hint && (screen || !known) ? hint : null;
+}
+
+/** A phase's inline help, left out while the phase hint already says it. */
+export function useHelp(stage: GameStage, screen: boolean, help: string): string | null {
+	return usePhaseHint(stage, screen) ? null : help;
+}
+
+/** A one-line nudge for the current phase in a game's first round; gone once the player knows the game. */
+export function PhaseHint({ stage, screen }: { stage: GameStage; screen: boolean }) {
+	const t = useT();
+	const hint = usePhaseHint(stage, screen);
+	if (!hint) return null;
 	return (
 		<motion.div
-			key={phase}
+			key={stage.phase}
 			className={cx(
 				"mb-4 flex items-center gap-3 rounded-card border-2 border-accent border-dashed px-4 py-2 short:mb-2 short:py-1",
 				screen && "text-2xl",
@@ -531,7 +543,7 @@ export function PhaseHint({ game, phase, screen }: { game: GameId; phase: string
 					type="button"
 					className="-my-1 -mr-2 grid size-11 shrink-0 place-items-center rounded-pill text-muted hover:text-ink"
 					aria-label={t.common.close}
-					onClick={() => updateSettings({ known: [...getSettings().known, game] })}
+					onClick={() => updateSettings({ known: [...getSettings().known, stage.game] })}
 				>
 					<Icon name="close" className="size-4" />
 				</button>

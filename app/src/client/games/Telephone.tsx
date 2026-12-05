@@ -18,6 +18,7 @@ import {
 	Progress,
 	playerById,
 	RoundBar,
+	useHelp,
 	VoteOptions,
 	Waiting,
 } from "./kit";
@@ -58,11 +59,12 @@ function Route({ route, active }: { route: string[]; active?: number }) {
 
 function Write({ view, room, stage, party, screen, me }: GameViewProps<Extract<TelephoneView, { phase: "write" }>>) {
 	const t = useT();
+	const help = useHelp(stage, screen, t.games.telephone.writeHelp);
 	const writer = me !== null && view.writers.includes(me.id);
 	return (
 		<div className="space-y-4">
 			<RoundBar stage={stage} party={party} me={me} title={t.games.telephone.writeTitle} />
-			<p className={cx("text-muted", screen && "text-2xl")}>{t.games.telephone.writeHelp}</p>
+			{help && <p className={cx("text-muted", screen && "text-2xl")}>{help}</p>}
 			{screen || !writer || view.mine !== null ? (
 				<Waiting title={screen ? null : undefined} />
 			) : (

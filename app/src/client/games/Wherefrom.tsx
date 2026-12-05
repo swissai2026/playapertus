@@ -20,6 +20,7 @@ import {
 	playerById,
 	RoundBar,
 	TypingDots,
+	useHelp,
 	Waiting,
 } from "./kit";
 
@@ -74,6 +75,7 @@ function Said({
 
 function Write({ view, room, stage, party, screen, me }: GameViewProps<Extract<WherefromView, { phase: "write" }>>) {
 	const t = useT();
+	const help = useHelp(stage, screen, t.games.wherefrom.writeHelp);
 	const mine = me?.id === view.subject;
 	const name = playerById(room, view.subject)?.name ?? "?";
 	return (
@@ -82,7 +84,7 @@ function Write({ view, room, stage, party, screen, me }: GameViewProps<Extract<W
 			<Prompt prompt={view.prompt} screen={screen} />
 			{mine ? (
 				<>
-					<p className="text-muted">{t.games.wherefrom.writeHelp}</p>
+					{help && <p className="text-muted">{help}</p>}
 					<AnswerForm
 						maxLength={160}
 						placeholder={t.games.impostor.writePlaceholder}

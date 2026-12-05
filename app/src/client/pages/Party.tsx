@@ -225,7 +225,7 @@ function StageContent({ room, party, me, screen }: { room: RoomView; party: Part
 	if (!stage.view) return <Spinner />;
 	return (
 		<>
-			{stage.round === 1 && <PhaseHint game={stage.game} phase={stage.phase} screen={screen} />}
+			<PhaseHint stage={stage} screen={screen} />
 			<Suspense fallback={<Spinner />}>
 				<View view={stage.view} room={room} stage={stage} party={party} screen={screen} me={me} />
 			</Suspense>

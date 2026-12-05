@@ -22,6 +22,7 @@ import {
 	playerById,
 	RoundBar,
 	TypingDots,
+	useHelp,
 	VoteOptions,
 	Waiting,
 } from "./kit";
@@ -85,6 +86,7 @@ function WordCard({ word, screen, compact = false }: { word: BluffWord; screen: 
 
 function Write({ view, room, stage, party, screen, me }: GameViewProps<Extract<BluffView, { phase: "write" }>>) {
 	const t = useT();
+	const help = useHelp(stage, screen, t.games.bluff.writeHelp);
 	const writer = me !== null && view.writers.includes(me.id);
 	return (
 		<div className="space-y-4">
@@ -103,7 +105,7 @@ function Write({ view, room, stage, party, screen, me }: GameViewProps<Extract<B
 				</>
 			) : (
 				<>
-					<p className="text-muted">{t.games.bluff.writeHelp}</p>
+					{help && <p className="text-muted">{help}</p>}
 					<AnswerForm
 						maxLength={120}
 						placeholder={t.games.bluff.writePlaceholder}
@@ -118,11 +120,12 @@ function Write({ view, room, stage, party, screen, me }: GameViewProps<Extract<B
 
 function Vote({ view, room, stage, party, screen, me }: GameViewProps<Extract<BluffView, { phase: "vote" }>>) {
 	const t = useT();
+	const help = useHelp(stage, screen, t.games.bluff.voteHelp);
 	return (
 		<div className="space-y-4">
 			<RoundBar stage={stage} party={party} me={me} title={t.games.bluff.voteTitle} />
 			<WordCard word={view.word} screen={screen} compact />
-			<p className="text-muted">{t.games.bluff.voteHelp}</p>
+			{help && <p className="text-muted">{help}</p>}
 			<VoteOptions
 				options={view.options}
 				own={view.own}
