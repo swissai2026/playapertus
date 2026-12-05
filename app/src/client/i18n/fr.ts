@@ -96,7 +96,7 @@ export const fr: Messages = {
 		games: "Jeux",
 		dataTeaser: "Découvre ce qu'Apertus ne sait pas encore",
 		startWith: (game: string) => `Lancer une partie de ${game}`,
-		players: (min: number, max?: number) => (max ? `${min} à ${max} joueurs` : `Dès ${min} joueurs`),
+		players: (min: number, max?: number) => (max ? `${min} à ${max} joueurs` : min <= 1 ? "Seul ou à plusieurs" : `Dès ${min} joueurs`),
 	},
 	profile: {
 		languages: "Langues que tu parles",
