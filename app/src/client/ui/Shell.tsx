@@ -183,19 +183,38 @@ export function SettingsSheet({ open, onClose }: { open: boolean; onClose: () =>
 						label={t.nav.sound}
 						onChange={(sound) => updateSettings({ sound })}
 					/>
-					<Toggle on={settings.music} icon="music" label={t.nav.music} onChange={(music) => updateSettings({ music })} />
+					<Toggle
+						on={settings.music && settings.sound}
+						disabled={!settings.sound}
+						icon="music"
+						label={t.nav.music}
+						onChange={(music) => updateSettings({ music })}
+					/>
 				</section>
 			</div>
 		</Sheet>
 	);
 }
 
-function Toggle({ on, icon, label, onChange }: { on: boolean; icon: IconName; label: string; onChange: (on: boolean) => void }) {
+function Toggle({
+	on,
+	disabled = false,
+	icon,
+	label,
+	onChange,
+}: {
+	on: boolean;
+	disabled?: boolean;
+	icon: IconName;
+	label: string;
+	onChange: (on: boolean) => void;
+}) {
 	return (
 		<button
 			type="button"
 			aria-pressed={on}
-			className={cx("chip min-h-11 cursor-pointer", on && "bg-ink text-bg")}
+			disabled={disabled}
+			className={cx("chip min-h-11 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50", on && "bg-ink text-bg")}
 			onClick={() => onChange(!on)}
 		>
 			<Icon name={icon} className="size-4" /> {label}

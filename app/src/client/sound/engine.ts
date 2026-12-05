@@ -166,12 +166,13 @@ class SoundEngine {
 		if (this.musicWanted) this.startMusic();
 	}
 
+	/** Sound is the master switch: music plays only while sound is on. */
 	configure(pack: Pack, enabled: boolean, music: boolean) {
 		const packChanged = pack !== this.pack;
 		this.pack = pack;
 		this.enabled = enabled;
-		this.musicWanted = music;
-		if (!music) this.stopMusic();
+		this.musicWanted = enabled && music;
+		if (!this.musicWanted) this.stopMusic();
 		else if (packChanged) {
 			this.stopMusic();
 			this.startMusic();
