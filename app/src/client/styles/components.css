@@ -88,14 +88,6 @@
 		color: var(--s-muted);
 	}
 
-	/* Chips and labels are read from across the room. */
-	html[data-view="screen"] .chip {
-		font-size: 1.15em;
-	}
-
-	html[data-view="screen"] .label {
-		font-size: 1rem;
-	}
 	.field:focus {
 		box-shadow: var(--s-field-focus, 0 0 0 3px var(--s-pop));
 	}
@@ -123,6 +115,15 @@
 		text-transform: var(--s-label-case, uppercase);
 		letter-spacing: var(--s-label-tracking, 0.08em);
 		color: var(--s-muted);
+	}
+
+	/* Chips and labels are read from across the room. */
+	html[data-view="screen"] .chip {
+		font-size: 1.15em;
+	}
+
+	html[data-view="screen"] .label {
+		font-size: 1rem;
 	}
 
 	.rule {
