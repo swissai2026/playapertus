@@ -61,6 +61,8 @@ export interface CallRecord extends Usage {
 export interface Apertus {
 	readonly model: string;
 	chat(messages: ChatMessage[], options: ChatOptions): Promise<ChatResult>;
+	/** Raw text continuation of `prompt`: the model's own next words, with true token probabilities. */
+	complete(prompt: string, options: ChatOptions): Promise<ChatResult>;
 }
 
 interface Env {
@@ -79,15 +81,43 @@ interface CompletionResponse {
 		completion_tokens_details?: { reasoning_tokens?: number } | null;
 	};
 	choices?: {
+		/** Chat endpoint. */
 		message?: { content?: string | null };
+		/** Completions endpoint. */
+		text?: string;
 		logprobs?: {
+			/** Chat endpoint. */
 			content?: {
 				token: string;
 				logprob: number;
 				top_logprobs?: { token: string; logprob: number }[];
 			}[];
+			/** Completions endpoint. */
+			tokens?: string[];
+			token_logprobs?: number[];
+			top_logprobs?: Record<string, number>[] | null;
 		} | null;
 	}[];
+}
+
+type Choice = NonNullable<CompletionResponse["choices"]>[number];
+
+function tokensOf(choice: Choice | undefined): ChatResult["tokens"] {
+	const lp = choice?.logprobs;
+	if (lp?.content) {
+		return lp.content.map((t) => ({
+			token: t.token,
+			probability: Math.exp(t.logprob),
+			top: (t.top_logprobs ?? []).map((a) => ({ token: a.token, probability: Math.exp(a.logprob) })),
+		}));
+	}
+	return (lp?.tokens ?? []).map((token, i) => ({
+		token,
+		probability: Math.exp(lp?.token_logprobs?.[i] ?? Number.NEGATIVE_INFINITY),
+		top: Object.entries(lp?.top_logprobs?.[i] ?? {})
+			.map(([alt, logprob]) => ({ token: alt, probability: Math.exp(logprob) }))
+			.sort((a, b) => b.probability - a.probability),
+	}));
 }
 
 class ApertusError extends Error {
@@ -119,33 +149,23 @@ const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 export function createApertus(env: Env, onCall: (record: CallRecord) => void = () => {}): Apertus {
 	const model = env.APERTUS_MODEL;
 
-	async function request(messages: ChatMessage[], options: ChatOptions): Promise<Omit<ChatResult, "latencyMs">> {
-		const body: Record<string, unknown> = {
-			model,
-			messages: foldSystem(messages),
-			max_tokens: options.maxTokens ?? 200,
-			temperature: options.temperature ?? 0.8,
-		};
-		if (options.stop) body.stop = options.stop;
-		if (messages.at(-1)?.role === "assistant") {
-			// Continue a prefilled assistant answer instead of starting a new turn.
-			body.continue_final_message = true;
-			body.add_generation_prompt = false;
-		}
-		if (options.topLogprobs) {
-			body.logprobs = true;
-			body.top_logprobs = options.topLogprobs;
-		}
+	async function request(path: string, body: Record<string, unknown>, options: ChatOptions): Promise<Omit<ChatResult, "latencyMs">> {
 		let res: Response;
 		try {
-			res = await fetch(`${env.PUBLICAI_BASE_URL}/chat/completions`, {
+			res = await fetch(`${env.PUBLICAI_BASE_URL}${path}`, {
 				method: "POST",
 				headers: {
 					Authorization: `Bearer ${env.PUBLICAI_API_KEY}`,
 					"User-Agent": env.PUBLICAI_USER_AGENT,
 					"Content-Type": "application/json",
 				},
-				body: JSON.stringify(body),
+				body: JSON.stringify({
+					model,
+					max_tokens: options.maxTokens ?? 200,
+					temperature: options.temperature ?? 0.8,
+					...(options.stop && { stop: options.stop }),
+					...body,
+				}),
 				signal: AbortSignal.timeout(options.timeoutMs ?? 30_000),
 			});
 		} catch (error) {
@@ -157,69 +177,81 @@ export function createApertus(env: Env, onCall: (record: CallRecord) => void = (
 		}
 		const data = (await res.json()) as CompletionResponse;
 		const choice = data.choices?.[0];
-		const text = choice?.message?.content?.trim() ?? "";
+		const text = (choice?.message?.content ?? choice?.text ?? "").trim();
 		if (!text) throw new ApertusError("apertus returned an empty answer", res.status, true);
-		const tokens = (choice?.logprobs?.content ?? []).map((t) => ({
-			token: t.token,
-			probability: Math.exp(t.logprob),
-			top: (t.top_logprobs ?? []).map((a) => ({ token: a.token, probability: Math.exp(a.logprob) })),
-		}));
 		const usage: Usage = {
 			promptTokens: data.usage?.prompt_tokens ?? 0,
 			completionTokens: data.usage?.completion_tokens ?? 0,
 			reasoningTokens: data.usage?.completion_tokens_details?.reasoning_tokens ?? 0,
 			cachedTokens: data.usage?.prompt_tokens_details?.cached_tokens ?? 0,
 		};
-		return { text, model: data.model ?? model, tokens, usage };
+		return { text, model: data.model ?? model, tokens: tokensOf(choice), usage };
+	}
+
+	/** Retry transient failures with backoff, and record every call, successful or not. */
+	async function call(options: ChatOptions, send: () => Promise<Omit<ChatResult, "latencyMs">>): Promise<ChatResult> {
+		const maxAttempts = options.attempts ?? 3;
+		const started = Date.now();
+		const record = { at: started, purpose: options.purpose };
+		for (let attempt = 1; ; attempt++) {
+			try {
+				const result = await send();
+				const latencyMs = Date.now() - started;
+				onCall({
+					...result.usage,
+					...record,
+					id: crypto.randomUUID(),
+					model: result.model,
+					latencyMs,
+					attempts: attempt,
+					ok: true,
+					status: 200,
+					error: null,
+				});
+				return { ...result, latencyMs };
+			} catch (error) {
+				const e = error instanceof ApertusError ? error : new ApertusError(String(error), null, false);
+				if (!e.retryable || attempt >= maxAttempts) {
+					onCall({
+						...record,
+						id: crypto.randomUUID(),
+						model,
+						latencyMs: Date.now() - started,
+						attempts: attempt,
+						ok: false,
+						status: e.status,
+						error: e.message.slice(0, 300),
+						promptTokens: 0,
+						completionTokens: 0,
+						reasoningTokens: 0,
+						cachedTokens: 0,
+					});
+					throw e;
+				}
+				await sleep(backoffMs(attempt));
+			}
+		}
 	}
 
 	return {
 		model,
-		async chat(messages, options) {
-			const maxAttempts = options.attempts ?? 3;
-			const started = Date.now();
-			let attempt = 0;
-			for (;;) {
-				attempt += 1;
-				try {
-					const result = await request(messages, options);
-					const latencyMs = Date.now() - started;
-					onCall({
-						...result.usage,
-						id: crypto.randomUUID(),
-						at: started,
-						model: result.model,
-						purpose: options.purpose,
-						latencyMs,
-						attempts: attempt,
-						ok: true,
-						status: 200,
-						error: null,
-					});
-					return { ...result, latencyMs };
-				} catch (error) {
-					const e = error instanceof ApertusError ? error : new ApertusError(String(error), null, false);
-					if (!e.retryable || attempt >= maxAttempts) {
-						onCall({
-							id: crypto.randomUUID(),
-							at: started,
-							model,
-							purpose: options.purpose,
-							latencyMs: Date.now() - started,
-							attempts: attempt,
-							ok: false,
-							status: e.status,
-							error: e.message.slice(0, 300),
-							promptTokens: 0,
-							completionTokens: 0,
-							reasoningTokens: 0,
-							cachedTokens: 0,
-						});
-						throw e;
-					}
-					await sleep(backoffMs(attempt));
-				}
+		chat(messages, options) {
+			const body: Record<string, unknown> = { messages: foldSystem(messages) };
+			if (messages.at(-1)?.role === "assistant") {
+				// Continue a prefilled assistant answer instead of starting a new turn.
+				body.continue_final_message = true;
+				body.add_generation_prompt = false;
 			}
+			if (options.topLogprobs) {
+				body.logprobs = true;
+				body.top_logprobs = options.topLogprobs;
+			}
+			return call(options, () => request("/chat/completions", body, options));
+		},
+		complete(prompt, options) {
+			const body: Record<string, unknown> = { prompt };
+			if (options.topLogprobs) body.logprobs = options.topLogprobs;
+			return call(options, () => request("/completions", body, options));
 		},
 	};
 }

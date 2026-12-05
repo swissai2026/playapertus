@@ -33,6 +33,9 @@ const LINES = [
 	"hoi zäme, bin glii dä",
 ];
 
+/** Short fill-in answers, so some bots agree with each other. */
+const WORDS = ["slow", "punctual", "rich", "fondue", "polite", "slow", "cheese"];
+
 function pick<T>(items: T[]): T {
 	return items[Math.floor(Math.random() * items.length)] as T;
 }
@@ -118,7 +121,7 @@ async function main() {
 		switch (view.phase) {
 			case "write": {
 				const writers = (view.writers as string[] | undefined) ?? (typeof view.subject === "string" ? [view.subject] : [me.id]);
-				if (writers.includes(me.id) && !view.mine) act({ type: "write", text: pick(LINES) });
+				if (writers.includes(me.id) && !view.mine) act({ type: "write", text: pick(game === "cliche" ? WORDS : LINES) });
 				break;
 			}
 			case "guess": {

@@ -1,0 +1,238 @@
+import type { Topic } from "../../shared/evidence";
+import { GAMES } from "../../shared/games";
+import { type ClicheAction, type ClicheView, clicheActions } from "../../shared/games/cliche";
+import type { Locale } from "../../shared/locale";
+import { CLICHES, type Cliche } from "../content";
+import { type GameContext, type GameServer, shuffle } from "../engine";
+import { allDone, humanAnswers, SECOND, tableLocale } from "./common";
+import { type Candidate, candidates, groupAnswers, isFunctionWord, sameWord } from "./words";
+
+const WRITE_MS = 40 * SECOND;
+const REVEAL_MS = 16 * SECOND;
+/** A player, per other player who said the same thing. */
+const MATCH_POINTS = 50;
+/** Apertus, per player whose answer is among its top guesses. */
+const APERTUS_POINTS = 50;
+/** How deep in Apertus's list a player's answer still counts as predicted. */
+const APERTUS_TOP = 3;
+
+interface Round {
+	cliche: Cliche;
+	answers: Record<string, string>;
+	/** Undefined while Apertus thinks, null if it failed. */
+	apertus: Candidate[] | null | undefined;
+	points: Record<string, number>;
+}
+
+interface State {
+	phase: ClicheView["phase"] | "done";
+	index: number;
+	locale: Locale;
+	cliches: Cliche[];
+	round: Round;
+}
+
+type Ctx = GameContext<State>;
+
+function sentence(state: State): string {
+	return state.round.cliche.prompt[state.locale];
+}
+
+function startRound(state: State, ctx: Ctx): State {
+	state.round = { cliche: state.cliches[state.index] as Cliche, answers: {}, apertus: undefined, points: {} };
+	state.phase = "write";
+	ctx.deadline(WRITE_MS);
+	askApertus(state, ctx);
+	return state;
+}
+
+/** The sentence up to the blank: Apertus continues it as plain text. */
+function prefixOf(cliche: Cliche, locale: Locale): string {
+	return (cliche.prompt[locale].split("___")[0] ?? "").trimEnd();
+}
+
+/** Most first-word alternatives worth completing into whole words. */
+const BRANCHES = 10;
+/** A token that starts with one of these ends the word before it. */
+const WORD_END = /^[\s.,!?;:()"'«»…-]/;
+
+/**
+ * Apertus's ranked words for the blank, with true probabilities. The next
+ * token's alternatives are often fragments ("Pap" for "Papet"), so each one
+ * is continued greedily until its word ends; the word's probability is the
+ * product of its tokens.
+ */
+async function expectedWords(ctx: Ctx, prefix: string): Promise<Candidate[]> {
+	const first = await ctx.apertus.complete(prefix, { purpose: "cliche.rank", maxTokens: 1, temperature: 0, topLogprobs: 20 });
+	const branches = (first.tokens[0]?.top ?? [])
+		.filter((alt) => alt.token.trim() && !WORD_END.test(alt.token.trimStart()) && !isFunctionWord(alt.token))
+		.slice(0, BRANCHES);
+	const words = await Promise.all(
+		branches.map(async (alt) => {
+			const rest = await ctx.apertus
+				.complete(prefix + alt.token, { purpose: "cliche.word", maxTokens: 4, temperature: 0, topLogprobs: 1 })
+				.catch(() => null);
+			let word = alt.token.trim();
+			let probability = alt.probability;
+			for (const t of rest?.tokens ?? []) {
+				if (WORD_END.test(t.token)) break;
+				word += t.token;
+				probability *= t.probability;
+			}
+			return { token: word, probability };
+		}),
+	);
+	return candidates(words);
+}
+
+function askApertus(state: State, ctx: Ctx) {
+	const prefix = prefixOf(state.round.cliche, state.locale);
+	ctx.spawn(
+		() => expectedWords(ctx, prefix),
+		(s, list, c) => {
+			s.round.apertus = list.length ? list : null;
+			return maybeReveal(s, c);
+		},
+		(s, _error, c) => {
+			s.round.apertus = null;
+			return maybeReveal(s, c);
+		},
+	);
+}
+
+function maybeReveal(state: State, ctx: Ctx, force = false): State {
+	if (state.phase !== "write" && state.phase !== "waiting") return state;
+	const ids = ctx.players().map((p) => p.id);
+	if (!force && !allDone(ids, state.round.answers, ctx)) return state;
+	if (state.round.apertus === undefined) {
+		state.phase = "waiting";
+		ctx.deadline(null);
+		return state;
+	}
+	return reveal(state, ctx);
+}
+
+function reveal(state: State, ctx: Ctx): State {
+	const round = state.round;
+	const groups = groupAnswers(round.answers);
+	for (const g of groups) for (const id of g.players) round.points[id] = (g.players.length - 1) * MATCH_POINTS;
+	const top = (round.apertus ?? []).slice(0, APERTUS_TOP);
+	const predicted = Object.values(round.answers).filter((a) => top.some((c) => sameWord(c.word, a))).length;
+	ctx.awardApertus(predicted * APERTUS_POINTS);
+	for (const [id, n] of Object.entries(round.points)) if (n) ctx.award(id, n);
+	if (round.apertus && Object.keys(round.answers).length) record(state, round.apertus, predicted, ctx);
+	state.phase = "reveal";
+	ctx.deadline(REVEAL_MS);
+	return state;
+}
+
+function topicOf(cliche: Cliche): Topic {
+	if (cliche.topic === "food") return "food";
+	if (cliche.topic === "places") return "places";
+	return "stereotypes";
+}
+
+function record(state: State, apertus: Candidate[], predicted: number, ctx: Ctx) {
+	const round = state.round;
+	const total = Object.keys(round.answers).length;
+	const top = apertus.slice(0, APERTUS_TOP);
+	ctx.emit({
+		round: state.index + 1,
+		language: state.locale,
+		canton: round.cliche.canton,
+		topic: topicOf(round.cliche),
+		prompt: sentence(state),
+		modelOutput: apertus[0]?.word ?? "",
+		score: predicted / total,
+		outcome: predicted * 2 >= total ? "aligned" : "off",
+		reason: null,
+		detail: {
+			cliche: round.cliche.id,
+			apertus: apertus.map((c) => ({ word: c.word, p: Math.round(c.probability * 1000) / 1000 })),
+			groups: groupAnswers(round.answers).map((g) => ({ text: g.text, n: g.players.length })),
+		},
+		contributions: Object.keys(round.answers).map((playerId) => ({
+			playerId,
+			role: "author" as const,
+			points: round.points[playerId] ?? 0,
+			correct: top.some((c) => sameWord(c.word, round.answers[playerId] ?? "")),
+		})),
+		answers: humanAnswers(round.answers, (id) => groupAnswers(round.answers).find((g) => g.players.includes(id))?.players.length ?? 1),
+	});
+}
+
+function nextRound(state: State, ctx: Ctx): State {
+	state.index += 1;
+	if (state.index >= state.cliches.length) {
+		state.phase = "done";
+		ctx.deadline(null);
+		return state;
+	}
+	return startRound(state, ctx);
+}
+
+export const cliche: GameServer<State, ClicheAction> = {
+	id: "cliche",
+	actions: clicheActions,
+
+	start(ctx) {
+		const players = ctx.players();
+		const home = new Set(players.map((p) => p.canton));
+		// Clichés about the players' own cantons first: they are the experts, and it is funnier.
+		const locale = tableLocale(players);
+		// Apertus continues the text before the blank, so it needs a real start.
+		const playable = CLICHES.filter((c) => prefixOf(c, locale).length >= 10);
+		const ranked = shuffle(playable, ctx.random).sort((a, b) => Number(home.has(b.canton)) - Number(home.has(a.canton)));
+		const state = { phase: "write", index: 0, locale, cliches: ranked.slice(0, GAMES.cliche.rounds) } as State;
+		return startRound(state, ctx);
+	},
+
+	act(state, playerId, action, ctx) {
+		if (state.phase !== "write") return state;
+		state.round.answers[playerId] = action.text;
+		return maybeReveal(state, ctx);
+	},
+
+	timeout(state, ctx) {
+		if (state.phase === "write") return maybeReveal(state, ctx, true);
+		if (state.phase === "reveal") return nextRound(state, ctx);
+		return state;
+	},
+
+	roster: (state, ctx) => maybeReveal(state, ctx),
+
+	round: (state) => Math.min(state.index + 1, GAMES.cliche.rounds),
+	phase: (state) => state.phase,
+	finished: (state) => state.phase === "done",
+
+	view(state, viewer): ClicheView | null {
+		const round = state.round;
+		const base = { prompt: round.cliche.prompt, canton: round.cliche.canton };
+		switch (state.phase) {
+			case "write":
+				return {
+					phase: "write",
+					...base,
+					done: Object.keys(round.answers),
+					mine: viewer ? (round.answers[viewer] ?? null) : null,
+				};
+			case "waiting":
+				return { phase: "waiting", ...base };
+			case "reveal":
+				return {
+					phase: "reveal",
+					...base,
+					apertus: (round.apertus ?? []).map((c) => ({
+						...c,
+						players: Object.entries(round.answers)
+							.filter(([, a]) => sameWord(c.word, a))
+							.map(([id]) => id),
+					})),
+					groups: groupAnswers(round.answers),
+					points: round.points,
+				};
+			default:
+				return null;
+		}
+	},
+};

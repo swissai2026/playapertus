@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import type { GameId } from "../../shared/games";
 import { Bluff } from "./Bluff";
+import { Cliche } from "./Cliche";
 import { Impostor } from "./Impostor";
 import type { GameViewProps } from "./kit";
 import { Wherefrom } from "./Wherefrom";
@@ -12,6 +13,6 @@ export const GAME_VIEWS: Record<GameId, View> = {
 	impostor: Impostor,
 	bluff: Bluff,
 	wherefrom: Wherefrom,
-	cliche: Impostor,
+	cliche: Cliche,
 	telephone: Impostor,
 };

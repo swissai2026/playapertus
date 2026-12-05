@@ -12,6 +12,7 @@ export const TOPICS = [
 	"food",
 	"places",
 	"traditions",
+	"stereotypes",
 	"translation",
 ] as const;
 export type Topic = (typeof TOPICS)[number];

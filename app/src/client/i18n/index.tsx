@@ -39,6 +39,11 @@ export function useFormat() {
 	return {
 		number: (n: number) => new Intl.NumberFormat(tag).format(n),
 		percent: (n: number) => new Intl.NumberFormat(tag, { style: "percent", maximumFractionDigits: 0 }).format(n),
+		/** A model probability: two significant digits, so small ones never read as 0%. */
+		probability: (p: number) =>
+			p < 0.01
+				? `<${new Intl.NumberFormat(tag, { style: "percent" }).format(0.01)}`
+				: new Intl.NumberFormat(tag, { style: "percent", maximumSignificantDigits: 2 }).format(p),
 		compact: (n: number) => new Intl.NumberFormat(tag, { notation: "compact" }).format(n),
 		date: (t: number) => new Intl.DateTimeFormat(tag, { dateStyle: "medium" }).format(t),
 		time: (t: number) => new Intl.DateTimeFormat(tag, { timeStyle: "short" }).format(t),

@@ -99,7 +99,7 @@ while (Date.now() < deadline) {
 		if (!seen.has(key)) {
 			seen.add(key);
 			await capture("write");
-			await textarea.fill("chuis à la bourre, commande-moi une bière stp");
+			await textarea.fill(game === "cliche" ? "slow" : "chuis à la bourre, commande-moi une bière stp");
 			await page.getByRole("button", { name: /send|envoyer|senden|invia/i }).click();
 			await page.waitForTimeout(400);
 			await capture("sent");

@@ -195,6 +195,8 @@ export const en = {
 			match: "matches Apertus",
 			unique: "Only you",
 			probability: "probability",
+			placeholder: "One or two words…",
+			sameAs: (n: number) => (n === 1 ? "1 other said it too" : `${n} others said it too`),
 		},
 		telephone: {
 			writeTitle: "Write a sentence",
@@ -303,6 +305,7 @@ export const en = {
 		food: "Food",
 		places: "Places",
 		traditions: "Traditions",
+		stereotypes: "Stereotypes",
 		translation: "Translation",
 	} as Record<string, string>,
 	reason: {
