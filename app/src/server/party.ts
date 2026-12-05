@@ -71,6 +71,8 @@ const ROOM_KEY = "room";
 const INTRO_MS = scaled(30_000);
 /** How long a room with a game or intro running may stay without a single player. */
 const EMPTY_MS = scaled(30_000);
+/** How long a room in the lobby or on the podium is kept without a single player; then its code starts fresh. */
+const ROOM_TTL_MS = scaled(24 * 60 * 60_000);
 /** Game events are stored one per key (`log:000042`) so recording one is O(1). */
 const LOG_PREFIX = "log:";
 const logKey = (n: number) => `${LOG_PREFIX}${String(n).padStart(6, "0")}`;
@@ -152,8 +154,9 @@ export class Party extends Server<Env> {
 	override async onAlarm() {
 		const stage = this.room.stage;
 		const now = Date.now();
-		if (this.room.emptySince !== undefined && now + 50 >= this.room.emptySince + EMPTY_MS) {
-			await this.toLobby();
+		if (this.room.emptySince !== undefined && now + 50 >= this.room.emptySince + this.emptyLimit()) {
+			if (stage.kind === "intro" || stage.kind === "game") await this.toLobby();
+			else await this.forget();
 			return;
 		}
 		if (stage.kind === "intro") {
@@ -270,9 +273,24 @@ export class Party extends Server<Env> {
 	private async toLobby() {
 		this.endGame();
 		this.room.stage = { kind: "lobby" };
-		delete this.room.emptySince;
+		this.markEmpty();
 		await this.arm();
 		await this.commit();
+	}
+
+	/** An abandoned room: everything it stored goes, so its code starts fresh. Its rounds are already in D1. */
+	private async forget() {
+		this.endGame();
+		await this.ctx.storage.deleteAll();
+		this.room = EMPTY();
+		this.apertus = this.apertusFor(undefined);
+		this.broadcastRoom();
+	}
+
+	/** A running game or intro goes back to the lobby soon; a waiting room is kept for a day. */
+	private emptyLimit(): number {
+		const kind = this.room.stage.kind;
+		return kind === "intro" || kind === "game" ? EMPTY_MS : ROOM_TTL_MS;
 	}
 
 	/** One alarm for the soonest of the intro or phase deadline and the empty-room limit. */
@@ -282,22 +300,25 @@ export class Party extends Server<Env> {
 		if (stage.kind === "intro") times.push(stage.deadline);
 		const deadline = this.runner?.deadline;
 		if (stage.kind === "game" && typeof deadline === "number") times.push(deadline);
-		if ((stage.kind === "intro" || stage.kind === "game") && this.room.emptySince !== undefined)
-			times.push(this.room.emptySince + EMPTY_MS);
+		if (this.room.emptySince !== undefined) times.push(this.room.emptySince + this.emptyLimit());
 		if (times.length) await this.ctx.storage.setAlarm(Math.min(...times));
 		else await this.ctx.storage.deleteAlarm();
 	}
 
-	/** Track whether a running game or intro has any player left; `closing` is a connection going away. */
+	/** Track whether the room has any player left; `closing` is a connection going away. */
 	private async watchEmpty(closing?: Connection) {
-		const kind = this.room.stage.kind;
-		if (kind !== "intro" && kind !== "game") return;
-		const here = this.connectedIds(closing).size > 0;
-		if (here === (this.room.emptySince === undefined)) return;
-		if (here) delete this.room.emptySince;
-		else this.room.emptySince = Date.now();
+		if (!this.markEmpty(closing)) return;
 		await this.arm();
 		await this.commit();
+	}
+
+	/** Note since when the room has had no player connected; true if that changed. */
+	private markEmpty(closing?: Connection): boolean {
+		const here = this.connectedIds(closing).size > 0;
+		if (here === (this.room.emptySince === undefined)) return false;
+		if (here) delete this.room.emptySince;
+		else this.room.emptySince = Date.now();
+		return true;
 	}
 
 	private allReady(stage: Extract<Stage, { kind: "intro" }>, closing?: Connection): boolean {
@@ -414,8 +435,8 @@ export class Party extends Server<Env> {
 			cards: Object.fromEntries(Object.keys(this.room.players).map((id) => [id, runner.card(id)])),
 		};
 		this.endGame();
-		delete this.room.emptySince;
-		await this.ctx.storage.deleteAlarm();
+		this.markEmpty();
+		await this.arm();
 	}
 
 	private emit(id: string, draft: EvidenceDraft) {
