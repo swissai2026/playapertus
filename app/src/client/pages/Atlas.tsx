@@ -7,7 +7,7 @@ import { TOPICS } from "../../shared/evidence";
 import { GAMES } from "../../shared/games";
 import { pick } from "../../shared/locale";
 import { GameIcon } from "../games/icons";
-import { useFormat, useLocale, useT } from "../i18n";
+import { useCantonName, useFormat, useLocale, useT } from "../i18n";
 import { api } from "../lib/api";
 import { usePulse } from "../lib/pulse";
 import { Button, Card, Chip, Segmented, Spinner } from "../ui/core";
@@ -184,6 +184,7 @@ interface Selection {
 }
 
 function CantonMap({ data, selected, onSelect }: { data: AtlasData } & Selection) {
+	const cantonName = useCantonName();
 	const t = useT();
 	const f = useFormat();
 	const [metric, setMetric] = useState<"score" | "volume">("score");
@@ -217,7 +218,7 @@ function CantonMap({ data, selected, onSelect }: { data: AtlasData } & Selection
 					const d = by.get(code);
 					return (
 						<>
-							<div className="font-bold">{canton(code).name}</div>
+							<div className="font-bold">{cantonName(code)}</div>
 							<div className="text-muted">
 								{d ? `${d.n} ${t.atlas.rounds} · ${t.atlas.knowsShare(f.percent(d.score))}` : t.atlas.noData}
 							</div>
@@ -236,6 +237,7 @@ function CantonMap({ data, selected, onSelect }: { data: AtlasData } & Selection
 
 /** Beside the map: the selected canton up close, or the cantons where Apertus is weakest and strongest. */
 function CantonPanel({ data, selected, onSelect }: { data: AtlasData } & Selection) {
+	const cantonName = useCantonName();
 	const t = useT();
 	const f = useFormat();
 	if (selected) {
@@ -245,7 +247,7 @@ function CantonPanel({ data, selected, onSelect }: { data: AtlasData } & Selecti
 			<ChartCard
 				title={
 					<span className="flex items-center gap-2">
-						<Chip tone="accent">{selected}</Chip> {canton(selected).name}
+						<Chip tone="accent">{selected}</Chip> {cantonName(selected)}
 					</span>
 				}
 				help={`${f.number(canton(selected).population)} ${t.atlas.population}`}
@@ -292,7 +294,7 @@ function CantonPanel({ data, selected, onSelect }: { data: AtlasData } & Selecti
 				onClick={() => onSelect(c.canton)}
 			>
 				<span className="size-4 shrink-0 rounded-[4px]" style={{ background: knowledge(c.score) }} />
-				<span className="flex-1 truncate">{canton(c.canton).name}</span>
+				<span className="flex-1 truncate">{cantonName(c.canton)}</span>
 				<span className="font-mono text-sm tabular-nums">{f.percent(c.score)}</span>
 			</button>
 		</li>
@@ -405,6 +407,7 @@ function SlipPreview({ story }: { story: EvidenceStory }) {
 }
 
 function Representation({ data }: { data: AtlasData }) {
+	const cantonName = useCantonName();
 	const t = useT();
 	const f = useFormat();
 	const by = new Map(data.contributors.map((d) => [d.canton, d.n]));
@@ -425,7 +428,7 @@ function Representation({ data }: { data: AtlasData }) {
 						const r = rows.find((x) => x.code === code);
 						return (
 							<>
-								<div className="font-bold">{canton(code).name}</div>
+								<div className="font-bold">{cantonName(code)}</div>
 								<div className="text-muted">
 									{r?.players ?? 0} {t.atlas.players} · {f.number(canton(code).population)} {t.atlas.population}
 								</div>
@@ -458,6 +461,7 @@ function Representation({ data }: { data: AtlasData }) {
 }
 
 function CantonTopicGrid({ data }: { data: AtlasData }) {
+	const cantonName = useCantonName();
 	const t = useT();
 	const f = useFormat();
 	const cantons = [...new Set(data.cantonTopic.map((d) => d.canton))].sort();
@@ -475,7 +479,7 @@ function CantonTopicGrid({ data }: { data: AtlasData }) {
 				tooltip={(c) => (
 					<>
 						<span className="font-bold">
-							{canton(c.row as CantonCode).name} · {t.topic[c.col] ?? c.col}
+							{cantonName(c.row as CantonCode)} · {t.topic[c.col] ?? c.col}
 						</span>{" "}
 						<span className="text-muted">
 							{c.value === null ? t.atlas.noData : `${c.n} ${t.atlas.rounds} · ${t.atlas.knowsShare(f.percent(c.value))}`}

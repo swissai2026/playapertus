@@ -1,7 +1,6 @@
 import { motion } from "motion/react";
-import { canton } from "../../shared/cantons";
 import type { ClicheAction, ClicheView } from "../../shared/games/cliche";
-import { useFormat, useLocale, useT } from "../i18n";
+import { languageLabel, useCantonName, useFormat, useLocale, useT } from "../i18n";
 import { useStyle } from "../styles/StyleProvider";
 import { Card, Chip, cx } from "../ui/core";
 import { Icon } from "../ui/icons";
@@ -26,6 +25,7 @@ export function Cliche(props: GameViewProps<ClicheView>) {
 
 /** The sentence with its blank drawn as a slot; `fill` drops a word into it. */
 function Sentence({ view, screen, fill }: { view: ClicheView; screen: boolean; fill?: string }) {
+	const cantonName = useCantonName();
 	const spec = useStyle();
 	const code = view.canton;
 	const [before, after = ""] = view.sentence.split("___");
@@ -33,7 +33,7 @@ function Sentence({ view, screen, fill }: { view: ClicheView; screen: boolean; f
 		<Card tiltKey={view.sentence} className={cx("p-5", screen && "p-8")}>
 			{code && (
 				<Chip tone="accent" className="mb-3">
-					<Icon name="pin" className="size-4" /> {canton(code).name}
+					<Icon name="pin" className="size-4" /> {cantonName(code)}
 				</Chip>
 			)}
 			<p lang={view.lang} className={cx("display text-2xl leading-snug sm:text-3xl", screen && "text-5xl")}>
@@ -71,8 +71,7 @@ function Write({ view, room, stage, party, screen, me }: GameViewProps<Extract<C
 				<>
 					<p className="text-muted">
 						{t.games.cliche.writeHelp}
-						{view.lang !== locale &&
-							` ${t.games.cliche.answerIn(new Intl.DisplayNames([locale], { type: "language" }).of(view.lang) ?? view.lang)}`}
+						{view.lang !== locale && ` ${t.games.cliche.answerIn(languageLabel(view.lang, locale))}`}
 					</p>
 					<AnswerForm
 						maxLength={40}

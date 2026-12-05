@@ -13,8 +13,8 @@ export const TRUTH = "truth";
 
 export interface BluffWord {
 	term: string;
-	/** e.g. "Swiss French", "Swiss German". */
-	variety: string;
+	/** The language code the term is in, e.g. "fr", "gsw", "rm". */
+	language: string;
 	cantons: CantonCode[];
 }
 

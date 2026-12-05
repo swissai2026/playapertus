@@ -288,7 +288,7 @@ export const bluff: GameServer<State, BluffAction> = {
 
 	view(state, viewer): BluffView | null {
 		const round = state.round;
-		const word = { term: round.word.term, variety: round.word.variety, cantons: round.word.cantons };
+		const word = { term: round.word.term, language: round.word.language, cantons: round.word.cantons };
 		switch (state.phase) {
 			case "write":
 				return {

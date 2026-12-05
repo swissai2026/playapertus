@@ -11,6 +11,7 @@ import { de } from "../src/client/i18n/de";
 import { en } from "../src/client/i18n/en";
 import { fr } from "../src/client/i18n/fr";
 import { it } from "../src/client/i18n/it";
+import { canton } from "../src/shared/cantons";
 import { GAMES, type GameId } from "../src/shared/games";
 import { isLocale, pick } from "../src/shared/locale";
 import { parseArgs } from "./args";
@@ -142,7 +143,7 @@ while (Date.now() < deadline) {
 		const key = `guess-${current}`;
 		if (!seen.has(key)) {
 			seen.add(key);
-			await page.getByRole("button", { name: "Bern / Berne" }).click({ timeout: 5000 });
+			await page.getByRole("button", { name: pick(canton("BE").name, locale) }).click({ timeout: 5000 });
 			await page.waitForTimeout(300);
 			await capture("guess");
 			await page.getByRole("button", { name: t.games.wherefrom.lockIn }).click();

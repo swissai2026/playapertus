@@ -1,9 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
-import { canton } from "../../shared/cantons";
 import { GAMES } from "../../shared/games";
 import { pick } from "../../shared/locale";
 import { GameIcon } from "../games/icons";
-import { useFormat, useLocale, useT } from "../i18n";
+import { useCantonName, useFormat, useLocale, useT } from "../i18n";
 import { api } from "../lib/api";
 import { Card, Chip, Spinner } from "../ui/core";
 import { Shell } from "../ui/Shell";
@@ -12,6 +11,7 @@ import { StoryCard } from "../viz/EvidenceStory";
 
 /** A credited contributor's public page: what they found out about Apertus. */
 export default function ProfilePage({ handle }: { handle: string }) {
+	const cantonName = useCantonName();
 	const t = useT();
 	const f = useFormat();
 	const locale = useLocale();
@@ -34,7 +34,7 @@ export default function ProfilePage({ handle }: { handle: string }) {
 					<header>
 						<h1 className="break-all text-5xl">@{profile.data.handle}</h1>
 						<p className="mt-2 flex flex-wrap items-center gap-2 text-muted">
-							{profile.data.canton && <Chip>{canton(profile.data.canton).name}</Chip>}
+							{profile.data.canton && <Chip>{cantonName(profile.data.canton)}</Chip>}
 							{t.publicProfile.since(f.date(profile.data.since))}
 						</p>
 					</header>

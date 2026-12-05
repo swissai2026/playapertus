@@ -2,8 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import type { Leaderboard as Board, Hunter, Scope } from "../../shared/api";
-import { canton } from "../../shared/cantons";
-import { useFormat, useT } from "../i18n";
+import { useCantonName, useFormat, useT } from "../i18n";
 import { api } from "../lib/api";
 import { usePlayerId } from "../lib/identity";
 import { cx, Segmented } from "../ui/core";
@@ -69,6 +68,7 @@ function youLine(board: Board, t: ReturnType<typeof useT>, f: ReturnType<typeof 
 }
 
 function Row({ hunter, place, you }: { hunter: Hunter; place: number; you: boolean }) {
+	const cantonName = useCantonName();
 	const t = useT();
 	const f = useFormat();
 	return (
@@ -82,7 +82,7 @@ function Row({ hunter, place, you }: { hunter: Hunter; place: number; you: boole
 				<span className="min-w-0 flex-1">
 					<span className="block truncate font-semibold">@{hunter.handle}</span>
 					<span className="text-muted text-xs">
-						{hunter.canton ? `${canton(hunter.canton).name} · ` : ""}
+						{hunter.canton ? `${cantonName(hunter.canton)} · ` : ""}
 						{t.leaders.votes(hunter.votes)}
 					</span>
 				</span>
@@ -93,13 +93,14 @@ function Row({ hunter, place, you }: { hunter: Hunter; place: number; you: boole
 }
 
 function CantonBoard({ board }: { board: Board }) {
+	const cantonName = useCantonName();
 	const t = useT();
 	const f = useFormat();
 	return (
 		<Bars
 			data={board.cantons.map((c) => ({
 				key: c.canton,
-				label: canton(c.canton).name,
+				label: cantonName(c.canton),
 				value: c.rate,
 				display: f.percent(c.rate),
 				tooltip: t.leaders.votes(c.votes),

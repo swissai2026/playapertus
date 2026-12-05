@@ -1,9 +1,9 @@
 import { motion } from "motion/react";
 import { useEffect, useState } from "react";
-import { CANTONS, type CantonCode, canton } from "../../shared/cantons";
+import { CANTONS, type CantonCode } from "../../shared/cantons";
 import type { WherefromAction, WherefromView } from "../../shared/games/wherefrom";
 import { type LocalizedText, pick } from "../../shared/locale";
-import { useLocale, useT } from "../i18n";
+import { useCantonName, useLocale, useT } from "../i18n";
 import { sound } from "../sound/engine";
 import { useStyle } from "../styles/StyleProvider";
 import { Avatar } from "../ui/Avatar";
@@ -89,6 +89,8 @@ function Write({ view, room, stage, party, screen, me }: GameViewProps<Extract<W
 }
 
 function Guess({ view, room, stage, party, screen, me }: GameViewProps<Extract<WherefromView, { phase: "guess" }>>) {
+	const cantonName = useCantonName();
+	const locale = useLocale();
 	const t = useT();
 	const name = playerById(room, view.subject)?.name ?? "?";
 	const subject = me?.id === view.subject;
@@ -125,10 +127,10 @@ function Guess({ view, room, stage, party, screen, me }: GameViewProps<Extract<W
 								—
 							</option>
 							{[...CANTONS]
-								.sort((a, b) => a.name.localeCompare(b.name))
+								.sort((a, b) => cantonName(a.code).localeCompare(cantonName(b.code), locale))
 								.map((c) => (
 									<option key={c.code} value={c.code}>
-										{c.name}
+										{cantonName(c.code)}
 									</option>
 								))}
 						</select>
@@ -140,7 +142,7 @@ function Guess({ view, room, stage, party, screen, me }: GameViewProps<Extract<W
 						cue="submit"
 						onClick={() => choice && party.act({ type: "guess", canton: choice } satisfies WherefromAction)}
 					>
-						{choice ? `${t.games.wherefrom.lockIn}: ${canton(choice).name}` : t.games.wherefrom.lockIn}
+						{choice ? `${t.games.wherefrom.lockIn}: ${cantonName(choice)}` : t.games.wherefrom.lockIn}
 					</Button>
 				</>
 			)}
@@ -150,10 +152,10 @@ function Guess({ view, room, stage, party, screen, me }: GameViewProps<Extract<W
 }
 
 function RevealPhase({ view, room, screen, me }: GameViewProps<Extract<WherefromView, { phase: "reveal" }>>) {
+	const cantonName = useCantonName();
 	const t = useT();
 	const spec = useStyle();
 	const name = playerById(room, view.subject)?.name ?? "?";
-	const truth = canton(view.canton);
 	const myPoints = me ? (view.points[me.id] ?? 0) : 0;
 	const best = Math.max(0, ...view.guesses.map((g) => g.points));
 	const beatApertus =
@@ -172,7 +174,7 @@ function RevealPhase({ view, room, screen, me }: GameViewProps<Extract<Wherefrom
 		...(view.apertus
 			? [{ id: "apertus", at: at(view.apertus.canton, view.guesses.length), tone: "bot" as const, size: 12, label: t.party.apertus }]
 			: []),
-		{ id: "truth", at: target, tone: "good", size: 18, label: truth.name },
+		{ id: "truth", at: target, tone: "good", size: 18, label: cantonName(view.canton) },
 	];
 	const links = [
 		...view.guesses.filter((g) => g.km > 0).map((g, i) => ({ from: at(g.canton, i), to: target, tone: "pop" as const })),
@@ -184,7 +186,7 @@ function RevealPhase({ view, room, screen, me }: GameViewProps<Extract<Wherefrom
 
 	return (
 		<div className="space-y-4">
-			<h2 className={cx("text-center text-4xl", screen && "text-6xl")}>{t.games.wherefrom.from(name, truth.name)}</h2>
+			<h2 className={cx("text-center text-4xl", screen && "text-6xl")}>{t.games.wherefrom.from(name, cantonName(view.canton))}</h2>
 			<Said room={room} subject={view.subject} answer={view.answer} screen={screen} />
 			<div className="text-center">
 				{myPoints > 0 && <PointsBadge points={myPoints} />}{" "}
@@ -192,7 +194,7 @@ function RevealPhase({ view, room, screen, me }: GameViewProps<Extract<Wherefrom
 			</div>
 			<div className={cx(screen && "grid grid-cols-[3fr_2fr] items-start gap-6")}>
 				<SwissMap
-					ariaLabel={t.games.wherefrom.from(name, truth.name)}
+					ariaLabel={t.games.wherefrom.from(name, cantonName(view.canton))}
 					pins={pins}
 					links={links}
 					fill={(c) => (c === view.canton ? "var(--s-good)" : null)}
@@ -201,7 +203,7 @@ function RevealPhase({ view, room, screen, me }: GameViewProps<Extract<Wherefrom
 					{view.apertus && (
 						<ApertusSays model={room.model}>
 							<p>
-								{t.games.wherefrom.apertusGuess} <strong>{canton(view.apertus.canton).name}</strong> ·{" "}
+								{t.games.wherefrom.apertusGuess} <strong>{cantonName(view.apertus.canton)}</strong> ·{" "}
 								{view.apertus.km === 0 ? t.games.wherefrom.bullseye : t.games.wherefrom.distance(view.apertus.km)}
 							</p>
 							{view.apertus.clues && <p className="mt-1 text-muted text-sm">{view.apertus.clues}</p>}
@@ -221,7 +223,7 @@ function RevealPhase({ view, room, screen, me }: GameViewProps<Extract<Wherefrom
 								<span className="min-w-0 flex-1">
 									<span className="block truncate font-bold">{player?.name}</span>
 									<span className="block truncate text-muted text-sm">
-										{canton(g.canton).name} · {g.km === 0 ? t.games.wherefrom.bullseye : t.games.wherefrom.distance(g.km)}
+										{cantonName(g.canton)} · {g.km === 0 ? t.games.wherefrom.bullseye : t.games.wherefrom.distance(g.km)}
 									</span>
 								</span>
 								<span className="display w-12 text-right">+{g.points}</span>

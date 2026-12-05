@@ -1,5 +1,6 @@
 import { createContext, type ReactNode, useContext, useEffect } from "react";
-import type { Locale } from "../../shared/locale";
+import { type CantonCode, canton } from "../../shared/cantons";
+import { type Locale, pick } from "../../shared/locale";
 import { useSettings } from "../lib/settings";
 import { de } from "./de";
 import { en, type Messages } from "./en";
@@ -7,6 +8,11 @@ import { fr } from "./fr";
 import { it } from "./it";
 
 export const MESSAGES: Record<Locale, Messages> = { en, fr, de, it };
+
+/** A language's name in the reader's language, from its tag ("gsw" reads "Schweizerdeutsch" in German). */
+export function languageLabel(tag: string, locale: Locale): string {
+	return new Intl.DisplayNames([locale], { type: "language" }).of(tag) ?? tag;
+}
 
 export const LOCALE_NAMES: Record<Locale, string> = {
 	en: "English",
@@ -36,6 +42,12 @@ export function useT(): Messages {
 
 export function useLocale(): Locale {
 	return useContext(I18n).locale;
+}
+
+/** A canton's name in the reader's language. */
+export function useCantonName(): (code: CantonCode) => string {
+	const locale = useLocale();
+	return (code) => pick(canton(code).name, locale);
 }
 
 export function useFormat() {

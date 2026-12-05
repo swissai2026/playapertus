@@ -1,9 +1,8 @@
 import { motion } from "motion/react";
 import { useEffect, useState } from "react";
-import { canton } from "../../shared/cantons";
 import { type BluffAction, type BluffView, type BluffWord, TRUTH } from "../../shared/games/bluff";
 import { pick } from "../../shared/locale";
-import { useLocale, useT } from "../i18n";
+import { languageLabel, useCantonName, useLocale, useT } from "../i18n";
 import { sound } from "../sound/engine";
 import { useStyle } from "../styles/StyleProvider";
 import { Avatar } from "../ui/Avatar";
@@ -44,20 +43,25 @@ export function Bluff(props: GameViewProps<BluffView>) {
 	}
 }
 
+/** Expressions are Swiss usage: French reads "Swiss French", German "Swiss High German". */
+const SWISS: Record<string, string> = { fr: "fr-CH", de: "de-CH", it: "it-CH" };
+
 /** The word of the round with where it is spoken. Compact once the options need the space. */
 function WordCard({ word, screen, compact = false }: { word: BluffWord; screen: boolean; compact?: boolean }) {
+	const cantonName = useCantonName();
 	const t = useT();
+	const label = languageLabel(SWISS[word.language] ?? word.language, useLocale());
 	const places = word.cantons
 		.slice(0, 6)
-		.map((c) => canton(c).name)
+		.map((c) => cantonName(c))
 		.join(", ");
 	if (compact) {
 		return (
 			<Card tiltKey={word.term} className={cx("flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-3", screen && "px-8 py-5")}>
-				<p className={cx("display break-words text-3xl leading-none", screen && "text-6xl")} lang="und">
+				<p className={cx("display break-words text-3xl leading-none", screen && "text-6xl")} lang={word.language}>
 					{word.term}
 				</p>
-				<Chip tone="accent">{word.variety}</Chip>
+				<Chip tone="accent">{label}</Chip>
 				<p className="w-full text-muted text-sm">
 					{t.games.bluff.usedIn} {places}
 				</p>
@@ -66,8 +70,8 @@ function WordCard({ word, screen, compact = false }: { word: BluffWord; screen: 
 	}
 	return (
 		<Card tiltKey={word.term} className={cx("p-5 text-center", screen && "p-10")} title="WORD">
-			<Chip tone="accent">{word.variety}</Chip>
-			<p className={cx("display mt-3 break-words text-5xl leading-none sm:text-6xl", screen && "text-8xl")} lang="und">
+			<Chip tone="accent">{label}</Chip>
+			<p className={cx("display mt-3 break-words text-5xl leading-none sm:text-6xl", screen && "text-8xl")} lang={word.language}>
 				{word.term}
 			</p>
 			<p className="mt-4 text-muted text-sm">

@@ -1,16 +1,16 @@
 import type { ReactNode } from "react";
 import type { EvidenceStory } from "../../shared/api";
-import { canton } from "../../shared/cantons";
 import { APERTUS_WON } from "../../shared/evidence";
 import { GAMES } from "../../shared/games";
 import { pick } from "../../shared/locale";
 import { GameIcon } from "../games/icons";
-import { useLocale, useT } from "../i18n";
+import { useCantonName, useLocale, useT } from "../i18n";
 import { Card, Chip, cx } from "../ui/core";
 import { Icon } from "../ui/icons";
 
 /** One round told the way its game sees it: a fake answer, a guessed canton, a translation chain... */
 export function StoryBody({ story }: { story: EvidenceStory }) {
+	const cantonName = useCantonName();
 	const t = useT();
 	switch (story.game) {
 		case "bluff":
@@ -31,10 +31,10 @@ export function StoryBody({ story }: { story: EvidenceStory }) {
 				<div className="space-y-2">
 					<Quote>{story.prompt}</Quote>
 					<Line label={t.story.guessed} tone={toneOf(story)}>
-						{canton(guess).name}
+						{cantonName(guess)}
 						{km > 0 && <span className="text-muted"> · {t.games.wherefrom.distance(km)}</span>}
 					</Line>
-					{story.canton && <Line label={t.story.from}>{canton(story.canton).name}</Line>}
+					{story.canton && <Line label={t.story.from}>{cantonName(story.canton)}</Line>}
 				</div>
 			);
 		}

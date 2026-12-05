@@ -2,11 +2,10 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import type { MeData } from "../../shared/api";
-import { canton } from "../../shared/cantons";
 import { GAMES } from "../../shared/games";
 import { pick } from "../../shared/locale";
 import { GameIcon } from "../games/icons";
-import { useFormat, useLocale, useT } from "../i18n";
+import { useCantonName, useFormat, useLocale, useT } from "../i18n";
 import { api } from "../lib/api";
 import { renewSession, usePlayerId } from "../lib/identity";
 import { resetProfile } from "../lib/settings";
@@ -59,6 +58,7 @@ function Empty() {
 }
 
 function MeBody({ data }: { data: MeData }) {
+	const cantonName = useCantonName();
 	const t = useT();
 	const f = useFormat();
 	const locale = useLocale();
@@ -71,7 +71,7 @@ function MeBody({ data }: { data: MeData }) {
 				<div className="min-w-0">
 					<h1 className="truncate text-4xl sm:text-5xl">{profile.name}</h1>
 					<p className="mt-1 flex flex-wrap items-center gap-2 text-muted">
-						{profile.canton && <Chip>{canton(profile.canton).name}</Chip>}
+						{profile.canton && <Chip>{cantonName(profile.canton)}</Chip>}
 						{t.me.since(f.date(profile.createdAt))}
 					</p>
 				</div>
@@ -120,7 +120,7 @@ function MeBody({ data }: { data: MeData }) {
 									const c = cantons.get(code);
 									return (
 										<>
-											<div className="font-bold">{canton(code).name}</div>
+											<div className="font-bold">{cantonName(code)}</div>
 											{c && (
 												<div className="text-muted">
 													{c.n} {t.atlas.rounds} · {t.atlas.knowsShare(f.percent(c.score))}

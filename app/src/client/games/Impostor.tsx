@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { canton } from "../../shared/cantons";
 import { APERTUS, type ImpostorAction, type ImpostorView } from "../../shared/games/impostor";
 import { pick } from "../../shared/locale";
-import { useLocale, useT } from "../i18n";
+import { useCantonName, useLocale, useT } from "../i18n";
 import { sound } from "../sound/engine";
 import { useStyle } from "../styles/StyleProvider";
 import { Avatar } from "../ui/Avatar";
@@ -40,6 +40,7 @@ export function Impostor(props: GameViewProps<ImpostorView>) {
 }
 
 function Situation({ view, screen }: { view: Pick<ImpostorView, "place" | "prompt">; screen: boolean }) {
+	const cantonName = useCantonName();
 	const t = useT();
 	const locale = useLocale();
 	return (
@@ -48,7 +49,9 @@ function Situation({ view, screen }: { view: Pick<ImpostorView, "place" | "promp
 				<Chip tone="accent">
 					<Icon name="pin" className="size-4" /> {view.place.town}
 				</Chip>
-				{canton(view.place.canton).name !== view.place.town && <span className="label">{canton(view.place.canton).name}</span>}
+				{!Object.values(canton(view.place.canton).name).includes(view.place.town) && (
+					<span className="label">{cantonName(view.place.canton)}</span>
+				)}
 			</div>
 			<p className={cx("display text-2xl leading-tight sm:text-3xl", screen && "text-5xl")}>“{pick(view.prompt, locale)}”</p>
 			<p className="mt-3 text-muted">{t.games.impostor.placeLine(view.place.town)}</p>

@@ -5,7 +5,7 @@ import { CANTONS } from "../../shared/cantons";
 import { OUTCOMES } from "../../shared/evidence";
 import { GAME_IDS, GAMES } from "../../shared/games";
 import { pick } from "../../shared/locale";
-import { useFormat, useLocale, useT } from "../i18n";
+import { useCantonName, useFormat, useLocale, useT } from "../i18n";
 import { Button, cx, ScrollX } from "../ui/core";
 import { Icon } from "../ui/icons";
 import { knowledge } from "./charts";
@@ -49,6 +49,7 @@ function Select({
 
 /** Browse every round in the open dataset, with filters and a download. */
 export function Explorer({ scope }: { scope: Scope }) {
+	const cantonName = useCantonName();
 	const t = useT();
 	const f = useFormat();
 	const locale = useLocale();
@@ -73,7 +74,9 @@ export function Explorer({ scope }: { scope: Scope }) {
 					label={t.atlas.column.canton}
 					value={q.canton ?? ""}
 					onChange={(canton) => set({ canton })}
-					options={[...CANTONS].sort((a, b) => a.name.localeCompare(b.name)).map((c) => ({ value: c.code, label: c.name }))}
+					options={CANTONS.map((c) => ({ value: c.code, label: cantonName(c.code) })).sort((a, b) =>
+						a.label.localeCompare(b.label, locale),
+					)}
 				/>
 				<Select
 					label={t.atlas.column.language}

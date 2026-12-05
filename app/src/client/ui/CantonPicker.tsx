@@ -1,4 +1,5 @@
 import { CANTONS, type CantonCode } from "../../shared/cantons";
+import { useCantonName } from "../i18n";
 import { sound } from "../sound/engine";
 import { cx } from "./core";
 
@@ -12,6 +13,7 @@ export function CantonPicker({
 	onChange: (c: CantonCode | null) => void;
 	noneLabel: string;
 }) {
+	const cantonName = useCantonName();
 	const pick = (c: CantonCode | null) => {
 		sound.play("tap");
 		onChange(c);
@@ -23,7 +25,7 @@ export function CantonPicker({
 					<button
 						key={c.code}
 						type="button"
-						title={c.name}
+						title={cantonName(c.code)}
 						aria-pressed={value === c.code}
 						onClick={() => pick(c.code)}
 						className={cx(

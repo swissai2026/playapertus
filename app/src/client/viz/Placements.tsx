@@ -1,8 +1,8 @@
 import type { AtlasData } from "../../shared/api";
-import { type CantonCode, canton } from "../../shared/cantons";
+import type { CantonCode } from "../../shared/cantons";
 import { GAMES } from "../../shared/games";
 import { pick } from "../../shared/locale";
-import { useFormat, useLocale, useT } from "../i18n";
+import { useCantonName, useFormat, useLocale, useT } from "../i18n";
 import { ChartCard, ScaleLegend, seq } from "./charts";
 import { cantonCentroid, type MapPin, SwissMap } from "./SwissMap";
 
@@ -13,6 +13,7 @@ const FILL = "--s-accent";
  * and where Apertus placed them (lines into the cantons it named).
  */
 export function Placements({ placements }: { placements: AtlasData["placements"] }) {
+	const cantonName = useCantonName();
 	const t = useT();
 	const f = useFormat();
 	const locale = useLocale();
@@ -57,7 +58,7 @@ export function Placements({ placements }: { placements: AtlasData["placements"]
 							const n = from.get(code);
 							return n ? seq(n / most, FILL) : null;
 						}}
-						tooltip={(code) => t.atlas.placements.tooltip(canton(code).name, from.get(code) ?? 0, named.get(code) ?? 0)}
+						tooltip={(code) => t.atlas.placements.tooltip(cantonName(code), from.get(code) ?? 0, named.get(code) ?? 0)}
 						pins={pins}
 						links={links}
 						languageBorders
@@ -80,7 +81,7 @@ export function Placements({ placements }: { placements: AtlasData["placements"]
 						{misses.slice(0, 8).map((p) => (
 							<li key={`${p.from}-${p.to}`} className="flex items-baseline gap-2">
 								<span className="min-w-0 flex-1">
-									{canton(p.from).name} <span className="text-muted">→</span> {canton(p.to).name}
+									{cantonName(p.from)} <span className="text-muted">→</span> {cantonName(p.to)}
 								</span>
 								<span className="font-mono text-muted text-sm tabular-nums">×{p.n}</span>
 							</li>

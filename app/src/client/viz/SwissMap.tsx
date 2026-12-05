@@ -4,7 +4,8 @@ import { motion } from "motion/react";
 import { type ReactNode, useMemo, useState } from "react";
 import { feature, mesh } from "topojson-client";
 import type { GeometryCollection, Topology } from "topojson-specification";
-import { type CantonCode, canton, cantonByBfs } from "../../shared/cantons";
+import { type CantonCode, cantonByBfs } from "../../shared/cantons";
+import { useCantonName } from "../i18n";
 import { cx } from "../ui/core";
 import topology from "./data/switzerland.json";
 
@@ -105,6 +106,7 @@ export function SwissMap({
 	className,
 	ariaLabel,
 }: SwissMapProps) {
+	const cantonName = useCantonName();
 	const s = useMemo(shapes, []);
 	const [hover, setHover] = useState<{ code: CantonCode; x: number; y: number } | null>(null);
 	return (
@@ -147,7 +149,7 @@ export function SwissMap({
 								}}
 								role={onSelect ? "button" : undefined}
 								tabIndex={onSelect ? 0 : undefined}
-								aria-label={onSelect ? canton(c.code).name : undefined}
+								aria-label={onSelect ? cantonName(c.code) : undefined}
 							/>
 						);
 					})}

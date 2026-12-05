@@ -4,6 +4,8 @@
  * computed from the swisstopo generalized boundaries (swiss-maps 2026).
  */
 
+import type { LocalizedText } from "./locale";
+
 export type Language = "de" | "fr" | "it" | "rm";
 
 export type CantonCode =
@@ -38,8 +40,8 @@ export interface Canton {
 	/** BFS canton number, also the feature id in the TopoJSON. */
 	bfs: number;
 	code: CantonCode;
-	/** Name in its own official language(s). */
-	name: string;
+	/** Name in each UI language. */
+	name: LocalizedText;
 	/** Main town, used to give Apertus a concrete place. */
 	town: string;
 	languages: Language[];
@@ -54,7 +56,7 @@ export const CANTONS: readonly Canton[] = [
 	{
 		bfs: 1,
 		code: "ZH",
-		name: "Zürich",
+		name: { en: "Zurich", fr: "Zurich", de: "Zürich", it: "Zurigo" },
 		town: "Zürich",
 		languages: ["de"],
 		population: 1632918,
@@ -65,7 +67,7 @@ export const CANTONS: readonly Canton[] = [
 	{
 		bfs: 2,
 		code: "BE",
-		name: "Bern / Berne",
+		name: { en: "Bern", fr: "Berne", de: "Bern", it: "Berna" },
 		town: "Bern",
 		languages: ["de", "fr"],
 		population: 1076127,
@@ -76,7 +78,7 @@ export const CANTONS: readonly Canton[] = [
 	{
 		bfs: 3,
 		code: "LU",
-		name: "Luzern",
+		name: { en: "Lucerne", fr: "Lucerne", de: "Luzern", it: "Lucerna" },
 		town: "Luzern",
 		languages: ["de"],
 		population: 441500,
@@ -87,7 +89,7 @@ export const CANTONS: readonly Canton[] = [
 	{
 		bfs: 4,
 		code: "UR",
-		name: "Uri",
+		name: { en: "Uri", fr: "Uri", de: "Uri", it: "Uri" },
 		town: "Altdorf",
 		languages: ["de"],
 		population: 38581,
@@ -98,7 +100,7 @@ export const CANTONS: readonly Canton[] = [
 	{
 		bfs: 5,
 		code: "SZ",
-		name: "Schwyz",
+		name: { en: "Schwyz", fr: "Schwytz", de: "Schwyz", it: "Svitto" },
 		town: "Schwyz",
 		languages: ["de"],
 		population: 170072,
@@ -109,7 +111,7 @@ export const CANTONS: readonly Canton[] = [
 	{
 		bfs: 6,
 		code: "OW",
-		name: "Obwalden",
+		name: { en: "Obwalden", fr: "Obwald", de: "Obwalden", it: "Obvaldo" },
 		town: "Sarnen",
 		languages: ["de"],
 		population: 39879,
@@ -120,7 +122,7 @@ export const CANTONS: readonly Canton[] = [
 	{
 		bfs: 7,
 		code: "NW",
-		name: "Nidwalden",
+		name: { en: "Nidwalden", fr: "Nidwald", de: "Nidwalden", it: "Nidvaldo" },
 		town: "Stans",
 		languages: ["de"],
 		population: 45664,
@@ -131,7 +133,7 @@ export const CANTONS: readonly Canton[] = [
 	{
 		bfs: 8,
 		code: "GL",
-		name: "Glarus",
+		name: { en: "Glarus", fr: "Glaris", de: "Glarus", it: "Glarona" },
 		town: "Glarus",
 		languages: ["de"],
 		population: 42451,
@@ -142,7 +144,7 @@ export const CANTONS: readonly Canton[] = [
 	{
 		bfs: 9,
 		code: "ZG",
-		name: "Zug",
+		name: { en: "Zug", fr: "Zoug", de: "Zug", it: "Zugo" },
 		town: "Zug",
 		languages: ["de"],
 		population: 135018,
@@ -153,7 +155,7 @@ export const CANTONS: readonly Canton[] = [
 	{
 		bfs: 10,
 		code: "FR",
-		name: "Fribourg / Freiburg",
+		name: { en: "Fribourg", fr: "Fribourg", de: "Freiburg", it: "Friburgo" },
 		town: "Fribourg",
 		languages: ["fr", "de"],
 		population: 350918,
@@ -164,7 +166,7 @@ export const CANTONS: readonly Canton[] = [
 	{
 		bfs: 11,
 		code: "SO",
-		name: "Solothurn",
+		name: { en: "Solothurn", fr: "Soleure", de: "Solothurn", it: "Soletta" },
 		town: "Solothurn",
 		languages: ["de"],
 		population: 291583,
@@ -175,7 +177,7 @@ export const CANTONS: readonly Canton[] = [
 	{
 		bfs: 12,
 		code: "BS",
-		name: "Basel-Stadt",
+		name: { en: "Basel-Stadt", fr: "Bâle-Ville", de: "Basel-Stadt", it: "Basilea Città" },
 		town: "Basel",
 		languages: ["de"],
 		population: 204157,
@@ -186,7 +188,7 @@ export const CANTONS: readonly Canton[] = [
 	{
 		bfs: 13,
 		code: "BL",
-		name: "Basel-Landschaft",
+		name: { en: "Basel-Landschaft", fr: "Bâle-Campagne", de: "Basel-Landschaft", it: "Basilea Campagna" },
 		town: "Liestal",
 		languages: ["de"],
 		population: 303872,
@@ -197,7 +199,7 @@ export const CANTONS: readonly Canton[] = [
 	{
 		bfs: 14,
 		code: "SH",
-		name: "Schaffhausen",
+		name: { en: "Schaffhausen", fr: "Schaffhouse", de: "Schaffhausen", it: "Sciaffusa" },
 		town: "Schaffhausen",
 		languages: ["de"],
 		population: 90087,
@@ -208,7 +210,7 @@ export const CANTONS: readonly Canton[] = [
 	{
 		bfs: 15,
 		code: "AR",
-		name: "Appenzell Ausserrhoden",
+		name: { en: "Appenzell Ausserrhoden", fr: "Appenzell Rhodes-Extérieures", de: "Appenzell Ausserrhoden", it: "Appenzello Esterno" },
 		town: "Herisau",
 		languages: ["de"],
 		population: 57221,
@@ -219,7 +221,7 @@ export const CANTONS: readonly Canton[] = [
 	{
 		bfs: 16,
 		code: "AI",
-		name: "Appenzell Innerrhoden",
+		name: { en: "Appenzell Innerrhoden", fr: "Appenzell Rhodes-Intérieures", de: "Appenzell Innerrhoden", it: "Appenzello Interno" },
 		town: "Appenzell",
 		languages: ["de"],
 		population: 16890,
@@ -230,7 +232,7 @@ export const CANTONS: readonly Canton[] = [
 	{
 		bfs: 17,
 		code: "SG",
-		name: "St. Gallen",
+		name: { en: "St. Gallen", fr: "Saint-Gall", de: "St. Gallen", it: "San Gallo" },
 		town: "St. Gallen",
 		languages: ["de"],
 		population: 544040,
@@ -241,7 +243,7 @@ export const CANTONS: readonly Canton[] = [
 	{
 		bfs: 18,
 		code: "GR",
-		name: "Graubünden / Grischun / Grigioni",
+		name: { en: "Graubünden", fr: "Grisons", de: "Graubünden", it: "Grigioni" },
 		town: "Chur",
 		languages: ["de", "rm", "it"],
 		population: 207400,
@@ -252,7 +254,7 @@ export const CANTONS: readonly Canton[] = [
 	{
 		bfs: 19,
 		code: "AG",
-		name: "Aargau",
+		name: { en: "Aargau", fr: "Argovie", de: "Aargau", it: "Argovia" },
 		town: "Aarau",
 		languages: ["de"],
 		population: 743768,
@@ -263,7 +265,7 @@ export const CANTONS: readonly Canton[] = [
 	{
 		bfs: 20,
 		code: "TG",
-		name: "Thurgau",
+		name: { en: "Thurgau", fr: "Thurgovie", de: "Thurgau", it: "Turgovia" },
 		town: "Frauenfeld",
 		languages: ["de"],
 		population: 302806,
@@ -274,7 +276,7 @@ export const CANTONS: readonly Canton[] = [
 	{
 		bfs: 21,
 		code: "TI",
-		name: "Ticino",
+		name: { en: "Ticino", fr: "Tessin", de: "Tessin", it: "Ticino" },
 		town: "Lugano",
 		languages: ["it"],
 		population: 359783,
@@ -285,7 +287,7 @@ export const CANTONS: readonly Canton[] = [
 	{
 		bfs: 22,
 		code: "VD",
-		name: "Vaud",
+		name: { en: "Vaud", fr: "Vaud", de: "Waadt", it: "Vaud" },
 		town: "Lausanne",
 		languages: ["fr"],
 		population: 863650,
@@ -296,7 +298,7 @@ export const CANTONS: readonly Canton[] = [
 	{
 		bfs: 23,
 		code: "VS",
-		name: "Valais / Wallis",
+		name: { en: "Valais", fr: "Valais", de: "Wallis", it: "Vallese" },
 		town: "Sion",
 		languages: ["fr", "de"],
 		population: 376113,
@@ -307,7 +309,7 @@ export const CANTONS: readonly Canton[] = [
 	{
 		bfs: 24,
 		code: "NE",
-		name: "Neuchâtel",
+		name: { en: "Neuchâtel", fr: "Neuchâtel", de: "Neuenburg", it: "Neuchâtel" },
 		town: "Neuchâtel",
 		languages: ["fr"],
 		population: 180365,
@@ -318,7 +320,7 @@ export const CANTONS: readonly Canton[] = [
 	{
 		bfs: 25,
 		code: "GE",
-		name: "Genève",
+		name: { en: "Geneva", fr: "Genève", de: "Genf", it: "Ginevra" },
 		town: "Genève",
 		languages: ["fr"],
 		population: 537084,
@@ -329,7 +331,7 @@ export const CANTONS: readonly Canton[] = [
 	{
 		bfs: 26,
 		code: "JU",
-		name: "Jura",
+		name: { en: "Jura", fr: "Jura", de: "Jura", it: "Giura" },
 		town: "Delémont",
 		languages: ["fr"],
 		population: 75178,
