@@ -6,7 +6,7 @@ import { majorityLocale } from "../../shared/locale";
 import { parseJsonObject } from "../apertus";
 import { EXPRESSIONS, type Expression } from "../content";
 import { type GameContext, type GameServer, shuffle } from "../engine";
-import { allDone, humanAnswers, labelOptions, MAX_WRITERS, normalizeWord, pickWriters, SECOND, votersOf } from "./common";
+import { allDone, humanAnswers, labelAnswers, MAX_WRITERS, ownOption, pickWriters, SECOND, sameText, votersOf, writersOf } from "./common";
 
 const WRITE_MS = 60 * SECOND;
 const VOTE_MS = 35 * SECOND;
@@ -71,33 +71,12 @@ function truthText(state: State): string {
 	return meaning.replace(/\s*\([^)]*\)/g, "").trim() || meaning;
 }
 
-/** Bluffs that read the same share one option: a text shown twice would give itself away as a bluff. */
-function sameAs(text: string): string {
-	return normalizeWord(text).replace(/\s+/g, " ") || text.trim().toLowerCase();
-}
-
-/** Writers behind an option, in the order they wrote; empty for the real meaning. */
-function authorsOf(round: Round, key: string): string[] {
-	const first = round.keys[key];
-	if (!first || first === TRUTH) return [];
-	const text = sameAs(round.answers[first] ?? "");
-	return Object.keys(round.answers).filter((id) => sameAs(round.answers[id] ?? "") === text);
-}
-
 function maybeStartVote(state: State, ctx: Ctx, force = false): State {
 	const round = state.round;
 	if (state.phase !== "write") return state;
 	if (!force && !allDone(round.writers, round.answers, ctx)) return state;
-	const texts = new Set<string>();
-	const firsts = Object.keys(round.answers).filter((id) => {
-		const text = sameAs(round.answers[id] ?? "");
-		if (texts.has(text)) return false;
-		texts.add(text);
-		return true;
-	});
-	const authors = [...firsts, TRUTH];
-	if (authors.length < 2) return nextRound(state, ctx);
-	Object.assign(round, labelOptions(authors, ctx.random));
+	if (Object.keys(round.answers).length === 0) return nextRound(state, ctx);
+	Object.assign(round, labelAnswers(round.answers, TRUTH, ctx.random));
 	state.phase = "vote";
 	ctx.deadline(VOTE_MS);
 	askApertus(state, ctx);
@@ -158,10 +137,10 @@ function reveal(state: State, ctx: Ctx): State {
 	};
 	for (const [voter, option] of Object.entries(round.votes)) {
 		if (option === truth) add(voter, TRUTH_POINTS);
-		else for (const author of authorsOf(round, option)) add(author, FOOL_POINTS);
+		else for (const author of writersOf(round, option)) add(author, FOOL_POINTS);
 	}
 	if (round.apertus === truth) ctx.awardApertus(APERTUS_RIGHT_POINTS);
-	else if (round.apertus) for (const author of authorsOf(round, round.apertus)) add(author, FOOL_APERTUS_POINTS);
+	else if (round.apertus) for (const author of writersOf(round, round.apertus)) add(author, FOOL_APERTUS_POINTS);
 	for (const [id, n] of Object.entries(points)) ctx.award(id, n);
 	record(state, truth, ctx);
 	state.phase = "reveal";
@@ -233,10 +212,6 @@ function nextRound(state: State, ctx: Ctx): State {
 	return startRound(state, ctx);
 }
 
-function ownOption(round: Round, playerId: string): string | null {
-	return round.order.find((k) => authorsOf(round, k).includes(playerId)) ?? null;
-}
-
 function truthKey(round: Round): string {
 	return round.order.find((k) => round.keys[k] === TRUTH) as string;
 }
@@ -263,14 +238,14 @@ export const bluff: GameServer<State, BluffAction> = {
 	act(state, playerId, action, ctx) {
 		const round = state.round;
 		if (action.type === "write" && state.phase === "write" && round.writers.includes(playerId)) {
-			const rejected = normalizeWord(action.text) === normalizeWord(truthText(state));
+			const rejected = sameText(action.text) === sameText(truthText(state));
 			round.rejected = rejected ? [...new Set([...round.rejected, playerId])] : round.rejected.filter((id) => id !== playerId);
 			if (rejected) return state;
 			round.answers[playerId] = action.text;
 			return maybeStartVote(state, ctx);
 		}
 		if (action.type === "vote" && state.phase === "vote") {
-			if (!round.keys[action.option] || authorsOf(round, action.option).includes(playerId)) return state;
+			if (!round.keys[action.option] || writersOf(round, action.option).includes(playerId)) return state;
 			round.votes[playerId] = action.option;
 			if (allVoted(state, ctx)) return endVote(state, ctx);
 		}
@@ -338,7 +313,7 @@ export const bluff: GameServer<State, BluffAction> = {
 					options: round.order.map((key) => ({
 						key,
 						text: textOf(state, key),
-						authors: authorsOf(round, key),
+						authors: writersOf(round, key),
 						voters: votersOf(round.votes, key),
 					})),
 					truth: truthKey(round),

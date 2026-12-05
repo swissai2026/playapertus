@@ -13,9 +13,9 @@ import {
 	labelOptions,
 	languageName,
 	MAX_WRITERS,
-	normalizeWord,
 	pickWriters,
 	SECOND,
+	sameText,
 	votersOf,
 } from "./common";
 
@@ -98,7 +98,7 @@ function travel(state: State, ctx: Ctx) {
 	// The same sentence twice would be two options nobody can tell apart: it travels once.
 	const seen = new Set<string>();
 	const distinct = [saying, ...humans].filter((o) => {
-		const key = normalizeWord(o.text).replace(/\s+/g, " ");
+		const key = sameText(o.text);
 		if (seen.has(key)) return false;
 		seen.add(key);
 		return true;

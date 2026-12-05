@@ -8,14 +8,16 @@ import { type GameContext, type GameServer, shuffle } from "../engine";
 import {
 	allDone,
 	humanAnswers,
-	labelOptions,
+	labelAnswers,
 	languageName,
 	MAX_WRITERS,
+	ownOption,
 	type Place,
 	pickWriters,
 	placesFor,
 	SECOND,
 	votersOf,
+	writersOf,
 } from "./common";
 
 const WRITE_MS = 75 * SECOND;
@@ -118,9 +120,8 @@ function maybeStartVote(state: State, ctx: Ctx, force = false): State {
 		ctx.deadline(null);
 		return state;
 	}
-	const authors = [...Object.keys(round.answers), APERTUS];
-	if (authors.length < 2) return nextRound(state, ctx);
-	Object.assign(round, labelOptions(authors, ctx.random));
+	if (Object.keys(round.answers).length === 0) return nextRound(state, ctx);
+	Object.assign(round, labelAnswers(round.answers, APERTUS, ctx.random));
 	state.phase = "vote";
 	ctx.deadline(VOTE_MS);
 	return state;
@@ -141,7 +142,7 @@ function reveal(state: State, ctx: Ctx): State {
 	const votes = Object.entries(round.votes);
 	const finders = votes.filter(([, option]) => option === botKey).map(([id]) => id);
 	const fooled = votes.length - finders.length;
-	const suspected = new Set(votes.map(([, option]) => round.keys[option]));
+	const suspected = new Set(votes.flatMap(([, option]) => writersOf(round, option)));
 	for (const id of finders) round.points[id] = FIND_POINTS;
 	if (votes.length > 0) {
 		for (const id of Object.keys(round.answers)) {
@@ -191,7 +192,7 @@ function record(state: State, finders: string[], caught: boolean, ctx: Ctx): str
 	const round = state.round;
 	const voteCount = Object.keys(round.votes).length;
 	const votesFor = (playerId: string) => {
-		const key = round.order.find((k) => round.keys[k] === playerId);
+		const key = ownOption(round, playerId);
 		return Object.values(round.votes).filter((v) => v === key).length;
 	};
 	return ctx.emit({
@@ -260,8 +261,7 @@ export const impostor: GameServer<State, ImpostorAction> = {
 			return maybeStartVote(state, ctx);
 		}
 		if (action.type === "vote" && state.phase === "vote") {
-			const author = round.keys[action.option];
-			if (!author || author === playerId) return state;
+			if (!round.keys[action.option] || writersOf(round, action.option).includes(playerId)) return state;
 			round.votes[playerId] = action.option;
 			if (allVoted(state, ctx)) return reveal(state, ctx);
 		}
@@ -304,7 +304,7 @@ export const impostor: GameServer<State, ImpostorAction> = {
 		const round = state.round;
 		const place = { canton: round.place.canton, town: round.place.town };
 		const prompt = round.situation.prompt;
-		const own = viewer ? (round.order.find((k) => round.keys[k] === viewer) ?? null) : null;
+		const own = viewer ? ownOption(round, viewer) : null;
 		switch (state.phase) {
 			case "write":
 				return {
@@ -338,7 +338,7 @@ export const impostor: GameServer<State, ImpostorAction> = {
 					options: round.order.map((key) => ({
 						key,
 						text: textOf(round, key),
-						author: round.keys[key] as string,
+						authors: writersOf(round, key),
 						voters: votersOf(round.votes, key),
 					})),
 					bot,

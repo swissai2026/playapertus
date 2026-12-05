@@ -46,7 +46,8 @@ export type ImpostorView =
 			phase: "reveal";
 			place: ImpostorPlace;
 			prompt: LocalizedText;
-			options: (ImpostorOption & { author: string; voters: string[] })[];
+			/** Players who wrote the line; empty for Apertus's line, whose key is `bot`. */
+			options: (ImpostorOption & { authors: string[]; voters: string[] })[];
 			bot: string;
 			caught: boolean;
 			points: Record<string, number>;

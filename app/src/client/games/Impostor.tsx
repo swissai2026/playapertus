@@ -1,7 +1,7 @@
 import { motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { canton } from "../../shared/cantons";
-import { APERTUS, type ImpostorAction, type ImpostorView } from "../../shared/games/impostor";
+import type { ImpostorAction, ImpostorView } from "../../shared/games/impostor";
 import { pick } from "../../shared/locale";
 import { useCantonName, useLocale, useT } from "../i18n";
 import { sound } from "../sound/engine";
@@ -136,7 +136,7 @@ function RevealPhase({ view, room, screen, me }: GameViewProps<Extract<ImpostorV
 	const myPoints = me ? (view.points[me.id] ?? 0) : 0;
 	const maxVotes = Math.max(...view.options.map((o) => o.voters.length));
 	// Voting order keeps the suspense; once unmasked, the answer everyone wants to see moves to the top.
-	const options = unmasked ? [...view.options].sort((a, b) => Number(b.author === APERTUS) - Number(a.author === APERTUS)) : view.options;
+	const options = unmasked ? [...view.options].sort((a, b) => Number(b.key === view.bot) - Number(a.key === view.bot)) : view.options;
 
 	return (
 		<div className="space-y-5">
@@ -158,8 +158,8 @@ function RevealPhase({ view, room, screen, me }: GameViewProps<Extract<ImpostorV
 
 			<div className={optionGrid(options.length, screen)}>
 				{options.map((o, i) => {
-					const bot = o.author === APERTUS;
-					const author = bot ? null : playerById(room, o.author);
+					const bot = o.key === view.bot;
+					const authors = o.authors.flatMap((id) => playerById(room, id) ?? []);
 					const robotAward = !bot && o.voters.length === maxVotes && o.voters.length > 0 && !view.caught;
 					return (
 						<motion.div
@@ -185,11 +185,11 @@ function RevealPhase({ view, room, screen, me }: GameViewProps<Extract<ImpostorV
 											<Icon name="bot" className="size-4" /> {t.party.apertus}
 										</Chip>
 									) : (
-										author && (
-											<span className="flex items-center gap-1.5 text-sm">
+										authors.map((author) => (
+											<span key={author.id} className="flex items-center gap-1.5 text-sm">
 												<Avatar id={author.id} name={author.name} size={24} /> {author.name}
 											</span>
-										)
+										))
 									)
 								) : null}
 								{unmasked && !bot && o.voters.length === 0 && view.options.some((x) => x.voters.length > 0) && (

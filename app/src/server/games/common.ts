@@ -77,6 +77,42 @@ export function labelOptions(authors: string[], random: () => number): { order: 
 	return { order, keys: Object.fromEntries(order.map((key, i) => [key, shuffled[i] as string])) };
 }
 
+/** Answers that read the same share one option: a text shown twice would stand out from the rest. */
+export function sameText(text: string): string {
+	return normalizeWord(text).replace(/\s+/g, " ") || text.trim().toLowerCase();
+}
+
+interface Ballot {
+	answers: Record<string, string>;
+	order: string[];
+	keys: Record<string, string>;
+}
+
+/** Voting options: one per distinct answer, plus one for `special` (the real meaning, Apertus). Each key names the answer's first writer. */
+export function labelAnswers(answers: Record<string, string>, special: string, random: () => number): Pick<Ballot, "order" | "keys"> {
+	const texts = new Set<string>();
+	const firsts = Object.keys(answers).filter((id) => {
+		const text = sameText(answers[id] ?? "");
+		if (texts.has(text)) return false;
+		texts.add(text);
+		return true;
+	});
+	return labelOptions([...firsts, special], random);
+}
+
+/** Writers behind an option, in the order they wrote; empty for the special option. */
+export function writersOf(ballot: Ballot, key: string): string[] {
+	const first = ballot.keys[key];
+	if (!first || !(first in ballot.answers)) return [];
+	const text = sameText(ballot.answers[first] ?? "");
+	return Object.keys(ballot.answers).filter((id) => sameText(ballot.answers[id] ?? "") === text);
+}
+
+/** The option a player wrote, which they may not vote for. */
+export function ownOption(ballot: Ballot, playerId: string): string | null {
+	return ballot.order.find((key) => writersOf(ballot, key).includes(playerId)) ?? null;
+}
+
 /** Votes per option key, and the voters behind each. */
 export function votersOf(votes: Record<string, string>, key: string): string[] {
 	return Object.entries(votes)
