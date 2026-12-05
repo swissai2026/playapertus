@@ -3,7 +3,7 @@
  * headless bots filling each room, and screenshots every phase. With --a11y,
  * each phase is also audited for WCAG AA; any violation fails the run.
  * One fresh server with its own database serves every game unless --host names one
- * (the test server runs timers 8x faster with canned Apertus replies; see test-server.ts).
+ * (the test server runs timers 4x faster with canned Apertus replies; see test-server.ts).
  * Several games run concurrently, each in its own browser context, party and bots,
  * writing to ${out}/${game}/. A single game writes straight to ${out}.
  * Exits non-zero if any game failed or any accessibility violation was found.
@@ -50,6 +50,7 @@ interface Outcome {
 	game: GameId;
 	ok: boolean;
 	violations: number;
+	missed?: number;
 	error?: string;
 	seconds: number;
 }
@@ -67,6 +68,7 @@ export async function playGame(browser: Browser, game: GameId, options: Options)
 	const t = { en, fr, de, it }[locale];
 	const log = (...parts: unknown[]) => console.log(...(options.tag ? [`[${game}]`, ...parts] : parts));
 	let violations = 0;
+	let missed = 0;
 	const contexts: Awaited<ReturnType<Browser["newContext"]>>[] = [];
 	let page: Page | null = null;
 	let botProcess: ChildProcess | null = null;
@@ -93,7 +95,7 @@ export async function playGame(browser: Browser, game: GameId, options: Options)
 			[style, scheme, locale],
 		);
 		await host.goto(base);
-		await host.getByRole("button", { name: t.home.create }).click();
+		await host.getByRole("button", { name: t.home.create }).click({ timeout: 10_000 });
 		await host.waitForURL(/\/p\/[A-Z]{4}/);
 		const code = host.url().match(/\/p\/([A-Z]{4})/)?.[1] as string;
 		log("party", code);
@@ -144,21 +146,32 @@ export async function playGame(browser: Browser, game: GameId, options: Options)
 			}
 		};
 		/** Screenshot once nothing is still animating in. */
-		const capture = async (name: string) => {
+		const shoot = async (name: string) => {
 			shot += 1;
 			const file = `${out}/${String(shot).padStart(2, "0")}-${name}.png`;
-			await settle(host);
+			await settle(host).catch(() => {});
 			await host.screenshot({ path: file });
 			if (screen) {
-				await settle(screen);
+				await settle(screen).catch(() => {});
 				await screen.screenshot({ path: file.replace(".png", "-tv.png") });
 			}
 			log(`${((Date.now() - started) / 1000).toFixed(1)}s`, file);
+		};
+		/** Audits run after the host has moved, so they never eat into a phase's time. */
+		const audit_ = async (name: string) => {
 			if (options.a11y) await check(name);
 		};
-		/** A move the phase may outrun at test speed: a miss is logged, not fatal. */
-		const move = async (name: string, step: () => Promise<unknown>) => {
-			await step().catch((e) => log(`  missed ${name}: ${String(e).split("\n")[0]}`));
+		/** A move belongs to one phase: if it ended first, the miss is logged and play goes on. */
+		const move = async (name: string, phase: string, step: () => Promise<unknown>): Promise<boolean> => {
+			try {
+				if ((await stageOf()) !== phase) throw new Error("the phase had already changed");
+				await step();
+				return true;
+			} catch (e) {
+				missed += 1;
+				log(`  missed ${name}: ${String(e).split("\n")[0]}`);
+				return false;
+			}
 		};
 		const stageOf = async () =>
 			(await host
@@ -171,81 +184,105 @@ export async function playGame(browser: Browser, game: GameId, options: Options)
 		await host
 			.waitForFunction((n) => document.querySelectorAll("li img, li svg[role=img]").length >= n + 1, options.bots, { timeout: 20_000 })
 			.catch(() => {});
-		await host.locator("button[aria-pressed]", { hasText: pick(GAMES[game].name, locale) }).click();
-		await capture("lobby");
-		await startButton.click();
+		await host.locator("button[aria-pressed]", { hasText: pick(GAMES[game].name, locale) }).click({ timeout: 5000 });
+		await shoot("lobby");
+		await audit_("lobby");
+		await startButton.click({ timeout: 5000 });
+		// From here on every action waits seconds, not the default 30: phases are short.
+		host.setDefaultTimeout(3000);
+		// A full page load mid-game is the dev server reloading after a source edit, not the game.
+		host.on("framenavigated", (f) => f === host.mainFrame() && log("  page navigated:", new URL(f.url()).pathname));
 
 		const seen = new Set<string>();
 		const deadline = Date.now() + 4 * 60_000;
 		let finished = false;
-		while (Date.now() < deadline) {
-			await host.waitForTimeout(150);
+		/** One look at the screen: do whatever the current phase asks of the host. Returns true at the podium. */
+		const tick = async (): Promise<boolean> => {
 			const current = await stageOf();
 			// The lobby stays mounted while it fades out; its game cards are not a vote.
-			if (current === "lobby" || current === "") continue;
+			if (current === "lobby" || current === "") return false;
 			const ready = host.getByRole("button", { name: t.howTo.ready });
 			if (current === "intro" && !seen.has("intro") && (await ready.count())) {
 				seen.add("intro");
-				await capture("intro");
-				await move("ready", () => ready.click({ timeout: 3000 }));
-				continue;
+				await shoot("intro");
+				await move("ready", current, () => ready.click());
+				await audit_("intro");
+				return false;
 			}
 			const textarea = host.locator("textarea");
-			if (await textarea.isVisible().catch(() => false)) {
+			if (await textarea.isVisible()) {
 				const key = `write-${await host.locator(".label").first().textContent()}`;
 				if (!seen.has(key)) {
 					seen.add(key);
-					await capture("write");
-					await move("write", async () => {
-						await textarea.fill(game === "cliche" ? "slow" : "chuis à la bourre, commande-moi une bière stp", { timeout: 3000 });
-						await host.getByRole("button", { name: t.party.send }).click({ timeout: 3000 });
-						await textarea.waitFor({ state: "hidden", timeout: 3000 });
-						await capture("sent");
+					await shoot("write");
+					const sent = await move("write", current, async () => {
+						await textarea.fill(game === "cliche" ? "slow" : "chuis à la bourre, commande-moi une bière stp");
+						await host.getByRole("button", { name: t.party.send }).click();
+						await textarea.waitFor({ state: "hidden" });
 					});
+					if (sent) await shoot("sent");
+					await audit_(sent ? "sent" : "write");
 				}
-				continue;
+				return false;
 			}
-			const select = host.locator("select");
-			if (await select.isVisible().catch(() => false)) {
+			if (await host.locator("select").isVisible()) {
 				const key = `guess-${current}`;
 				if (!seen.has(key)) {
 					seen.add(key);
-					await move("guess", async () => {
-						await host.getByRole("button", { name: pick(canton("BE").name, locale) }).click({ timeout: 3000 });
-						await capture("guess");
-						await host.getByRole("button", { name: t.games.wherefrom.lockIn }).click({ timeout: 3000 });
+					await shoot("guess");
+					await move("guess", current, async () => {
+						await host.getByRole("button", { name: pick(canton("BE").name, locale) }).click();
+						await host.getByRole("button", { name: t.games.wherefrom.lockIn }).click();
 					});
+					await audit_("guess");
 				}
-				continue;
+				return false;
 			}
-			const options_ = host.locator("button.card:not([disabled])");
-			if ((await options_.count()) > 1 && !(await host.locator(".ring-pop").count())) {
+			const cards = host.locator("button.card:not([disabled])");
+			if ((await cards.count()) > 1 && !(await host.locator(".ring-pop").count())) {
 				const key = `vote-${await host.locator(".label").first().textContent()}`;
 				if (!seen.has(key)) {
 					seen.add(key);
-					await capture("vote");
-					await move("vote", () => options_.first().click({ timeout: 3000 }));
+					await shoot("vote");
+					await move("vote", current, () => cards.first().click());
+					await audit_("vote");
 				}
-				continue;
+				return false;
 			}
 			if (current.endsWith("-reveal")) {
 				const key = `reveal-${current}`;
 				if (!seen.has(key)) {
 					seen.add(key);
-					await capture("reveal");
+					await shoot("reveal");
+					await audit_("reveal");
 				}
 			}
 			if (await host.getByRole("button", { name: t.party.playAgain }).count()) {
-				await capture("podium");
-				finished = true;
-				break;
+				await shoot("podium");
+				await audit_("podium");
+				return true;
+			}
+			return false;
+		};
+		while (Date.now() < deadline) {
+			await host.waitForTimeout(150);
+			try {
+				if (await tick()) {
+					finished = true;
+					break;
+				}
+			} catch (e) {
+				// A phase that ended under a read of the page: look again.
+				log(`  skipped a tick: ${String(e).split("\n")[0]}`);
 			}
 		}
 		if (!finished) throw new Error("the game did not reach the podium in time");
 
 		// The host's own page afterwards: their contributions should be there.
-		await host.goto(`${base}/me`);
-		await host.waitForLoadState("networkidle");
+		host.setDefaultTimeout(15_000);
+		// A dev-server reload can abort the first navigation; once more settles it.
+		await host.goto(`${base}/me`).catch(() => host.goto(`${base}/me`));
+		await host.waitForLoadState("networkidle", { timeout: 10_000 });
 		if (options.walk) {
 			// Cards animate in when scrolled into view; walk the page once so the full screenshot shows them.
 			for (let y = 0; y < (await host.evaluate(() => document.body.scrollHeight)); y += 600) {
@@ -259,11 +296,12 @@ export async function playGame(browser: Browser, game: GameId, options: Options)
 		log(me);
 		violations = reported.size;
 		if (options.a11y) log(`${violations} accessibility violations`);
-		return { game, ok: violations === 0, violations, seconds: (Date.now() - started) / 1000 };
+		if (missed) log(`${missed} missed moves`);
+		return { game, ok: violations === 0, violations, missed, seconds: (Date.now() - started) / 1000 };
 	} catch (error) {
 		const message = error instanceof Error ? error.message.split("\n")[0] : String(error);
 		await page?.screenshot({ path: `${out}/failed.png` }).catch(() => {});
-		return { game, ok: false, violations, error: message, seconds: (Date.now() - started) / 1000 };
+		return { game, ok: false, violations, missed, error: message, seconds: (Date.now() - started) / 1000 };
 	} finally {
 		botProcess?.kill();
 		for (const c of contexts) await c.close().catch(() => {});
@@ -303,7 +341,9 @@ if (import.meta.main) {
 	console.log("");
 	for (const o of outcomes) {
 		const a11y = options.a11y ? `  a11y violations: ${o.violations}` : "";
-		console.log(`${o.ok ? "ok  " : "FAIL"} ${o.game.padEnd(10)} ${o.seconds.toFixed(1)}s${a11y}${o.error ? `  ${o.error}` : ""}`);
+		console.log(
+			`${o.ok ? "ok  " : "FAIL"} ${o.game.padEnd(10)} ${o.seconds.toFixed(1)}s${a11y}  missed moves: ${o.missed}${o.error ? `  ${o.error}` : ""}`,
+		);
 	}
 	console.log(`total ${((Date.now() - started) / 1000).toFixed(1)}s`);
 	process.exit(outcomes.every((o) => o.ok) ? 0 : 1);
