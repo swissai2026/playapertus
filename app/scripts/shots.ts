@@ -45,6 +45,15 @@ for (const style of styles) {
 		for (const path of pages) {
 			await page.goto(base + path, { waitUntil: "networkidle" });
 			await page.waitForTimeout(600);
+			if (args.has("full")) {
+				// Cards animate in when scrolled into view; walk the page once so the full screenshot shows them.
+				for (let y = 0; y < (await page.evaluate(() => document.body.scrollHeight)); y += 600) {
+					await page.evaluate((top) => window.scrollTo(0, top), y);
+					await page.waitForTimeout(60);
+				}
+				await page.evaluate(() => window.scrollTo(0, 0));
+				await page.waitForTimeout(400);
+			}
 			const file = `${out}/${style}-${scheme}${path.replaceAll("/", "_") || "_home"}${phone ? "-phone" : ""}.png`;
 			await page.screenshot({ path: file, fullPage: args.has("full") });
 			console.log(file);
