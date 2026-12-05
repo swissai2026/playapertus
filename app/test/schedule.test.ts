@@ -12,6 +12,7 @@ import {
 	tickEvery,
 	timeLeft,
 } from "../src/client/sound/schedule";
+import { BOARD_PHASE } from "../src/shared/protocol";
 
 const question = { kind: "game", phase: "question", duration: 30_000 } as const;
 const reveal = { kind: "game", phase: "reveal", duration: null } as const;
@@ -39,6 +40,7 @@ describe("music schedule", () => {
 		expect(moodFor(question, null, 0)).toBe("question");
 		expect(moodFor(reveal, null, 0)).toBe("reveal");
 		expect(moodFor(reveal, null, REVEAL_HOLD_MS)).toBe("scoreboard");
+		expect(moodFor({ kind: "game", phase: BOARD_PHASE, duration: 5_500 }, 2_000, 0)).toBe("scoreboard");
 	});
 
 	it("says when the mood may change next", () => {

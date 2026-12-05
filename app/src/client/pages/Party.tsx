@@ -207,9 +207,9 @@ function usePhaseSound(room: RoomView, skew: number, musicByDefault: boolean) {
 		const update = () => {
 			const left = timeLeft(moment.kind === "game" ? deadline : null, Date.now(), skew);
 			const since = Date.now() - entered.current.at;
-			const mood = phase === BOARD_PHASE ? "scoreboard" : moodFor(moment, left, since);
+			const mood = moodFor(moment, left, since);
 			sound.setMood(mood, mood === "tension" && left !== null ? { msLeft: left, windowMs: tensionWindow(duration) } : undefined);
-			const wait = phase === BOARD_PHASE ? null : nextMoodChange(moment, left, since);
+			const wait = nextMoodChange(moment, left, since);
 			if (wait !== null) timer = window.setTimeout(update, wait + 20);
 		};
 		update();

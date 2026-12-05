@@ -3,13 +3,14 @@
  * when it changes next, and where beats and ticks fall. No audio is touched
  * here, so everything can be tested without a browser.
  */
+import { BOARD_PHASE } from "../../shared/protocol";
 
 export const MOODS = ["lobby", "question", "tension", "reveal", "scoreboard", "podium"] as const;
 export type Mood = (typeof MOODS)[number];
 
 /** Longest stretch at the end of a timed phase that counts as tense. */
 export const TENSION_WINDOW_MS = 10_000;
-/** How long a reveal holds its chord before the scoreboard bed takes over. */
+/** How long a reveal holds its chord before the results bed takes over, which then carries on under the scoreboard. */
 export const REVEAL_HOLD_MS = 4_000;
 
 /** What the room shows right now. */
@@ -34,6 +35,7 @@ export function moodFor(moment: Moment, left: number | null, since: number): Moo
 		case "podium":
 			return "podium";
 		case "game":
+			if (moment.phase === BOARD_PHASE) return "scoreboard";
 			if (moment.phase === "reveal") return since < REVEAL_HOLD_MS ? "reveal" : "scoreboard";
 			if (left !== null && left > 0 && left <= tensionWindow(moment.duration)) return "tension";
 			return "question";
