@@ -270,31 +270,27 @@ export function SettingsSheet({ open, onClose }: { open: boolean; onClose: () =>
 						help={t.profile.shareHelp}
 					/>
 				</section>
-				<section className="space-y-3">
-					<div className="flex items-center gap-3">
-						<Toggle
-							on={settings.sound}
-							icon={settings.sound ? "sound" : "mute"}
-							label={t.nav.sound}
-							onChange={(sound) => updateSettings({ sound })}
-						/>
-						<Volume
-							label={t.nav.soundVolume}
-							value={settings.soundVolume}
-							disabled={!settings.sound}
-							onChange={(soundVolume) => updateSettings({ soundVolume })}
-							onCommit={() => sound.play("pop")}
-						/>
-					</div>
-					<div className="flex items-center gap-3">
-						<Toggle on={musicOn} icon="music" label={t.nav.music} onChange={(on) => updateSettings({ musicOn: on })} />
-						<Volume
-							label={t.nav.musicVolume}
-							value={settings.musicVolume}
-							disabled={!musicOn}
-							onChange={(musicVolume) => updateSettings({ musicVolume })}
-						/>
-					</div>
+				<section className="grid grid-cols-[max-content_minmax(0,1fr)] items-center gap-x-4 gap-y-3">
+					<Toggle
+						on={settings.sound}
+						icon={settings.sound ? "sound" : "mute"}
+						label={t.nav.sound}
+						onChange={(sound) => updateSettings({ sound })}
+					/>
+					<Volume
+						label={t.nav.soundVolume}
+						value={settings.soundVolume}
+						disabled={!settings.sound}
+						onChange={(soundVolume) => updateSettings({ soundVolume })}
+						onCommit={() => sound.play("pop")}
+					/>
+					<Toggle on={musicOn} icon="music" label={t.nav.music} onChange={(on) => updateSettings({ musicOn: on })} />
+					<Volume
+						label={t.nav.musicVolume}
+						value={settings.musicVolume}
+						disabled={!musicOn}
+						onChange={(musicVolume) => updateSettings({ musicVolume })}
+					/>
 				</section>
 				<div className="sticky -bottom-6 z-10 -mx-6 -mb-6 bg-surface px-6 pt-3 pb-6">
 					<Button size="lg" className="w-full" cue={null} onClick={onClose}>
@@ -328,7 +324,8 @@ function Volume({
 			value={value}
 			disabled={disabled}
 			aria-label={label}
-			className="min-h-11 min-w-0 flex-1 cursor-pointer accent-accent disabled:cursor-not-allowed disabled:opacity-40"
+			aria-valuetext={`${Math.round(value * 100)}%`}
+			className="min-h-11 w-full min-w-0 cursor-pointer accent-accent disabled:cursor-not-allowed disabled:opacity-40"
 			onChange={(e) => onChange(Number(e.target.value))}
 			onPointerUp={onCommit}
 			onKeyUp={onCommit}

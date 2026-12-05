@@ -46,7 +46,7 @@ export interface Mixer {
 }
 
 /** Level of the music bus at full volume, under the effects. */
-const MUSIC_LEVEL = 0.2;
+export const MUSIC_LEVEL = 0.28;
 
 /** Perceived loudness follows the square of the slider, so its lower half is useful. */
 export const volumeGain = (v: number) => Math.min(1, Math.max(0, v)) ** 2;
@@ -84,20 +84,33 @@ class SoundEngine {
 	/** When the countdown ends, in `performance.now()` ms. */
 	private countdown: { endsAt: number; windowMs: number } | null = null;
 	private duckedUntil = 0;
+	private duckDepth = 1;
 
-	/** Must be called from a user gesture once, to unlock audio on mobile. With everything off, no audio context is created at all. */
+	/**
+	 * Call from a user gesture: browsers (iOS most of all) start a context
+	 * suspended and only let a gesture resume it. With everything off, no
+	 * audio context exists at all.
+	 */
 	unlock() {
 		if (!this.config.effects && !this.config.music) return;
-		if (this.ctx) {
-			if (this.ctx.state === "suspended") void this.ctx.resume();
-			return;
+		const ctx = this.context();
+		if (ctx.state !== "running") {
+			void ctx.resume();
+			// A silent buffer inside the gesture finishes the unlock on older iOS.
+			const src = ctx.createBufferSource();
+			src.buffer = ctx.createBuffer(1, 1, ctx.sampleRate);
+			src.connect(ctx.destination);
+			src.start();
 		}
+	}
+
+	private context(): AudioContext {
+		if (this.ctx) return this.ctx;
 		const ctx = new AudioContext();
 		this.ctx = ctx;
 		this.mixer = buildMixer(ctx, ctx.destination);
-		this.mixer.duck.gain.value = 1;
 		this.applyVolumes();
-		if (this.config.music) this.startMusic();
+		return ctx;
 	}
 
 	configure(pack: Pack, config: SoundConfig) {
@@ -107,7 +120,11 @@ class SoundEngine {
 		const active = config.effects || config.music;
 		// A silent context is paused, so it costs no battery; the next gesture resumes it.
 		if (this.ctx && !active) void this.ctx.suspend();
-		else if (this.ctx?.state === "suspended") void this.ctx.resume();
+		else if (active) {
+			// Built here, not only in `unlock`: a switch turned on in the settings sheet follows the gesture that began it.
+			const ctx = this.context();
+			if (ctx.state === "suspended") void ctx.resume();
+		}
 		this.applyVolumes();
 		if (!config.music) this.stopMusic();
 		else if (packChanged) {
@@ -132,7 +149,8 @@ class SoundEngine {
 	/** Play an effect now. */
 	play(cue: Cue, shift = 0) {
 		const { ctx, mixer } = this;
-		if (!this.config.effects || !ctx || !mixer) return;
+		// A suspended clock would hold the cue and release it later, together with the rest.
+		if (!this.config.effects || !ctx || !mixer || ctx.state !== "running") return;
 		// In tension the music ticks the clock itself.
 		if ((cue === "tick" || cue === "urgent") && this.music && this.mood === "tension") return;
 		const { length, duck } = cueInfo(this.pack, cue);
@@ -161,11 +179,12 @@ class SoundEngine {
 		const now = ctx.currentTime;
 		const until = now + Math.max(0.4, length * 0.8);
 		const gain = mixer.duck.gain;
-		if (until < this.duckedUntil) return;
-		this.duckedUntil = until;
+		if (until < this.duckedUntil && depth >= this.duckDepth) return;
+		this.duckedUntil = Math.max(until, this.duckedUntil);
+		this.duckDepth = depth;
 		gain.cancelScheduledValues(now);
 		gain.setTargetAtTime(depth, now, 0.02);
-		gain.setTargetAtTime(1, until, 0.3);
+		gain.setTargetAtTime(1, this.duckedUntil, 0.3);
 	}
 
 	private startMusic() {

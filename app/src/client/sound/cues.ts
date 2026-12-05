@@ -129,16 +129,16 @@ const BEAT: Record<Pack, number> = {
 
 /** Per-pack loudness of the whole effects bus, so no style stands out. Set from offline measurements. */
 export const SFX_TRIM: Record<Pack, number> = {
-	toy: 1,
-	click: 1,
-	synth: 1,
-	bleep: 1,
-	bell: 1,
-	press: 1,
-	wood: 1,
-	rave: 1,
-	chime: 1,
-	zine: 1,
+	toy: 0.88,
+	click: 0.92,
+	synth: 2.4,
+	bleep: 1.7,
+	bell: 0.49,
+	press: 2.09,
+	wood: 0.91,
+	rave: 2.59,
+	chime: 0.6,
+	zine: 1.07,
 };
 
 /** Packs whose taps and ticks come with a short burst of noise: a stamp on newsprint, a card on a printing drum. */

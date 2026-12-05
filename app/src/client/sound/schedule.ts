@@ -61,14 +61,26 @@ export function tensionTempo(left: number, window: number): number {
 	return 1 + TENSION_RISE * progress;
 }
 
+/** Beats of length `base` seconds that fit in `left` seconds while the tempo rises as `tensionTempo` says. */
+export function beatsLeft(left: number, base: number, window: number): number {
+	if (left <= 0) return 0;
+	const tense = Math.min(left, window);
+	const area = tense * (1 + TENSION_RISE) - (TENSION_RISE * tense * tense) / (2 * window);
+	return (area + (left - tense)) / base;
+}
+
 /**
- * Length of the next beat so that whole beats end exactly on the deadline:
- * the nominal beat is stretched or squeezed a little. After the deadline, or
- * when too little is left for one beat, the nominal beat stands.
+ * Length in seconds of the next beat. The tempo rises toward the deadline, and
+ * the beats are scaled a little so that a whole number of them ends exactly on
+ * it. After the deadline, or when less than half a beat is left, the beat is
+ * as fast as the tension gets.
  */
-export function beatToDeadline(left: number, nominal: number): number {
-	if (left < nominal * 0.5) return nominal;
-	return left / Math.max(1, Math.round(left / nominal));
+export function beatToDeadline(left: number, base: number, window: number): number {
+	const fastest = base / (1 + TENSION_RISE);
+	if (left < base * 0.5) return fastest;
+	const exact = beatsLeft(left, base, window);
+	const scale = Math.max(1, Math.round(exact)) / exact;
+	return base / (tensionTempo(left, window) * scale);
 }
 
 /** Sixteenths between clock ticks: every beat at first, every eighth in the last five seconds, every sixteenth in the last two. */

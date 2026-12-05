@@ -15,6 +15,7 @@
 		"src/server",
 		"src/shared",
 		"src/client/i18n/??.ts",
+		"src/client/sound/schedule.ts",
 		"data"
 	]
 }

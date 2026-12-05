@@ -15,7 +15,7 @@
  * rest) so the music never cuts in mid-phrase.
  */
 import type { StyleSpec } from "../styles/styles";
-import { beatToDeadline, type Mood, nextBoundary, tensionTempo, tickEvery } from "./schedule";
+import { beatToDeadline, type Mood, nextBoundary, tickEvery } from "./schedule";
 
 export type { Mood };
 
@@ -250,16 +250,16 @@ const SONGS: Record<Pack, Song> = {
 
 /** Loudness of each pack's whole song, so no style stands out. Set from offline measurements. */
 export const MUSIC_TRIM: Record<Pack, number> = {
-	toy: 1,
-	click: 1,
-	synth: 1,
-	bleep: 1,
-	bell: 1,
-	press: 1,
-	wood: 1,
-	rave: 1,
-	chime: 1,
-	zine: 1,
+	toy: 1.0,
+	click: 1.07,
+	synth: 1.17,
+	bleep: 0.97,
+	bell: 1.09,
+	press: 1.06,
+	wood: 0.99,
+	rave: 1.13,
+	chime: 0.81,
+	zine: 0.96,
 };
 
 /** The last bar of each loop, where hats run every sixteenth and the snare rolls in. */
@@ -389,8 +389,8 @@ export class Music {
 		for (const gain of Object.values(this.layers)) {
 			gain.gain.cancelScheduledValues(now);
 			gain.gain.setTargetAtTime(0, now, 0.15);
-			window.setTimeout(() => gain.disconnect(), 1500);
 		}
+		window.setTimeout(() => this.out.disconnect(), 1500);
 	}
 
 	/** Schedule every step that starts before `horizon` (context seconds). */
@@ -407,8 +407,7 @@ export class Music {
 			const k = this.step - this.since;
 			const left = this.countdown ? this.countdown.endsAt - this.next : null;
 			if (this.mood === "tension" && this.countdown && pos % BEAT_STEPS === 0) {
-				const nominal = 60 / (s.bpm * tensionTempo(left ?? 0, this.countdown.window));
-				this.sixteenth = beatToDeadline(left ?? 0, nominal) / BEAT_STEPS;
+				this.sixteenth = beatToDeadline(left ?? 0, 60 / s.bpm, this.countdown.window) / BEAT_STEPS;
 			}
 			const sixteenth = this.sixteenth;
 			const at = this.next + (pos % 2 === 1 ? s.swing * sixteenth : 0);
@@ -480,10 +479,12 @@ export class Music {
 		this.sixteenth = this.baseSixteenth(arr.tempo);
 		for (const name of LAYERS) {
 			const gain = this.layers[name].gain;
-			if (first) gain.setValueAtTime(arr.mix[name], at);
+			// A held chord is the whole reveal, so thin pads are brought up to the level of the others.
+			const level = arr.mix[name] * (mood === "reveal" && name === "pad" ? Math.max(1, 0.1 / this.song.pad.gain) : 1);
+			if (first) gain.setValueAtTime(level, at);
 			else {
 				gain.cancelScheduledValues(at);
-				gain.setTargetAtTime(arr.mix[name], at, arr.fade);
+				gain.setTargetAtTime(level, at, arr.fade);
 			}
 		}
 	}
