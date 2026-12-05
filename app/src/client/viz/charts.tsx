@@ -32,13 +32,24 @@ export function knowledgeInk(score: number): string {
 
 export const KNOWLEDGE_STOPS = [knowledge(0), knowledge(0.5), knowledge(1)];
 
+/** A faint edge in the line colour, so a fill near the neutral midpoint still shows its length. */
+const EDGE = "inset 0 0 0 1px color-mix(in oklab, var(--s-line) 40%, transparent)";
+
+/**
+ * A card around one chart. With an `eyebrow`, the eyebrow names the chart and the title states its
+ * finding in large type.
+ */
 export function ChartCard({
+	id,
+	eyebrow,
 	title,
 	help,
 	children,
 	className,
 	delay = 0,
 }: {
+	id?: string;
+	eyebrow?: ReactNode;
 	title: ReactNode;
 	help?: ReactNode;
 	children: ReactNode;
@@ -48,13 +59,15 @@ export function ChartCard({
 	const spec = useStyle();
 	return (
 		<motion.section
-			className={cx("card min-w-0 p-5", className)}
+			id={id}
+			className={cx("card min-w-0 scroll-mt-6 p-5", className)}
 			initial={{ opacity: 0, y: spec.motion.distance }}
 			whileInView={{ opacity: 1, y: 0 }}
 			viewport={{ once: true, margin: "-40px" }}
 			transition={{ ...spec.motion.enter, delay }}
 		>
-			<h2 className="text-xl">{title}</h2>
+			{eyebrow && <div className="label mb-1">{eyebrow}</div>}
+			<h2 className={eyebrow ? "text-2xl sm:text-3xl" : "text-xl"}>{title}</h2>
 			{help && <p className="mt-1 text-muted text-sm">{help}</p>}
 			<div className="mt-4">{children}</div>
 		</motion.section>
@@ -100,7 +113,7 @@ export function Bars({ data, max, empty }: { data: BarDatum[]; max?: number; emp
 					<span className="relative h-5">
 						<motion.span
 							className="absolute inset-y-0 left-0 rounded-r-[4px]"
-							style={{ background: d.color ?? "var(--s-accent)" }}
+							style={{ background: d.color ?? "var(--s-accent)", boxShadow: EDGE }}
 							initial={{ width: 0 }}
 							whileInView={{ width: `${Math.max(1.5, (d.value / top) * 100)}%` }}
 							viewport={{ once: true }}
@@ -292,6 +305,73 @@ export function HeatGrid({
 	);
 }
 
+/** One share from 0 to 1 as a filled track, coloured by how well Apertus did. */
+export function Meter({ value, label }: { value: number; label: string }) {
+	return (
+		<div className="h-2.5 rounded-pill bg-line/15" role="img" aria-label={label}>
+			<motion.div
+				className="h-full rounded-pill"
+				style={{ background: knowledge(value), boxShadow: EDGE }}
+				initial={{ width: 0 }}
+				whileInView={{ width: `${Math.max(3, value * 100)}%` }}
+				viewport={{ once: true }}
+				transition={{ duration: 0.7, ease: [0.2, 0.8, 0.2, 1] }}
+			/>
+		</div>
+	);
+}
+
+export interface RangeEnd {
+	label: ReactNode;
+	value: number;
+	display: ReactNode;
+}
+
+/**
+ * The gap between the weakest and the strongest of a set, on one 0 to 100% track: a dot for each end,
+ * joined by a bar, with both ends named below in text.
+ */
+export function Range({ low, high, label }: { low: RangeEnd; high: RangeEnd; label: string }) {
+	const end = (e: RangeEnd, align: "left" | "right") => (
+		<span className={cx("min-w-0", align === "right" && "text-right")}>
+			<span className={cx("flex items-center gap-1.5", align === "right" && "flex-row-reverse")}>
+				<span className="size-2.5 shrink-0 rounded-full" style={{ background: knowledge(e.value), boxShadow: EDGE }} />
+				<span className="font-mono font-semibold text-ink tabular-nums">{e.display}</span>
+			</span>
+			<span className="block break-words">{e.label}</span>
+		</span>
+	);
+	return (
+		<div role="img" aria-label={label}>
+			<div className="relative h-4">
+				<div className="absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 rounded-pill bg-line/15" />
+				<motion.div
+					className="absolute top-1/2 h-1.5 -translate-y-1/2 rounded-pill"
+					style={{
+						left: `${low.value * 100}%`,
+						background: `linear-gradient(90deg, ${knowledge(low.value)}, ${knowledge(high.value)})`,
+					}}
+					initial={{ width: 0 }}
+					whileInView={{ width: `${(high.value - low.value) * 100}%` }}
+					viewport={{ once: true }}
+					transition={{ duration: 0.8, ease: [0.2, 0.8, 0.2, 1] }}
+				/>
+				{[low, high].map((e, i) => (
+					<span
+						key={i === 0 ? "low" : "high"}
+						className="absolute top-1/2 size-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-surface"
+						style={{ left: `${e.value * 100}%`, background: knowledge(e.value), boxShadow: "0 0 0 1px var(--s-line)" }}
+					/>
+				))}
+			</div>
+			<div className="mt-1.5 flex justify-between gap-3 text-muted text-xs">
+				{end(low, "left")}
+				{end(high, "right")}
+			</div>
+		</div>
+	);
+}
+
 /** Legend for a sequential or diverging scale. */
 export function ScaleLegend({ stops, left, right }: { stops: string[]; left: ReactNode; right: ReactNode }) {
 	return (
@@ -299,95 +379,6 @@ export function ScaleLegend({ stops, left, right }: { stops: string[]; left: Rea
 			<span>{left}</span>
 			<span className="h-2.5 flex-1 rounded-pill" style={{ background: `linear-gradient(90deg, ${stops.join(",")})` }} />
 			<span>{right}</span>
-		</div>
-	);
-}
-
-export interface GroupedBar {
-	key: string;
-	label: ReactNode;
-	/** 0 to 1, or null when there is too little data to show a bar. */
-	value: number | null;
-	/** The text after the bar: the number and its sample size. */
-	display: ReactNode;
-}
-
-export interface BarGroup {
-	key: string;
-	label: ReactNode;
-	bars: GroupedBar[];
-}
-
-/** Series k of n: the accent from light to full strength, always with an outline so it reads on any surface. */
-export function seriesFill(index: number, count: number): string {
-	const share = count < 2 ? 100 : Math.round(40 + (60 * index) / (count - 1));
-	return `color-mix(in oklab, var(--s-accent) ${share}%, transparent)`;
-}
-
-/**
- * Groups of horizontal bars on one 0 to 100% axis. Each bar has its own text label and sample size, so
- * meaning never rests on colour alone; the legend names the series in the same order as the bars.
- */
-export function GroupedBars({
-	groups,
-	legend,
-	empty,
-}: {
-	groups: BarGroup[];
-	legend: { key: string; label: ReactNode }[];
-	empty: ReactNode;
-}) {
-	if (groups.length === 0) return <p className="text-muted">{empty}</p>;
-	return (
-		<div className="max-w-3xl space-y-4">
-			<ul className="flex flex-wrap gap-x-4 gap-y-1 text-xs" aria-hidden="true">
-				{legend.map((l, i) => (
-					<li key={l.key} className="flex items-center gap-1.5">
-						<span className="size-3 rounded-[3px] border border-accent" style={{ background: seriesFill(i, legend.length) }} />
-						{l.label}
-					</li>
-				))}
-			</ul>
-			{groups.map((g) => (
-				<div key={g.key}>
-					<h3 className="mb-1 font-semibold text-sm">{g.label}</h3>
-					<ul className="space-y-1">
-						{g.bars.map((b, i) => (
-							<li key={b.key} className="grid grid-cols-[4.5rem_1fr] items-center gap-x-3 text-sm sm:grid-cols-[5.5rem_1fr]">
-								<span className="truncate text-muted text-xs">{b.label}</span>
-								{b.value === null ? (
-									<span className="text-muted text-xs">{b.display}</span>
-								) : (
-									<span className="flex items-center gap-2">
-										<span className="relative h-4 flex-1 border-line/40 border-l">
-											<motion.span
-												className="absolute inset-y-0 left-0 rounded-r-[4px] border border-accent"
-												style={{ background: seriesFill(i, g.bars.length) }}
-												initial={{ width: 0 }}
-												whileInView={{ width: `${Math.max(1.5, b.value * 100)}%` }}
-												viewport={{ once: true }}
-												transition={{ duration: 0.6, ease: [0.2, 0.8, 0.2, 1] }}
-											/>
-										</span>
-										<span className="w-28 shrink-0 font-mono text-xs tabular-nums">{b.display}</span>
-									</span>
-								)}
-							</li>
-						))}
-					</ul>
-				</div>
-			))}
-			<div className="grid grid-cols-[4.5rem_1fr] gap-x-3 text-muted text-xs sm:grid-cols-[5.5rem_1fr]" aria-hidden="true">
-				<span />
-				<span className="flex gap-2">
-					<span className="flex flex-1 justify-between font-mono">
-						<span>0%</span>
-						<span>50%</span>
-						<span>100%</span>
-					</span>
-					<span className="w-28 shrink-0" />
-				</span>
-			</div>
 		</div>
 	);
 }

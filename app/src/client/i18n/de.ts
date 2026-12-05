@@ -488,9 +488,10 @@ export const de: Messages = {
 			guess: "Von Apertus genannte Kantone, mit Anzahl",
 			border: "Sprachgrenze zwischen Kantonen (nach wichtigster Amtssprache)",
 			misses: "Häufigste Verwechslungen",
+			finding: (name: string, n: number, total: number) => `Apertus tippt bei ${n} von ${total} Sprechenden auf ${name}`,
 		},
 		lensesTitle: "Sechs Arten, sie zu testen",
-		lensesHelp: "Jedes Spiel schaut Apertus aus einem anderen Blickwinkel an. So schlägt sie sich in jedem, und hier lag sie daneben.",
+		lensesHelp: "Jedes Spiel schaut Apertus aus einem anderen Blickwinkel an, mit seinem eigenen Mass für Erfolg.",
 		lens: {
 			impostor: "als Mensch durchgegangen",
 			bluff: "kannte die echte Bedeutung",
@@ -500,7 +501,6 @@ export const de: Messages = {
 			tour: "vom Raum für richtig befunden",
 		} as Record<string, string>,
 		kmOff: (km: number) => `im Schnitt ${Math.round(km)} km daneben`,
-		noSlip: "Noch kein einziger Ausrutscher.",
 		topicsTitle: "Wissensbereiche",
 		topicsHelp: "Wie oft Apertus jeden Bereich richtig hat, die schwächsten zuerst.",
 		reasonsTitle: "Warum sie danebenliegt",
@@ -548,18 +548,36 @@ export const de: Messages = {
 		},
 		compare: {
 			title: "Modelle im Vergleich",
-			help: "Anteil richtiger Antworten pro Modell, nach Stufe getrennt. Leichte Runden schmeicheln Apertus, vergleiche darum nur Balken derselben Stufe.",
+			help: "Anteil richtiger Antworten pro Modell und Stufe. Leichte Runden schmeicheln Apertus, vergleiche darum nur innerhalb einer Spalte.",
 			notEnough: "noch zu wenige Runden",
 			allModels: "Alle Modelle",
+			leads: (model: string) => `${model} führt auf jeder Stufe`,
+			split: "Kein Modell gewinnt auf jeder Stufe",
+			legend: (n: number) => `Umrandet: das beste Modell der Stufe. Gestrichelt: weniger als ${n} Runden.`,
 		},
 		headline: (rounds: string) => `von ${rounds} Runden hat Apertus richtig gelegen.`,
-		headlineArea: (area: string, share: string) => `Schwächstes Gebiet: ${area}, ${share} richtig.`,
-		headlineCanton: (name: string, share: string) => `Schwierigster Kanton: ${name}, ${share} richtig.`,
-		chapterSlips: "Warum und wo es patzt",
-		chapterWho: "Die Menschen dahinter",
-		chapterRaw: "Unter der Haube und die Belege",
-		representationBars: "Balken: Spielende pro 100'000 Einwohner. Zahl: Spielende.",
 		gridHelp: "Ein Feld pro Kanton und Wissensgebiet, mit dem Anteil richtiger Antworten. Gestrichelte Felder haben noch keine Runden.",
+		finding: {
+			canton: { label: "Kantone", text: (best: string, worst: string) => `Kennt ${best} am besten, ${worst} am wenigsten` },
+			topic: { label: "Wissensbereiche", text: (best: string, worst: string) => `Stark bei ${best}, schwach bei ${worst}` },
+			language: { label: "Sprachen", text: (best: string, worst: string) => `Am besten auf ${best}, am schwächsten auf ${worst}` },
+			game: { label: "Spiele", text: (best: string, worst: string) => `Leichtester Test: ${best}. Härtester: ${worst}` },
+		},
+		knowledgeTitle: "Was Apertus weiss",
+		tapCanton: "Tippe auf einen Kanton, um jeden Wissensbereich zu sehen.",
+		thin: (n: number) => `* bisher weniger als ${n} Runden, mit Vorsicht lesen.`,
+		representationTop: (name: string) => `${name} spielt im Verhältnis am meisten`,
+		representationMissing: (k: number) =>
+			k === 0
+				? "Alle Kantone sind auf der Karte."
+				: k === 1
+					? "1 Kanton hat noch keine Spielenden."
+					: `${k} Kantone haben noch keine Spielenden.`,
+		playersPerCapita: "Spielende pro 100k",
+		more: {
+			title: "Mehr Zahlen",
+			help: "Aktivität über die Zeit, jeder Kanton nach Bereich, die Rangliste, die Modellaufrufe und alle Runden zum Herunterladen.",
+		},
 		bfsSource: "Bevölkerung: Bundesamt für Statistik (BFS), STATPOP 2025. Grenzen: swisstopo.",
 	},
 	leaders: {
@@ -770,6 +788,7 @@ export const de: Messages = {
 		it: "Italienisch",
 		rm: "Rätoromanisch",
 		en: "Englisch",
+		other: "Andere",
 	} as Record<string, string>,
 	flag: {
 		button: "Stimmt nicht?",

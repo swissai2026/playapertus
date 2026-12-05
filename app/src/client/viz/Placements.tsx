@@ -32,6 +32,7 @@ export function Placements({ placements }: { placements: AtlasData["placements"]
 	const most = Math.max(...from.values());
 	const heaviest = Math.max(...placements.map((p) => p.n));
 	const misses = placements.filter((p) => p.from !== p.to);
+	const [favourite, favouriteN] = [...named].sort((a, b) => b[1] - a[1])[0] as [CantonCode, number];
 
 	const pins: MapPin[] = [...named].map(([code, n]) => ({
 		id: code,
@@ -48,7 +49,11 @@ export function Placements({ placements }: { placements: AtlasData["placements"]
 	}));
 
 	return (
-		<ChartCard title={t.atlas.placements.title} help={t.atlas.placements.help(pick(GAMES.wherefrom.name, locale))}>
+		<ChartCard
+			eyebrow={t.atlas.placements.title}
+			title={t.atlas.placements.finding(cantonName(favourite), favouriteN, total)}
+			help={t.atlas.placements.help(pick(GAMES.wherefrom.name, locale))}
+		>
 			<p className="mb-4 text-lg">{t.atlas.placements.summary(from.size, named.size, f.percent(right / total))}</p>
 			<div className="grid grid-cols-1 gap-6 lg:grid-cols-[3fr_2fr]">
 				<div>
@@ -78,7 +83,7 @@ export function Placements({ placements }: { placements: AtlasData["placements"]
 				<div>
 					<div className="label mb-2">{t.atlas.placements.misses}</div>
 					<ol className="space-y-1.5">
-						{misses.slice(0, 8).map((p) => (
+						{misses.slice(0, 5).map((p) => (
 							<li key={`${p.from}-${p.to}`} className="flex items-baseline gap-2">
 								<span className="min-w-0 flex-1">
 									{cantonName(p.from)} <span className="text-muted">→</span> {cantonName(p.to)}

@@ -481,9 +481,10 @@ export const it: Messages = {
 			guess: "Cantoni nominati da Apertus, con il numero di volte",
 			border: "Confine linguistico tra cantoni (secondo la lingua ufficiale principale)",
 			misses: "Confusioni più frequenti",
+			finding: (name: string, n: number, total: number) => `Apertus dice ${name} per ${n} parlanti su ${total}`,
 		},
 		lensesTitle: "Sei modi per metterlo alla prova",
-		lensesHelp: "Ogni gioco guarda Apertus da un'altra angolazione. Ecco come se la cava in ognuno, e dove ha sbagliato.",
+		lensesHelp: "Ogni gioco guarda Apertus da un'altra angolazione, con la sua misura di successo.",
 		lens: {
 			impostor: "passato per umano",
 			bluff: "sapeva il vero significato",
@@ -493,7 +494,6 @@ export const it: Messages = {
 			tour: "giudicata giusta dalla stanza",
 		} as Record<string, string>,
 		kmOff: (km: number) => `in media a ${Math.round(km)} km di distanza`,
-		noSlip: "Ancora nemmeno un errore.",
 		topicsTitle: "Ambiti di conoscenza",
 		topicsHelp: "Quanto spesso Apertus azzecca ogni ambito, dal più debole.",
 		reasonsTitle: "Perché sbaglia",
@@ -541,18 +541,36 @@ export const it: Messages = {
 		},
 		compare: {
 			title: "Modelli a confronto",
-			help: "Quota di risposte giuste per modello, divisa per livello. I round facili lusingano Apertus: confronta solo barre dello stesso livello.",
+			help: "Quota di risposte giuste per modello e livello. I round facili lusingano Apertus: confronta solo all'interno di una colonna.",
 			notEnough: "ancora troppi pochi round",
 			allModels: "Tutti i modelli",
+			leads: (model: string) => `${model} in testa a ogni livello`,
+			split: "Nessun modello vince a ogni livello",
+			legend: (n: number) => `Contornato: il migliore del livello. Tratteggiato: meno di ${n} round.`,
 		},
 		headline: (rounds: string) => `su ${rounds} round, Apertus ha risposto bene.`,
-		headlineArea: (area: string, share: string) => `Area più debole: ${area}, ${share} giuste.`,
-		headlineCanton: (name: string, share: string) => `Cantone più difficile: ${name}, ${share} giuste.`,
-		chapterSlips: "Perché e dove inciampa",
-		chapterWho: "Le persone dietro",
-		chapterRaw: "Sotto il cofano e le prove",
-		representationBars: "Barre: giocatori ogni 100 000 abitanti. Numero: giocatori.",
 		gridHelp: "Un quadrato per cantone e area, con la quota di risposte giuste. I quadrati tratteggiati non hanno ancora round.",
+		finding: {
+			canton: { label: "Cantoni", text: (best: string, worst: string) => `Più a suo agio: ${best}. Meno: ${worst}` },
+			topic: { label: "Ambiti", text: (best: string, worst: string) => `Punto forte: ${best}. Punto debole: ${worst}` },
+			language: { label: "Lingue", text: (best: string, worst: string) => `Lingua migliore: ${best}. Più debole: ${worst}` },
+			game: { label: "Giochi", text: (best: string, worst: string) => `Prova più facile: ${best}. Più dura: ${worst}` },
+		},
+		knowledgeTitle: "Cosa sa Apertus",
+		tapCanton: "Tocca un cantone per vedere ogni ambito.",
+		thin: (n: number) => `* meno di ${n} round finora, da leggere con cautela.`,
+		representationTop: (name: string) => `${name} gioca di più in proporzione`,
+		representationMissing: (k: number) =>
+			k === 0
+				? "Tutti i cantoni sono sulla mappa."
+				: k === 1
+					? "1 cantone non ha ancora giocatori."
+					: `${k} cantoni non hanno ancora giocatori.`,
+		playersPerCapita: "giocatori ogni 100k",
+		more: {
+			title: "Altri numeri",
+			help: "Attività nel tempo, ogni cantone per ambito, la classifica, le chiamate al modello e tutti i round da scaricare.",
+		},
 		bfsSource: "Popolazione: Ufficio federale di statistica (UST), STATPOP 2025. Confini: swisstopo.",
 	},
 	leaders: {
@@ -762,6 +780,7 @@ export const it: Messages = {
 		it: "Italiano",
 		rm: "Romancio",
 		en: "Inglese",
+		other: "Altro",
 	} as Record<string, string>,
 	flag: {
 		button: "Non va bene?",
