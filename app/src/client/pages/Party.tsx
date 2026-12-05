@@ -16,7 +16,7 @@ import { type PartyHandle, useParty } from "../lib/party";
 import { getSettings, updateSettings } from "../lib/settings";
 import { sound } from "../sound/engine";
 import { useStyle } from "../styles/StyleProvider";
-import { Avatar } from "../ui/Avatar";
+import { Avatar, AvatarHues } from "../ui/Avatar";
 import { Button, Card, Chip, cx, DOT, FitHeight, Spinner, Swap } from "../ui/core";
 import { CountUp, celebrate, QrCode, Toast, useFlash } from "../ui/feedback";
 import { Icon } from "../ui/icons";
@@ -77,10 +77,14 @@ function Party({ code, screen }: { code: string; screen: boolean }) {
 				</div>
 			) : screen ? (
 				<LocaleScope locale={room.locale}>
-					<ScreenLayout room={room} party={party} />
+					<AvatarHues ids={room.players.map((p) => p.id)}>
+						<ScreenLayout room={room} party={party} />
+					</AvatarHues>
 				</LocaleScope>
 			) : (
-				<PhoneLayout room={room} party={party} me={me} />
+				<AvatarHues ids={room.players.map((p) => p.id)}>
+					<PhoneLayout room={room} party={party} me={me} />
+				</AvatarHues>
 			)}
 		</Shell>
 	);

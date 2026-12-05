@@ -108,7 +108,7 @@ function Guess({ view, room, stage, party, screen, me }: GameViewProps<Extract<W
 			{screen || subject ? (
 				<>
 					{subject && <Waiting title={null}>{t.games.wherefrom.yourTurn}</Waiting>}
-					<SwissMap ariaLabel={t.games.wherefrom.guessHelp} className={cx(screen && "mx-auto max-w-4xl")} />
+					<SwissMap ariaLabel={t.games.wherefrom.guessHelp} className={cx(screen && "mx-auto max-w-2xl")} />
 				</>
 			) : (
 				<>

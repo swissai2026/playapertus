@@ -1,4 +1,5 @@
 import { motion } from "motion/react";
+import { createContext, type ReactNode, useContext, useMemo } from "react";
 import { useStyle } from "../styles/StyleProvider";
 import { cx } from "./core";
 
@@ -16,6 +17,29 @@ function seeded(seed: string) {
 
 const HUES = [8, 28, 45, 140, 170, 200, 225, 260, 290, 330];
 
+/** Colours handed out within a room, so two players at the same table never share one. */
+const RoomHues = createContext<ReadonlyMap<string, number> | null>(null);
+
+/** Gives the listed players distinct colours, in join order, for every avatar below. */
+export function AvatarHues({ ids, children }: { ids: string[]; children: ReactNode }) {
+	const key = ids.join(",");
+	// biome-ignore lint/correctness/useExhaustiveDependencies: the joined key stands for the list
+	const hues = useMemo(() => {
+		const taken = new Set<number>();
+		const map = new Map<string, number>();
+		for (const id of ids) {
+			const own = HUES[Math.floor(seeded(id)() * HUES.length)] as number;
+			const free = HUES.filter((h) => !taken.has(h));
+			// A player keeps their own colour when it is still free, else the free colour nearest to it.
+			const hue = taken.has(own) && free.length ? (free.sort((a, b) => Math.abs(a - own) - Math.abs(b - own))[0] as number) : own;
+			taken.add(hue);
+			map.set(id, hue);
+		}
+		return map;
+	}, [key]);
+	return <RoomHues.Provider value={hues}>{children}</RoomHues.Provider>;
+}
+
 export interface AvatarProps {
 	id: string;
 	name: string;
@@ -32,7 +56,8 @@ export interface AvatarProps {
 export function Avatar({ id, name, size = 48, bot = false, dim = false, className }: AvatarProps) {
 	const spec = useStyle();
 	const r = seeded(id);
-	const hue = HUES[Math.floor(r() * HUES.length)] as number;
+	const ownHue = HUES[Math.floor(r() * HUES.length)] as number;
+	const hue = useContext(RoomHues)?.get(id) ?? ownHue;
 	const eyes = Math.floor(r() * 4);
 	const mouth = Math.floor(r() * 4);
 	const shape = Math.floor(r() * 3);
