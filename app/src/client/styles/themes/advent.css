@@ -152,3 +152,8 @@ html[data-scheme="dark"][data-style="advent"] {
 [data-style="advent"] .logo-name {
 	font-style: italic;
 }
+/* Playfair's hairlines vanish at score sizes, so a small 0 reads as "()": counters use the body face. */
+[data-style="advent"] .tabular-nums {
+	font-family: var(--s-font-body);
+	font-weight: 700;
+}
