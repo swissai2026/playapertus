@@ -221,7 +221,7 @@ function RevealPhase({ view, room, screen, me }: GameViewProps<Extract<Telephone
 						<Icon name="check" className="size-5 shrink-0" />
 						<span className="min-w-0 flex-1 truncate">{answer.text}</span>
 						<AvatarStack room={room} ids={answer.voters} />
-						<Chip className="bg-white text-good">{t.games.telephone.matched}</Chip>
+						<Chip className="bg-bg text-good">{t.games.telephone.matched}</Chip>
 					</div>
 				)}
 				{others.map((o) => (

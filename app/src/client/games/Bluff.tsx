@@ -195,7 +195,7 @@ function RevealPhase({ view, room, screen, me }: GameViewProps<Extract<BluffView
 							<div className="mt-3 flex flex-wrap items-center gap-2">
 								{shown &&
 									(truth ? (
-										<Chip className="bg-white text-good">
+										<Chip className="bg-bg text-good">
 											<Icon name="check" className="size-4" /> {t.games.bluff.truth}
 										</Chip>
 									) : (
