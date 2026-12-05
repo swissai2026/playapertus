@@ -40,7 +40,7 @@ export const STYLES: Record<StyleId, StyleSpec> = {
 			enter: { type: "spring", stiffness: 420, damping: 18, mass: 0.9 },
 			snap: { type: "spring", stiffness: 700, damping: 20 },
 			distance: 40,
-			tilt: 2.5,
+			tilt: 1,
 		},
 		sound: "toy",
 		avatar: "doodle",

@@ -444,7 +444,7 @@ export function VoteOptions({
 							onVote(o.key);
 						}}
 						initial={{ opacity: 0, y: spec.motion.distance, rotate: spec.motion.tilt ? (i % 2 ? 2 : -2) : 0 }}
-						animate={{ opacity: 1, y: 0, scale: chosen ? 1.03 : 1 }}
+						animate={{ opacity: 1, y: 0, rotate: 0, scale: chosen ? 1.03 : 1 }}
 						transition={{ ...spec.motion.enter, delay: i * 0.08 }}
 						whileTap={isOwn ? undefined : { scale: 0.97 }}
 						className={cx(
