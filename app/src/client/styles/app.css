@@ -28,6 +28,9 @@
 	--color-on-pop: var(--s-on-pop);
 	--color-sun: var(--s-sun);
 	--color-on-sun: var(--s-on-sun);
+	/* Text on status fills: the page background contrasts with them by design. */
+	--color-on-good: var(--s-on-good, var(--s-bg));
+	--color-on-bad: var(--s-on-bad, var(--s-bg));
 	--color-bot: var(--s-bot);
 	--color-on-bot: var(--s-on-bot);
 	--color-good: var(--s-good);

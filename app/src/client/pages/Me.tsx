@@ -252,7 +252,7 @@ function DataControls() {
 						<Button variant="plain" onClick={() => setConfirm(false)}>
 							{t.common.cancel}
 						</Button>
-						<Button className="bg-bad text-bg" onClick={() => remove.mutate()} disabled={remove.isPending}>
+						<Button className="bg-bad text-on-bad" onClick={() => remove.mutate()} disabled={remove.isPending}>
 							{t.me.deleteAccount}
 						</Button>
 					</div>

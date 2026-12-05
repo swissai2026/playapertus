@@ -178,7 +178,7 @@ function RevealPhase({ view, room, screen, me }: GameViewProps<Extract<BluffView
 						<motion.div
 							key={o.key}
 							layout
-							className={cx("card p-4", screen && "p-6", shown && truth && "bg-good text-bg")}
+							className={cx("card p-4", screen && "p-6", shown && truth && "bg-good text-on-good")}
 							initial={{ opacity: 0, y: 20 }}
 							animate={shown && truth ? { opacity: 1, y: 0, scale: [1, 1.06, 1.02] } : { opacity: 1, y: 0, scale: 1 }}
 							transition={{ ...spec.motion.enter, delay: shown ? 0 : i * 0.06 }}
@@ -189,7 +189,7 @@ function RevealPhase({ view, room, screen, me }: GameViewProps<Extract<BluffView
 							</div>
 							{shown && truth && view.example && (
 								<p className="mt-3 border-white/40 border-t pt-3 italic">
-									<span className="label text-bg not-italic">{t.games.bluff.example}</span> {view.example}
+									<span className="label text-on-good not-italic">{t.games.bluff.example}</span> {view.example}
 								</p>
 							)}
 							<div className="mt-3 flex flex-wrap items-center gap-2">

@@ -216,7 +216,7 @@ function RevealPhase({ view, room, screen, me }: GameViewProps<Extract<Telephone
 				transition={{ delay: view.chain.length * stepDelay }}
 			>
 				{answer && (
-					<div className="card flex items-center gap-3 bg-good px-4 py-3 text-bg">
+					<div className="card flex items-center gap-3 bg-good px-4 py-3 text-on-good">
 						<OptionKey letter={answer.key} />
 						<Icon name="check" className="size-5 shrink-0" />
 						<span className="min-w-0 flex-1 truncate">{answer.text}</span>

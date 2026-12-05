@@ -112,7 +112,7 @@ export function Progress({ room, done, ids }: { room: RoomView; done: string[]; 
 						<AnimatePresence>
 							{finished && (
 								<motion.span
-									className="absolute -right-1 -bottom-1 grid size-4 place-items-center rounded-full bg-good text-[10px] text-bg"
+									className="absolute -right-1 -bottom-1 grid size-4 place-items-center rounded-full bg-good text-[10px] text-on-good"
 									initial={{ scale: 0 }}
 									animate={{ scale: 1 }}
 									exit={{ scale: 0 }}
@@ -144,7 +144,7 @@ const REACTION_LOOK: Record<Reaction, { icon: IconName; bg: string; fg: string }
 	laugh: { icon: "laugh", bg: "bg-sun", fg: "text-on-sun" },
 	wow: { icon: "wow", bg: "bg-pop", fg: "text-on-pop" },
 	bot: { icon: "bot", bg: "bg-bot", fg: "text-on-bot" },
-	heart: { icon: "heart", bg: "bg-bad", fg: "text-bg" },
+	heart: { icon: "heart", bg: "bg-bad", fg: "text-on-bad" },
 	fire: { icon: "fire", bg: "bg-accent", fg: "text-on-accent" },
 };
 

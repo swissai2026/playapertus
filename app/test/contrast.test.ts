@@ -37,7 +37,7 @@ function palettes(file: string): Record<(typeof SCHEMES)[number], Palette> {
 
 /** Tokens a style may leave out, as the app resolves them. */
 function withDefaults(p: Palette): Palette {
-	return { "accent-ink": p.accent as string, ...p };
+	return { "accent-ink": p.accent as string, "on-good": p.bg as string, "on-bad": p.bg as string, ...p };
 }
 
 function parse(color: string): Rgba {
@@ -83,8 +83,8 @@ const PAIRS: [string, string, number][] = [
 	["muted", "bg", 4.5],
 	["muted", "surface", 4.5],
 	["bad", "surface", 4.5],
-	["bad", "bg", 4.5],
-	["good", "bg", 4.5],
+	["on-bad", "bad", 4.5],
+	["on-good", "good", 4.5],
 	["on-sun", "sun", 4.5],
 	["good", "surface", 4.5],
 	["accent-ink", "bg", 4.5],

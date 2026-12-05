@@ -205,9 +205,7 @@ function ScreenLayout({ room, party }: { room: RoomView; party: PartyHandle }) {
 										exit={{ opacity: 0 }}
 										transition={spec.motion.enter}
 									>
-										<span className={cx("transition-opacity", !p.connected && "opacity-40 grayscale")}>
-											<Avatar id={p.id} name={p.name} size={40} />
-										</span>
+										<Avatar id={p.id} name={p.name} size={40} dim={!p.connected} />
 										<span className={cx("flex-1 truncate font-bold text-lg", !p.connected && "text-muted")}>{p.name}</span>
 										{p.canton && <span className="font-mono text-muted text-sm">{p.canton}</span>}
 										<span className="display text-xl tabular-nums">
@@ -239,9 +237,7 @@ function PlayerGrid({ room, me, party, big = false }: { room: RoomView; me: Play
 						exit={{ scale: 0 }}
 						transition={{ ...spec.motion.enter, delay: i * 0.03 }}
 					>
-						<span className={cx("transition-opacity", !p.connected && "opacity-40 grayscale")}>
-							<Avatar id={p.id} name={p.name} size={big ? 96 : 60} />
-						</span>
+						<Avatar id={p.id} name={p.name} size={big ? 96 : 60} dim={!p.connected} />
 						<span className={cx("max-w-full truncate font-bold", big && "text-2xl", !p.connected && "text-muted")}>{p.name}</span>
 						<span className="flex gap-1">
 							{p.host && <Chip tone="accent">{t.party.host}</Chip>}
