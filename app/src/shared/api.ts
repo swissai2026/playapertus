@@ -56,6 +56,8 @@ export interface AtlasData {
 	nailed: EvidenceStory[];
 	contributors: { canton: CantonCode; n: number }[];
 	cantonTopic: (Aggregate & { canton: CantonCode; topic: Topic })[];
+	/** Where Are You From?: where the speaker was really from, and where Apertus placed them. */
+	placements: { from: CantonCode; to: CantonCode; n: number }[];
 	inference: InferenceStats;
 }
 

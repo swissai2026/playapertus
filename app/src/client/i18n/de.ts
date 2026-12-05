@@ -247,6 +247,18 @@ export const de: Messages = {
 		weakest: "Wo sie am meisten danebenliegt",
 		strongest: "Wo sie zu Hause ist",
 		noData: "Noch keine Runden. Sei die erste Person!",
+		placements: {
+			title: "Wo Apertus die Leute verortet",
+			help: (game: string) =>
+				`Runden von «${game}»: Die Farbe zeigt, woher die Leute wirklich kommen, die Linien führen zum Kanton, den Apertus stattdessen nannte.`,
+			summary: (from: number, named: number, right: string) =>
+				`Die Spieler kamen aus ${from} Kantonen. Apertus nannte nur ${named} und traf den Kanton in ${right} der Fälle.`,
+			tooltip: (name: string, from: number, named: number) => `${name}: ${from} Leute von hier, Apertus sagte ${named}-mal hier`,
+			fewer: "weniger Leute",
+			more: "mehr Leute",
+			guess: "Von Apertus genannte Kantone, mit Anzahl",
+			misses: "Häufigste Verwechslungen",
+		},
 		lensesTitle: "Fünf Arten, sie zu testen",
 		lensesHelp: "Jedes Spiel schaut Apertus aus einem anderen Blickwinkel an. So schlägt sie sich in jedem, und hier lag sie daneben.",
 		lens: {

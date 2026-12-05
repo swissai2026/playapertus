@@ -247,6 +247,18 @@ export const it: Messages = {
 		weakest: "Dove inciampa di più",
 		strongest: "Dove si sente a casa",
 		noData: "Ancora nessun round. Sii il primo!",
+		placements: {
+			title: "Dove Apertus colloca le persone",
+			help: (game: string) =>
+				`Round di «${game}»: il colore mostra da dove vengono davvero le persone, le linee portano al cantone indicato invece da Apertus.`,
+			summary: (from: number, named: number, right: string) =>
+				`I giocatori venivano da ${from} cantoni. Apertus ne ha nominati solo ${named} e ha indovinato il cantone nel ${right} dei casi.`,
+			tooltip: (name: string, from: number, named: number) => `${name}: ${from} persone da qui, Apertus ha detto qui ${named} volte`,
+			fewer: "meno persone",
+			more: "più persone",
+			guess: "Cantoni nominati da Apertus, con il numero di volte",
+			misses: "Confusioni più frequenti",
+		},
 		lensesTitle: "Cinque modi per metterlo alla prova",
 		lensesHelp: "Ogni gioco guarda Apertus da un'altra angolazione. Ecco come se la cava in ognuno, e dove ha sbagliato.",
 		lens: {

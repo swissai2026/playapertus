@@ -58,7 +58,7 @@ export interface SwissMapProps {
 	selected?: CantonCode | null;
 	pins?: MapPin[];
 	/** Lines between two points, e.g. a guess and the truth. */
-	links?: { from: [number, number]; to: [number, number]; tone: MapPin["tone"] }[];
+	links?: { from: [number, number]; to: [number, number]; tone: MapPin["tone"]; width?: number }[];
 	labels?: boolean;
 	className?: string;
 	ariaLabel: string;
@@ -174,7 +174,7 @@ export function SwissMap({
 						x2={l.to[0]}
 						y2={l.to[1]}
 						stroke={TONES[l.tone]}
-						strokeWidth={4}
+						strokeWidth={l.width ?? 4}
 						strokeDasharray="10 8"
 						strokeLinecap="round"
 						initial={{ pathLength: 0 }}

@@ -53,6 +53,7 @@ export async function atlas(d1: D1Database, scope: Scope): Promise<AtlasData> {
 		nailed,
 		contributors,
 		cantonTopic,
+		placements,
 		inference,
 		simulated,
 	] = await Promise.all([
@@ -106,6 +107,12 @@ export async function atlas(d1: D1Database, scope: Scope): Promise<AtlasData> {
 			d1,
 			`SELECT canton, topic, COUNT(*) AS n, AVG(score) AS score FROM ${evidence} WHERE canton IS NOT NULL GROUP BY canton, topic`,
 		),
+		all<AtlasData["placements"][number]>(
+			d1,
+			`SELECT canton AS "from", json_extract(detail, '$.guess') AS "to", COUNT(*) AS n FROM ${evidence}
+			 WHERE game = 'wherefrom' AND canton IS NOT NULL AND json_extract(detail, '$.guess') IS NOT NULL
+			 GROUP BY 1, 2 ORDER BY n DESC`,
+		),
 		inferenceStats(d1, scope),
 		all<{ n: number }>(d1, "SELECT COUNT(*) AS n FROM evidence WHERE source = 'sim'"),
 	]);
@@ -124,6 +131,7 @@ export async function atlas(d1: D1Database, scope: Scope): Promise<AtlasData> {
 		nailed: nailed.map(story),
 		contributors,
 		cantonTopic,
+		placements,
 		inference,
 	};
 }

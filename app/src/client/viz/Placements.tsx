@@ -1,0 +1,86 @@
+import type { AtlasData } from "../../shared/api";
+import { type CantonCode, canton } from "../../shared/cantons";
+import { GAMES } from "../../shared/games";
+import { pick } from "../../shared/locale";
+import { useFormat, useLocale, useT } from "../i18n";
+import { ChartCard, ScaleLegend, seq } from "./charts";
+import { cantonCentroid, type MapPin, SwissMap } from "./SwissMap";
+
+const FILL = "--s-pop";
+
+/**
+ * Where Are You From?, aggregated: where speakers really come from (fill)
+ * and where Apertus placed them (lines into the cantons it named).
+ */
+export function Placements({ placements }: { placements: AtlasData["placements"] }) {
+	const t = useT();
+	const f = useFormat();
+	const locale = useLocale();
+	if (placements.length === 0) return null;
+
+	const from = new Map<CantonCode, number>();
+	const named = new Map<CantonCode, number>();
+	let total = 0;
+	let right = 0;
+	for (const p of placements) {
+		from.set(p.from, (from.get(p.from) ?? 0) + p.n);
+		named.set(p.to, (named.get(p.to) ?? 0) + p.n);
+		total += p.n;
+		if (p.from === p.to) right += p.n;
+	}
+	const most = Math.max(...from.values());
+	const heaviest = Math.max(...placements.map((p) => p.n));
+	const misses = placements.filter((p) => p.from !== p.to);
+
+	const pins: MapPin[] = [...named].map(([code, n]) => ({
+		id: code,
+		at: cantonCentroid(code),
+		tone: "bot",
+		size: 8 + 10 * Math.sqrt(n / total),
+		label: `×${n}`,
+	}));
+	const links = misses.map((p) => ({
+		from: cantonCentroid(p.from),
+		to: cantonCentroid(p.to),
+		tone: "bot" as const,
+		width: 2 + 5 * (p.n / heaviest),
+	}));
+
+	return (
+		<ChartCard title={t.atlas.placements.title} help={t.atlas.placements.help(pick(GAMES.wherefrom.name, locale))}>
+			<p className="mb-4 text-lg">{t.atlas.placements.summary(from.size, named.size, f.percent(right / total))}</p>
+			<div className="grid gap-6 lg:grid-cols-[3fr_2fr]">
+				<div>
+					<SwissMap
+						ariaLabel={t.atlas.placements.title}
+						fill={(code) => {
+							const n = from.get(code);
+							return n ? seq(n / most, FILL) : null;
+						}}
+						tooltip={(code) => t.atlas.placements.tooltip(canton(code).name, from.get(code) ?? 0, named.get(code) ?? 0)}
+						pins={pins}
+						links={links}
+					/>
+					<ScaleLegend stops={[seq(0, FILL), seq(1, FILL)]} left={t.atlas.placements.fewer} right={t.atlas.placements.more} />
+					<p className="mt-2 flex items-center gap-2 text-muted text-xs">
+						<span className="inline-block size-3 rounded-full bg-bot" aria-hidden />
+						{t.atlas.placements.guess}
+					</p>
+				</div>
+				<div>
+					<div className="label mb-2">{t.atlas.placements.misses}</div>
+					<ol className="space-y-1.5">
+						{misses.slice(0, 8).map((p) => (
+							<li key={`${p.from}-${p.to}`} className="flex items-baseline gap-2">
+								<span className="min-w-0 flex-1">
+									{canton(p.from).name} <span className="text-muted">→</span> {canton(p.to).name}
+								</span>
+								<span className="font-mono text-muted text-sm tabular-nums">×{p.n}</span>
+							</li>
+						))}
+					</ol>
+				</div>
+			</div>
+		</ChartCard>
+	);
+}

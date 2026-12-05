@@ -18,6 +18,7 @@ import { Bars, ChartCard, HeatGrid, KNOWLEDGE_STOPS, knowledge, ScaleLegend, Sta
 import { StoryBody, StoryCard } from "../viz/EvidenceStory";
 import { Explorer } from "../viz/Explorer";
 import { Leaderboard } from "../viz/Leaderboard";
+import { Placements } from "../viz/Placements";
 import { SwissMap } from "../viz/SwissMap";
 
 export default function AtlasPage() {
@@ -92,6 +93,8 @@ function AtlasBody({ data, scope }: { data: AtlasData; scope: Scope }) {
 			</div>
 
 			<Lenses lenses={data.lenses} />
+
+			<Placements placements={data.placements} />
 
 			<Leaderboard scope={scope} />
 

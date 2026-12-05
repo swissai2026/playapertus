@@ -247,6 +247,18 @@ export const fr: Messages = {
 		weakest: "Là où elle trébuche le plus",
 		strongest: "Là où elle est chez elle",
 		noData: "Pas encore de manches. Sois le premier !",
+		placements: {
+			title: "Où Apertus situe les gens",
+			help: (game: string) =>
+				`Manches de « ${game} » : la couleur montre d’où viennent vraiment les gens, les lignes mènent au canton qu’Apertus a donné à la place.`,
+			summary: (from: number, named: number, right: string) =>
+				`Les joueurs venaient de ${from} cantons. Apertus n’en a cité que ${named}, et a trouvé le bon canton ${right} du temps.`,
+			tooltip: (name: string, from: number, named: number) => `${name} : ${from} personnes d’ici, Apertus a dit ici ${named} fois`,
+			fewer: "moins de personnes",
+			more: "plus de personnes",
+			guess: "Cantons cités par Apertus, avec le nombre de fois",
+			misses: "Confusions les plus fréquentes",
+		},
 		lensesTitle: "Cinq façons de la tester",
 		lensesHelp: "Chaque jeu regarde Apertus sous un autre angle. Voici comment elle s'en sort dans chacun, et où elle a trébuché.",
 		lens: {

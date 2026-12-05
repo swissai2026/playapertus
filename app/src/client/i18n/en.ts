@@ -245,6 +245,18 @@ export const en = {
 		weakest: "Where it slips most",
 		strongest: "Where it is at home",
 		noData: "No rounds yet. Be the first!",
+		placements: {
+			title: "Where Apertus places people",
+			help: (game: string) =>
+				`${game} rounds: the fill shows where speakers really come from, the lines run to the canton Apertus named instead.`,
+			summary: (from: number, named: number, right: string) =>
+				`Players came from ${from} cantons. Apertus named only ${named}, and got the canton right ${right} of the time.`,
+			tooltip: (name: string, from: number, named: number) => `${name}: ${from} speakers from here, Apertus said here ${named} times`,
+			fewer: "fewer speakers",
+			more: "more speakers",
+			guess: "Cantons Apertus named, with the number of times",
+			misses: "Most common mix-ups",
+		},
 		lensesTitle: "Five ways to test it",
 		lensesHelp: "Each game looks at Apertus from another angle. Here is how it does in each, and where it slipped.",
 		lens: {
