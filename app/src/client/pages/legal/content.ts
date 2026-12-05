@@ -39,7 +39,7 @@ export const DOCS: Record<Locale, Record<DocId, Doc>> = {
 					title: "Every round is a tiny experiment",
 					body: [
 						"When Apertus blends in, it knows us. When you catch it, it slipped, and the way it slipped tells us what it is missing.",
-						"Each round goes into the public Atlas and into an open dataset that researchers can use to make Swiss AI better. Your own answers go in too, because that is the point of playing, but never with your name unless you ask for credit. You can switch sharing off at any time.",
+						"Each round goes into the public findings and into an open dataset that researchers can use to make Swiss AI better. Your own answers go in too, because that is the point of playing, but never with your name unless you ask for credit. You can switch sharing off at any time.",
 					],
 				},
 				{
@@ -66,7 +66,7 @@ export const DOCS: Record<Locale, Record<DocId, Doc>> = {
 				{
 					title: "What is public",
 					body: [
-						"The Atlas and the open dataset (CC BY-SA 4.0): each round's prompt, Apertus's answer and how it went, plus shared answers without names.",
+						"The public findings and the open dataset (CC BY-SA 4.0): each round's prompt, Apertus's answer and how it went, plus shared answers without names.",
 						"Your handle appears only if you choose to be credited. Leaderboards show credited names only.",
 					],
 				},
@@ -135,7 +135,7 @@ export const DOCS: Record<Locale, Record<DocId, Doc>> = {
 					title: "Chaque manche est une petite expérience",
 					body: [
 						"Quand Apertus passe inaperçue, elle nous connaît. Quand vous la démasquez, elle a glissé, et la façon dont elle glisse montre ce qui lui manque.",
-						"Chaque manche rejoint l'Atlas public et un jeu de données ouvert que les chercheurs peuvent utiliser pour améliorer l'IA suisse. Vos propres réponses y entrent aussi, car c'est le but du jeu, mais jamais avec votre nom, sauf si vous demandez à être cité·e.",
+						"Chaque manche rejoint les découvertes publiques et un jeu de données ouvert que les chercheurs peuvent utiliser pour améliorer l'IA suisse. Vos propres réponses y entrent aussi, car c'est le but du jeu, mais jamais avec votre nom, sauf si vous demandez à être cité·e.",
 					],
 				},
 				{
@@ -162,7 +162,7 @@ export const DOCS: Record<Locale, Record<DocId, Doc>> = {
 				{
 					title: "Ce qui est public",
 					body: [
-						"L'Atlas et le jeu de données ouvert (CC BY-SA 4.0) : la consigne de chaque manche, la réponse d'Apertus et le résultat, plus les réponses partagées, sans nom.",
+						"Les découvertes publiques et le jeu de données ouvert (CC BY-SA 4.0) : la consigne de chaque manche, la réponse d'Apertus et le résultat, plus les réponses partagées, sans nom.",
 						"Votre pseudo n'apparaît que si vous choisissez d'être cité·e. Les classements ne montrent que les noms cités.",
 					],
 				},
@@ -231,7 +231,7 @@ export const DOCS: Record<Locale, Record<DocId, Doc>> = {
 					title: "Jede Runde ist ein kleines Experiment",
 					body: [
 						"Wenn Apertus nicht auffällt, kennt sie uns. Wenn ihr sie erwischt, ist sie ausgerutscht, und wie sie ausrutscht, zeigt, was ihr fehlt.",
-						"Jede Runde fliesst in den öffentlichen Atlas und in einen offenen Datensatz, mit dem die Forschung Schweizer KI besser machen kann. Deine eigenen Antworten kommen auch hinein, denn darum geht es beim Spielen, aber nie mit deinem Namen, ausser du willst genannt werden.",
+						"Jede Runde fliesst in die öffentlichen Erkenntnisse und in einen offenen Datensatz, mit dem die Forschung Schweizer KI besser machen kann. Deine eigenen Antworten kommen auch hinein, denn darum geht es beim Spielen, aber nie mit deinem Namen, ausser du willst genannt werden.",
 					],
 				},
 				{
@@ -258,7 +258,7 @@ export const DOCS: Record<Locale, Record<DocId, Doc>> = {
 				{
 					title: "Was öffentlich ist",
 					body: [
-						"Der Atlas und der offene Datensatz (CC BY-SA 4.0): die Aufgabe jeder Runde, die Antwort von Apertus und wie es ausging, dazu geteilte Antworten ohne Namen.",
+						"Die öffentlichen Erkenntnisse und der offene Datensatz (CC BY-SA 4.0): die Aufgabe jeder Runde, die Antwort von Apertus und wie es ausging, dazu geteilte Antworten ohne Namen.",
 						"Dein Name erscheint nur, wenn du genannt werden willst. Ranglisten zeigen nur genannte Namen.",
 					],
 				},
@@ -327,7 +327,7 @@ export const DOCS: Record<Locale, Record<DocId, Doc>> = {
 					title: "Ogni round è un piccolo esperimento",
 					body: [
 						"Quando Apertus si mimetizza, ci conosce. Quando la scoprite, è scivolata, e il modo in cui scivola mostra cosa le manca.",
-						"Ogni round finisce nell'Atlante pubblico e in un dataset aperto che la ricerca può usare per migliorare l'IA svizzera. Ci entrano anche le tue risposte, perché è lo scopo del gioco, ma mai con il tuo nome, a meno che tu non chieda di comparire.",
+						"Ogni round finisce nelle scoperte pubbliche e in un dataset aperto che la ricerca può usare per migliorare l'IA svizzera. Ci entrano anche le tue risposte, perché è lo scopo del gioco, ma mai con il tuo nome, a meno che tu non chieda di comparire.",
 					],
 				},
 				{
@@ -354,7 +354,7 @@ export const DOCS: Record<Locale, Record<DocId, Doc>> = {
 				{
 					title: "Cosa è pubblico",
 					body: [
-						"L'Atlante e il dataset aperto (CC BY-SA 4.0): la consegna di ogni round, la risposta di Apertus e com'è andata, più le risposte condivise, senza nomi.",
+						"Le scoperte pubbliche e il dataset aperto (CC BY-SA 4.0): la consegna di ogni round, la risposta di Apertus e com'è andata, più le risposte condivise, senza nomi.",
 						"Il tuo nome compare solo se scegli di essere citato. Le classifiche mostrano solo i nomi citati.",
 					],
 				},

@@ -19,7 +19,7 @@ function tagHtml(tag: MetaTag): string {
 		: `<meta ${tag.key}="${tag.id}" content="${esc(tag.value)}" data-seo>`;
 }
 
-const HTML_ROUTES = /^\/(atlas|daily|me|privacy|terms|p\/[^/]+|u\/[^/]+|r\/[^/]+)?$/;
+const HTML_ROUTES = /^\/(findings|daily|me|privacy|terms|p\/[^/]+|u\/[^/]+|r\/[^/]+)?$/;
 
 /** The page a browser or link-preview crawler asked for, with its own title and social tags written into the HTML. */
 async function page(request: Request, env: Env, pathname: string): Promise<Response> {

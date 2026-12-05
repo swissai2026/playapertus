@@ -8,12 +8,12 @@
  * A hook installed before the page loads walks every React commit and counts the
  * components whose function ran. Output is the busiest components per step:
  * lobby, each game phase, a burst of reactions, and the big screen throughout.
- * With --atlas it profiles the Atlas on made-up data instead: load, hovering the map,
+ * With --findings it profiles the findings page on made-up data instead: load, hovering the map,
  * picking and clearing a canton, switching the map metric.
  */
 import { spawn } from "node:child_process";
 import { chromium, type Page } from "playwright";
-import type { AtlasData } from "../src/shared/api";
+import type { FindingsData } from "../src/shared/api";
 import { CANTONS } from "../src/shared/cantons";
 import { REASONS, TOPICS } from "../src/shared/evidence";
 import { GAMES, type GameId } from "../src/shared/games";
@@ -88,12 +88,12 @@ function report(label: string, seconds: number, d: Counts) {
 	);
 }
 
-function fakeAtlas(): AtlasData {
+function fakeFindings(): FindingsData {
 	const agg = (i: number) => ({ n: 20 + ((i * 7) % 60), score: ((i * 37) % 100) / 100 });
 	const day = 86_400_000;
 	return {
 		simulated: 0,
-		totals: { rounds: 1234, score: 0.52, players: 87, answers: 5400, cantons: 26, languages: 4 },
+		totals: { rounds: 1234, score: 0.52, cantons: 26 },
 		byCanton: CANTONS.map((c, i) => ({ canton: c.code, ...agg(i) })),
 		byTopic: TOPICS.map((topic, i) => ({ topic, ...agg(i) })),
 		lenses: [],
@@ -125,7 +125,7 @@ function fakeAtlas(): AtlasData {
 	};
 }
 
-async function atlas() {
+async function findings() {
 	const browser = await chromium.launch();
 	const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
 	await context.addInitScript(HOOK);
@@ -134,21 +134,21 @@ async function atlas() {
 		JSON.stringify({ onboarded: true, sound: false, locale: "en" }),
 	);
 	let fetched = 0;
-	await context.route("**/api/atlas*", (route) => {
+	await context.route("**/api/findings*", (route) => {
 		fetched++;
-		if (args.has("log")) console.log("  atlas request", new Date().toISOString().slice(17, 23));
-		return route.fulfill({ json: fakeAtlas() });
+		if (args.has("log")) console.log("  findings request", new Date().toISOString().slice(17, 23));
+		return route.fulfill({ json: fakeFindings() });
 	});
 	const page = await context.newPage();
 	let mark: Counts = { commits: 0, renders: {} };
 	let markAt = Date.now();
 	const step = async (label: string) => {
 		const now = await snapshot(page);
-		report(`atlas ${label}`, (Date.now() - markAt) / 1000, diff(mark, now));
+		report(`findings ${label}`, (Date.now() - markAt) / 1000, diff(mark, now));
 		mark = now;
 		markAt = Date.now();
 	};
-	await page.goto(`${base}/atlas`);
+	await page.goto(`${base}/findings`);
 	await page.waitForSelector("svg path[role=button]");
 	await page.waitForTimeout(2500);
 	await step("load");
@@ -182,12 +182,12 @@ async function atlas() {
 		.catch(() => {});
 	await page.waitForTimeout(600);
 	await step("switch metric");
-	console.log(`atlas requests: ${fetched}`);
+	console.log(`findings requests: ${fetched}`);
 	await browser.close();
 }
 
 async function main() {
-	if (args.has("atlas")) return atlas();
+	if (args.has("findings")) return findings();
 	const browser = await chromium.launch();
 	const settings = JSON.stringify({ name: "Ana", canton: "VD", onboarded: true, sound: false, locale: "en", known: [game] });
 	const phone = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });

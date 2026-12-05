@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { AtlasData, PublicProfile } from "../../shared/api";
+import type { FindingsData, PublicProfile } from "../../shared/api";
 import { GAMES } from "../../shared/games";
 import { type Locale, pick as localized } from "../../shared/locale";
 import type { SharedResult } from "../../shared/result";
@@ -118,8 +118,8 @@ const TEXT: Record<
 	Locale,
 	{
 		tagline: string;
-		atlas: string;
-		atlasSub: string;
+		findings: string;
+		findingsSub: string;
 		right: string;
 		rounds: string;
 		cantons: string;
@@ -134,8 +134,8 @@ const TEXT: Record<
 > = {
 	en: {
 		tagline: "Catch the AI. Fool the AI.",
-		atlas: "The Swiss Atlas",
-		atlasSub: "How well does Apertus know Switzerland?",
+		findings: "Findings",
+		findingsSub: "How well does Apertus know Switzerland?",
 		right: "Apertus got right",
 		rounds: "rounds played",
 		cantons: "cantons covered",
@@ -149,8 +149,8 @@ const TEXT: Record<
 	},
 	fr: {
 		tagline: "Piège l'IA. Trompe l'IA.",
-		atlas: "L'Atlas suisse",
-		atlasSub: "Apertus connaît-il bien la Suisse ?",
+		findings: "Découvertes",
+		findingsSub: "Apertus connaît-il bien la Suisse ?",
 		right: "réponses justes d'Apertus",
 		rounds: "parties jouées",
 		cantons: "cantons couverts",
@@ -164,8 +164,8 @@ const TEXT: Record<
 	},
 	de: {
 		tagline: "Erwische die KI. Täusche die KI.",
-		atlas: "Der Schweizer Atlas",
-		atlasSub: "Wie gut kennt Apertus die Schweiz?",
+		findings: "Erkenntnisse",
+		findingsSub: "Wie gut kennt Apertus die Schweiz?",
 		right: "Treffer von Apertus",
 		rounds: "gespielte Runden",
 		cantons: "Kantone abgedeckt",
@@ -179,8 +179,8 @@ const TEXT: Record<
 	},
 	it: {
 		tagline: "Scova l'IA. Inganna l'IA.",
-		atlas: "L'Atlante svizzero",
-		atlasSub: "Quanto conosce la Svizzera Apertus?",
+		findings: "Scoperte",
+		findingsSub: "Quanto conosce la Svizzera Apertus?",
 		right: "risposte giuste di Apertus",
 		rounds: "partite giocate",
 		cantons: "cantoni coperti",
@@ -224,14 +224,14 @@ const GAME_LINE: Record<Locale, string> = {
 	it: "Giochi in compagnia in cui uno dei giocatori è un'IA.",
 };
 
-export function atlasCard(data: AtlasData, locale: Locale): ReactNode {
+export function findingsCard(data: FindingsData, locale: Locale): ReactNode {
 	const t = TEXT[locale];
 	return frame(
 		h(
 			"div",
 			{ flexDirection: "column", gap: 10 },
-			h("div", { fontSize: 100, lineHeight: 1.05, color: C.accent }, t.atlas),
-			h("div", { fontSize: 38, color: C.muted }, t.atlasSub),
+			h("div", { fontSize: 100, lineHeight: 1.05, color: C.accent }, t.findings),
+			h("div", { fontSize: 38, color: C.muted }, t.findingsSub),
 		),
 		h(
 			"div",

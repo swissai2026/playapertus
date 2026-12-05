@@ -1,12 +1,11 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link, useNavigate, useRouter } from "@tanstack/react-router";
 import { motion } from "motion/react";
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { GAME_IDS, GAMES, type GameId } from "../../shared/games";
 import { pick } from "../../shared/locale";
 import { isRoomCode, ROOM_ALPHABET, ROOM_CODE_LENGTH } from "../../shared/protocol";
 import { Art, GameArt } from "../art/scenes";
-import { HowToPlay } from "../games/HowTo";
 import { useLocale, useT } from "../i18n";
 import { api } from "../lib/api";
 import { ensureSession } from "../lib/identity";
@@ -19,6 +18,9 @@ import { CountUp, Sheet } from "../ui/feedback";
 import { Icon } from "../ui/icons";
 import { ProfileSheet } from "../ui/ProfileSheet";
 import { Shell } from "../ui/Shell";
+
+/** The rules of a game, loaded on the first preview so the home page stays light. */
+const HowToPlay = lazy(() => import("../games/HowTo").then((m) => ({ default: m.HowToPlay })));
 
 /**
  * Warms the party screen while the visitor reads: its code once the page is idle, and at once on hover,
@@ -110,7 +112,7 @@ export function HomePage() {
 						</Link>
 					</p>
 					{live.data && live.data.rounds > 0 && (
-						<Link to="/atlas" className="chip mt-4 hover:bg-ink hover:text-bg">
+						<Link to="/findings" className="chip mt-4 hover:bg-ink hover:text-bg">
 							<span className="relative flex size-2.5">
 								<span className="absolute inline-flex size-full animate-ping rounded-full bg-good opacity-75" />
 								<span className="relative inline-flex size-2.5 rounded-full bg-good" />
@@ -234,8 +236,8 @@ export function HomePage() {
 			<section className="mt-14 grid gap-6 lg:grid-cols-2">
 				<Card tiltKey="mission" className="p-6" title="WHY">
 					<p className="text-lg leading-relaxed">{t.home.mission}</p>
-					<Link to="/atlas" className="btn btn-plain mt-5">
-						{t.home.atlasTeaser} →
+					<Link to="/findings" className="btn btn-plain mt-5">
+						{t.home.findingsTeaser} →
 					</Link>
 				</Card>
 				<Card tiltKey="how" className="p-6" title="HOW">
@@ -254,7 +256,15 @@ export function HomePage() {
 			<Sheet open={preview !== null} onClose={() => setPreview(null)} title={preview ? pick(GAMES[preview].name, locale) : undefined}>
 				{preview && (
 					<div className="space-y-5">
-						<HowToPlay game={preview} />
+						<Suspense
+							fallback={
+								<div className="grid place-items-center py-20 text-accent-ink">
+									<Spinner />
+								</div>
+							}
+						>
+							<HowToPlay game={preview} />
+						</Suspense>
 						<Button size="xl" className="sticky bottom-0 w-full" onClick={() => create(preview)} disabled={creating} cue="submit">
 							{creating ? <Spinner /> : t.home.startWith(pick(GAMES[preview].name, locale))}
 						</Button>

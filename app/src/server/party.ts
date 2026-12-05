@@ -433,7 +433,7 @@ export class Party extends Server<Env> {
 		};
 		this.write(async () => {
 			await recordEvidence(this.env.DB, evidence, stage.id, (p) => this.room.players[p]);
-			await this.env.Pulse.getByName("atlas").announce(evidence);
+			await this.env.Pulse.getByName("findings").announce(evidence);
 		});
 	}
 

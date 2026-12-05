@@ -226,7 +226,7 @@ function RevealPhase({ view, room, stage, party, screen, me }: GameViewProps<Ext
 					</ApertusSays>
 					{view.reason && view.reason !== "none" && (
 						<p className="text-center text-muted text-sm screen:text-xl">
-							<span className="label">{t.atlas.reasonsTitle}:</span> {t.reason[view.reason]}
+							<span className="label">{t.findings.reasonsTitle}:</span> {t.reason[view.reason]}
 						</p>
 					)}
 					<p className="text-center text-muted text-xs screen:text-base">{t.party.contributed}</p>

@@ -1,21 +1,17 @@
 import type {
-	AtlasData,
-	AtlasFilter,
 	EvidenceCard,
 	EvidencePage,
 	EvidenceQuery,
 	EvidenceStory,
+	FindingsData,
 	Hunter,
 	InferenceStats,
 	Leaderboard,
 	Lens,
 	MeData,
 	PublicProfile,
-	Scope,
 } from "../../shared/api";
 import { HANDLE_HOLD_MS } from "../../shared/handle";
-import { ROUND_LEVELS } from "../../shared/levels";
-import { isModel } from "../../shared/models";
 import { SEED_SOURCES } from "../content";
 
 async function all<T>(d1: D1Database, query: string, ...params: unknown[]): Promise<T[]> {
@@ -47,27 +43,15 @@ const NOT_TRAP = "COALESCE(json_extract(detail, '$.trap'), 0) = 0";
 /** The ids of the rounds that count as Apertus results. */
 const REAL_ROUNDS = `(SELECT id FROM evidence WHERE ${NOT_TRAP})`;
 
-/** SQL list of the sources a scope counts. */
-function sources(scope: Scope): string {
-	return scope === "all" ? "('play', 'sim')" : `('${scope}')`;
-}
-
 /** Rounds real players have played, for the live counter on the home page. */
 export async function realRounds(d1: D1Database): Promise<number> {
 	const row = await d1.prepare(`SELECT COUNT(*) AS n FROM evidence WHERE source = 'play' AND ${NOT_TRAP}`).first<{ n: number }>();
 	return row?.n ?? 0;
 }
 
-/** Both filters are whitelisted before they reach the SQL: a level is one of three words, a model one of the known ids. */
-export async function atlas(d1: D1Database, scope: Scope, filter: AtlasFilter = {}): Promise<AtlasData> {
-	const src = sources(scope);
-	const level = filter.level && (ROUND_LEVELS as readonly string[]).includes(filter.level) ? filter.level : null;
-	const model = filter.model && isModel(filter.model) ? filter.model : null;
-	const base = `source IN ${src} AND ${NOT_TRAP}`;
-	const withModel = model ? `${base} AND model = '${model}'` : base;
-	const chosen = level ? `${withModel} AND level = '${level}'` : withModel;
-	const evidence = `(SELECT * FROM evidence WHERE ${chosen}) AS evidence`;
-	const players = `(SELECT * FROM players WHERE source IN ${src}) AS players`;
+/** Everything the findings page shows, over every round played and simulated. */
+export async function findings(d1: D1Database): Promise<FindingsData> {
+	const evidence = `(SELECT * FROM evidence WHERE ${NOT_TRAP}) AS evidence`;
 	const [
 		totals,
 		byCanton,
@@ -88,23 +72,15 @@ export async function atlas(d1: D1Database, scope: Scope, filter: AtlasFilter = 
 		inference,
 		simulated,
 	] = await Promise.all([
-		all<AtlasData["totals"]>(
+		all<FindingsData["totals"]>(
 			d1,
-			`SELECT COUNT(*) AS rounds, COALESCE(AVG(score), 0) AS score,
-				 ${
-						level || model
-							? `(SELECT COUNT(DISTINCT player_id) FROM contributions WHERE evidence_id IN (SELECT id FROM evidence WHERE ${chosen}))`
-							: `(SELECT COUNT(*) FROM players WHERE source IN ${src})`
-					} AS players,
-				 (SELECT COUNT(*) FROM answers WHERE evidence_id IN (SELECT id FROM evidence WHERE ${chosen})) AS answers,
-				 COUNT(DISTINCT canton) AS cantons, COUNT(DISTINCT language) AS languages
-				 FROM ${evidence}`,
+			`SELECT COUNT(*) AS rounds, COALESCE(AVG(score), 0) AS score, COUNT(DISTINCT canton) AS cantons FROM ${evidence}`,
 		),
-		all<AtlasData["byCanton"][number]>(
+		all<FindingsData["byCanton"][number]>(
 			d1,
 			`SELECT canton, COUNT(*) AS n, AVG(score) AS score FROM ${evidence} WHERE canton IS NOT NULL GROUP BY canton`,
 		),
-		all<AtlasData["byTopic"][number]>(d1, `SELECT topic, COUNT(*) AS n, AVG(score) AS score FROM ${evidence} GROUP BY topic`),
+		all<FindingsData["byTopic"][number]>(d1, `SELECT topic, COUNT(*) AS n, AVG(score) AS score FROM ${evidence} GROUP BY topic`),
 		all<Omit<Lens, "slip">>(
 			d1,
 			`SELECT game, COUNT(*) AS n, AVG(score) AS score,
@@ -118,56 +94,49 @@ export async function atlas(d1: D1Database, scope: Scope, filter: AtlasFilter = 
 				   FROM ${evidence} WHERE score < 0.5
 				 ) WHERE rank = 1`,
 		),
-		all<AtlasData["byReason"][number]>(
+		all<FindingsData["byReason"][number]>(
 			d1,
 			`SELECT reason, COUNT(*) AS n FROM ${evidence} WHERE reason IS NOT NULL AND reason != 'none' GROUP BY reason ORDER BY n DESC`,
 		),
-		all<AtlasData["byLanguage"][number]>(
+		all<FindingsData["byLanguage"][number]>(
 			d1,
 			`SELECT language, COUNT(*) AS n, AVG(score) AS score FROM ${evidence} GROUP BY language ORDER BY n DESC`,
 		),
-		all<AtlasData["byModel"][number]>(
+		all<FindingsData["byModel"][number]>(
 			d1,
 			`SELECT model, COUNT(*) AS n, AVG(score) AS score, MIN(created_at) AS first FROM ${evidence} GROUP BY model ORDER BY first`,
 		),
-		all<AtlasData["byLevel"][number]>(d1, `SELECT level, COUNT(*) AS n, AVG(score) AS score FROM evidence WHERE ${base} GROUP BY level`),
-		all<AtlasData["compare"][number]>(
+		all<FindingsData["byLevel"][number]>(d1, `SELECT level, COUNT(*) AS n, AVG(score) AS score FROM ${evidence} GROUP BY level`),
+		all<FindingsData["compare"][number]>(
 			d1,
-			`SELECT model, level, COUNT(*) AS n, AVG(score) AS score, MIN(created_at) AS first FROM evidence WHERE ${base}
+			`SELECT model, level, COUNT(*) AS n, AVG(score) AS score, MIN(created_at) AS first FROM ${evidence}
 			 GROUP BY model, level ORDER BY first`,
 		),
-		all<AtlasData["timeline"][number]>(
+		all<FindingsData["timeline"][number]>(
 			d1,
 			`SELECT (created_at / 3600000) * 3600000 AS t, COUNT(*) AS n, AVG(score) AS score
 				 FROM ${evidence} GROUP BY t ORDER BY t`,
 		),
 		all<StoryRow>(d1, `SELECT ${STORY} FROM ${evidence} WHERE score < 0.5 ORDER BY reactions DESC, created_at DESC LIMIT 18`),
 		all<StoryRow>(d1, `SELECT ${STORY} FROM ${evidence} WHERE score >= 0.8 ORDER BY reactions DESC, created_at DESC LIMIT 9`),
-		all<AtlasData["contributors"][number]>(
-			d1,
-			`SELECT canton, COUNT(*) AS n FROM ${players} WHERE canton IS NOT NULL${
-				level || model
-					? ` AND id IN (SELECT player_id FROM contributions WHERE evidence_id IN (SELECT id FROM evidence WHERE ${chosen}))`
-					: ""
-			} GROUP BY canton`,
-		),
-		all<AtlasData["cantonTopic"][number]>(
+		all<FindingsData["contributors"][number]>(d1, "SELECT canton, COUNT(*) AS n FROM players WHERE canton IS NOT NULL GROUP BY canton"),
+		all<FindingsData["cantonTopic"][number]>(
 			d1,
 			`SELECT canton, topic, COUNT(*) AS n, AVG(score) AS score FROM ${evidence} WHERE canton IS NOT NULL GROUP BY canton, topic`,
 		),
-		all<AtlasData["placements"][number]>(
+		all<FindingsData["placements"][number]>(
 			d1,
 			`SELECT canton AS "from", json_extract(detail, '$.guess') AS "to", COUNT(*) AS n FROM ${evidence}
 			 WHERE game = 'wherefrom' AND canton IS NOT NULL AND json_extract(detail, '$.guess') IS NOT NULL
 			 GROUP BY 1, 2 ORDER BY n DESC`,
 		),
-		inferenceStats(d1, scope),
+		inferenceStats(d1),
 		all<{ n: number }>(d1, `SELECT COUNT(*) AS n FROM evidence WHERE source = 'sim' AND ${NOT_TRAP}`),
 	]);
 	const slipOf = new Map(lensSlips.map((row) => [row.game, story(row)]));
 	return {
 		simulated: simulated[0]?.n ?? 0,
-		totals: totals[0] ?? { rounds: 0, score: 0, players: 0, answers: 0, cantons: 0, languages: 0 },
+		totals: totals[0] ?? { rounds: 0, score: 0, cantons: 0 },
 		byCanton,
 		byTopic,
 		lenses: lenses.map((l) => ({ ...l, slip: slipOf.get(l.game) ?? null })),
@@ -186,8 +155,8 @@ export async function atlas(d1: D1Database, scope: Scope, filter: AtlasFilter = 
 	};
 }
 
-async function inferenceStats(d1: D1Database, scope: Scope): Promise<InferenceStats> {
-	const calls = `(SELECT * FROM calls WHERE source IN ${sources(scope)}) AS calls`;
+async function inferenceStats(d1: D1Database): Promise<InferenceStats> {
+	const calls = "calls";
 	const [totals, latencies, byPurpose, byModel] = await Promise.all([
 		all<Omit<InferenceStats, "p50Latency" | "p95Latency" | "byPurpose" | "byModel">>(
 			d1,
@@ -449,7 +418,7 @@ export async function publicHandles(d1: D1Database): Promise<string[]> {
 	return rows.map((r) => r.handle);
 }
 
-export async function leaderboard(d1: D1Database, viewer: string | null, scope: Scope): Promise<Leaderboard> {
+export async function leaderboard(d1: D1Database, viewer: string | null): Promise<Leaderboard> {
 	const weekAgo = Date.now() - WEEK_MS;
 	const [week, allTime, cantons, you] = await Promise.all([
 		hunters(d1, weekAgo),
@@ -458,7 +427,7 @@ export async function leaderboard(d1: D1Database, viewer: string | null, scope: 
 			d1,
 			`SELECT p.canton, COUNT(*) AS votes, AVG(c.correct) AS rate
 			 FROM contributions c JOIN players p ON p.id = c.player_id
-			 WHERE ${JUDGED} AND p.canton IS NOT NULL AND p.source IN ${sources(scope)} AND c.created_at >= ?
+			 WHERE ${JUDGED} AND p.canton IS NOT NULL AND c.created_at >= ?
 			 GROUP BY p.canton HAVING votes >= ? ORDER BY rate DESC`,
 			weekAgo,
 			MIN_VOTES,

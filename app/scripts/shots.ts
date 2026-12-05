@@ -1,7 +1,7 @@
 /**
  * Screenshots of pages in every site style, for visual review.
  *
- *   bun scripts/shots.ts [--styles fete,retro] [--schemes light,dark] [--pages /,/atlas] [--out /tmp/shots] [--phone] [--host http://localhost:5173]
+ *   bun scripts/shots.ts [--styles fete,retro] [--schemes light,dark] [--pages /,/findings] [--out /tmp/shots] [--phone] [--host http://localhost:5173]
  */
 import { chromium } from "playwright";
 import { STYLE_IDS } from "../src/shared/look";

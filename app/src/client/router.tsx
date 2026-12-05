@@ -1,5 +1,5 @@
 import { createRootRoute, createRoute, createRouter, lazyRouteComponent, Outlet, redirect } from "@tanstack/react-router";
-import { atlasQuery, dailyQuery, featuresQuery, queries, roundsQuery } from "./lib/queries";
+import { dailyQuery, featuresQuery, findingsQuery, queries, roundsQuery } from "./lib/queries";
 import { useSeo } from "./lib/seo";
 import { HomePage } from "./pages/Home";
 import { NotFoundPage } from "./pages/NotFound";
@@ -49,11 +49,11 @@ const daily = createRoute({
 	component: lazyRouteComponent(() => import("./pages/Daily")),
 	loader: () => briefly(queries.prefetchQuery(dailyQuery)),
 });
-const atlas = createRoute({
+const findings = createRoute({
 	getParentRoute: () => root,
-	path: "/atlas",
-	component: lazyRouteComponent(() => import("./pages/Atlas")),
-	loader: () => briefly(queries.prefetchQuery(atlasQuery("all"))),
+	path: "/findings",
+	component: lazyRouteComponent(() => import("./pages/Findings")),
+	loader: () => briefly(queries.prefetchQuery(findingsQuery)),
 });
 const me = createRoute({
 	getParentRoute: () => root,
@@ -91,7 +91,7 @@ const about = createRoute({
 	component: lazyRouteComponent(() => import("./pages/Legal"), "About"),
 });
 
-const tree = root.addChildren([home, party, result, daily, atlas, me, emailLink, profile, privacy, terms, about]);
+const tree = root.addChildren([home, party, result, daily, findings, me, emailLink, profile, privacy, terms, about]);
 
 export const router = createRouter({ routeTree: tree, defaultPreload: "intent", scrollRestoration: true });
 

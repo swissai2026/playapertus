@@ -10,7 +10,7 @@ The problem is real, and it is narrower than "some games are hard". Three things
 2. **Not From Here asks every writer to fake a place.** The bot prompt says "everyone pretends to be a local from {town}" and the rules screen says "Text it like a local would". A Zurich player in a Geneva round must fake Geneva French. Their answer is then stored with their own canton against a Geneva prompt, so the dataset is noisy too.
 3. **One level of difficulty for everyone.** An item is hard for one room and trivial for another. "Hard" is a property of the item AND the room.
 
-Recommendation, in one paragraph: model difficulty as **room coverage** (how many people in this room can plausibly know this item), not as a fixed label. Ask each player once which languages they speak. Give every item a hand-tagged tier as a prior, and correct it from real results. The host picks **Easy / Mixed / Expert** (default Mixed: easy opener, hard last round). Add a one-tap **flag** ("this is wrong") to every reveal. Build one **learn** game (working name "Tour Guide") where Apertus teaches and players verify, with planted control cards. Tag all evidence with the item and the level, so the Atlas can say "Apertus fails on things 90% of locals know" and not only "Apertus fails".
+Recommendation, in one paragraph: model difficulty as **room coverage** (how many people in this room can plausibly know this item), not as a fixed label. Ask each player once which languages they speak. Give every item a hand-tagged tier as a prior, and correct it from real results. The host picks **Easy / Mixed / Expert** (default Mixed: easy opener, hard last round). Add a one-tap **flag** ("this is wrong") to every reveal. Build one **learn** game (working name "Tour Guide") where Apertus teaches and players verify, with planted control cards. Tag all evidence with the item and the level, so the findings page can say "Apertus fails on things 90% of locals know" and not only "Apertus fails".
 
 I differ from the other analysis in two places (sections 3.2 and 3.7): "write as yourself in any language" needs a persona rule to keep the game fair, and "ask which languages you speak" should default from data we already have so the join screen stays one tap. Both are now decided (section 8).
 
@@ -67,7 +67,7 @@ My own read of the first 148 items (before the content grew), plus the content a
 
 After the Phase 0 hand tagging the 257 playable items split as T0 51 (20%), T1 120 (47%), T2 52 (20%), T3 34 (13%). The T3 share is lower than my first estimate because the tagger gave the benefit of the doubt to words a region uses daily, and because the new Romansh cognates (`luf`, `uors`, `gat`) are T0. Tags live in `data/seed/expressions.json` (`tier`); they are a first draft by one reader and need native review (open question 1).
 
-Two bad ends. T3 gives a Bluff round where nobody can recognise the truth: the vote is random and the Apertus-right-or-wrong signal says little. T0 gives a round where everyone picks the truth at once and no bluff can win: dull, and Apertus is right (so the Atlas sees noise). **The good Bluff items are T1 and T2, and T3 only when the room contains a person who knows it.** T0 is a warm-up.
+Two bad ends. T3 gives a Bluff round where nobody can recognise the truth: the vote is random and the Apertus-right-or-wrong signal says little. T0 gives a round where everyone picks the truth at once and no bluff can win: dull, and Apertus is right (so the findings page sees noise). **The good Bluff items are T1 and T2, and T3 only when the room contains a person who knows it.** T0 is a warm-up.
 
 Other pools:
 
@@ -247,7 +247,7 @@ How it becomes evidence:
 | `contributions` | A `reviewer` role row, so the flag counts for the player's /me and leaderboards |
 | Weighting | At read time, join `players` to weight flags by scope (a Bernese flagging a Bernese line counts more than a flag from Basel). Weight is a read-time query, not stored |
 | Roll-up | When 2 or more in-scope players flag the same reason, `ctx.amend` sets `evidence.reason` and `detail.flags = { n, byReason }`. A row where Apertus "passed" but locals flag it becomes `detail.flagged = true`, shown as "passed the room, not the locals" |
-| Outcome | Flags never overwrite the game outcome. They add a second axis. Atlas shows both ("won the round, flagged by locals") |
+| Outcome | Flags never overwrite the game outcome. They add a second axis. The findings page shows both ("won the round, flagged by locals") |
 | Fixes | A fix that two players write, normalised with `sameText`, becomes a `gold` answer in the dataset |
 
 The flag costs one tap in the middle of a reveal timer, so make it large (44 px, per the roadmap's accessibility rules), available on the phone and not required.
@@ -373,7 +373,7 @@ Two details that changed from the plan: the weighted coverage sum was dropped (t
 | Schema | `flags` table; `ContributionRole` gets `reviewer` |
 | Server | New client message `flag`; `ctx.flag`; roll-up amends `reason` and `detail.flags`; queries for flagged rate per canton and topic |
 | Client | "Not right?" button on all five reveals, reason chips, optional fix |
-| Atlas | A "flagged by locals" card, filter on `level` so easy-item failures are shown on their own |
+| Findings | A "flagged by locals" card, filter on `level` so easy-item failures are shown on their own |
 | i18n and tests | Reason chip names in four languages. Tests: one flag per player, weighting query, consent for `fix` |
 
 ### Phase 3: Tour Guide
@@ -405,7 +405,7 @@ Order: Phase 0 is done. Next, Phase 1 and 2 together in one release (the level a
 
 Risks:
 
-- **Easy rounds flatter Apertus.** Apertus knows the easy words, so an Easy-heavy diet raises its average score. The Atlas must stratify by `level` and never average across levels without saying so. This is the main reason `evidence.level` exists.
+- **Easy rounds flatter Apertus.** Apertus knows the easy words, so an Easy-heavy diet raises its average score. The findings page must stratify by `level` and never average across levels without saying so. This is the main reason `evidence.level` exists.
 - **Tier tags are opinions.** 294 hand tags by a few people are biased by their own region. Mitigation: `tierSource`, a native check per language, and Phase 4.
 - **Coverage uses self-declared data.** Players may skip the canton and languages. The default (pre-filled from UI locale) is a guess, and `Mixed` must still work with nothing known.
 - **Persona leaks.** If the persona town is shown, locals can use it. This is intended, but a very small room (2 players) makes it a guess between two. Check at 2 and 3 players.
@@ -427,6 +427,6 @@ Decided by the user:
 Remaining questions:
 
 1. **Tagging reviewers:** who can check the tiers for Romansh, Italian and Swiss German? The Phase 0 tags are one reader's draft. We also want a review pass on traditions before Phase 3.
-2. **Atlas wording:** should the public Atlas show failures on easy items first? It makes a stronger claim and needs the level filter.
+2. **Findings wording:** should the public findings page show failures on easy items first? It makes a stronger claim and needs the level filter.
 3. **Name:** "Tour Guide" is a placeholder. Alternatives: "Class Trip", "Apertus Explains".
 4. **Testing:** run 5 or 6 outside people after Phase 1, with a newcomer and a Romand in every group, and keep the best 2 or 3 games.

@@ -41,19 +41,10 @@ export interface Lens extends Aggregate {
 
 /** Where a row comes from: real players, or the simulated seed population. */
 export type Source = "play" | "sim";
-/** Which rounds a view counts: everything, or one source. */
-export type Scope = Source | "all";
-
-/** Narrows the Atlas to one round level and one model; each is optional. */
-export interface AtlasFilter {
-	level?: RoundLevel;
-	model?: string;
-}
-
-export interface AtlasData {
-	/** Simulated rounds in the whole dataset, whatever the scope. */
+export interface FindingsData {
+	/** Simulated rounds among those counted. */
 	simulated: number;
-	totals: { rounds: number; score: number; players: number; answers: number; cantons: number; languages: number };
+	totals: { rounds: number; score: number; cantons: number };
 	byCanton: (Aggregate & { canton: CantonCode })[];
 	byTopic: (Aggregate & { topic: Topic })[];
 	lenses: Lens[];
@@ -105,7 +96,7 @@ export interface EvidencePage {
 	total: number;
 }
 
-/** Live event pushed to Atlas viewers. */
+/** Live event pushed to findings page viewers. */
 export interface PulseEvent {
 	t: "evidence";
 	evidence: Omit<EvidenceCard, "reactions"> & { players: number };

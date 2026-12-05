@@ -72,9 +72,9 @@ The public dataset (`/api/dataset`) is CC BY-SA 4.0, because Bluff rounds carry 
 
 ## Simulated rounds
 
-`scripts/simulate.ts` fills the local database so the Atlas has realistic data from day one. It plays real games against the real Apertus endpoint, and a simulated population plays the human side:
+`scripts/simulate.ts` fills the local database so the findings page has realistic data from day one. It plays real games against the real Apertus endpoint, and a simulated population plays the human side:
 
 - Players come from cantons in proportion to population, and mostly play with friends from their own language region.
 - Each player has a skill that rises for content from their own canton and region, plus a noise rate.
 - Games spread over the last weeks, mostly evenings and weekends.
-- Rows are written with `source = "sim"`, and players with `source = "sim"`. The Atlas can show all rounds or real play only. Simulated handles never appear in the dataset credits.
+- Rows are written with `source = "sim"`, and players with `source = "sim"`. The findings page can show all rounds or real play only. Simulated handles never appear in the dataset credits.

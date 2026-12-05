@@ -1,6 +1,6 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import { useEffect, useState } from "react";
-import type { EvidencePage, EvidenceQuery, Scope } from "../../shared/api";
+import { useState } from "react";
+import type { EvidencePage, EvidenceQuery } from "../../shared/api";
 import { CANTONS } from "../../shared/cantons";
 import { OUTCOMES } from "../../shared/evidence";
 import { GAME_IDS, GAMES } from "../../shared/games";
@@ -36,7 +36,7 @@ function Select({
 		<label className="flex flex-col gap-1">
 			<span className="label">{label}</span>
 			<select className="field py-2 text-sm" value={value} onChange={(e) => onChange(e.target.value)}>
-				<option value="">{t.atlas.filterAll}</option>
+				<option value="">{t.findings.filterAll}</option>
 				{options.map((o) => (
 					<option key={o.value} value={o.value}>
 						{o.label}
@@ -48,13 +48,12 @@ function Select({
 }
 
 /** Browse every round in the open dataset, with filters and a download. */
-export function Explorer({ scope }: { scope: Scope }) {
+export function Explorer() {
 	const cantonName = useCantonName();
 	const t = useT();
 	const f = useFormat();
 	const locale = useLocale();
 	const [q, setQ] = useState<EvidenceQuery>({ offset: 0 });
-	useEffect(() => setQ((old) => ({ ...old, offset: 0, source: scope === "play" ? "play" : undefined })), [scope]);
 	const page = useQuery({ queryKey: ["evidence", q], queryFn: () => fetchPage(q), placeholderData: keepPreviousData });
 	const set = (patch: Partial<EvidenceQuery>) => setQ((old) => ({ ...old, ...patch, offset: 0 }));
 	const total = page.data?.total ?? 0;
@@ -62,16 +61,16 @@ export function Explorer({ scope }: { scope: Scope }) {
 
 	return (
 		<div className="space-y-4">
-			<p className="text-muted text-sm">{t.atlas.explorerHelp}</p>
+			<p className="text-muted text-sm">{t.findings.explorerHelp}</p>
 			<div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
 				<Select
-					label={t.atlas.column.game}
+					label={t.findings.column.game}
 					value={q.game ?? ""}
 					onChange={(game) => set({ game })}
 					options={GAME_IDS.map((id) => ({ value: id, label: pick(GAMES[id].name, locale) }))}
 				/>
 				<Select
-					label={t.atlas.column.canton}
+					label={t.findings.column.canton}
 					value={q.canton ?? ""}
 					onChange={(canton) => set({ canton })}
 					options={CANTONS.map((c) => ({ value: c.code, label: cantonName(c.code) })).sort((a, b) =>
@@ -79,29 +78,29 @@ export function Explorer({ scope }: { scope: Scope }) {
 					)}
 				/>
 				<Select
-					label={t.atlas.column.language}
+					label={t.findings.column.language}
 					value={q.language ?? ""}
 					onChange={(language) => set({ language })}
 					options={["gsw", "de", "fr", "it", "rm", "en"].map((l) => ({ value: l, label: t.language[l] ?? l }))}
 				/>
 				<Select
-					label={t.atlas.column.outcome}
+					label={t.findings.column.outcome}
 					value={q.outcome ?? ""}
 					onChange={(outcome) => set({ outcome })}
 					options={OUTCOMES.map((o) => ({ value: o, label: t.outcome[o] ?? o }))}
 				/>
 			</div>
 
-			<ScrollX label={t.atlas.explorer}>
+			<ScrollX label={t.findings.explorer}>
 				<table className={cx("w-full min-w-[44rem] text-left text-sm", page.isFetching && "opacity-60")}>
 					<thead>
 						<tr className="label">
-							<th className="py-2 pr-3">{t.atlas.column.outcome}</th>
-							<th className="py-2 pr-3">{t.atlas.column.game}</th>
-							<th className="py-2 pr-3">{t.atlas.column.canton}</th>
-							<th className="py-2 pr-3">{t.atlas.column.prompt}</th>
+							<th className="py-2 pr-3">{t.findings.column.outcome}</th>
+							<th className="py-2 pr-3">{t.findings.column.game}</th>
+							<th className="py-2 pr-3">{t.findings.column.canton}</th>
+							<th className="py-2 pr-3">{t.findings.column.prompt}</th>
 							<th className="py-2 pr-3">{t.party.apertus}</th>
-							<th className="py-2">{t.atlas.column.when}</th>
+							<th className="py-2">{t.findings.column.when}</th>
 						</tr>
 					</thead>
 					<tbody>
@@ -110,7 +109,7 @@ export function Explorer({ scope }: { scope: Scope }) {
 								<td className="py-2 pr-3">
 									<span className="inline-block size-3 rounded-full" style={{ background: knowledge(r.score) }} />{" "}
 									<span className="text-xs">{t.outcome[r.outcome] ?? r.outcome}</span>
-									{r.source === "sim" && <span className="chip ml-1 text-xs">{t.atlas.scope.sim}</span>}
+									{r.source === "sim" && <span className="chip ml-1 text-xs">{t.findings.sim}</span>}
 								</td>
 								<td className="py-2 pr-3 whitespace-nowrap">{pick(GAMES[r.game].name, locale)}</td>
 								<td className="py-2 pr-3 font-mono">{r.canton ?? "-"}</td>
@@ -130,16 +129,16 @@ export function Explorer({ scope }: { scope: Scope }) {
 					disabled={offset === 0}
 					onClick={() => setQ((o) => ({ ...o, offset: Math.max(0, offset - PAGE) }))}
 				>
-					{t.atlas.prev}
+					{t.findings.prev}
 				</Button>
 				<span className="font-mono text-sm">
 					{total === 0 ? 0 : offset + 1}-{Math.min(total, offset + PAGE)} / {total}
 				</span>
 				<Button variant="plain" size="sm" disabled={offset + PAGE >= total} onClick={() => setQ((o) => ({ ...o, offset: offset + PAGE }))}>
-					{t.atlas.next}
+					{t.findings.next}
 				</Button>
 				<a href="/api/dataset.json" className="btn btn-pop ml-auto text-sm" download>
-					<Icon name="download" className="size-4" /> {t.atlas.download}
+					<Icon name="download" className="size-4" /> {t.findings.download}
 				</a>
 			</div>
 		</div>

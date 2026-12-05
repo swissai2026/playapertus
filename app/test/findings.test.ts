@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { atlas, dataset, evidencePage, realRounds } from "../src/server/db/queries";
+import { dataset, evidencePage, findings, realRounds } from "../src/server/db/queries";
 import { memoryD1 } from "./d1";
 
 const MODEL_A = "swiss-ai/apertus-v1.5-70b";
@@ -28,10 +28,11 @@ async function seeded() {
 	return d1;
 }
 
-describe("atlas levels and models", () => {
-	it("counts each model and level once, whatever the filter", async () => {
+describe("findings", () => {
+	it("count every model and level, played and simulated alike", async () => {
 		const d1 = await seeded();
-		const data = await atlas(d1, "all", { level: "hard", model: MODEL_A });
+		const data = await findings(d1);
+		expect(data.totals.rounds).toBe(6);
 		const cell = (model: string, level: string) => data.compare.find((c) => c.model === model && c.level === level);
 		expect(cell(MODEL_A, "easy")).toMatchObject({ n: 2, score: 1 });
 		expect(cell(MODEL_A, "hard")).toMatchObject({ n: 1, score: 0 });
@@ -40,21 +41,6 @@ describe("atlas levels and models", () => {
 		expect(data.byLevel.find((l) => l.level === "easy")).toMatchObject({ n: 3 });
 		expect(data.byLevel.find((l) => l.level === "hard")).toMatchObject({ n: 3 });
 	});
-
-	it("narrows every other aggregate by level and model", async () => {
-		const d1 = await seeded();
-		expect((await atlas(d1, "all")).totals.rounds).toBe(6);
-		expect((await atlas(d1, "all", { level: "easy" })).totals).toMatchObject({ rounds: 3 });
-		expect((await atlas(d1, "all", { model: MODEL_B })).totals.rounds).toBe(3);
-		expect((await atlas(d1, "all", { level: "hard", model: MODEL_B })).totals).toMatchObject({ rounds: 2, score: 0 });
-		expect((await atlas(d1, "play", { level: "hard", model: MODEL_B })).totals.rounds).toBe(1);
-	});
-
-	it("ignores a level or model that is not valid", async () => {
-		const d1 = await seeded();
-		const data = await atlas(d1, "all", { level: "nope" as never, model: "x'; DROP TABLE evidence; --" });
-		expect(data.totals.rounds).toBe(6);
-	});
 });
 
 describe("traps", () => {
@@ -62,7 +48,7 @@ describe("traps", () => {
 		const d1 = await seeded();
 		await add(d1, { model: MODEL_A, level: "easy", score: 0.5, trap: true });
 		await add(d1, { model: MODEL_A, level: "hard", score: 0.5, trap: true, source: "sim" });
-		const data = await atlas(d1, "all");
+		const data = await findings(d1);
 		expect(data.totals.rounds).toBe(6);
 		expect(data.simulated).toBe(1);
 		expect(data.compare.reduce((n, c) => n + c.n, 0)).toBe(6);

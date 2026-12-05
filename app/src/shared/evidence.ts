@@ -5,7 +5,7 @@ import type { CardKind, Check } from "./games/tour";
 import type { RoundLevel } from "./levels";
 import type { LocalizedText } from "./locale";
 
-/** Knowledge areas the Atlas groups evidence by. */
+/** Knowledge areas the findings page groups evidence by. */
 export const TOPICS = [
 	"dialect",
 	"vocabulary",
@@ -163,7 +163,7 @@ export interface EvidenceDetails {
 	tour: {
 		/** The seed entry shown: an expression, or a trap. */
 		item: string;
-		/** A trap is a false claim the game wrote. Atlas totals leave traps out. */
+		/** A trap is a false claim the game wrote. findings totals leave traps out. */
 		trap: boolean;
 		card: CardKind;
 		/** The correct meaning or fact, in the room's language. */
