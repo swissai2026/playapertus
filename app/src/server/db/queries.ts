@@ -269,7 +269,7 @@ export async function me(d1: D1Database, playerId: string): Promise<MeData | nul
 		),
 		all<MeData["byGame"][number]>(
 			d1,
-			`SELECT e.game, COUNT(*) AS n, SUM(c.points) AS points,
+			`SELECT e.game, COUNT(DISTINCT c.evidence_id) AS n, SUM(c.points) AS points,
 			 SUM(CASE WHEN c.correct = 1 THEN 1 ELSE 0 END) AS correct
 			 FROM contributions c JOIN evidence e ON e.id = c.evidence_id WHERE c.player_id = ? GROUP BY e.game`,
 			playerId,
