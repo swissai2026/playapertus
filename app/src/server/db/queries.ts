@@ -381,7 +381,11 @@ export async function leaderboard(d1: D1Database, viewer: string | null, scope: 
 /** Public page of a credited contributor; anonymous and unknown handles have none. */
 export async function publicProfile(d1: D1Database, handle: string): Promise<PublicProfile | null> {
 	const player = await d1
-		.prepare("SELECT id, handle, canton, created_at AS since FROM players WHERE handle = ? AND credit = 1")
+		.prepare(
+			`SELECT p.id, p.handle, p.canton,
+			   COALESCE((SELECT MIN(e.created_at) FROM contributions c JOIN evidence e ON e.id = c.evidence_id WHERE c.player_id = p.id), p.created_at) AS since
+			 FROM players p WHERE p.handle = ? AND p.credit = 1`,
+		)
 		.bind(handle.toLowerCase())
 		.first<{ id: string; handle: string; canton: PublicProfile["canton"]; since: number }>();
 	if (!player) return null;
