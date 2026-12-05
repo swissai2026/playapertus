@@ -4,6 +4,7 @@ import { GAMES, type GameId } from "../shared/games";
 import { majorityLocale } from "../shared/locale";
 import type { ClientMessage, ErrorCode, PlayerView, Profile, RoomView, ServerMessage, StageView, Standing } from "../shared/protocol";
 import { type Apertus, createApertus } from "./apertus";
+import { scaled } from "./clock";
 import { amendEvidence, recordCall, recordEvidence, recordGame, upsertPlayer } from "./db/store";
 import type { EvidenceDraft, EvidencePatch, GamePlayer, Viewer } from "./engine";
 import { GAME_SERVERS } from "./games";
@@ -40,7 +41,7 @@ const EMPTY = (): RoomState => ({ createdAt: Date.now(), players: {}, kicked: []
 
 const ROOM_KEY = "room";
 /** Longest the rules stay up; usually everyone taps "ready" sooner. */
-const INTRO_MS = 30_000;
+const INTRO_MS = scaled(30_000);
 /** Game events are stored one per key (`log:000042`) so recording one is O(1). */
 const LOG_PREFIX = "log:";
 const logKey = (n: number) => `${LOG_PREFIX}${String(n).padStart(6, "0")}`;

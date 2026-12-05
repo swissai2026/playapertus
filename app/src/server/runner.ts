@@ -1,5 +1,6 @@
 import { GAMES, type GameId } from "../shared/games";
 import type { Apertus } from "./apertus";
+import { scaled } from "./clock";
 import { type AnyGameServer, type EvidenceDraft, type EvidencePatch, type GameContext, type GamePlayer, mulberry32 } from "./engine";
 
 /**
@@ -167,8 +168,9 @@ export class GameRunner {
 			player: (id) => this.players.find((p) => p.id === id),
 			random: () => this.random(),
 			deadline: (ms) => {
-				this.deadline = ms === null ? null : now + ms;
-				this.phaseMs = ms;
+				const length = ms === null ? null : scaled(ms);
+				this.deadline = length === null ? null : now + length;
+				this.phaseMs = length;
 			},
 			award: (id, points) => {
 				this.scores[id] = (this.scores[id] ?? 0) + points;

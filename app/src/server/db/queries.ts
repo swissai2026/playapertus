@@ -36,6 +36,12 @@ function sources(scope: Scope): string {
 	return scope === "all" ? "('play', 'sim')" : `('${scope}')`;
 }
 
+/** Rounds real players have played, for the live counter on the home page. */
+export async function realRounds(d1: D1Database): Promise<number> {
+	const row = await d1.prepare("SELECT COUNT(*) AS n FROM evidence WHERE source = 'play'").first<{ n: number }>();
+	return row?.n ?? 0;
+}
+
 export async function atlas(d1: D1Database, scope: Scope): Promise<AtlasData> {
 	const src = sources(scope);
 	const evidence = `(SELECT * FROM evidence WHERE source IN ${src}) AS evidence`;

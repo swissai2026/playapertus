@@ -25,6 +25,7 @@ export type ClaimResult = { ok: true; handle: string } | { ok: false; problem: H
 
 export const api = {
 	createParty: () => post<{ code: string }>("/api/party"),
+	rounds: () => request<{ rounds: number }>("/api/rounds"),
 	atlas: (scope: Scope) => request<AtlasData>(`/api/atlas?scope=${scope}`),
 	leaderboard: (scope: Scope) => request<Leaderboard>(`/api/leaderboard?scope=${scope}`),
 	profile: (handle: string) => request<PublicProfile>(`/api/u/${handle}`),

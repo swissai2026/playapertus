@@ -4,7 +4,18 @@ import { z } from "zod";
 import type { Scope } from "../shared/api";
 import { isRoomCode, ROOM_ALPHABET, ROOM_CODE_LENGTH } from "../shared/protocol";
 import { authenticationOptions, claimHandle, registrationOptions, verifyAuthentication, verifyRegistration } from "./auth";
-import { atlas, dataset, deletePlayer, evidencePage, exportPlayer, forgetAnswers, leaderboard, me, publicProfile } from "./db/queries";
+import {
+	atlas,
+	dataset,
+	deletePlayer,
+	evidencePage,
+	exportPlayer,
+	forgetAnswers,
+	leaderboard,
+	me,
+	publicProfile,
+	realRounds,
+} from "./db/queries";
 import { upsertPlayer } from "./db/store";
 import { profileSchema } from "./schemas";
 import { endAllSessions, endSession, existingSession, PLAYER_HEADER, session, startSession } from "./session";
@@ -36,6 +47,9 @@ async function api(request: Request, env: Env, path: string): Promise<Response> 
 	}
 	if (path === "/api/atlas" && request.method === "GET") {
 		return Response.json(await atlas(env.DB, scopeOf(request)), { headers: { "Cache-Control": "no-store" } });
+	}
+	if (path === "/api/rounds" && request.method === "GET") {
+		return Response.json({ rounds: await realRounds(env.DB) }, { headers: { "Cache-Control": "no-store" } });
 	}
 	if (path === "/api/leaderboard" && request.method === "GET") {
 		return Response.json(await leaderboard(env.DB, await existingSession(env.DB, request), scopeOf(request)));

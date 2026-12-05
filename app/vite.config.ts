@@ -12,6 +12,8 @@ export default defineConfig({
 		cloudflare({ persistState: process.env.STATE_DIR ? { path: process.env.STATE_DIR } : true }),
 	],
 	server: { host: true },
+	// Game timers speed up on the test server; real play always runs at 1.
+	define: { __TIME_SCALE__: JSON.stringify(Number(process.env.TIME_SCALE ?? 1)) },
 	// Fonts stay separate files: cached on their own and fetched only by the style that uses them.
 	build: { assetsInlineLimit: (file) => (/\.woff2?$/.test(file) ? false : undefined) },
 	// A second server (tests) keeps its own dependency cache next to its own state.

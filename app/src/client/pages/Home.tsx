@@ -24,7 +24,7 @@ export function HomePage() {
 	const [code, setCode] = useState("");
 	const [creating, setCreating] = useState(false);
 	const [pending, setPending] = useState<string | null>(null);
-	const atlas = useQuery({ queryKey: ["atlas", "play"], queryFn: () => api.atlas("play") });
+	const live = useQuery({ queryKey: ["rounds"], queryFn: api.rounds });
 
 	const go = (room: string) => {
 		if (!getSettings().onboarded) {
@@ -66,13 +66,13 @@ export function HomePage() {
 						{t.app.name}
 					</motion.h1>
 					<p className="mt-4 max-w-xl text-lg sm:text-xl">{t.app.tagline}</p>
-					{atlas.data && atlas.data.totals.rounds > 0 && (
+					{live.data && live.data.rounds > 0 && (
 						<Link to="/atlas" className="chip mt-4 hover:bg-ink hover:text-bg">
 							<span className="relative flex size-2.5">
 								<span className="absolute inline-flex size-full animate-ping rounded-full bg-good opacity-75" />
 								<span className="relative inline-flex size-2.5 rounded-full bg-good" />
 							</span>
-							<CountUp value={atlas.data.totals.rounds} /> {t.home.live}
+							<CountUp value={live.data.rounds} /> {t.home.live}
 						</Link>
 					)}
 				</div>

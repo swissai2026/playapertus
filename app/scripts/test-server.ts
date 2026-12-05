@@ -18,7 +18,8 @@ export async function startTestServer({ port = 5174, copyDevData = false } = {})
 	if (migrate.status !== 0)
 		throw new Error(`could not prepare the test database: ${migrate.error?.message ?? migrate.stderr.trim().split("\n").at(-1)}`);
 	const server = spawn("npx", ["vite", "--port", String(port), "--strictPort", "--bypass-lock"], {
-		env: { ...process.env, STATE_DIR },
+		// Game timers run three times faster, so a test game does not wait out full reveals.
+		env: { ...process.env, STATE_DIR, TIME_SCALE: process.env.TIME_SCALE ?? "3" },
 		stdio: "ignore",
 		detached: true,
 	});

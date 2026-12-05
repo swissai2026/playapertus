@@ -1,10 +1,10 @@
 /**
- * Plays a full game in a real browser (phone viewport) as the host, with
+ * Plays a full game in a real browser (phone viewport, or --desktop) as the host, with
  * headless bots filling the room, and screenshots every phase. With --a11y,
  * each phase is also audited for WCAG AA; any violation fails the run.
  * Runs on a fresh server with its own database unless --host names one.
  *
- *   bun scripts/e2e.ts [--game impostor] [--bots 2] [--style fete] [--scheme dark] [--screen] [--locale fr] [--out /tmp/e2e] [--a11y] [--host http://localhost:5173]
+ *   bun scripts/e2e.ts [--game impostor] [--bots 2] [--style fete] [--scheme dark] [--screen] [--locale fr] [--out /tmp/e2e] [--a11y] [--desktop] [--host http://localhost:5173]
  */
 import { spawn } from "node:child_process";
 import { chromium, type Page } from "playwright";
@@ -33,7 +33,10 @@ if (!isLocale(locale)) throw new Error(`unknown locale ${locale}`);
 const t = { en, fr, de, it }[locale];
 
 const browser = await chromium.launch();
-const phone = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
+// The host plays on a phone, or on a laptop with --desktop.
+const phone = await browser.newContext(
+	args.has("desktop") ? { viewport: { width: 1440, height: 900 } } : { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 },
+);
 const page = await phone.newPage();
 page.on("pageerror", (e) => console.error("page error:", e.message));
 page.on("console", (m) => m.type() === "error" && console.error("console:", m.text()));
