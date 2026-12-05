@@ -23,12 +23,12 @@ function realText(kind: DailyKind, row: typeof evidence.$inferSelect): string {
 
 const same = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();
 
-/** Rounds with enough human answers to make decoys for the real text. */
+/** Rounds real people played, with enough of their answers to make decoys for the real text. */
 async function candidates(d1: D1Database, kind: DailyKind): Promise<string[]> {
 	const real = kind === "impostor" ? "e.model_output" : "json_extract(e.detail, '$.meaning')";
 	const { results } = await d1
 		.prepare(
-			`SELECT e.id FROM evidence e WHERE e.game = ? AND ${real} <> ''
+			`SELECT e.id FROM evidence e WHERE e.game = ? AND e.source = 'play' AND ${real} <> ''
 			 AND (SELECT COUNT(DISTINCT lower(trim(a.text))) FROM answers a
 			      WHERE a.evidence_id = e.id AND lower(trim(a.text)) <> lower(trim(${real}))) >= 2`,
 		)

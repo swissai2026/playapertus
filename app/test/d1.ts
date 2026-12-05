@@ -10,6 +10,11 @@ export function memoryD1(): D1Database {
 		run: async () => ({ meta: { changes: Number(sqlite.prepare(sql).run(...params).changes) } }),
 		first: async () => sqlite.prepare(sql).get(...params) ?? null,
 		all: async () => ({ results: sqlite.prepare(sql).all(...params) }),
+		raw: async () => {
+			const statement = sqlite.prepare(sql);
+			statement.setReturnArrays(true);
+			return statement.all(...params);
+		},
 	});
 	return {
 		prepare: (sql: string) => statementFor(sql),
