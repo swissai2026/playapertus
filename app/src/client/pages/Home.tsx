@@ -2,10 +2,11 @@ import { useQuery } from "@tanstack/react-query";
 import { Link, useNavigate, useRouter } from "@tanstack/react-router";
 import { motion } from "motion/react";
 import { useEffect, useState } from "react";
-import { GAME_IDS, GAMES } from "../../shared/games";
+import { GAME_IDS, GAMES, type GameId } from "../../shared/games";
 import { pick } from "../../shared/locale";
 import { isRoomCode, ROOM_ALPHABET, ROOM_CODE_LENGTH } from "../../shared/protocol";
 import { Art, GameArt } from "../art/scenes";
+import { HowToPlay } from "../games/HowTo";
 import { useLocale, useT } from "../i18n";
 import { api } from "../lib/api";
 import { ensureSession } from "../lib/identity";
@@ -14,7 +15,7 @@ import { getSettings } from "../lib/settings";
 import { sound } from "../sound/engine";
 import { useStyle } from "../styles/StyleProvider";
 import { Button, Card, Chip, cx, Spinner } from "../ui/core";
-import { CountUp } from "../ui/feedback";
+import { CountUp, Sheet } from "../ui/feedback";
 import { Icon } from "../ui/icons";
 import { ProfileSheet } from "../ui/ProfileSheet";
 import { Shell } from "../ui/Shell";
@@ -46,6 +47,7 @@ export function HomePage() {
 	const [pending, setPending] = useState<string | null>(null);
 	const [short, setShort] = useState(false);
 	const [problem, setProblem] = useState<string | null>(null);
+	const [preview, setPreview] = useState<GameId | null>(null);
 	const live = useQuery(roundsQuery);
 	const daily = useQuery(dailyQuery);
 	const intent = usePartyIntent();
@@ -59,12 +61,15 @@ export function HomePage() {
 		void navigate({ to: "/p/$code", params: { code: room } });
 	};
 
-	const create = async () => {
+	/** Starts a party; with a game, the lobby opens with that game already picked. */
+	const create = async (game?: GameId) => {
 		setCreating(true);
 		setProblem(null);
 		try {
 			const { code: room } = await api.createParty();
 			sessionStorage.setItem(`created:${room}`, "1");
+			if (game) sessionStorage.setItem(`game:${room}`, game);
+			setPreview(null);
 			go(room);
 		} catch {
 			setProblem(t.home.createFailed);
@@ -116,7 +121,7 @@ export function HomePage() {
 				</div>
 
 				<Card tiltKey="join" className="space-y-4 self-start p-6 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center" title="START">
-					<Button size="xl" className="w-full" onClick={create} disabled={creating} cue="submit" {...intent}>
+					<Button size="xl" className="w-full" onClick={() => create()} disabled={creating} cue="submit" {...intent}>
 						{creating ? (
 							<>
 								<Spinner />
@@ -198,17 +203,29 @@ export function HomePage() {
 							key={id}
 							tiltKey={id}
 							delay={0.05 * i}
-							className={cx(
-								"flex flex-col overflow-hidden",
-								i === 0 ? "sm:col-span-2 sm:max-lg:flex-row lg:col-span-3" : i === 1 ? "lg:col-span-3" : "lg:col-span-2",
-							)}
+							className={cx("overflow-hidden", i === 0 ? "sm:col-span-2 lg:col-span-3" : i === 1 ? "lg:col-span-3" : "lg:col-span-2")}
 							whileHover={{ y: -4 }}
 						>
-							<GameArt game={id} bleed className={cx("w-full", i === 0 && "sm:max-lg:w-1/2")} />
-							<div className={cx("p-5", i === 0 && "sm:max-lg:flex-1 sm:max-lg:self-center")}>
-								<h3 className="text-xl">{pick(GAMES[id].name, locale)}</h3>
-								<p className="mt-1 text-muted text-sm">{pick(GAMES[id].tagline, locale)}</p>
-							</div>
+							<button
+								type="button"
+								className={cx("flex size-full cursor-pointer flex-col text-left", i === 0 && "sm:max-lg:flex-row")}
+								onClick={() => {
+									sound.play("tap");
+									setPreview(id);
+								}}
+								{...intent}
+							>
+								<GameArt game={id} bleed className={cx("w-full", i === 0 && "sm:max-lg:w-1/2")} />
+								<span className={cx("flex flex-1 flex-col p-5", i === 0 && "sm:max-lg:justify-center")}>
+									<span className="display text-balance text-xl">{pick(GAMES[id].name, locale)}</span>
+									<span className="mt-1 text-muted text-sm">{pick(GAMES[id].tagline, locale)}</span>
+									<span className="label mt-auto flex items-center gap-2 pt-3">
+										{t.home.players(GAMES[id].minPlayers, GAMES[id].maxPlayers)}
+										<span aria-hidden>·</span>
+										{t.party.minutes(GAMES[id].minutes)}
+									</span>
+								</span>
+							</button>
 						</Card>
 					))}
 				</div>
@@ -233,6 +250,22 @@ export function HomePage() {
 					</ol>
 				</Card>
 			</section>
+
+			<Sheet open={preview !== null} onClose={() => setPreview(null)} title={preview ? pick(GAMES[preview].name, locale) : undefined}>
+				{preview && (
+					<div className="space-y-5">
+						<HowToPlay game={preview} />
+						<Button size="xl" className="sticky bottom-0 w-full" onClick={() => create(preview)} disabled={creating} cue="submit">
+							{creating ? <Spinner /> : t.home.startWith(pick(GAMES[preview].name, locale))}
+						</Button>
+						{problem && (
+							<p role="alert" className="font-semibold text-bad">
+								{problem}
+							</p>
+						)}
+					</div>
+				)}
+			</Sheet>
 
 			<ProfileSheet
 				open={pending !== null}

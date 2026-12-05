@@ -100,6 +100,8 @@ export const de: Messages = {
 		live: "Runden bisher gespielt",
 		games: "Spiele",
 		atlasTeaser: "Schau, was Apertus noch nicht weiss",
+		startWith: (game: string) => `Party mit ${game} starten`,
+		players: (min: number, max?: number) => (max ? `${min}-${max} Personen` : `Ab ${min} Personen`),
 	},
 	profile: {
 		languages: "Sprachen, die du sprichst",

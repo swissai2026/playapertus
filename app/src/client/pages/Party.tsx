@@ -1,7 +1,7 @@
 import { getRouteApi, Link } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "motion/react";
 import { memo, Suspense, useEffect, useRef, useState } from "react";
-import { GAME_IDS, GAMES, type GameId } from "../../shared/games";
+import { GAME_IDS, GAMES, type GameId, isGameId } from "../../shared/games";
 import { LEVELS, type Level } from "../../shared/levels";
 import { pick } from "../../shared/locale";
 import { knownModel, MODEL_SIZES, MODEL_VERSIONS, type ModelSize, type ModelVersion, modelOf, parseModel } from "../../shared/models";
@@ -477,7 +477,11 @@ function PlayerGrid({ room, me, party, big = false }: { room: RoomView; me: Play
 function Lobby({ room, party, me }: { room: RoomView; party: PartyHandle; me: PlayerView | null }) {
 	const t = useT();
 	const locale = useLocale();
-	const [picked, setChosen] = useState<GameId | null>(null);
+	// A party started from a game on the home page opens with that game picked.
+	const [picked, setChosen] = useState<GameId | null>(() => {
+		const preset = sessionStorage.getItem(`game:${room.code}`);
+		return isGameId(preset) ? preset : null;
+	});
 	const [level, setLevel] = useState<Level>(room.level);
 	const start = parseModel(knownModel(room.model));
 	const [version, setVersion] = useState<ModelVersion>(start?.version ?? "v1.5");

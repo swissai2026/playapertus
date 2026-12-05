@@ -96,6 +96,8 @@ export const en = {
 		live: "rounds played so far",
 		games: "Games",
 		atlasTeaser: "See what Apertus doesn't know yet",
+		startWith: (game: string) => `Start a party with ${game}`,
+		players: (min: number, max?: number) => (max ? `${min}-${max} players` : `${min}+ players`),
 	},
 	profile: {
 		languages: "Languages you speak",
