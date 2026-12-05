@@ -107,6 +107,7 @@ const MAX_FIT = 1.6;
 /**
  * Scales its content so it fills the box height: down when it overflows, up (to MAX_FIT) when it leaves room.
  * To scale up it lays the content out on a narrower width, so the scaled result still spans the box exactly.
+ * The clip keeps a margin around the box, so glows and shadows of the content fade out instead of ending in a hard edge.
  */
 export function FitHeight({ className, children }: { className?: string; children: ReactNode }) {
 	const outer = useRef<HTMLDivElement>(null);
@@ -151,7 +152,7 @@ export function FitHeight({ className, children }: { className?: string; childre
 		return () => observer.disconnect();
 	}, []);
 	return (
-		<div ref={outer} className={cx("overflow-hidden", className)}>
+		<div ref={outer} className={cx("overflow-clip [overflow-clip-margin:2.5rem]", className)}>
 			<div ref={inner}>{children}</div>
 		</div>
 	);

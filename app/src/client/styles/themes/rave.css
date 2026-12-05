@@ -85,8 +85,8 @@ html[data-scheme="dark"][data-style="rave"] {
 		radial-gradient(ellipse 70% 50% at 50% 110%, rgb(120 70 255 / 0.5), transparent);
 }
 
-/* Cards get a gradient frame instead of a flat border. */
-[data-style="rave"] .card {
+/* Cards get a gradient frame instead of a flat border; one a component fills with its own colour keeps that fill. */
+[data-style="rave"] .card:not([class*="bg-"]) {
 	background:
 		linear-gradient(var(--s-surface), var(--s-surface)) padding-box,
 		linear-gradient(120deg, var(--s-accent), var(--s-sun), var(--s-pop)) border-box;
