@@ -45,7 +45,7 @@ export const GAMES: Record<GameId, GameMeta> = {
 		id: "wherefrom",
 		name: {
 			en: "Where Are You From?",
-			fr: "T'es d'où ?",
+			fr: "T'es d'où ?",
 			de: "Woher kommst du?",
 			it: "Di dove sei?",
 		},
@@ -82,7 +82,7 @@ export const GAMES: Record<GameId, GameMeta> = {
 		},
 		tagline: {
 			en: "Your sentence travels through the Swiss languages. Can you still recognise it?",
-			fr: "Ta phrase voyage à travers les langues suisses. La reconnais-tu encore ?",
+			fr: "Ta phrase voyage à travers les langues suisses. La reconnais-tu encore ?",
 			de: "Dein Satz reist durch die Schweizer Sprachen. Erkennst du ihn noch?",
 			it: "La tua frase viaggia attraverso le lingue svizzere. La riconosci ancora?",
 		},
