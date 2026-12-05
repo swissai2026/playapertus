@@ -196,7 +196,15 @@ Reply with JSON only: {"reason": one of ${REASONS.map((r) => `"${r}"`).join(", "
 			if (parsed?.reason && (REASONS as readonly string[]).includes(parsed.reason)) round.reason = parsed.reason as Reason;
 			const comment = parsed?.comment;
 			if (comment?.en) {
-				round.comment = { en: comment.en, fr: comment.fr ?? comment.en, de: comment.de ?? comment.en, it: comment.it ?? comment.en };
+				// The quip is party banter, not evidence: long dashes become the plain dash the rest of the site uses.
+				const plain = (text: string) => text.replace(/\s*[\u2014\u2013]\s*/g, " - ");
+				const en = plain(comment.en);
+				round.comment = {
+					en,
+					fr: comment.fr ? plain(comment.fr) : en,
+					de: comment.de ? plain(comment.de) : en,
+					it: comment.it ? plain(comment.it) : en,
+				};
 			}
 			if (round.evidence) c.amend(round.evidence, { reason: round.reason, detail: { comment: round.comment } });
 			return s;
