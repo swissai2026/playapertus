@@ -69,7 +69,8 @@ Every row says which model answered and whether the players were real or simulat
 ## How it is built
 
 This prototype runs on Cloudflare (Workers, Durable Objects, D1) with React, and calls Apertus through the
-[Public AI](https://publicai.co) API. The goal is to host and run all of it in Switzerland.
+[Public AI](https://publicai.co) API. The goal is to host and run all of it in Switzerland. The lobby and
+question music were made with [ElevenLabs](https://elevenlabs.io).
 
 ## Run it locally
 
@@ -105,6 +106,11 @@ Checks: `bun run lint`, `bun run typecheck`, `bun run test`. Deploy with `bun ru
   </picture>
   &nbsp;&nbsp;&nbsp;&nbsp;
   <img src="assets/public-ai.png" alt="Public AI" height="32">
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/elevenlabs-white.svg">
+    <img src="assets/elevenlabs-dark.svg" alt="ElevenLabs" height="24">
+  </picture>
 </p>
 
 <p align="center">
