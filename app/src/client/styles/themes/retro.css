@@ -17,6 +17,8 @@
 	--s-on-bot: #04140f;
 	--s-good: #63f2c9;
 	--s-bad: #ff6a3d;
+	/* The flag's cross is cut out of the phosphor bubble. */
+	--s-mark-cross: var(--s-bg);
 
 	--s-font-display: "VT323", "Space Mono", monospace;
 	--s-font-body: "Space Mono", monospace;

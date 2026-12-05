@@ -82,6 +82,10 @@
 	padding-inline: 0;
 }
 
+/* The flag speaks plainly: no talk lines. */
+[data-style="swiss"] .mark-talk {
+	display: none;
+}
 /* The logo is set in two weights: a lighter ink "Play", a heavy red "Apertus". */
 [data-style="swiss"] .logo-words {
 	font-weight: 900;

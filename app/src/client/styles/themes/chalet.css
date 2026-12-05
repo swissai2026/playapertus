@@ -38,6 +38,7 @@
 	--s-shadow-card: 0 3px 0 #bfa57a, 0 7px 0 -1px #dcc8a0, 0 14px 22px -10px rgb(58 35 20 / 0.35);
 	--s-shadow-lift: 0 4px 0 #bfa57a, 0 18px 30px -10px rgb(58 35 20 / 0.45);
 	--s-shadow-control: 0 3px 0 #1d0f07;
+	--s-mark-shadow: #1d0f07;
 	--s-shadow-glow: 0 0 0 4px var(--s-sun);
 	--s-press: translateY(3px);
 	--s-field-focus: 0 0 0 3px var(--s-sun);
@@ -119,13 +120,13 @@ html[data-scheme="dark"][data-style="chalet"] {
 	font-weight: 700;
 }
 
-/* The logo is painted on the sign: "Play" in brush, the name carved below the robot. */
+/* The logo is painted on the sign: "Play" in brush beside the flag. */
 [data-style="chalet"] .logo-play {
 	display: inline-block;
 	font-family: var(--s-font-hand);
 	font-size: 1.2em;
 	color: var(--s-sun);
-	-webkit-text-stroke: 0.035em currentColor;
+	-webkit-text-stroke: 0.028em currentColor;
 	paint-order: stroke fill;
 	transform: rotate(-6deg);
 }

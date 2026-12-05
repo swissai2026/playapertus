@@ -34,6 +34,7 @@
 	--s-shadow-card: 6px 6px 0 var(--s-ink);
 	--s-shadow-lift: 10px 10px 0 var(--s-ink);
 	--s-shadow-control: 4px 4px 0 var(--s-ink);
+	--s-mark-shadow: var(--s-ink);
 	--s-shadow-glow: 0 0 0 4px var(--s-sun);
 	--s-press: translate(3px, 3px);
 	--s-field-focus: 4px 4px 0 var(--s-pop);
@@ -65,6 +66,7 @@
 	--s-shadow-card: 6px 6px 0 #0c0a12;
 	--s-shadow-lift: 10px 10px 0 #0c0a12;
 	--s-shadow-control: 4px 4px 0 #0c0a12;
+	--s-mark-shadow: #0c0a12;
 }
 
 html[data-style="fete"] {
@@ -92,13 +94,13 @@ html[data-scheme="dark"][data-style="fete"] {
 	transform: rotate(-1.5deg) scale(1.03);
 }
 
-/* The logo scribbles "Play" in coral brush, tilted, beside the name. */
+/* The logo scribbles "Play" in the flag's coral brush, tilted, beside the name. */
 [data-style="fete"] .logo-play {
 	display: inline-block;
 	font-family: var(--s-font-hand);
 	font-size: 1.2em;
-	color: var(--s-accent-ink);
-	-webkit-text-stroke: 0.035em currentColor;
+	color: var(--s-accent);
+	-webkit-text-stroke: 0.028em currentColor;
 	paint-order: stroke fill;
 	transform: rotate(-6deg) translateY(-0.04em);
 }

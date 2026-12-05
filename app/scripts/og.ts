@@ -58,12 +58,30 @@ const pick = (text: Parameters<typeof localized>[0], locale: Locale) => localize
 
 const logo = `data:image/png;base64,${readFileSync("public/icons/icon-192.png").toString("base64")}`;
 
+/** The site's lockup: the mark, then "Play" scribbled in coral brush, tilted, beside the name. */
 function brand(): ReactNode {
+	const [play, name] = SITE_NAME.split(" ");
 	return h(
 		"div",
 		{ alignItems: "center", gap: 16 },
-		{ type: "img", props: { src: logo, width: 64, height: 64 } } as unknown as ReactNode,
-		h("div", { fontSize: 40, letterSpacing: 0.5 }, SITE_NAME),
+		{ type: "img", props: { src: logo, width: 72, height: 72 } } as unknown as ReactNode,
+		h(
+			"div",
+			{ alignItems: "center", gap: 10, fontSize: 40, letterSpacing: 0.5 },
+			h(
+				"div",
+				{
+					fontFamily: "Caveat Brush",
+					fontSize: 48,
+					color: C.accent,
+					// Satori draws no text stroke: a ring of hairline shadows thickens the brush the same way.
+					textShadow: [-1, 1].flatMap((x) => [-1, 1].map((y) => `${x * 0.7}px ${y * 0.7}px 0 ${C.accent}`)).join(", "),
+					transform: "rotate(-6deg) translateY(-2px)",
+				},
+				play,
+			),
+			h("div", {}, name),
+		),
 	);
 }
 
@@ -137,13 +155,17 @@ function card(locale: Locale): ReactNode {
 const require = createRequire(import.meta.url);
 await initWasm(readFileSync(require.resolve("@resvg/resvg-wasm/index_bg.wasm")));
 const font = readFileSync(require.resolve("@fontsource/bagel-fat-one/files/bagel-fat-one-latin-400-normal.woff"));
+const hand = readFileSync(require.resolve("@fontsource/caveat-brush/files/caveat-brush-latin-400-normal.woff"));
 
 mkdirSync(OUT, { recursive: true });
 for (const locale of LOCALES) {
 	const svg = await satori(card(locale), {
 		width: WIDTH,
 		height: HEIGHT,
-		fonts: [{ name: "Bagel Fat One", data: font, weight: 400, style: "normal" }],
+		fonts: [
+			{ name: "Bagel Fat One", data: font, weight: 400, style: "normal" },
+			{ name: "Caveat Brush", data: hand, weight: 400, style: "normal" },
+		],
 	});
 	writeFileSync(`${OUT}/${locale}.png`, new Resvg(svg, { fitTo: { mode: "width", value: WIDTH } }).render().asPng());
 }

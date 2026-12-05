@@ -125,7 +125,7 @@
 		font-size: 1rem;
 	}
 
-	/* The logo: the robot beside the name. Each style sets the two words in its own sheet. */
+	/* The logo: the talking flag beside the name. Each style sets the two words in its own sheet. */
 	.logo {
 		display: inline-flex;
 		align-items: center;
@@ -134,21 +134,39 @@
 		line-height: 1;
 		white-space: nowrap;
 	}
-	.logo-robot {
-		height: 1.5em;
+	/* The bubble's empty corners overhang the line, so the bigger mark does not grow the bar. */
+	.logo-mark {
+		height: 1.75em;
 		width: auto;
 		flex-shrink: 0;
+		margin-block: -0.125em;
 	}
 	.logo-big {
 		font-size: clamp(3rem, 7vw, 6.5rem);
 	}
-	.logo-big .logo-robot {
-		height: 2.1em;
+	.logo-big .logo-mark {
+		height: 2.4em;
 	}
 	.logo-big .logo-words {
 		display: flex;
 		flex-direction: column;
 		gap: 0.05em;
+	}
+
+	/* The mark: bubble in the accent, ink outline. A style opts into the offset shadow with --s-mark-shadow. */
+	.mark-shadow {
+		fill: var(--s-mark-shadow, transparent);
+		stroke: var(--s-mark-shadow, transparent);
+	}
+	.mark-bubble {
+		fill: var(--s-accent);
+		stroke: var(--s-ink);
+	}
+	.mark-cross {
+		fill: var(--s-mark-cross, #fff);
+	}
+	.mark-talk {
+		stroke: var(--s-ink);
 	}
 
 	.rule {

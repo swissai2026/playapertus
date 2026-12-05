@@ -1,7 +1,7 @@
 import type { SVGProps } from "react";
 
 /**
- * The Play Apertus robot: a winking screen face, with a party hat when it is the mark of the site.
+ * The Apertus robot, the face of the AI player: a winking screen face, in a party hat by default.
  * Drawn in the style's own colours, so every style gets its own robot. Shapes are kept big and few
  * so the silhouette, the wink and the smile still read at icon size.
  */
