@@ -1,5 +1,6 @@
 {
 	"$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+	"vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true, "root": ".." },
 	"files": {
 		"includes": ["**", "!src/server/worker-configuration.d.ts", "!drizzle/meta", "!data/seed", "!src/client/viz/data"]
 	},
