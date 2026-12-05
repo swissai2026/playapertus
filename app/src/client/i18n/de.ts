@@ -404,6 +404,7 @@ export const de: Messages = {
 		timelineHelp: "Deine gespielten Runden pro Tag.",
 		cantons: "Kantone, die du getestet hast",
 		cantonsHelp: "Die Farbe zeigt, wie gut Apertus in deinen Runden dort war.",
+		noCantons: (game: string) => `Deine Runden hatten bisher keinen Kanton. ${game} hat keinen; die anderen Spiele füllen diese Karte.`,
 		recent: "Deine letzten Runden",
 		answers: "Deine geteilten Antworten",
 		answersHelp: "Nur gespeichert, weil du sie teilen wolltest.",

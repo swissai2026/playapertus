@@ -404,6 +404,8 @@ export const it: Messages = {
 		timelineHelp: "Round giocati al giorno.",
 		cantons: "Cantoni che hai testato",
 		cantonsHelp: "Il colore mostra come se l'è cavata Apertus nei round che hai giocato lì.",
+		noCantons: (game: string) =>
+			`I tuoi round finora non riguardavano un cantone. ${game} non ne ha; gli altri giochi riempiono questa mappa.`,
 		recent: "I tuoi round recenti",
 		answers: "Le tue risposte condivise",
 		answersHelp: "Conservate solo perché hai scelto di condividerle.",

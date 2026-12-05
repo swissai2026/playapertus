@@ -106,27 +106,33 @@ function MeBody({ data }: { data: MeData }) {
 					/>
 				</ChartCard>
 				<ChartCard title={t.me.cantons} help={t.me.cantonsHelp}>
-					<SwissMap
-						ariaLabel={t.me.cantons}
-						fill={(code) => {
-							const c = cantons.get(code);
-							return c ? knowledge(c.score) : null;
-						}}
-						tooltip={(code) => {
-							const c = cantons.get(code);
-							return (
-								<>
-									<div className="font-bold">{canton(code).name}</div>
-									{c && (
-										<div className="text-muted">
-											{c.n} {t.atlas.rounds} · {t.atlas.knowsShare(f.percent(c.score))}
-										</div>
-									)}
-								</>
-							);
-						}}
-					/>
-					<ScaleLegend stops={KNOWLEDGE_STOPS} left={t.atlas.slipsEnd} right={t.atlas.knowsEnd} />
+					{cantons.size === 0 ? (
+						<p className="text-muted">{t.me.noCantons(pick(GAMES.telephone.name, locale))}</p>
+					) : (
+						<>
+							<SwissMap
+								ariaLabel={t.me.cantons}
+								fill={(code) => {
+									const c = cantons.get(code);
+									return c ? knowledge(c.score) : null;
+								}}
+								tooltip={(code) => {
+									const c = cantons.get(code);
+									return (
+										<>
+											<div className="font-bold">{canton(code).name}</div>
+											{c && (
+												<div className="text-muted">
+													{c.n} {t.atlas.rounds} · {t.atlas.knowsShare(f.percent(c.score))}
+												</div>
+											)}
+										</>
+									);
+								}}
+							/>
+							<ScaleLegend stops={KNOWLEDGE_STOPS} left={t.atlas.slipsEnd} right={t.atlas.knowsEnd} />
+						</>
+					)}
 				</ChartCard>
 			</div>
 

@@ -404,6 +404,8 @@ export const fr: Messages = {
 		timelineHelp: "Manches jouées par jour.",
 		cantons: "Cantons que tu as testés",
 		cantonsHelp: "La couleur montre comment Apertus s'en est sortie dans les manches que tu y as jouées.",
+		noCantons: (game: string) =>
+			`Tes manches ne portaient encore sur aucun canton. ${game} n'en a pas ; les autres jeux remplissent cette carte.`,
 		recent: "Tes manches récentes",
 		answers: "Tes réponses partagées",
 		answersHelp: "Gardées uniquement parce que tu as choisi de les partager.",

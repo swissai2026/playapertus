@@ -397,6 +397,7 @@ export const en = {
 		timelineHelp: "Rounds you played per day.",
 		cantons: "Cantons you tested",
 		cantonsHelp: "Colour shows how well Apertus did in the rounds you played there.",
+		noCantons: (game: string) => `Your rounds so far were not about a canton. ${game} has none; the other games fill this map.`,
 		recent: "Your recent rounds",
 		answers: "Your shared answers",
 		answersHelp: "Kept only because you chose to share them.",
