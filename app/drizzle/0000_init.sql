@@ -31,6 +31,13 @@ CREATE TABLE `calls` (
 );
 --> statement-breakpoint
 CREATE INDEX `calls_at` ON `calls` (`at`);--> statement-breakpoint
+CREATE TABLE `challenges` (
+	`id` text PRIMARY KEY NOT NULL,
+	`challenge` text NOT NULL,
+	`player_id` text,
+	`expires_at` integer NOT NULL
+);
+--> statement-breakpoint
 CREATE TABLE `contributions` (
 	`evidence_id` text NOT NULL,
 	`player_id` text NOT NULL,
@@ -77,6 +84,16 @@ CREATE TABLE `games` (
 	`source` text DEFAULT 'play' NOT NULL
 );
 --> statement-breakpoint
+CREATE TABLE `passkeys` (
+	`id` text PRIMARY KEY NOT NULL,
+	`player_id` text NOT NULL,
+	`public_key` text NOT NULL,
+	`counter` integer NOT NULL,
+	`transports` text NOT NULL,
+	`created_at` integer NOT NULL
+);
+--> statement-breakpoint
+CREATE INDEX `passkeys_player` ON `passkeys` (`player_id`);--> statement-breakpoint
 CREATE TABLE `players` (
 	`id` text PRIMARY KEY NOT NULL,
 	`name` text NOT NULL,

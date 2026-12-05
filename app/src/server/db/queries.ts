@@ -1,4 +1,15 @@
-import type { AtlasData, EvidencePage, EvidenceQuery, EvidenceStory, InferenceStats, Lens, MeData } from "../../shared/api";
+import type {
+	AtlasData,
+	EvidencePage,
+	EvidenceQuery,
+	EvidenceStory,
+	Hunter,
+	InferenceStats,
+	Leaderboard,
+	Lens,
+	MeData,
+	PublicProfile,
+} from "../../shared/api";
 
 async function all<T>(d1: D1Database, query: string, ...params: unknown[]): Promise<T[]> {
 	const { results } = await d1
@@ -166,19 +177,31 @@ export async function evidencePage(d1: D1Database, q: EvidenceQuery): Promise<Ev
 
 /** The whole public dataset: evidence plus consented answers, without player ids. */
 export async function dataset(d1: D1Database) {
-	const [evidence, answers] = await Promise.all([
+	const [evidence, answers, contributors] = await Promise.all([
 		all(
 			d1,
 			`SELECT id, game, round, created_at AS createdAt, model, language, canton, topic, prompt, model_output AS modelOutput,
 			 score, outcome, reason, detail, reactions, source FROM evidence ORDER BY created_at`,
 		),
-		all(d1, "SELECT evidence_id AS evidenceId, text, language, canton, votes, created_at AS createdAt FROM answers ORDER BY created_at"),
+		all(
+			d1,
+			`SELECT a.evidence_id AS evidenceId, a.text, a.language, a.canton, a.votes, a.created_at AS createdAt,
+			 CASE WHEN p.credit = 1 THEN p.handle END AS author
+			 FROM answers a LEFT JOIN players p ON p.id = a.player_id ORDER BY a.created_at`,
+		),
+		all<{ handle: string }>(
+			d1,
+			`SELECT handle FROM players WHERE credit = 1 AND handle IS NOT NULL
+			 AND id IN (SELECT player_id FROM contributions) ORDER BY handle`,
+		),
 	]);
 	return {
 		licence: "CC BY 4.0",
 		generatedAt: Date.now(),
 		description:
-			"Rounds of party games where players caught (or did not catch) the Apertus model. score: 0 = exposed, 1 = passed as human / right.",
+			"Rounds of party games that test how well the Apertus model knows Swiss languages and culture. score: 0 = Apertus got it wrong or was caught, 1 = Apertus got it right or passed as human. outcome is the result in the game's own terms.",
+		/** Credited contributors (CC BY attribution); everyone else stays anonymous. */
+		contributors: contributors.map((c) => `@${c.handle}`),
 		evidence,
 		answers,
 	};
@@ -205,7 +228,8 @@ export async function deletePlayer(d1: D1Database, playerId: string) {
 
 export async function me(d1: D1Database, playerId: string): Promise<MeData | null> {
 	const profile = await d1
-		.prepare("SELECT id, name, canton, locale, share, created_at AS createdAt FROM players WHERE id = ?")
+		.prepare(`SELECT id, name, canton, locale, share, created_at AS createdAt, handle, credit,
+			 (SELECT COUNT(*) FROM passkeys WHERE player_id = players.id) AS passkeys FROM players WHERE id = ?`)
 		.bind(playerId)
 		.first<MeData["profile"]>();
 	if (!profile) return null;
@@ -275,4 +299,96 @@ export async function me(d1: D1Database, playerId: string): Promise<MeData | nul
 
 export async function forgetAnswers(d1: D1Database, playerId: string) {
 	await d1.prepare("DELETE FROM answers WHERE player_id = ?").bind(playerId).run();
+}
+
+/** Judgements where a player could see through Apertus: votes and guesses with a right answer. */
+const JUDGED = "c.correct IS NOT NULL";
+const MIN_VOTES = 20;
+const WEEK_MS = 7 * 24 * 3600 * 1000;
+
+async function hunters(d1: D1Database, since: number): Promise<Hunter[]> {
+	return all<Hunter>(
+		d1,
+		`SELECT p.handle, p.canton, COUNT(*) AS votes, AVG(c.correct) AS rate
+		 FROM contributions c JOIN players p ON p.id = c.player_id
+		 WHERE ${JUDGED} AND p.handle IS NOT NULL AND p.credit = 1 AND c.created_at >= ?
+		 GROUP BY p.id HAVING votes >= ? ORDER BY rate DESC, votes DESC LIMIT 20`,
+		since,
+		MIN_VOTES,
+	);
+}
+
+/** Bot hunters (claimed, credited names only) and cantons, each ranked by one clean rate. */
+export async function leaderboard(d1: D1Database, viewer: string | null): Promise<Leaderboard> {
+	const weekAgo = Date.now() - WEEK_MS;
+	const [week, allTime, cantons, you] = await Promise.all([
+		hunters(d1, weekAgo),
+		hunters(d1, 0),
+		all<Leaderboard["cantons"][number]>(
+			d1,
+			`SELECT p.canton, COUNT(*) AS votes, AVG(c.correct) AS rate
+			 FROM contributions c JOIN players p ON p.id = c.player_id
+			 WHERE ${JUDGED} AND p.canton IS NOT NULL AND c.created_at >= ?
+			 GROUP BY p.canton HAVING votes >= ? ORDER BY rate DESC`,
+			weekAgo,
+			MIN_VOTES,
+		),
+		viewer
+			? all<{ votes: number; rate: number | null; handle: string | null; credit: number }>(
+					d1,
+					`SELECT COUNT(c.correct) AS votes, AVG(c.correct) AS rate, p.handle, p.credit
+					 FROM players p LEFT JOIN contributions c ON c.player_id = p.id AND ${JUDGED}
+					 WHERE p.id = ? GROUP BY p.id`,
+					viewer,
+				)
+			: Promise.resolve([]),
+	]);
+	const mine = you[0];
+	return {
+		minVotes: MIN_VOTES,
+		week,
+		all: allTime,
+		cantons,
+		you: mine ? { votes: mine.votes, rate: mine.rate ?? 0, handle: mine.handle, credit: mine.credit === 1 } : null,
+	};
+}
+
+/** Public page of a credited contributor; anonymous and unknown handles have none. */
+export async function publicProfile(d1: D1Database, handle: string): Promise<PublicProfile | null> {
+	const player = await d1
+		.prepare("SELECT id, handle, canton, created_at AS since FROM players WHERE handle = ? AND credit = 1")
+		.bind(handle.toLowerCase())
+		.first<{ id: string; handle: string; canton: PublicProfile["canton"]; since: number }>();
+	if (!player) return null;
+	const [totals, byGame, recent] = await Promise.all([
+		all<{ rounds: number; votes: number; rate: number | null }>(
+			d1,
+			`SELECT COUNT(DISTINCT c.evidence_id) AS rounds, COUNT(c.correct) AS votes, AVG(c.correct) AS rate
+			 FROM contributions c WHERE c.player_id = ?`,
+			player.id,
+		),
+		all<PublicProfile["byGame"][number]>(
+			d1,
+			`SELECT e.game, COUNT(DISTINCT e.id) AS n FROM contributions c JOIN evidence e ON e.id = c.evidence_id
+			 WHERE c.player_id = ? GROUP BY e.game ORDER BY n DESC`,
+			player.id,
+		),
+		all<StoryRow>(
+			d1,
+			`SELECT ${STORY} FROM evidence
+			 WHERE id IN (SELECT evidence_id FROM contributions WHERE player_id = ?) ORDER BY created_at DESC LIMIT 6`,
+			player.id,
+		),
+	]);
+	const t = totals[0];
+	return {
+		handle: player.handle,
+		canton: player.canton,
+		since: player.since,
+		rounds: t?.rounds ?? 0,
+		votes: t?.votes ?? 0,
+		rate: t?.rate ?? 0,
+		byGame,
+		recent: recent.map(story),
+	};
 }

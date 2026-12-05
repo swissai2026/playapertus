@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import type { MeData } from "../../shared/api";
 import { canton } from "../../shared/cantons";
 import { GAMES } from "../../shared/games";
@@ -8,11 +8,12 @@ import { pick } from "../../shared/locale";
 import { GameIcon } from "../games/icons";
 import { useFormat, useLocale, useT } from "../i18n";
 import { api } from "../lib/api";
-import { renewSession } from "../lib/identity";
+import { renewSession, usePlayerId } from "../lib/identity";
 import { resetProfile } from "../lib/settings";
+import { Account } from "../ui/Account";
 import { Avatar } from "../ui/Avatar";
 import { Button, Card, Chip, Spinner } from "../ui/core";
-import { CountUp, Sheet, Toast } from "../ui/feedback";
+import { CountUp, Sheet, Toast, useFlash } from "../ui/feedback";
 import { Icon } from "../ui/icons";
 import { Shell } from "../ui/Shell";
 import { ChartCard, KNOWLEDGE_STOPS, knowledge, ScaleLegend, StatTile, TimeBars } from "../viz/charts";
@@ -21,18 +22,25 @@ import { SwissMap } from "../viz/SwissMap";
 
 export default function MePage() {
 	const t = useT();
-	const me = useQuery({ queryKey: ["me"], queryFn: api.me, retry: false });
+	// Keyed by player: signing in or out shows the new identity at once, never a cached one.
+	const player = usePlayerId();
+	const me = useQuery({ queryKey: ["me", player], queryFn: api.me, retry: false, enabled: player !== null });
 	return (
 		<Shell>
-			{me.isLoading && (
+			{me.isPending && (
 				<div className="grid place-items-center py-20 text-accent">
 					<Spinner />
 				</div>
 			)}
 			{me.isError && <Empty />}
 			{me.data && (me.data.totals.rounds === 0 ? <Empty /> : <MeBody data={me.data} />)}
+			{!me.isPending && (
+				<div className="mt-6">
+					<Account profile={me.data?.profile ?? null} />
+				</div>
+			)}
 			{me.data && <DataControls />}
-			{!me.isLoading && !me.data && <h1 className="sr-only">{t.me.title}</h1>}
+			{!me.isPending && !me.data && <h1 className="sr-only">{t.me.title}</h1>}
 		</Shell>
 	);
 }
@@ -189,12 +197,7 @@ function DataControls() {
 	const t = useT();
 	const queries = useQueryClient();
 	const [confirm, setConfirm] = useState(false);
-	const [toast, setToast] = useState<string | null>(null);
-	useEffect(() => {
-		if (!toast) return;
-		const timer = window.setTimeout(() => setToast(null), 3000);
-		return () => window.clearTimeout(timer);
-	}, [toast]);
+	const [toast, setToast] = useFlash();
 	const download = useMutation({
 		mutationFn: api.exportMe,
 		onSuccess: (data) => {

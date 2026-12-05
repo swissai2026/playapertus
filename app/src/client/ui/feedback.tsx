@@ -197,3 +197,14 @@ export function Toast({ message }: { message: string | null }) {
 		</div>
 	);
 }
+
+/** A toast message that clears itself: `const [message, flash] = useFlash()`, then `<Toast message={message} />`. */
+export function useFlash(ms = 3000): [string | null, (message: string) => void] {
+	const [message, setMessage] = useState<string | null>(null);
+	useEffect(() => {
+		if (!message) return;
+		const timer = window.setTimeout(() => setMessage(null), ms);
+		return () => window.clearTimeout(timer);
+	}, [message, ms]);
+	return [message, setMessage];
+}

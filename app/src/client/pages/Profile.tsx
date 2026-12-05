@@ -1,0 +1,74 @@
+import { useQuery } from "@tanstack/react-query";
+import { canton } from "../../shared/cantons";
+import { GAMES } from "../../shared/games";
+import { pick } from "../../shared/locale";
+import { GameIcon } from "../games/icons";
+import { useFormat, useLocale, useT } from "../i18n";
+import { api } from "../lib/api";
+import { Card, Chip, Spinner } from "../ui/core";
+import { Shell } from "../ui/Shell";
+import { StatTile } from "../viz/charts";
+import { StoryCard } from "../viz/EvidenceStory";
+
+/** A credited contributor's public page: what they found out about Apertus. */
+export default function ProfilePage({ handle }: { handle: string }) {
+	const t = useT();
+	const f = useFormat();
+	const locale = useLocale();
+	const profile = useQuery({ queryKey: ["profile", handle], queryFn: () => api.profile(handle), retry: false });
+	return (
+		<Shell>
+			{profile.isPending && (
+				<div className="grid place-items-center py-20 text-accent">
+					<Spinner />
+				</div>
+			)}
+			{profile.isError && (
+				<Card className="mx-auto max-w-xl p-8 text-center">
+					<h1 className="text-3xl">@{handle}</h1>
+					<p className="mt-2 text-muted">{t.publicProfile.notFound}</p>
+				</Card>
+			)}
+			{profile.data && (
+				<div className="space-y-6">
+					<header>
+						<h1 className="break-all text-5xl">@{profile.data.handle}</h1>
+						<p className="mt-2 flex flex-wrap items-center gap-2 text-muted">
+							{profile.data.canton && <Chip>{canton(profile.data.canton).name}</Chip>}
+							{t.publicProfile.since(f.date(profile.data.since))}
+						</p>
+					</header>
+					<div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+						<StatTile label={t.me.rounds} value={profile.data.rounds} />
+						<StatTile
+							label={t.me.accuracy}
+							value={profile.data.votes ? f.percent(profile.data.rate) : "-"}
+							sub={t.leaders.votes(profile.data.votes)}
+						/>
+						{profile.data.byGame.slice(0, 2).map((g) => (
+							<StatTile
+								key={g.game}
+								label={pick(GAMES[g.game].name, locale)}
+								value={
+									<span className="flex items-center gap-2">
+										<GameIcon game={g.game} className="size-8" /> {g.n}
+									</span>
+								}
+							/>
+						))}
+					</div>
+					{profile.data.recent.length > 0 && (
+						<section>
+							<h2 className="mb-4 text-2xl">{t.publicProfile.recent}</h2>
+							<div className="columns-1 gap-4 sm:columns-2 lg:columns-3">
+								{profile.data.recent.map((s, i) => (
+									<StoryCard key={s.id} story={s} delay={i * 0.03} />
+								))}
+							</div>
+						</section>
+					)}
+				</div>
+			)}
+		</Shell>
+	);
+}

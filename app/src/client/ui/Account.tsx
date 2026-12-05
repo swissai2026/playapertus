@@ -1,0 +1,235 @@
+import { browserSupportsWebAuthn } from "@simplewebauthn/browser";
+import { useQueryClient } from "@tanstack/react-query";
+import { useState } from "react";
+import type { MeData } from "../../shared/api";
+import { handleProblem, normalizeHandle } from "../../shared/handle";
+import { useT } from "../i18n";
+import { api } from "../lib/api";
+import { forgetDevice, renewSession } from "../lib/identity";
+import { getSettings, profileOf, resetProfile } from "../lib/settings";
+import { ChartCard } from "../viz/charts";
+import { Button, cx } from "./core";
+import { Toast, useFlash } from "./feedback";
+import { Icon } from "./icons";
+
+type Profile = MeData["profile"];
+
+/**
+ * Guest or contributor. Guests can claim a handle (saved with a passkey) or
+ * sign in with a passkey they already have; contributors manage both.
+ */
+export function Account({ profile }: { profile: Profile | null }) {
+	const t = useT();
+	const [message, flash] = useFlash();
+	const queries = useQueryClient();
+	const refresh = () => queries.invalidateQueries({ queryKey: ["me"] });
+	const supported = browserSupportsWebAuthn();
+	return (
+		<>
+			{profile?.handle ? (
+				<Contributor profile={profile} supported={supported} flash={flash} refresh={refresh} />
+			) : (
+				<Claim profile={profile} supported={supported} flash={flash} refresh={refresh} />
+			)}
+			<Toast message={message} />
+			{!supported && <p className="mt-2 text-muted text-sm">{t.account.noPasskeys}</p>}
+		</>
+	);
+}
+
+interface Props {
+	supported: boolean;
+	flash: (message: string) => void;
+	refresh: () => void;
+}
+
+/** Handle field with live validation; shared by claiming and renaming. */
+function HandleForm({
+	initial,
+	credit: initialCredit,
+	submit,
+	onDone,
+	busyLabel,
+}: {
+	initial: string;
+	credit: boolean;
+	submit: string;
+	busyLabel: string;
+	onDone: (handle: string, credit: boolean) => Promise<void>;
+}) {
+	const t = useT();
+	const [raw, setRaw] = useState(initial);
+	const [credit, setCredit] = useState(initialCredit);
+	const [busy, setBusy] = useState(false);
+	const [problem, setProblem] = useState<string | null>(null);
+	const handle = normalizeHandle(raw);
+	const local = handle ? handleProblem(handle) : "format";
+	return (
+		<form
+			className="space-y-3"
+			onSubmit={async (e) => {
+				e.preventDefault();
+				if (local) return setProblem(local);
+				setBusy(true);
+				setProblem(null);
+				const result = await api.claimHandle(handle, credit, profileOf(getSettings())).catch(() => null);
+				if (!result?.ok) {
+					setBusy(false);
+					return setProblem(result && !result.ok ? result.problem : "unknown-player");
+				}
+				await onDone(handle, credit);
+				setBusy(false);
+			}}
+		>
+			<label className="block space-y-1">
+				<span className="label">{t.account.handle}</span>
+				<span className="field flex items-center gap-1 py-0">
+					<span className="font-mono text-muted">@</span>
+					<input
+						className="min-h-11 w-full bg-transparent font-mono outline-none"
+						value={raw}
+						maxLength={21}
+						autoCapitalize="none"
+						autoComplete="username"
+						spellCheck={false}
+						aria-invalid={problem !== null}
+						aria-describedby="handle-problem"
+						onChange={(e) => {
+							setRaw(e.target.value);
+							setProblem(null);
+						}}
+					/>
+				</span>
+			</label>
+			<p id="handle-problem" className={cx("min-h-5 text-sm", problem ? "text-bad" : "text-muted")} role={problem ? "alert" : undefined}>
+				{problem ? t.account.problem[problem] : t.account.problem.format}
+			</p>
+			<label className="flex min-h-11 items-center gap-3">
+				<input type="checkbox" className="size-5 accent-[var(--s-accent)]" checked={credit} onChange={(e) => setCredit(e.target.checked)} />
+				<span>{handle && !local ? t.account.credit(handle) : t.account.creditPlain}</span>
+			</label>
+			<Button type="submit" disabled={busy || !raw}>
+				{busy ? busyLabel : submit}
+			</Button>
+		</form>
+	);
+}
+
+function Claim({ supported, flash, refresh }: Props & { profile: Profile | null }) {
+	const t = useT();
+	return (
+		<div className="grid gap-6 lg:grid-cols-2">
+			<ChartCard title={t.account.claimTitle} help={t.account.claimHelp}>
+				<HandleForm
+					initial=""
+					credit
+					submit={supported ? t.account.claim : t.account.save}
+					busyLabel={t.account.saving}
+					onDone={async () => {
+						if (supported) {
+							await api
+								.addPasskey()
+								.then(() => flash(t.account.passkeyAdded))
+								.catch(() => flash(t.account.passkeyFailed));
+						}
+						refresh();
+					}}
+				/>
+			</ChartCard>
+			{supported && (
+				<ChartCard title={t.account.signInTitle}>
+					<SignIn flash={flash} refresh={refresh} />
+				</ChartCard>
+			)}
+		</div>
+	);
+}
+
+function SignIn({ flash, refresh }: Omit<Props, "supported">) {
+	const t = useT();
+	const [busy, setBusy] = useState(false);
+	return (
+		<Button
+			variant="plain"
+			disabled={busy}
+			onClick={async () => {
+				setBusy(true);
+				try {
+					await api.signIn();
+					await renewSession();
+					const me = await api.me().catch(() => null);
+					flash(me?.profile.handle ? t.account.signedIn(me.profile.handle) : t.account.passkeyAdded);
+					refresh();
+				} catch {
+					flash(t.account.signInFailed);
+				}
+				setBusy(false);
+			}}
+		>
+			<Icon name="key" className="size-4" /> {t.account.signIn}
+		</Button>
+	);
+}
+
+function Contributor({ profile, supported, flash, refresh }: Props & { profile: Profile }) {
+	const t = useT();
+	const [editing, setEditing] = useState(false);
+	const handle = profile.handle as string;
+	return (
+		<ChartCard title={t.account.contributor}>
+			{editing ? (
+				<HandleForm
+					initial={handle}
+					credit={profile.credit === 1}
+					submit={t.account.save}
+					busyLabel={t.account.saving}
+					onDone={async () => {
+						setEditing(false);
+						refresh();
+					}}
+				/>
+			) : (
+				<div className="space-y-4">
+					<p className="display break-all text-4xl">@{handle}</p>
+					<p className="text-muted">
+						{profile.credit === 1 ? t.account.credited(handle) : t.account.anonymous}
+						<br />
+						{t.account.passkeys(profile.passkeys)}
+					</p>
+					<div className="flex flex-wrap gap-3">
+						{supported && (
+							<Button
+								variant="plain"
+								onClick={() =>
+									api
+										.addPasskey()
+										.then(() => {
+											flash(t.account.passkeyAdded);
+											refresh();
+										})
+										.catch(() => flash(t.account.passkeyFailed))
+								}
+							>
+								<Icon name="plus" className="size-4" /> {t.account.addPasskey}
+							</Button>
+						)}
+						<Button variant="plain" onClick={() => setEditing(true)}>
+							<Icon name="pen" className="size-4" /> {t.account.change}
+						</Button>
+						<Button
+							variant="ghost"
+							onClick={async () => {
+								await forgetDevice();
+								resetProfile();
+								flash(t.account.signedOut);
+								refresh();
+							}}
+						>
+							{t.account.signOut}
+						</Button>
+					</div>
+				</div>
+			)}
+		</ChartCard>
+	);
+}

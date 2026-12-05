@@ -121,3 +121,27 @@ export const calls = sqliteTable(
 	},
 	(t) => [index("calls_at").on(t.at)],
 );
+
+/** A passkey that signs a contributor in; the private key never leaves their device. */
+export const passkeys = sqliteTable(
+	"passkeys",
+	{
+		/** WebAuthn credential id, base64url. */
+		id: text("id").primaryKey(),
+		playerId: text("player_id").notNull(),
+		publicKey: text("public_key").notNull(),
+		counter: integer("counter").notNull(),
+		transports: text("transports", { mode: "json" }).$type<string[]>().notNull(),
+		createdAt: integer("created_at").notNull(),
+	},
+	(t) => [index("passkeys_player").on(t.playerId)],
+);
+
+/** A WebAuthn challenge waiting for its answer, valid for a few minutes. */
+export const challenges = sqliteTable("challenges", {
+	id: text("id").primaryKey(),
+	challenge: text("challenge").notNull(),
+	/** Set when registering a passkey for a known player. */
+	playerId: text("player_id"),
+	expiresAt: integer("expires_at").notNull(),
+});

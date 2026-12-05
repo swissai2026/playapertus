@@ -4,10 +4,10 @@ import type { Evidence } from "../../shared/evidence";
 import type { Profile } from "../../shared/protocol";
 import type { CallRecord } from "../apertus";
 import type { EvidencePatch } from "../engine";
-import { answers, calls, contributions, evidence, games, players, sessions } from "./schema";
+import { answers, calls, challenges, contributions, evidence, games, passkeys, players, sessions } from "./schema";
 
 export function db(d1: D1Database) {
-	return drizzle(d1, { schema: { players, games, evidence, contributions, answers, calls, sessions } });
+	return drizzle(d1, { schema: { players, games, evidence, contributions, answers, calls, sessions, passkeys, challenges } });
 }
 
 export async function upsertPlayer(d1: D1Database, player: Profile & { id: string }) {

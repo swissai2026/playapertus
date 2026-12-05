@@ -87,8 +87,48 @@ export interface PulseEvent {
 	evidence: Omit<EvidenceCard, "reactions"> & { players: number };
 }
 
+export interface Hunter {
+	handle: string;
+	canton: CantonCode | null;
+	votes: number;
+	/** Share of judgements that saw through Apertus. */
+	rate: number;
+}
+
+export interface Leaderboard {
+	/** Fewest judgements to appear on a board. */
+	minVotes: number;
+	week: Hunter[];
+	all: Hunter[];
+	cantons: { canton: CantonCode; votes: number; rate: number }[];
+	/** The viewer's own standing, whatever their status. */
+	you: { votes: number; rate: number; handle: string | null; credit: boolean } | null;
+}
+
+/** A credited contributor's public page. */
+export interface PublicProfile {
+	handle: string;
+	canton: CantonCode | null;
+	since: number;
+	rounds: number;
+	votes: number;
+	rate: number;
+	byGame: { game: GameId; n: number }[];
+	recent: EvidenceStory[];
+}
+
 export interface MeData {
-	profile: { id: string; name: string; canton: CantonCode | null; locale: string; share: number; createdAt: number };
+	profile: {
+		id: string;
+		name: string;
+		canton: CantonCode | null;
+		locale: string;
+		share: number;
+		createdAt: number;
+		handle: string | null;
+		credit: number;
+		passkeys: number;
+	};
 	totals: { rounds: number; points: number; correct: number; judged: number };
 	byGame: { game: GameId; n: number; points: number; correct: number }[];
 	byDay: { t: number; n: number; points: number }[];

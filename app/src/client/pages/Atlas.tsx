@@ -17,6 +17,7 @@ import { Shell } from "../ui/Shell";
 import { Bars, ChartCard, HeatGrid, KNOWLEDGE_STOPS, knowledge, ScaleLegend, StatTile, seq, TimeBars } from "../viz/charts";
 import { StoryBody, StoryCard } from "../viz/EvidenceStory";
 import { Explorer } from "../viz/Explorer";
+import { Leaderboard } from "../viz/Leaderboard";
 import { SwissMap } from "../viz/SwissMap";
 
 export default function AtlasPage() {
@@ -70,6 +71,8 @@ function AtlasBody({ data }: { data: AtlasData }) {
 			</div>
 
 			<Lenses lenses={data.lenses} />
+
+			<Leaderboard />
 
 			<div className="grid gap-6 lg:grid-cols-2">
 				<ChartCard title={t.atlas.topicsTitle} help={t.atlas.topicsHelp}>

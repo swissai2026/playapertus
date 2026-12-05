@@ -288,6 +288,63 @@ export const de: Messages = {
 		latency: "Median-Latenz",
 		bfsSource: "Bevölkerung: Bundesamt für Statistik (BFS), STATPOP 2025. Grenzen: swisstopo.",
 	},
+	leaders: {
+		title: "Bot-Jäger:innen",
+		help: (min: number) => `Wer Apertus am häufigsten durchschaut. Gesicherte Namen mit mindestens ${min} Stimmen.`,
+		week: "Diese Woche",
+		all: "Insgesamt",
+		empty: "Noch hat niemand genug Stimmen. Bist du die erste Person?",
+		votes: (n: number) => (n === 1 ? "1 Stimme" : `${n} Stimmen`),
+		cantonsTitle: "Kantone diese Woche",
+		cantonsHelp: "Anteil der Stimmen, die Apertus entlarvt haben, nach Kanton der Spielenden.",
+		you: (rate: string, votes: number) => (votes === 1 ? `Du: ${rate} von 1 Stimme` : `Du: ${rate} von ${votes} Stimmen`),
+		claimToAppear: "Sichere dir deinen Namen, um hier zu erscheinen.",
+		moreVotes: (n: number) => (n === 1 ? "Noch 1 Stimme, dann erscheinst du hier." : `Noch ${n} Stimmen, dann erscheinst du hier.`),
+		anonymous: "Du bist anonym und erscheinst deshalb nicht hier.",
+	},
+	publicProfile: {
+		since: (date: string) => `Trägt seit ${date} bei`,
+		notFound: "Kein öffentliches Profil mit diesem Namen.",
+		recent: "Letzte Runden",
+	},
+	account: {
+		claimTitle: "Sichere dir deinen Namen",
+		claimHelp:
+			"Werde im offenen Datensatz genannt, erscheine auf den Bestenlisten und behalte deinen Verlauf auf jedem Gerät. Kein Passwort, keine E-Mail.",
+		handle: "Dein öffentlicher Name",
+		credit: (handle: string) => `Nenn mich als @${handle} im offenen Datensatz`,
+		creditPlain: "Nenn mich mit Namen im offenen Datensatz",
+		credited: (handle: string) => `Im offenen Datensatz als @${handle} genannt.`,
+		anonymous: "Im offenen Datensatz anonym.",
+		claim: "Sichern und mit Passkey speichern",
+		saving: "Speichere…",
+		problem: {
+			format: "3 bis 20 Zeichen: Buchstaben, Ziffern oder _.",
+			reserved: "Dieser Name ist reserviert.",
+			blocked: "Bitte wähl einen anderen Namen.",
+			taken: "Diesen Namen hat schon jemand.",
+			"unknown-player": "Etwas ist schiefgelaufen. Versuch es nochmals.",
+		} as Record<string, string>,
+		contributor: "Dein Name",
+		passkeys: (n: number) =>
+			n === 0
+				? "Noch kein Passkey: Speichere einen, um dich auf anderen Geräten anzumelden."
+				: n === 1
+					? "Mit 1 Passkey gespeichert."
+					: `Mit ${n} Passkeys gespeichert.`,
+		addPasskey: "Passkey auf diesem Gerät hinzufügen",
+		passkeyAdded: "Passkey gespeichert.",
+		passkeyFailed: "Der Passkey wurde nicht gespeichert.",
+		change: "Namen ändern",
+		save: "Speichern",
+		signInTitle: "Hast du schon einen Namen?",
+		signIn: "Mit Passkey anmelden",
+		signedIn: (handle: string) => `Willkommen zurück, @${handle}!`,
+		signInFailed: "Kein passender Passkey auf diesem Gerät.",
+		signOut: "Auf diesem Gerät abmelden",
+		signedOut: "Abgemeldet. Du bist wieder Gast.",
+		noPasskeys: "Dieser Browser unterstützt keine Passkeys.",
+	},
 	outcome: {
 		caught: "Entlarvt",
 		passed: "Als Mensch durchgegangen",

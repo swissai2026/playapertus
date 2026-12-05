@@ -288,6 +288,63 @@ export const it: Messages = {
 		latency: "latenza mediana",
 		bfsSource: "Popolazione: Ufficio federale di statistica (UST), STATPOP 2025. Confini: swisstopo.",
 	},
+	leaders: {
+		title: "Cacciatori di bot",
+		help: (min: number) => `Chi smaschera Apertus più spesso. Nomi riservati con almeno ${min} voti.`,
+		week: "Questa settimana",
+		all: "Di sempre",
+		empty: "Nessuno ha ancora abbastanza voti. Sarai tu il primo?",
+		votes: (n: number) => (n === 1 ? "1 voto" : `${n} voti`),
+		cantonsTitle: "Cantoni della settimana",
+		cantonsHelp: "Quota di voti che hanno smascherato Apertus, per cantone dei giocatori.",
+		you: (rate: string, votes: number) => (votes === 1 ? `Tu: ${rate} di 1 voto` : `Tu: ${rate} di ${votes} voti`),
+		claimToAppear: "Riserva il tuo nome per comparire qui.",
+		moreVotes: (n: number) => (n === 1 ? "Ancora 1 voto per comparire qui." : `Ancora ${n} voti per comparire qui.`),
+		anonymous: "Sei anonimo, quindi non compari qui.",
+	},
+	publicProfile: {
+		since: (date: string) => `Contribuisce dal ${date}`,
+		notFound: "Nessun profilo pubblico con questo nome.",
+		recent: "Round recenti",
+	},
+	account: {
+		claimTitle: "Riserva il tuo nome",
+		claimHelp:
+			"Fatti riconoscere nel dataset aperto, compari nelle classifiche e ritrova la tua cronologia su ogni dispositivo. Niente password, niente e-mail.",
+		handle: "Il tuo nome pubblico",
+		credit: (handle: string) => `Citami come @${handle} nel dataset aperto`,
+		creditPlain: "Citami per nome nel dataset aperto",
+		credited: (handle: string) => `Citato come @${handle} nel dataset aperto.`,
+		anonymous: "Resti anonimo nel dataset aperto.",
+		claim: "Riserva e salva con una passkey",
+		saving: "Salvataggio…",
+		problem: {
+			format: "Da 3 a 20 caratteri: lettere, cifre o _.",
+			reserved: "Questo nome è riservato.",
+			blocked: "Scegli un altro nome, per favore.",
+			taken: "Qualcuno ha già questo nome.",
+			"unknown-player": "Qualcosa è andato storto. Riprova.",
+		} as Record<string, string>,
+		contributor: "Il tuo nome",
+		passkeys: (n: number) =>
+			n === 0
+				? "Ancora nessuna passkey: salvane una per accedere da altri dispositivi."
+				: n === 1
+					? "Salvato con 1 passkey."
+					: `Salvato con ${n} passkey.`,
+		addPasskey: "Aggiungi una passkey su questo dispositivo",
+		passkeyAdded: "Passkey salvata.",
+		passkeyFailed: "La passkey non è stata salvata.",
+		change: "Cambia nome",
+		save: "Salva",
+		signInTitle: "Hai già un nome?",
+		signIn: "Accedi con una passkey",
+		signedIn: (handle: string) => `Bentornato, @${handle}!`,
+		signInFailed: "Nessuna passkey corrispondente su questo dispositivo.",
+		signOut: "Esci da questo dispositivo",
+		signedOut: "Sei uscito. Ora sei di nuovo ospite.",
+		noPasskeys: "Questo browser non supporta le passkey.",
+	},
 	outcome: {
 		caught: "Smascherato",
 		passed: "Passato per umano",

@@ -1,18 +1,60 @@
-import type { AtlasData, MeData } from "../../shared/api";
+import { startAuthentication, startRegistration } from "@simplewebauthn/browser";
+import type { AtlasData, Leaderboard, MeData, PublicProfile } from "../../shared/api";
+import type { HandleProblem } from "../../shared/handle";
+import type { Profile } from "../../shared/protocol";
 
 async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
-	const res = await fetch(path, {
-		...init,
-	});
+	const res = await fetch(path, init);
 	if (!res.ok) throw new Error(`${res.status} ${await res.text()}`);
 	return (res.status === 204 ? null : await res.json()) as T;
 }
 
+function post<T>(path: string, body?: unknown): Promise<T> {
+	return request<T>(path, {
+		method: "POST",
+		headers: { "content-type": "application/json" },
+		body: body === undefined ? undefined : JSON.stringify(body),
+	});
+}
+
+export type ClaimResult = { ok: true; handle: string } | { ok: false; problem: HandleProblem | "taken" | "unknown-player" };
+
 export const api = {
-	createParty: () => request<{ code: string }>("/api/party", { method: "POST" }),
+	createParty: () => post<{ code: string }>("/api/party"),
 	atlas: () => request<AtlasData>("/api/atlas"),
+	leaderboard: () => request<Leaderboard>("/api/leaderboard"),
+	profile: (handle: string) => request<PublicProfile>(`/api/u/${handle}`),
 	me: () => request<MeData>("/api/me"),
 	exportMe: () => request<unknown>("/api/me/export"),
 	forgetAnswers: () => request<null>("/api/me/answers", { method: "DELETE" }),
 	deleteMe: () => request<null>("/api/me", { method: "DELETE" }),
+
+	/** Claim or change the public handle; a taken or invalid handle comes back as a problem, not an error. */
+	async claimHandle(handle: string, credit: boolean, profile: Profile): Promise<ClaimResult> {
+		const res = await fetch("/api/me/handle", {
+			method: "POST",
+			headers: { "content-type": "application/json" },
+			body: JSON.stringify({ handle, credit, profile }),
+		});
+		if (res.status !== 200 && res.status !== 409) throw new Error(`${res.status}`);
+		return res.json() as Promise<ClaimResult>;
+	},
+
+	/** Create a passkey for the signed-in player on this device. */
+	async addPasskey() {
+		const { id, options } = await post<{ id: string; options: Parameters<typeof startRegistration>[0]["optionsJSON"] }>(
+			"/api/me/passkey/options",
+		);
+		const response = await startRegistration({ optionsJSON: options });
+		await post<null>("/api/me/passkey/verify", { id, response });
+	},
+
+	/** Sign this browser in as the owner of a passkey; the server swaps the session cookie. */
+	async signIn() {
+		const { id, options } = await post<{ id: string; options: Parameters<typeof startAuthentication>[0]["optionsJSON"] }>(
+			"/api/passkey/login/options",
+		);
+		const response = await startAuthentication({ optionsJSON: options });
+		return post<{ player: string }>("/api/passkey/login/verify", { id, response });
+	},
 };

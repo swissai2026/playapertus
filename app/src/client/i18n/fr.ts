@@ -288,6 +288,63 @@ export const fr: Messages = {
 		latency: "latence médiane",
 		bfsSource: "Population : Office fédéral de la statistique (OFS), STATPOP 2025. Frontières : swisstopo.",
 	},
+	leaders: {
+		title: "Chasseurs de bots",
+		help: (min: number) => `Qui démasque Apertus le plus souvent. Noms réservés avec au moins ${min} votes.`,
+		week: "Cette semaine",
+		all: "Depuis le début",
+		empty: "Personne n'a encore assez de votes. Et si c'était toi ?",
+		votes: (n: number) => (n <= 1 ? `${n} vote` : `${n} votes`),
+		cantonsTitle: "Cantons cette semaine",
+		cantonsHelp: "Part des votes qui ont démasqué Apertus, selon le canton des joueurs.",
+		you: (rate: string, votes: number) => `Toi : ${rate} sur ${votes} ${votes <= 1 ? "vote" : "votes"}`,
+		claimToAppear: "Réserve ton nom pour apparaître ici.",
+		moreVotes: (n: number) => (n <= 1 ? "Encore 1 vote pour apparaître ici." : `Encore ${n} votes pour apparaître ici.`),
+		anonymous: "Tu es anonyme, donc tu n'apparais pas ici.",
+	},
+	publicProfile: {
+		since: (date: string) => `Contribue depuis le ${date}`,
+		notFound: "Aucun profil public à ce nom.",
+		recent: "Manches récentes",
+	},
+	account: {
+		claimTitle: "Réserve ton nom",
+		claimHelp:
+			"Sois crédité·e dans le jeu de données ouvert, apparais dans les classements et retrouve ton historique sur tous tes appareils. Sans mot de passe, sans e-mail.",
+		handle: "Ton nom public",
+		credit: (handle: string) => `Me créditer en tant que @${handle} dans le jeu de données ouvert`,
+		creditPlain: "Me créditer par mon nom dans le jeu de données ouvert",
+		credited: (handle: string) => `Crédité·e en tant que @${handle} dans le jeu de données ouvert.`,
+		anonymous: "Tu restes anonyme dans le jeu de données ouvert.",
+		claim: "Réserver et enregistrer avec une clé d'accès",
+		saving: "Enregistrement…",
+		problem: {
+			format: "3 à 20 caractères : lettres, chiffres ou _.",
+			reserved: "Ce nom est réservé.",
+			blocked: "Choisis un autre nom, s'il te plaît.",
+			taken: "Quelqu'un a déjà ce nom.",
+			"unknown-player": "Un problème est survenu. Réessaie.",
+		} as Record<string, string>,
+		contributor: "Ton nom",
+		passkeys: (n: number) =>
+			n === 0
+				? "Pas encore de clé d'accès : enregistres-en une pour te connecter sur tes autres appareils."
+				: n === 1
+					? "Enregistré avec 1 clé d'accès."
+					: `Enregistré avec ${n} clés d'accès.`,
+		addPasskey: "Ajouter une clé d'accès sur cet appareil",
+		passkeyAdded: "Clé d'accès enregistrée.",
+		passkeyFailed: "La clé d'accès n'a pas été enregistrée.",
+		change: "Changer de nom",
+		save: "Enregistrer",
+		signInTitle: "Tu as déjà un nom ?",
+		signIn: "Se connecter avec une clé d'accès",
+		signedIn: (handle: string) => `Te revoilà, @${handle} !`,
+		signInFailed: "Aucune clé d'accès correspondante sur cet appareil.",
+		signOut: "Me déconnecter de cet appareil",
+		signedOut: "Déconnecté·e. Tu es de nouveau invité·e.",
+		noPasskeys: "Ce navigateur ne gère pas les clés d'accès.",
+	},
 	outcome: {
 		caught: "Démasquée",
 		passed: "Passée pour humaine",

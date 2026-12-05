@@ -1,10 +1,23 @@
+import type { AuthenticationResponseJSON, RegistrationResponseJSON } from "@simplewebauthn/server";
 import { routePartykitRequest } from "partyserver";
-import { isRoomCode, ROOM_ALPHABET, ROOM_CODE_LENGTH } from "../shared/protocol";
-import { atlas, dataset, deletePlayer, evidencePage, exportPlayer, forgetAnswers, me } from "./db/queries";
-import { endAllSessions, endSession, existingSession, PLAYER_HEADER, session } from "./session";
+import { z } from "zod";
+import { isRoomCode, profileSchema, ROOM_ALPHABET, ROOM_CODE_LENGTH } from "../shared/protocol";
+import { authenticationOptions, claimHandle, registrationOptions, verifyAuthentication, verifyRegistration } from "./auth";
+import { atlas, dataset, deletePlayer, evidencePage, exportPlayer, forgetAnswers, leaderboard, me, publicProfile } from "./db/queries";
+import { upsertPlayer } from "./db/store";
+import { endAllSessions, endSession, existingSession, PLAYER_HEADER, session, startSession } from "./session";
 
 export { Party } from "./party";
 export { Pulse } from "./pulse";
+
+const claimSchema = z.object({ handle: z.string().max(40), credit: z.boolean(), profile: profileSchema });
+/** The browser's WebAuthn JSON is checked by the verifier itself; here only its envelope. */
+const answerSchema = z.object({ id: z.string().uuid(), response: z.object({ id: z.string() }).passthrough() });
+
+async function body<T>(request: Request, schema: z.ZodType<T>): Promise<T | null> {
+	const parsed = schema.safeParse(await request.json().catch(() => null));
+	return parsed.success ? parsed.data : null;
+}
 
 function newRoomCode(): string {
 	const bytes = crypto.getRandomValues(new Uint8Array(ROOM_CODE_LENGTH));
@@ -17,6 +30,14 @@ async function api(request: Request, env: Env, path: string): Promise<Response> 
 	}
 	if (path === "/api/atlas" && request.method === "GET") {
 		return Response.json(await atlas(env.DB), { headers: { "Cache-Control": "no-store" } });
+	}
+	if (path === "/api/leaderboard" && request.method === "GET") {
+		return Response.json(await leaderboard(env.DB, await existingSession(env.DB, request)));
+	}
+	const profileMatch = path.match(/^\/api\/u\/([a-z0-9_]{3,20})$/);
+	if (profileMatch && request.method === "GET") {
+		const profile = await publicProfile(env.DB, profileMatch[1] as string);
+		return profile ? Response.json(profile) : new Response("not found", { status: 404 });
 	}
 	if (path === "/api/evidence" && request.method === "GET") {
 		const q = new URL(request.url).searchParams;
@@ -43,12 +64,42 @@ async function api(request: Request, env: Env, path: string): Promise<Response> 
 		const s = await session(env.DB, request);
 		return Response.json({ player: s.player }, { headers: s.setCookie ? { "Set-Cookie": s.setCookie } : {} });
 	}
+	if (path === "/api/passkey/login/options" && request.method === "POST") {
+		return Response.json(await authenticationOptions(env.DB, request));
+	}
+	if (path === "/api/passkey/login/verify" && request.method === "POST") {
+		const answer = await body(request, answerSchema);
+		const player =
+			answer && (await verifyAuthentication(env.DB, request, answer.id, answer.response as unknown as AuthenticationResponseJSON));
+		if (!player) return new Response("not verified", { status: 401 });
+		// This browser now plays as the contributor; its old guest session ends.
+		await endSession(env.DB, request);
+		const s = await startSession(env.DB, player);
+		return Response.json({ player }, { headers: { "Set-Cookie": s.setCookie as string } });
+	}
 	if (path.startsWith("/api/me")) {
 		const player = await existingSession(env.DB, request);
 		if (!player) return new Response("no session", { status: 401 });
 		if (path === "/api/me" && request.method === "GET") {
 			const data = await me(env.DB, player);
 			return data ? Response.json(data) : new Response("unknown player", { status: 404 });
+		}
+		if (path === "/api/me/handle" && request.method === "POST") {
+			const claim = await body(request, claimSchema);
+			if (!claim) return new Response("bad request", { status: 400 });
+			await upsertPlayer(env.DB, { id: player, ...claim.profile });
+			const result = await claimHandle(env.DB, player, claim.handle, claim.credit);
+			return Response.json(result, { status: result.ok ? 200 : 409 });
+		}
+		if (path === "/api/me/passkey/options" && request.method === "POST") {
+			const options = await registrationOptions(env.DB, request, player);
+			return options ? Response.json(options) : new Response("claim a handle first", { status: 409 });
+		}
+		if (path === "/api/me/passkey/verify" && request.method === "POST") {
+			const answer = await body(request, answerSchema);
+			const ok =
+				answer && (await verifyRegistration(env.DB, request, player, answer.id, answer.response as unknown as RegistrationResponseJSON));
+			return ok ? new Response(null, { status: 204 }) : new Response("not verified", { status: 400 });
 		}
 		if (path === "/api/me/export" && request.method === "GET") {
 			return Response.json(await exportPlayer(env.DB, player));
