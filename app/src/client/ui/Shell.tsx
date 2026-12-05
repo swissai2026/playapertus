@@ -3,7 +3,7 @@ import { motion } from "motion/react";
 import { type ReactNode, useEffect, useState } from "react";
 import { LOCALES } from "../../shared/locale";
 import { LOCALE_NAMES, useT } from "../i18n";
-import { SCHEMES, setMusic, updateSettings, useMusicOn, useSettings } from "../lib/settings";
+import { SCHEMES, updateSettings, useSettings } from "../lib/settings";
 import { sound } from "../sound/engine";
 import { loadAllStyles } from "../styles/load";
 import { useStyle } from "../styles/StyleProvider";
@@ -208,7 +208,6 @@ export function SettingsSheet({ open, onClose }: { open: boolean; onClose: () =>
 export function SoundControls() {
 	const t = useT();
 	const settings = useSettings();
-	const musicOn = useMusicOn();
 	return (
 		<section className="grid grid-cols-[max-content_minmax(0,1fr)] items-center gap-x-4 gap-y-3">
 			<Toggle
@@ -224,11 +223,11 @@ export function SoundControls() {
 				onChange={(soundVolume) => updateSettings({ soundVolume })}
 				onCommit={() => sound.play("pop")}
 			/>
-			<Toggle on={musicOn} icon="music" label={t.nav.music} onChange={setMusic} />
+			<Toggle on={settings.musicOn} icon="music" label={t.nav.music} onChange={(musicOn) => updateSettings({ musicOn })} />
 			<Volume
 				label={t.nav.musicVolume}
 				value={settings.musicVolume}
-				disabled={!musicOn}
+				disabled={!settings.musicOn}
 				onChange={(musicVolume) => updateSettings({ musicVolume })}
 			/>
 		</section>

@@ -22,8 +22,8 @@ export interface Settings {
 	scheme: Scheme;
 	/** Sound effects. */
 	sound: boolean;
-	/** Music: on, off, or null to follow the device's role (on for the big screen and the host, off on other phones). */
-	musicOn: boolean | null;
+	/** Music inside a party. */
+	musicOn: boolean;
 	/** Volumes from 0 to 1. */
 	soundVolume: number;
 	musicVolume: number;
@@ -57,7 +57,7 @@ function load(): Settings {
 		style: "fete",
 		scheme: "system",
 		sound: true,
-		musicOn: null,
+		musicOn: false,
 		soundVolume: 0.8,
 		musicVolume: 0.6,
 		onboarded: false,
@@ -66,10 +66,8 @@ function load(): Settings {
 	try {
 		const stored = JSON.parse(localStorage.getItem(KEY) ?? "{}") as Partial<Settings>;
 		const merged = { ...defaults, ...stored };
-		// Older versions stored a plain `music` switch.
-		delete (merged as { music?: unknown }).music;
 		if (typeof merged.sound !== "boolean") merged.sound = defaults.sound;
-		if (typeof merged.musicOn !== "boolean") merged.musicOn = null;
+		if (typeof merged.musicOn !== "boolean") merged.musicOn = defaults.musicOn;
 		merged.soundVolume = volume(merged.soundVolume, defaults.soundVolume);
 		merged.musicVolume = volume(merged.musicVolume, defaults.musicVolume);
 		if (!isStyleId(merged.style)) merged.style = defaults.style;
@@ -90,29 +88,6 @@ function persist() {
 	localStorage.setItem(KEY, JSON.stringify(current));
 }
 persist();
-
-/** What the music does when the player has not chosen: set by the party page from the device's role. */
-let autoMusic = false;
-
-export function setAutoMusic(on: boolean) {
-	if (on === autoMusic) return;
-	autoMusic = on;
-	for (const l of listeners) l();
-}
-
-/** The player's choice; choosing what the device would do anyway hands the music back to the automatic default. */
-export function setMusic(on: boolean) {
-	updateSettings({ musicOn: on === autoMusic ? null : on });
-}
-
-export function musicEnabled(s: Settings): boolean {
-	return s.musicOn ?? autoMusic;
-}
-
-/** Whether music plays now, counting the automatic default. */
-export function useMusicOn(): boolean {
-	return useSyncExternalStore(subscribe, () => musicEnabled(current));
-}
 
 export function getSettings(): Settings {
 	return current;

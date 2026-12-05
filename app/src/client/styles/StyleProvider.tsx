@@ -1,6 +1,6 @@
 import { createContext, type ReactNode, useContext, useEffect, useState, useSyncExternalStore } from "react";
 import type { Look } from "../../shared/look";
-import { useMusicOn, useSettings } from "../lib/settings";
+import { useSettings } from "../lib/settings";
 import { sound } from "../sound/engine";
 import { loadStyle } from "./load";
 import { STYLES, type StyleId, type StyleSpec } from "./styles";
@@ -58,7 +58,7 @@ export function StyleProvider({ children }: { children: ReactNode }) {
 	const effects = useSettings((s) => s.sound);
 	const effectsVolume = useSettings((s) => s.soundVolume);
 	const musicVolume = useSettings((s) => s.musicVolume);
-	const music = useMusicOn();
+	const music = useSettings((s) => s.musicOn);
 	const spec = STYLES[id];
 
 	useEffect(() => {

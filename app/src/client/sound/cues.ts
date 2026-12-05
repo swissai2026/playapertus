@@ -97,7 +97,7 @@ const BEAT: Record<Pack, number> = {
 };
 
 /** Per-pack loudness of the whole effects bus, so no style stands out. Set from offline measurements. */
-export const SFX_TRIM: Record<Pack, number> = {
+const SFX_TRIM: Record<Pack, number> = {
 	toy: 0.88,
 	click: 0.92,
 	bleep: 1.7,
@@ -372,7 +372,7 @@ export function cueInfo(pack: Pack, cue: Cue): { length: number; duck: number } 
 const noiseBuffers = new WeakMap<BaseAudioContext, AudioBuffer>();
 
 /** Two seconds of white noise, made once per context. */
-export function noiseBuffer(ctx: BaseAudioContext): AudioBuffer {
+function noiseBuffer(ctx: BaseAudioContext): AudioBuffer {
 	let buffer = noiseBuffers.get(ctx);
 	if (!buffer) {
 		buffer = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);

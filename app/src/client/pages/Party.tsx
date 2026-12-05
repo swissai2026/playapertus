@@ -17,18 +17,17 @@ import { Scoreboard } from "../games/Scoreboard";
 import { LocaleScope, useLocale, useT } from "../i18n";
 import { useMedia } from "../lib/media";
 import { type PartyHandle, useParty } from "../lib/party";
-import { getSettings, setAutoMusic } from "../lib/settings";
-import { sound } from "../sound/engine";
-import { type Moment, moodFor, nextMoodChange, tensionWindow, timeLeft } from "../sound/schedule";
+import { getSettings, useSettings } from "../lib/settings";
+import { sound, type Track } from "../sound/engine";
 import { useBorrowedLook, useStyle } from "../styles/StyleProvider";
 import { Avatar, AvatarHues } from "../ui/Avatar";
 import { GROUND } from "../ui/Backdrop";
 import { Button, Card, Chip, cx, DOT, FitHeight, Label, Segmented, Spinner, Swap } from "../ui/core";
-import { CountUp, QrCode, Toast } from "../ui/feedback";
+import { CountUp, QrCode, Sheet, Toast } from "../ui/feedback";
 import { Icon } from "../ui/icons";
 import { Logo } from "../ui/Logo";
 import { ProfileSheet } from "../ui/ProfileSheet";
-import { Shell } from "../ui/Shell";
+import { Shell, SoundControls } from "../ui/Shell";
 
 const route = getRouteApi("/p/$code");
 
@@ -104,6 +103,7 @@ function Party({ code, screen }: { code: string; screen: boolean }) {
 	const { room, connection, error, reactions, party } = useParty(code, screen ? "screen" : "player");
 	const me = room?.players.find((p) => p.id === room.you) ?? null;
 	usePlayerSounds(room);
+	usePhaseSound(room, party.skew);
 	useBorrowedLook(screen ? (room?.look ?? null) : null);
 
 	useEffect(() => {
@@ -170,61 +170,46 @@ function stageKey(room: RoomView): string {
 	return `${s.game}-${s.round}-${s.phase}`;
 }
 
-/**
- * The room drives the sound: a cue for each new phase, the music mood for each
- * moment (tension on the last seconds of a timed phase, ending on the real
- * deadline), and the time's-up cue. The big screen and the host play music by
- * default; other phones stay quiet.
- */
-function usePhaseSound(room: RoomView, skew: number, musicByDefault: boolean) {
-	useEffect(() => {
-		setAutoMusic(musicByDefault);
-		return () => setAutoMusic(false);
-	}, [musicByDefault]);
-	useEffect(() => () => sound.setMood("lobby"), []);
+/** The music for a stage: the question track from the moment a round asks until its answers are revealed. */
+function trackFor(stage: RoomView["stage"] | undefined): Track | null {
+	switch (stage?.kind) {
+		case "lobby":
+		case "intro":
+			return "lobby";
+		case "podium":
+			return "podium";
+		case "game":
+			return stage.phase === "reveal" || stage.phase === BOARD_PHASE ? null : "question";
+		default:
+			return null;
+	}
+}
 
-	const stage = room.stage;
-	const game = stage.kind === "game" ? stage : null;
-	const key = stageKey(room);
+/** The room drives the sound: a cue for each new phase, the music track for each stage, and the time's-up cue. */
+function usePhaseSound(room: RoomView | null, skew: number) {
+	const stage = room?.stage;
+	const game = stage?.kind === "game" ? stage : null;
+	const key = room ? stageKey(room) : null;
 	const phase = game?.phase ?? null;
-	const duration = game?.duration ?? null;
 	const deadline = game?.deadline ?? null;
+	const track = trackFor(stage);
 
-	// The reveal and the scoreboard bring their own sounds.
-	const quiet = phase === "reveal" || phase === BOARD_PHASE;
+	useEffect(() => {
+		sound.setTrack(track);
+		return () => sound.setTrack(null);
+	}, [track]);
+
+	// The scoreboard brings its own sounds.
+	const quiet = phase === BOARD_PHASE;
 	// biome-ignore lint/correctness/useExhaustiveDependencies: `key` marks the moment the phase begins
 	useEffect(() => {
-		if (phase && !quiet) sound.play("phase");
+		if (phase && !quiet) sound.play(phase === "reveal" ? "reveal" : "phase");
 	}, [key]);
 
-	const entered = useRef({ key, at: Date.now() });
-	const kind = stage.kind;
 	useEffect(() => {
-		if (entered.current.key !== key) entered.current = { key, at: Date.now() };
-		const moment: Moment =
-			kind === "game" && phase !== null
-				? { kind: "game", phase, duration }
-				: kind === "podium"
-					? { kind: "podium" }
-					: kind === "intro"
-						? { kind: "intro" }
-						: { kind: "lobby" };
-		let timer = 0;
-		const update = () => {
-			const left = timeLeft(moment.kind === "game" ? deadline : null, Date.now(), skew);
-			const since = Date.now() - entered.current.at;
-			const mood = moodFor(moment, left, since);
-			sound.setMood(mood, mood === "tension" && left !== null ? { msLeft: left, windowMs: tensionWindow(duration) } : undefined);
-			const wait = nextMoodChange(moment, left, since);
-			if (wait !== null) timer = window.setTimeout(update, wait + 20);
-		};
-		update();
-		return () => window.clearTimeout(timer);
-	}, [key, kind, phase, duration, deadline, skew]);
-
-	useEffect(() => {
-		const left = timeLeft(phase && !quiet ? deadline : null, Date.now(), skew);
-		if (left === null || left <= 0) return;
+		if (!phase || quiet || phase === "reveal" || deadline === null) return;
+		const left = deadline - Date.now() - skew;
+		if (left <= 0) return;
 		const timer = window.setTimeout(() => sound.play("timeup"), left);
 		return () => window.clearTimeout(timer);
 	}, [phase, quiet, deadline, skew]);
@@ -232,7 +217,6 @@ function usePhaseSound(room: RoomView, skew: number, musicByDefault: boolean) {
 
 function StageContent({ room, party, me, screen }: { room: RoomView; party: PartyHandle; me: PlayerView | null; screen: boolean }) {
 	const stage = room.stage;
-	usePhaseSound(room, party.skew, screen || me?.host === true);
 	if (stage.kind === "lobby") return screen ? <ScreenLobby room={room} /> : <Lobby room={room} party={party} me={me} />;
 	if (stage.kind === "podium") return <Podium room={room} stage={stage} party={party} me={me} screen={screen} />;
 	if (stage.kind === "intro") return <Intro room={room} stage={stage} party={party} me={me} screen={screen} />;
@@ -328,9 +312,37 @@ function ScreenLayout({ room, party }: { room: RoomView; party: PartyHandle }) {
 					{room.stage.kind === "game" && (
 						<RoundCard game={room.stage.game} round={room.stage.round} rounds={room.stage.rounds} model={room.model} />
 					)}
+					<ScreenSound />
 				</aside>
 			</div>
 		</ScreenContext>
+	);
+}
+
+/** The big screen has no menu, so a quiet button under the rail opens its sound and music switches. */
+function ScreenSound() {
+	const t = useT();
+	const [open, setOpen] = useState(false);
+	const music = useSettings((s) => s.musicOn);
+	return (
+		<>
+			<button
+				type="button"
+				aria-label={t.nav.music}
+				onClick={() => setOpen(true)}
+				className={cx("btn btn-plain -my-3 self-end p-2 hover:opacity-100", !music && "opacity-50")}
+			>
+				<Icon name="music" />
+			</button>
+			<Sheet open={open} onClose={() => setOpen(false)} title={t.nav.music}>
+				<div className="space-y-6">
+					<SoundControls />
+					<Button size="lg" className="w-full" cue={null} onClick={() => setOpen(false)}>
+						{t.common.done}
+					</Button>
+				</div>
+			</Sheet>
+		</>
 	);
 }
 

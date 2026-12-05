@@ -1,35 +1,26 @@
 /**
- * All sound is synthesized with Web Audio: no files, no licences, and each
- * site style gets its own instrument.
+ * Effects are synthesized with Web Audio, each site style with its own
+ * instrument; music plays recorded files (see `Music`).
  *
- * Two independent switches: effects (`play`) and music (`setMood`). Music
+ * Two independent switches: effects (`play`) and music (`setTrack`). Music
  * ducks under every effect that matters.
  *
  * Effects, by name (`sound.play(name)`; `sound.play(name, shift)` raises the pitch by `shift` semitones):
  * - UI: tap, pop, join, leave, submit, error, whoosh, type
- * - Timers: tick, urgent (the last five seconds; silent while the music has its own clock), timeup (the deadline passed)
- * - Phases: phase (a new phase begins), reveal (answers are shown; the music plays its own stinger instead when it runs)
+ * - Timers: tick, urgent (the last five seconds), timeup (the deadline passed)
+ * - Phases: phase (a new phase begins), reveal (answers are shown)
  * - Answers: locked (an answer is in), correct, wrong, point (a score counts up)
  * - Scoreboard: overtake (someone passes someone), streak (a run of right answers; raise `shift` as the run grows)
  * - Podium: podium3, podium2, podium1 (each step rises), winner (the fanfare)
  * - Games: caught, escaped (the trick worked or failed), win, lose
  *
- * Music moods (`sound.setMood(mood, countdown?)`): lobby, question, tension, reveal, scoreboard, podium.
- * Tension needs the time left, which the engine ties to the audio clock: see `Countdown`.
+ * Music tracks (`sound.setTrack(track)`): lobby, question, podium, or null for silence.
  */
 
 import { type Cue, cueInfo, type Pack, renderCue } from "./cues";
-import { Music } from "./music";
-import type { Mood } from "./schedule";
+import { Music, type Track } from "./music";
 
-export type { Cue, Mood };
-
-/** The time left in a timed phase, as the room view gives it (already corrected by the clock skew). */
-export interface Countdown {
-	msLeft: number;
-	/** Length of the tense stretch at the end, in ms. */
-	windowMs: number;
-}
+export type { Cue, Track };
 
 export interface SoundConfig {
 	effects: boolean;
@@ -80,9 +71,7 @@ class SoundEngine {
 	private pack: Pack = "toy";
 	private config: SoundConfig = { effects: true, music: false, effectsVolume: 1, musicVolume: 1 };
 	private music: Music | null = null;
-	private mood: Mood = "lobby";
-	/** When the countdown ends, in `performance.now()` ms. */
-	private countdown: { endsAt: number; windowMs: number } | null = null;
+	private track: Track | null = null;
 	private duckedUntil = 0;
 	private duckDepth = 1;
 
@@ -102,6 +91,7 @@ class SoundEngine {
 			src.connect(ctx.destination);
 			src.start();
 		}
+		this.music?.resume();
 	}
 
 	private context(): AudioContext {
@@ -114,7 +104,6 @@ class SoundEngine {
 	}
 
 	configure(pack: Pack, config: SoundConfig) {
-		const packChanged = pack !== this.pack;
 		this.pack = pack;
 		this.config = config;
 		const active = config.effects || config.music;
@@ -127,23 +116,13 @@ class SoundEngine {
 		}
 		this.applyVolumes();
 		if (!config.music) this.stopMusic();
-		else if (packChanged) {
-			this.stopMusic();
-			this.startMusic();
-		} else if (!this.music) this.startMusic();
+		else if (!this.music) this.startMusic();
 	}
 
-	/**
-	 * Change what the music plays. The change waits for the next beat or bar.
-	 * Tension takes the time left in the phase, so its clock ends on the deadline.
-	 */
-	setMood(mood: Mood, countdown?: Countdown) {
-		const changed = mood !== this.mood;
-		this.mood = mood;
-		this.countdown = countdown ? { endsAt: performance.now() + countdown.msLeft, windowMs: countdown.windowMs } : null;
-		this.music?.setMood(mood, this.audioCountdown());
-		// With the music silent, a reveal still gets its stinger.
-		if (changed && mood === "reveal" && !this.music) this.play("reveal");
+	/** Change what the music plays, fading between tracks; null fades to silence. */
+	setTrack(track: Track | null) {
+		this.track = track;
+		this.music?.play(track);
 	}
 
 	/** Play an effect now. */
@@ -151,17 +130,9 @@ class SoundEngine {
 		const { ctx, mixer } = this;
 		// A suspended clock would hold the cue and release it later, together with the rest.
 		if (!this.config.effects || !ctx || !mixer || ctx.state !== "running") return;
-		// In tension the music ticks the clock itself.
-		if ((cue === "tick" || cue === "urgent") && this.music && this.mood === "tension") return;
 		const { length, duck } = cueInfo(this.pack, cue);
 		if (duck < 1) this.duck(duck, length);
 		renderCue(ctx, mixer.effects, this.pack, cue, ctx.currentTime + 0.01, shift);
-	}
-
-	private audioCountdown() {
-		const { ctx, countdown } = this;
-		if (!ctx || !countdown) return null;
-		return { endsAt: ctx.currentTime + (countdown.endsAt - performance.now()) / 1000, window: countdown.windowMs / 1000 };
 	}
 
 	private applyVolumes() {
@@ -190,9 +161,8 @@ class SoundEngine {
 	private startMusic() {
 		const { ctx, mixer } = this;
 		if (!ctx || !mixer || this.music) return;
-		this.music = new Music(ctx, mixer.music, this.pack, this.mood);
-		const countdown = this.audioCountdown();
-		if (countdown) this.music.setMood(this.mood, countdown);
+		this.music = new Music(ctx, mixer.music);
+		this.music.play(this.track);
 	}
 
 	private stopMusic() {
