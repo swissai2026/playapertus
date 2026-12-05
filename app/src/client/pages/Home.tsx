@@ -116,7 +116,7 @@ export function HomePage() {
 
 			<section className="mt-14">
 				<h2 className="mb-4 text-3xl">{t.home.games}</h2>
-				<div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+				<div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
 					{GAME_IDS.map((id, i) => (
 						<Card key={id} tiltKey={id} delay={0.05 * i} className="flex gap-4 p-5" whileHover={{ y: -4 }}>
 							<GameIcon game={id} className="size-14 shrink-0" />

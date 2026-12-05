@@ -379,6 +379,7 @@ export const en = {
 		guessed: "Apertus guessed",
 		from: "Really from",
 		players: "Players said",
+		predicted: "Apertus saw this coming",
 	},
 	me: {
 		title: "You",

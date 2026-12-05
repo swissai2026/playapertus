@@ -12,10 +12,10 @@ export interface Candidate {
  */
 const FUNCTION_WORDS = new Set(
 	[
-		"a an the this that these those it its they them their there he she we you i is are was be being called known named considered said very rather quite so too more most not no to of in on at for by with as and or but what which who just really usually often always",
-		"un une le la les l des du de d ce cet cette ces il elle ils elles on nous vous je est sont etre tres plutot assez si pas en au aux a et ou mais qui que dans pour par avec souvent toujours vraiment",
-		"ein eine einen einem einer der die das den dem des es er sie wir ihr ich ist sind sein sehr eher ziemlich so zu nicht kein keine in im am an auf fur mit und oder aber wer was als oft immer wirklich",
-		"un uno una il lo la i gli le l del della dei di da e ed o ma che chi in nel nella con per molto piuttosto abbastanza cosi non sempre spesso davvero",
+		"a an the this that these those it its they them their there he she we you i is are was be being called known named considered said very rather quite so too more most not no to of in on at for by with as and or but what which who just really usually often always also still already only even because when like",
+		"un une le la les l des du de d ce cet cette ces il elle ils elles on nous vous je est sont etre tres plutot assez si pas en au aux a et ou mais qui que dans pour par avec souvent toujours vraiment aussi encore deja juste meme parce quand comme",
+		"ein eine einen einem einer der die das den dem des es er sie wir ihr ich ist sind sein sehr eher ziemlich so zu nicht kein keine in im am an auf fur mit und oder aber wer was als oft immer wirklich auch noch schon nur eigentlich ganz dass weil wenn wie",
+		"un uno una il lo la i gli le l del della dei di da e ed o ma che chi in nel nella con per molto piuttosto abbastanza cosi non sempre spesso davvero anche ancora gia solo perche quando come",
 	]
 		.join(" ")
 		.split(" "),

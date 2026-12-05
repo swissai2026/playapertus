@@ -41,7 +41,7 @@ export function ChartCard({
 	const spec = useStyle();
 	return (
 		<motion.section
-			className={cx("card p-5", className)}
+			className={cx("card min-w-0 p-5", className)}
 			initial={{ opacity: 0, y: spec.motion.distance }}
 			whileInView={{ opacity: 1, y: 0 }}
 			viewport={{ once: true, margin: "-40px" }}

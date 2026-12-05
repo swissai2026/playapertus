@@ -118,7 +118,7 @@ function HandleForm({
 function Claim({ supported, flash, refresh }: Props & { profile: Profile | null }) {
 	const t = useT();
 	return (
-		<div className="grid gap-6 lg:grid-cols-2">
+		<div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
 			<ChartCard title={t.account.claimTitle} help={t.account.claimHelp}>
 				<HandleForm
 					initial=""

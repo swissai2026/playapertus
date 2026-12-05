@@ -6,7 +6,7 @@ import { useFormat, useLocale, useT } from "../i18n";
 import { ChartCard, ScaleLegend, seq } from "./charts";
 import { cantonCentroid, type MapPin, SwissMap } from "./SwissMap";
 
-const FILL = "--s-pop";
+const FILL = "--s-accent";
 
 /**
  * Where Are You From?, aggregated: where speakers really come from (fill)
@@ -49,7 +49,7 @@ export function Placements({ placements }: { placements: AtlasData["placements"]
 	return (
 		<ChartCard title={t.atlas.placements.title} help={t.atlas.placements.help(pick(GAMES.wherefrom.name, locale))}>
 			<p className="mb-4 text-lg">{t.atlas.placements.summary(from.size, named.size, f.percent(right / total))}</p>
-			<div className="grid gap-6 lg:grid-cols-[3fr_2fr]">
+			<div className="grid grid-cols-1 gap-6 lg:grid-cols-[3fr_2fr]">
 				<div>
 					<SwissMap
 						ariaLabel={t.atlas.placements.title}

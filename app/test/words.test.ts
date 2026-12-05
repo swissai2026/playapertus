@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { candidates, groupAnswers, sameWord } from "../src/server/games/words";
+import { candidates, groupAnswers, isFunctionWord, sameWord } from "../src/server/games/words";
 
 describe("sameWord", () => {
 	it("matches case, accents and inflection by prefix", () => {
@@ -35,5 +35,12 @@ describe("groupAnswers", () => {
 		const groups = groupAnswers({ a: "slow", b: "polite", c: "Slow!", d: "slowly" });
 		expect(groups[0]).toEqual({ text: "slow", players: ["a", "c", "d"] });
 		expect(groups[1]?.players).toEqual(["b"]);
+	});
+});
+
+describe("isFunctionWord", () => {
+	it("treats fillers and conjunctions as no answer in every language", () => {
+		for (const word of ["auch", "dass", "aussi", "anche", "also"]) expect(isFunctionWord(word)).toBe(true);
+		for (const word of ["sparsam", "lents", "pünktlich", "puntuali"]) expect(isFunctionWord(word)).toBe(false);
 	});
 });

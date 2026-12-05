@@ -386,6 +386,7 @@ export const de: Messages = {
 		guessed: "Apertus tippte",
 		from: "Eigentlich aus",
 		players: "Spielende sagten",
+		predicted: "Apertus hat es kommen sehen",
 	},
 	me: {
 		title: "Du",

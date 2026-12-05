@@ -150,7 +150,11 @@ function record(state: State, apertus: Candidate[], predicted: number, ctx: Ctx)
 		detail: {
 			cliche: round.cliche.id,
 			apertus: apertus.map((c) => ({ word: c.word, p: Math.round(c.probability * 1000) / 1000 })),
-			groups: groupAnswers(round.answers).map((g) => ({ text: g.text, n: g.players.length })),
+			groups: groupAnswers(round.answers).map((g) => ({
+				text: g.text,
+				n: g.players.length,
+				predicted: top.some((c) => sameWord(c.word, g.text)),
+			})),
 		},
 		contributions: Object.keys(round.answers).map((playerId) => ({
 			playerId,

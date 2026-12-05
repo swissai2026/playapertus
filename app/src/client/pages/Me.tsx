@@ -88,7 +88,7 @@ function MeBody({ data }: { data: MeData }) {
 				/>
 			</div>
 
-			<div className="grid gap-6 lg:grid-cols-2">
+			<div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
 				<ChartCard title={t.me.timeline} help={t.me.timelineHelp}>
 					<TimeBars
 						unit="day"
@@ -131,7 +131,7 @@ function MeBody({ data }: { data: MeData }) {
 			</div>
 
 			<ChartCard title={t.me.byGame}>
-				<ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+				<ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
 					{data.byGame.map((g) => (
 						<li key={g.game} className="flex items-center gap-3 rounded-card bg-raised p-3">
 							<GameIcon game={g.game} className="size-10 shrink-0" />

@@ -84,7 +84,7 @@ function AtlasBody({ data, scope }: { data: AtlasData; scope: Scope }) {
 				<StatTile label={t.atlas.answers} value={<CountUp value={data.totals.answers} />} />
 			</div>
 
-			<div className="grid gap-6 lg:grid-cols-[3fr_2fr]">
+			<div className="grid grid-cols-1 gap-6 lg:grid-cols-[3fr_2fr]">
 				<CantonMap data={data} selected={selected} onSelect={setSelected} />
 				<div className="space-y-6">
 					<CantonPanel data={data} selected={selected} onSelect={setSelected} />
@@ -98,7 +98,7 @@ function AtlasBody({ data, scope }: { data: AtlasData; scope: Scope }) {
 
 			<Leaderboard scope={scope} />
 
-			<div className="grid gap-6 lg:grid-cols-2">
+			<div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
 				<ChartCard title={t.atlas.topicsTitle} help={t.atlas.topicsHelp}>
 					<Bars
 						data={[...data.byTopic]
@@ -149,7 +149,7 @@ function AtlasBody({ data, scope }: { data: AtlasData; scope: Scope }) {
 
 			<Representation data={data} />
 
-			<div className="grid gap-6 lg:grid-cols-[1fr_2fr]">
+			<div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_2fr]">
 				<ChartCard title={t.atlas.languagesTitle}>
 					<Bars
 						data={data.byLanguage.map((d) => ({
@@ -417,7 +417,7 @@ function Representation({ data }: { data: AtlasData }) {
 	const max = Math.max(0.0001, ...rows.map((r) => r.per));
 	return (
 		<ChartCard title={t.atlas.representationTitle} help={t.atlas.representationHelp}>
-			<div className="grid gap-6 lg:grid-cols-2">
+			<div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
 				<SwissMap
 					ariaLabel={t.atlas.representationTitle}
 					fill={(code) => seq((rows.find((r) => r.code === code)?.per ?? 0) / max, "--s-pop")}

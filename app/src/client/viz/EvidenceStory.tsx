@@ -46,7 +46,7 @@ export function StoryBody({ story }: { story: EvidenceStory }) {
 			);
 		}
 		case "cliche": {
-			const top = Array.isArray(d.groups) ? (d.groups[0] as { text?: string; n?: number } | undefined) : undefined;
+			const groups = Array.isArray(d.groups) ? (d.groups as { text: string; n: number; predicted?: boolean }[]).slice(0, 4) : [];
 			const [before, after] = story.prompt.split("___");
 			return (
 				<div className="space-y-2">
@@ -55,10 +55,18 @@ export function StoryBody({ story }: { story: EvidenceStory }) {
 						<mark className="rounded bg-bot px-1.5 font-bold text-on-bot">{story.modelOutput || "…"}</mark>
 						{after}
 					</p>
-					{top?.text && (
+					{groups.length > 0 && (
 						<Line label={t.story.players} tone={toneOf(story)}>
-							{top.text}
-							{top.n && top.n > 1 ? <span className="text-muted"> ×{top.n}</span> : null}
+							{groups.map((g, i) => (
+								<span key={g.text}>
+									{i > 0 && <span className="text-muted"> · </span>}
+									<span className={cx(g.predicted && "font-bold")}>
+										{g.predicted && <Icon name="check" className="mr-0.5 inline size-3 align-[-1px]" aria-label={t.story.predicted} />}
+										{g.text}
+									</span>
+									{g.n > 1 && <span className="text-muted"> ×{g.n}</span>}
+								</span>
+							))}
 						</Line>
 					)}
 				</div>
