@@ -1,0 +1,60 @@
+import type { GameId } from "../../shared/games";
+
+/** One small pictogram per game, drawn with style colours. */
+export function GameIcon({ game, className }: { game: GameId; className?: string }) {
+	const common = {
+		fill: "none",
+		stroke: "var(--s-ink)",
+		strokeWidth: 3,
+		strokeLinecap: "round" as const,
+		strokeLinejoin: "round" as const,
+	};
+	return (
+		<svg viewBox="0 0 64 64" className={className} aria-hidden>
+			<rect x="2" y="2" width="60" height="60" rx="16" fill={BG[game]} opacity="0.9" />
+			{game === "impostor" && (
+				<g {...common}>
+					<circle cx="22" cy="30" r="8" fill="var(--s-raised)" />
+					<circle cx="42" cy="30" r="8" fill="var(--s-bot)" />
+					<path d="M38 29 h8 M14 46 q8 -6 16 0 M34 46 q8 -6 16 0" />
+					<path d="M42 22 v-6" />
+				</g>
+			)}
+			{game === "bluff" && (
+				<g {...common}>
+					<rect x="14" y="16" width="36" height="28" rx="6" fill="var(--s-raised)" />
+					<path d="M22 26 h20 M22 34 h12" />
+					<path d="M44 44 l4 8 -10 -8" fill="var(--s-raised)" />
+				</g>
+			)}
+			{game === "wherefrom" && (
+				<g {...common}>
+					<path d="M32 50 c-10 -12 -14 -18 -14 -24 a14 14 0 0 1 28 0 c0 6 -4 12 -14 24z" fill="var(--s-raised)" />
+					<circle cx="32" cy="26" r="5" fill="var(--s-accent)" />
+				</g>
+			)}
+			{game === "cliche" && (
+				<g {...common}>
+					<path d="M14 48 V36 M26 48 V22 M38 48 V30 M50 48 V16" strokeWidth="7" stroke="var(--s-raised)" />
+					<path d="M14 48 V36 M26 48 V22 M38 48 V30 M50 48 V16" />
+				</g>
+			)}
+			{game === "telephone" && (
+				<g {...common}>
+					<path d="M12 22 q10 -10 20 0 t20 0" />
+					<path d="M12 34 q10 -10 20 0 t20 0" opacity="0.7" />
+					<path d="M12 46 q10 -10 20 0 t20 0" opacity="0.4" />
+					<circle cx="52" cy="22" r="3" fill="var(--s-ink)" />
+				</g>
+			)}
+		</svg>
+	);
+}
+
+const BG: Record<GameId, string> = {
+	impostor: "var(--s-accent)",
+	bluff: "var(--s-sun)",
+	wherefrom: "var(--s-pop)",
+	cliche: "var(--s-good)",
+	telephone: "var(--s-bot)",
+};

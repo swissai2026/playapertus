@@ -1,0 +1,148 @@
+@import "tailwindcss";
+@import "./fonts.css";
+@import "./components.css";
+@import "./themes/fete.css";
+@import "./themes/swiss.css";
+@import "./themes/neon.css";
+@import "./themes/retro.css";
+@import "./themes/alpine.css";
+
+/*
+ * Every visual decision goes through these tokens. A site style sets the
+ * --s-* variables (see themes/*.css); components only use the semantic
+ * utilities below, so the default Tailwind palette is removed on purpose.
+ */
+@theme {
+	--color-*: initial;
+	--color-bg: var(--s-bg);
+	--color-surface: var(--s-surface);
+	--color-raised: var(--s-raised);
+	--color-ink: var(--s-ink);
+	--color-muted: var(--s-muted);
+	--color-line: var(--s-line);
+	--color-accent: var(--s-accent);
+	--color-on-accent: var(--s-on-accent);
+	--color-pop: var(--s-pop);
+	--color-on-pop: var(--s-on-pop);
+	--color-sun: var(--s-sun);
+	--color-bot: var(--s-bot);
+	--color-on-bot: var(--s-on-bot);
+	--color-good: var(--s-good);
+	--color-bad: var(--s-bad);
+	--color-transparent: transparent;
+	--color-current: currentColor;
+	--color-white: #fff;
+	--color-black: #000;
+
+	--font-*: initial;
+	--font-display: var(--s-font-display);
+	--font-body: var(--s-font-body);
+	--font-mono: var(--s-font-mono);
+	--font-hand: var(--s-font-hand);
+
+	--radius-*: initial;
+	--radius-card: var(--s-radius-card);
+	--radius-control: var(--s-radius-control);
+	--radius-pill: var(--s-radius-pill);
+	--radius-full: 9999px;
+
+	--shadow-*: initial;
+	--shadow-card: var(--s-shadow-card);
+	--shadow-lift: var(--s-shadow-lift);
+	--shadow-control: var(--s-shadow-control);
+	--shadow-glow: var(--s-shadow-glow);
+
+	/* Density: the whole spacing scale follows the style. */
+	--spacing: var(--s-space, 0.25rem);
+
+	--animate-wiggle: wiggle 0.5s ease-in-out;
+	--animate-float: float 6s ease-in-out infinite;
+	--animate-blink: blink 1.1s steps(2, start) infinite;
+
+	--breakpoint-tv: 100rem;
+}
+
+/* Per-style variants, for the few places a component must differ. */
+@custom-variant fete (&:where([data-style="fete"], [data-style="fete"] *));
+@custom-variant swiss (&:where([data-style="swiss"], [data-style="swiss"] *));
+@custom-variant neon (&:where([data-style="neon"], [data-style="neon"] *));
+@custom-variant retro (&:where([data-style="retro"], [data-style="retro"] *));
+@custom-variant alpine (&:where([data-style="alpine"], [data-style="alpine"] *));
+@custom-variant screen (&:where([data-view="screen"], [data-view="screen"] *));
+
+@keyframes wiggle {
+	0%,
+	100% {
+		transform: rotate(0deg);
+	}
+	25% {
+		transform: rotate(-3deg);
+	}
+	75% {
+		transform: rotate(3deg);
+	}
+}
+
+@keyframes float {
+	0%,
+	100% {
+		transform: translateY(0);
+	}
+	50% {
+		transform: translateY(-8px);
+	}
+}
+
+@keyframes blink {
+	to {
+		visibility: hidden;
+	}
+}
+
+@layer base {
+	html {
+		background: var(--s-bg);
+		color: var(--s-ink);
+		font-family: var(--s-font-body);
+		font-size: var(--s-font-size, 16px);
+		-webkit-tap-highlight-color: transparent;
+		text-rendering: optimizeLegibility;
+		-webkit-font-smoothing: antialiased;
+	}
+
+	body {
+		min-height: 100dvh;
+		overscroll-behavior-y: none;
+	}
+
+	h1,
+	h2,
+	h3 {
+		font-family: var(--s-font-display);
+		letter-spacing: var(--s-display-tracking, normal);
+		text-transform: var(--s-display-case, none);
+		line-height: 1.05;
+	}
+
+	::selection {
+		background: var(--s-accent);
+		color: var(--s-on-accent);
+	}
+
+	:focus-visible {
+		outline: var(--s-focus, 3px solid var(--s-pop));
+		outline-offset: 3px;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		*,
+		*::before,
+		*::after {
+			/* biome-ignore-start lint/complexity/noImportantStyles: reduced motion must win over component styles */
+			animation-duration: 0.01ms !important;
+			animation-iteration-count: 1 !important;
+			transition-duration: 0.01ms !important;
+			/* biome-ignore-end lint/complexity/noImportantStyles: reduced motion must win over component styles */
+		}
+	}
+}

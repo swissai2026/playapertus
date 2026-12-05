@@ -1,0 +1,123 @@
+/*
+ * Component skins. Structure and behaviour live in React components;
+ * these classes only describe the look, and each theme can restyle them.
+ */
+@layer components {
+	.card {
+		background: var(--s-surface);
+		color: var(--s-ink);
+		border: var(--s-card-border);
+		border-radius: var(--s-radius-card);
+		box-shadow: var(--s-shadow-card);
+		backdrop-filter: var(--s-card-backdrop, none);
+		position: relative;
+	}
+
+	.btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.5em;
+		font-family: var(--s-font-button, var(--s-font-display));
+		font-weight: var(--s-button-weight, 700);
+		text-transform: var(--s-button-case, none);
+		letter-spacing: var(--s-button-tracking, normal);
+		border: var(--s-control-border);
+		border-radius: var(--s-radius-control);
+		box-shadow: var(--s-shadow-control);
+		padding: 0.75em 1.4em;
+		line-height: 1.1;
+		cursor: pointer;
+		user-select: none;
+		transition:
+			transform var(--s-fast, 120ms) ease,
+			box-shadow var(--s-fast, 120ms) ease,
+			background var(--s-fast, 120ms) ease,
+			filter var(--s-fast, 120ms) ease;
+	}
+	/* Muted but legible: fading the whole button would drop text contrast. */
+	.btn:disabled {
+		background: var(--s-raised);
+		color: var(--s-muted);
+		border-color: var(--s-line);
+		box-shadow: none;
+		cursor: not-allowed;
+	}
+	.btn:not(:disabled):active {
+		transform: var(--s-press, translateY(2px));
+	}
+	.btn-primary {
+		background: var(--s-accent);
+		color: var(--s-on-accent);
+	}
+	.btn-pop {
+		background: var(--s-pop);
+		color: var(--s-on-pop);
+	}
+	.btn-ghost {
+		background: transparent;
+		color: var(--s-ink);
+		box-shadow: none;
+		border-color: transparent;
+	}
+	.btn-plain {
+		background: var(--s-raised);
+		color: var(--s-ink);
+	}
+
+	.field {
+		width: 100%;
+		background: var(--s-field-bg, var(--s-raised));
+		color: var(--s-ink);
+		border: var(--s-control-border);
+		border-radius: var(--s-radius-control);
+		padding: 0.8em 1em;
+		font-family: var(--s-font-field, var(--s-font-body));
+		outline: none;
+		transition: box-shadow var(--s-fast, 120ms) ease;
+	}
+	.field::placeholder {
+		color: var(--s-muted);
+	}
+	.field:focus {
+		box-shadow: var(--s-field-focus, 0 0 0 3px var(--s-pop));
+	}
+
+	.chip {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4em;
+		padding: 0.25em 0.75em;
+		border-radius: var(--s-radius-pill);
+		border: var(--s-chip-border, var(--s-control-border));
+		background: var(--s-raised);
+		font-size: 0.85em;
+		font-weight: 600;
+		white-space: nowrap;
+	}
+
+	.label {
+		font-family: var(--s-font-label, var(--s-font-body));
+		font-size: 0.75rem;
+		font-weight: 700;
+		text-transform: var(--s-label-case, uppercase);
+		letter-spacing: var(--s-label-tracking, 0.08em);
+		color: var(--s-muted);
+	}
+
+	.rule {
+		border: 0;
+		border-top: var(--s-rule, 1px solid var(--s-line));
+	}
+
+	.display {
+		font-family: var(--s-font-display);
+		letter-spacing: var(--s-display-tracking, normal);
+		text-transform: var(--s-display-case, none);
+		line-height: 1;
+	}
+
+	.hand {
+		font-family: var(--s-font-hand);
+	}
+}

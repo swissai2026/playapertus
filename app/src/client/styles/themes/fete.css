@@ -1,0 +1,59 @@
+/* Fête: a hand-drawn party on paper. Chunky, tilted, bouncy. */
+[data-style="fete"] {
+	--s-bg: #fbf3e4;
+	--s-surface: #fffdf8;
+	--s-raised: #fff;
+	--s-ink: #1f1b2e;
+	--s-muted: #6d6680;
+	--s-line: #1f1b2e;
+	--s-accent: #ff5a36;
+	--s-on-accent: #fff;
+	--s-pop: #3d5afe;
+	--s-on-pop: #fff;
+	--s-sun: #ffd23f;
+	--s-bot: #8f5cff;
+	--s-on-bot: #fff;
+	--s-good: #1bb36b;
+	--s-bad: #ff3864;
+
+	--s-font-display: "Bagel Fat One", "Nunito Variable", system-ui, sans-serif;
+	--s-font-body: "Nunito Variable", system-ui, sans-serif;
+	--s-font-mono: "JetBrains Mono Variable", monospace;
+	--s-font-hand: "Caveat Brush", cursive;
+	--s-font-size: 17px;
+	--s-display-tracking: 0.01em;
+	--s-button-weight: 400;
+
+	--s-radius-card: 255px 18px 225px 18px / 18px 225px 18px 255px;
+	--s-radius-control: 18px 220px 18px 200px / 200px 18px 220px 18px;
+	--s-radius-pill: 999px;
+	--s-card-border: 3px solid var(--s-ink);
+	--s-control-border: 3px solid var(--s-ink);
+	--s-shadow-card: 6px 6px 0 var(--s-ink);
+	--s-shadow-lift: 10px 10px 0 var(--s-ink);
+	--s-shadow-control: 4px 4px 0 var(--s-ink);
+	--s-shadow-glow: 0 0 0 4px var(--s-sun);
+	--s-press: translate(3px, 3px);
+	--s-field-focus: 4px 4px 0 var(--s-pop);
+	--s-rule: 3px dashed var(--s-ink);
+	--s-space: 0.26rem;
+	--s-focus: 3px dashed var(--s-pop);
+}
+
+html[data-style="fete"] {
+	background-image:
+		radial-gradient(circle at 1px 1px, rgb(31 27 46 / 0.13) 1.2px, transparent 0),
+		radial-gradient(circle at 15% 10%, rgb(255 210 63 / 0.25), transparent 30%),
+		radial-gradient(circle at 85% 80%, rgb(61 90 254 / 0.12), transparent 35%);
+	background-size:
+		22px 22px,
+		100% 100%,
+		100% 100%;
+}
+
+[data-style="fete"] .btn:not(:disabled):active {
+	box-shadow: 1px 1px 0 var(--s-ink);
+}
+[data-style="fete"] .btn:not(:disabled):hover {
+	transform: rotate(-1.5deg) scale(1.03);
+}

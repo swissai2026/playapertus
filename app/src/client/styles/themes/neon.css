@@ -1,0 +1,69 @@
+/* Neon: a night arcade. Dark, glowing, fast. */
+[data-style="neon"] {
+	color-scheme: dark;
+	--s-bg: #07040f;
+	--s-surface: rgb(20 12 40 / 0.72);
+	--s-raised: rgb(34 20 66 / 0.8);
+	--s-ink: #f3ecff;
+	--s-muted: #9d8fc0;
+	--s-line: rgb(255 43 214 / 0.45);
+	--s-accent: #ff2bd6;
+	--s-on-accent: #12001a;
+	--s-pop: #00f0ff;
+	--s-on-pop: #00161a;
+	--s-sun: #fff35c;
+	--s-bot: #b6ff00;
+	--s-on-bot: #0d1400;
+	--s-good: #3dffa8;
+	--s-bad: #ff4d6d;
+
+	--s-font-display: "Tilt Neon Variable", "Chakra Petch", sans-serif;
+	--s-font-body: "Chakra Petch", system-ui, sans-serif;
+	--s-font-mono: "JetBrains Mono Variable", monospace;
+	--s-font-hand: "Tilt Neon Variable", sans-serif;
+	--s-font-size: 16px;
+	--s-display-tracking: 0.04em;
+	--s-button-case: uppercase;
+	--s-button-tracking: 0.12em;
+	--s-button-weight: 600;
+	--s-font-button: "Chakra Petch", sans-serif;
+
+	--s-radius-card: 14px;
+	--s-radius-control: 10px;
+	--s-radius-pill: 999px;
+	--s-card-border: 1px solid rgb(255 43 214 / 0.55);
+	--s-control-border: 1px solid currentColor;
+	--s-shadow-card: 0 0 0 1px rgb(255 43 214 / 0.15), 0 0 24px rgb(255 43 214 / 0.25), inset 0 0 24px rgb(255 43 214 / 0.08);
+	--s-shadow-lift: 0 0 40px rgb(0 240 255 / 0.35);
+	--s-shadow-control: 0 0 14px rgb(255 43 214 / 0.55);
+	--s-shadow-glow: 0 0 22px var(--s-pop), 0 0 4px var(--s-pop);
+	--s-card-backdrop: blur(10px);
+	--s-press: scale(0.97);
+	--s-field-focus: 0 0 0 1px var(--s-pop), 0 0 18px rgb(0 240 255 / 0.5);
+	--s-rule: 1px solid rgb(255 43 214 / 0.4);
+	--s-space: 0.25rem;
+	--s-fast: 100ms;
+	--s-focus: 2px solid var(--s-pop);
+}
+
+[data-style="neon"] h1,
+[data-style="neon"] .display {
+	text-shadow:
+		0 0 8px rgb(255 43 214 / 0.8),
+		0 0 24px rgb(255 43 214 / 0.5);
+}
+[data-style="neon"] .btn-primary {
+	background: transparent;
+	color: var(--s-accent);
+	text-shadow: 0 0 8px var(--s-accent);
+}
+[data-style="neon"] .btn-primary:not(:disabled):hover {
+	background: var(--s-accent);
+	color: var(--s-on-accent);
+	text-shadow: none;
+}
+[data-style="neon"] .btn-pop {
+	background: transparent;
+	color: var(--s-pop);
+	box-shadow: 0 0 14px rgb(0 240 255 / 0.5);
+}

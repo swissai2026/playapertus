@@ -1,0 +1,56 @@
+/* Alpine: soft glass over a mountain morning. Calm, rounded, warm. */
+[data-style="alpine"] {
+	--s-bg: #e9f1f5;
+	--s-surface: rgb(255 255 255 / 0.62);
+	--s-raised: rgb(255 255 255 / 0.85);
+	--s-ink: #17323a;
+	--s-muted: #5d7780;
+	--s-line: rgb(23 50 58 / 0.14);
+	--s-accent: #1f6f5c;
+	--s-on-accent: #fff;
+	--s-pop: #e8735a;
+	--s-on-pop: #fff;
+	--s-sun: #f5b94a;
+	--s-bot: #6a5acd;
+	--s-on-bot: #fff;
+	--s-good: #2e9d6a;
+	--s-bad: #d9534f;
+
+	--s-font-display: "Fraunces Variable", Georgia, serif;
+	--s-font-body: "Instrument Sans Variable", system-ui, sans-serif;
+	--s-font-mono: "JetBrains Mono Variable", monospace;
+	--s-font-hand: "Fraunces Variable", serif;
+	--s-font-size: 16px;
+	--s-display-tracking: -0.02em;
+	--s-button-weight: 600;
+	--s-font-button: "Instrument Sans Variable", sans-serif;
+	--s-label-case: none;
+	--s-label-tracking: 0;
+
+	--s-radius-card: 28px;
+	--s-radius-control: 999px;
+	--s-radius-pill: 999px;
+	--s-card-border: 1px solid rgb(255 255 255 / 0.7);
+	--s-control-border: 1px solid transparent;
+	--s-chip-border: 1px solid var(--s-line);
+	--s-shadow-card: 0 1px 1px rgb(23 50 58 / 0.04), 0 12px 40px -12px rgb(23 50 58 / 0.22);
+	--s-shadow-lift: 0 24px 60px -18px rgb(23 50 58 / 0.35);
+	--s-shadow-control: 0 6px 18px -6px rgb(31 111 92 / 0.55);
+	--s-shadow-glow: 0 0 0 4px rgb(232 115 90 / 0.35);
+	--s-card-backdrop: blur(18px) saturate(1.4);
+	--s-press: scale(0.97);
+	--s-field-bg: rgb(255 255 255 / 0.75);
+	--s-field-focus: 0 0 0 4px rgb(31 111 92 / 0.2);
+	--s-rule: 1px solid var(--s-line);
+	--s-space: 0.27rem;
+	--s-fast: 180ms;
+	--s-focus: 3px solid rgb(232 115 90 / 0.7);
+}
+
+html[data-style="alpine"] {
+	background: linear-gradient(180deg, #cfe6f3 0%, #eef3f2 45%, #f6efe6 100%) fixed;
+}
+[data-style="alpine"] .btn-plain {
+	border-color: var(--s-line);
+	box-shadow: none;
+}

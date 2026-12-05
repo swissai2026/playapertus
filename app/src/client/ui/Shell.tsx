@@ -1,0 +1,256 @@
+import { Link, useRouterState } from "@tanstack/react-router";
+import { motion } from "motion/react";
+import { type ReactNode, useEffect, useState } from "react";
+import { LOCALES } from "../../shared/locale";
+import { LOCALE_NAMES, useT } from "../i18n";
+import { updateSettings, useSettings } from "../lib/settings";
+import { sound } from "../sound/engine";
+import { useStyle } from "../styles/StyleProvider";
+import { STYLE_IDS, STYLES, type StyleId } from "../styles/styles";
+import { Backdrop } from "./Backdrop";
+import { cx } from "./core";
+import { Sheet } from "./feedback";
+import { Icon } from "./icons";
+
+const NAV = [
+	{ to: "/", key: "play" },
+	{ to: "/atlas", key: "atlas" },
+	{ to: "/me", key: "me" },
+] as const;
+
+/** Page frame. Each style arranges header, content and footer its own way. */
+export function Shell({ children, bare = false }: { children: ReactNode; bare?: boolean }) {
+	const spec = useStyle();
+	if (bare) {
+		return (
+			<>
+				<Backdrop quiet />
+				{children}
+			</>
+		);
+	}
+	return (
+		<div className={cx("flex min-h-dvh flex-col", spec.shell === "terminal" && "p-2 sm:p-4")}>
+			<Backdrop />
+			<div className={cx("flex flex-1 flex-col", spec.shell === "terminal" && "border-2 border-double border-ink")}>
+				<Header />
+				<main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-16">{children}</main>
+				<Footer />
+			</div>
+		</div>
+	);
+}
+
+function Wordmark() {
+	const spec = useStyle();
+	const t = useT();
+	if (spec.shell === "terminal") return <span className="display text-2xl">&gt; APERTUS_PARTY</span>;
+	if (spec.shell === "grid")
+		return (
+			<span className="display flex items-baseline gap-1 font-black text-2xl">
+				<span className="inline-block size-4 bg-accent" />
+				Apertus Party
+			</span>
+		);
+	if (spec.shell === "cabinet") return <span className="display text-2xl text-accent">APERTUS★PARTY</span>;
+	return (
+		<motion.span className="display text-2xl" whileHover={{ rotate: spec.motion.tilt ? -3 : 0 }}>
+			{t.app.name}
+		</motion.span>
+	);
+}
+
+function Header() {
+	const t = useT();
+	const spec = useStyle();
+	const path = useRouterState({ select: (s) => s.location.pathname });
+	const [settingsOpen, setSettingsOpen] = useState(false);
+
+	const navItems = NAV.map((n, i) => {
+		const active = n.to === "/" ? path === "/" : path.startsWith(n.to);
+		return (
+			<Link
+				key={n.to}
+				to={n.to}
+				onClick={() => sound.play("tap")}
+				className={cx(
+					"relative px-3 py-1.5 font-bold transition-colors",
+					spec.shell === "grid" && "px-0 font-display text-lg",
+					spec.shell === "terminal" && "uppercase",
+					active ? "text-accent" : "text-ink hover:text-accent",
+				)}
+			>
+				{spec.shell === "grid" && <span className="mr-1 font-mono text-muted text-xs">0{i + 1}</span>}
+				{spec.shell === "terminal" && (active ? "▸ " : "  ")}
+				{t.nav[n.key]}
+				{active && spec.shell !== "terminal" && spec.shell !== "grid" && (
+					<motion.span
+						layoutId="nav-underline"
+						className="absolute inset-x-2 -bottom-0.5 h-1 rounded-pill bg-accent"
+						transition={spec.motion.snap}
+					/>
+				)}
+			</Link>
+		);
+	});
+
+	return (
+		<header
+			className={cx(
+				"sticky top-0 z-40 mb-6",
+				spec.shell === "float" && "px-3 pt-3",
+				spec.shell === "scatter" && "px-3 pt-3",
+				spec.shell === "grid" && "border-ink border-b-2 bg-bg",
+				spec.shell === "terminal" && "border-ink border-b-2 bg-bg",
+				spec.shell === "cabinet" && "border-line border-b bg-bg/70 backdrop-blur",
+			)}
+		>
+			<div
+				className={cx(
+					"mx-auto flex max-w-6xl items-center gap-2 px-4 py-2",
+					(spec.shell === "float" || spec.shell === "scatter") && "card px-4",
+					spec.shell === "grid" && "py-4",
+				)}
+			>
+				<Link to="/" className="mr-auto">
+					<Wordmark />
+				</Link>
+				<nav className={cx("hidden items-center sm:flex", spec.shell === "grid" ? "gap-6" : "gap-1")}>{navItems}</nav>
+				<button
+					type="button"
+					aria-label={t.nav.style}
+					onClick={() => setSettingsOpen(true)}
+					className="btn btn-plain ml-2 px-3 py-2 text-sm"
+				>
+					<SettingsIcon />
+				</button>
+			</div>
+			<nav className="flex justify-center gap-1 pb-1 sm:hidden">{navItems}</nav>
+			<SettingsSheet open={settingsOpen} onClose={() => setSettingsOpen(false)} />
+		</header>
+	);
+}
+
+function SettingsIcon() {
+	return (
+		<svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden>
+			<path d="M4 7h10M18 7h2M4 17h4M12 17h8" />
+			<circle cx="16" cy="7" r="2.5" />
+			<circle cx="10" cy="17" r="2.5" />
+		</svg>
+	);
+}
+
+export function SettingsSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
+	const t = useT();
+	const settings = useSettings();
+	return (
+		<Sheet open={open} onClose={onClose} title={t.nav.style}>
+			<div className="space-y-6">
+				<section>
+					<div className="label mb-3">{t.nav.style}</div>
+					<StylePicker value={settings.style} onChange={(style) => updateSettings({ style })} />
+				</section>
+				<section>
+					<div className="label mb-3">{t.nav.language}</div>
+					<div className="flex flex-wrap gap-2">
+						{LOCALES.map((l) => (
+							<button
+								key={l}
+								type="button"
+								onClick={() => {
+									sound.play("tap");
+									updateSettings({ locale: l });
+								}}
+								className={cx("chip cursor-pointer", settings.locale === l && "bg-ink text-bg")}
+							>
+								{LOCALE_NAMES[l]}
+							</button>
+						))}
+					</div>
+				</section>
+				<section className="flex flex-wrap gap-2">
+					<button
+						type="button"
+						className={cx("chip cursor-pointer", settings.sound && "bg-ink text-bg")}
+						onClick={() => updateSettings({ sound: !settings.sound })}
+					>
+						<Icon name={settings.sound ? "sound" : "mute"} className="size-4" /> {t.nav.sound}
+					</button>
+					<button
+						type="button"
+						className={cx("chip cursor-pointer", settings.music && "bg-ink text-bg")}
+						onClick={() => updateSettings({ music: !settings.music })}
+					>
+						<Icon name="music" className="size-4" /> {t.nav.music}
+					</button>
+				</section>
+			</div>
+		</Sheet>
+	);
+}
+
+/** Live previews: each tile renders in its own style via a nested data-style. */
+export function StylePicker({ value, onChange }: { value: StyleId; onChange: (s: StyleId) => void }) {
+	return (
+		<div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+			{STYLE_IDS.map((id) => (
+				<button
+					key={id}
+					type="button"
+					data-style={id}
+					onClick={() => {
+						onChange(id);
+						setTimeout(() => sound.play("pop"), 30);
+					}}
+					aria-pressed={value === id}
+					className={cx(
+						"group relative flex h-24 flex-col justify-between overflow-hidden rounded-card border p-3 text-left",
+						value === id ? "ring-4 ring-accent" : "",
+					)}
+					style={{ background: "var(--s-bg)", color: "var(--s-ink)", borderColor: "var(--s-line)" }}
+				>
+					<span className="display text-lg leading-none">{STYLES[id].name}</span>
+					<span className="flex gap-1">
+						{["--s-accent", "--s-pop", "--s-sun", "--s-bot"].map((v) => (
+							<span key={v} className="size-4 rounded-pill border border-ink/30" style={{ background: `var(${v})` }} />
+						))}
+					</span>
+					<span className="btn btn-primary absolute right-2 bottom-2 px-2 py-1 text-xs">Aa</span>
+				</button>
+			))}
+		</div>
+	);
+}
+
+function Footer() {
+	const t = useT();
+	const spec = useStyle();
+	const [clock, setClock] = useState(() => new Date());
+	useEffect(() => {
+		if (spec.shell !== "terminal") return;
+		const timer = window.setInterval(() => setClock(new Date()), 1000);
+		return () => window.clearInterval(timer);
+	}, [spec.shell]);
+	return (
+		<footer
+			className={cx(
+				"mt-auto flex flex-wrap items-center justify-center gap-4 px-4 py-6 text-muted text-sm",
+				spec.shell === "terminal" && "justify-between border-ink border-t-2 py-2 uppercase",
+			)}
+		>
+			{spec.shell === "terminal" && <span>SYS OK · {clock.toLocaleTimeString("de-CH")}</span>}
+			<span className="flex gap-4">
+				<Link to="/privacy" className="hover:text-accent">
+					{t.legal.privacy}
+				</Link>
+				<Link to="/terms" className="hover:text-accent">
+					{t.legal.terms}
+				</Link>
+				<a href="https://publicai.co" className="hover:text-accent" target="_blank" rel="noreferrer">
+					Public AI
+				</a>
+			</span>
+		</footer>
+	);
+}

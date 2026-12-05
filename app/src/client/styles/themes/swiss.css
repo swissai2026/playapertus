@@ -1,0 +1,62 @@
+/* Swiss: International Typographic Style. Grid, red, hairlines, no ornament. */
+[data-style="swiss"] {
+	--s-bg: #f2f1ec;
+	--s-surface: #f2f1ec;
+	--s-raised: #fff;
+	--s-ink: #0d0d0d;
+	--s-muted: #6b6b66;
+	--s-line: #0d0d0d;
+	--s-accent: #e30613;
+	--s-on-accent: #fff;
+	--s-pop: #0d0d0d;
+	--s-on-pop: #f2f1ec;
+	--s-sun: #e30613;
+	--s-bot: #0047ff;
+	--s-on-bot: #fff;
+	--s-good: #008a3e;
+	--s-bad: #e30613;
+
+	--s-font-display: "Inter Tight Variable", "Helvetica Neue", Helvetica, Arial, sans-serif;
+	--s-font-body: "Instrument Sans Variable", "Helvetica Neue", Helvetica, sans-serif;
+	--s-font-mono: "JetBrains Mono Variable", monospace;
+	--s-font-hand: "Inter Tight Variable", sans-serif;
+	--s-font-size: 16px;
+	--s-display-tracking: -0.045em;
+	--s-button-weight: 700;
+	--s-label-tracking: 0.02em;
+	--s-label-case: none;
+
+	--s-radius-card: 0;
+	--s-radius-control: 0;
+	--s-radius-pill: 0;
+	--s-card-border: 0;
+	--s-control-border: 2px solid var(--s-ink);
+	--s-chip-border: 1px solid var(--s-ink);
+	--s-shadow-card: none;
+	--s-shadow-lift: none;
+	--s-shadow-control: none;
+	--s-shadow-glow: inset 0 0 0 2px var(--s-accent);
+	--s-press: none;
+	--s-field-bg: transparent;
+	--s-field-focus: inset 0 -4px 0 var(--s-accent);
+	--s-rule: 2px solid var(--s-ink);
+	--s-space: 0.25rem;
+	--s-fast: 90ms;
+	--s-focus: 2px solid var(--s-accent);
+}
+
+[data-style="swiss"] .card {
+	border-top: 2px solid var(--s-ink);
+	padding-top: 0.25rem;
+}
+[data-style="swiss"] .btn-primary {
+	border-color: var(--s-accent);
+}
+[data-style="swiss"] .btn-primary:not(:disabled):hover {
+	background: var(--s-ink);
+	border-color: var(--s-ink);
+}
+[data-style="swiss"] .field {
+	border-width: 0 0 2px;
+	padding-inline: 0;
+}

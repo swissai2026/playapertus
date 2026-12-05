@@ -1,0 +1,199 @@
+import confetti from "canvas-confetti";
+import { AnimatePresence, animate, motion, useMotionValue, useTransform } from "motion/react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
+import { renderSVG } from "uqr";
+import { sound } from "../sound/engine";
+import { useStyle } from "../styles/StyleProvider";
+import { cx } from "./core";
+
+/** Countdown ring for a phase deadline (server time), ticking near the end. */
+export function Timer({ deadline, skew, total, size = 56 }: { deadline: number | null; skew: number; total: number; size?: number }) {
+	const [now, setNow] = useState(() => Date.now() + skew);
+	const lastSecond = useRef<number | null>(null);
+	useEffect(() => {
+		if (deadline === null) return;
+		let raf = 0;
+		const loop = () => {
+			const t = Date.now() + skew;
+			setNow(t);
+			const left = Math.ceil((deadline - t) / 1000);
+			if (left !== lastSecond.current && left <= 5 && left > 0) sound.play(left <= 3 ? "urgent" : "tick");
+			lastSecond.current = left;
+			raf = requestAnimationFrame(loop);
+		};
+		raf = requestAnimationFrame(loop);
+		return () => cancelAnimationFrame(raf);
+	}, [deadline, skew]);
+	if (deadline === null) return null;
+	const leftMs = Math.max(0, deadline - now);
+	const fraction = Math.min(1, leftMs / total);
+	const seconds = Math.ceil(leftMs / 1000);
+	const r = 22;
+	const c = 2 * Math.PI * r;
+	const urgent = seconds <= 5;
+	return (
+		<motion.div
+			className={cx("relative grid place-items-center", urgent && "text-bad")}
+			style={{ width: size, height: size }}
+			animate={urgent ? { scale: [1, 1.12, 1] } : { scale: 1 }}
+			transition={urgent ? { duration: 0.5, repeat: Number.POSITIVE_INFINITY } : undefined}
+			role="timer"
+			aria-label={`${seconds}s`}
+		>
+			<svg viewBox="0 0 50 50" className="-rotate-90 absolute inset-0">
+				<circle cx="25" cy="25" r={r} fill="var(--s-raised)" stroke="var(--s-line)" strokeWidth="3" opacity="0.6" />
+				<circle
+					cx="25"
+					cy="25"
+					r={r}
+					fill="none"
+					stroke={urgent ? "var(--s-bad)" : "var(--s-accent)"}
+					strokeWidth="4"
+					strokeLinecap="round"
+					strokeDasharray={c}
+					strokeDashoffset={c * (1 - fraction)}
+				/>
+			</svg>
+			<span className="display relative text-lg tabular-nums" style={{ fontSize: size * 0.36 }}>
+				{seconds}
+			</span>
+		</motion.div>
+	);
+}
+
+export function QrCode({ value, className }: { value: string; className?: string }) {
+	const svg = renderSVG(value, { border: 1, whiteColor: "#ffffff", blackColor: "#000000" });
+	return (
+		<div
+			className={cx("aspect-square overflow-hidden rounded-control bg-white p-2 [&>svg]:h-full [&>svg]:w-full", className)}
+			// biome-ignore lint/security/noDangerouslySetInnerHtml: uqr renders a trusted SVG string
+			dangerouslySetInnerHTML={{ __html: svg }}
+		/>
+	);
+}
+
+/** Number that counts up when it changes. */
+export function CountUp({ value, className }: { value: number; className?: string }) {
+	const mv = useMotionValue(value);
+	const rounded = useTransform(mv, (v) => Math.round(v).toLocaleString("de-CH"));
+	useEffect(() => {
+		const controls = animate(mv, value, { duration: 0.9, ease: [0.2, 0.8, 0.2, 1] });
+		return () => controls.stop();
+	}, [mv, value]);
+	return <motion.span className={cx("tabular-nums", className)}>{rounded}</motion.span>;
+}
+
+/** Text that types itself out in typewriter styles, fades in elsewhere. */
+export function Reveal({ text, className, speed = 28 }: { text: string; className?: string; speed?: number }) {
+	const spec = useStyle();
+	const [shown, setShown] = useState(spec.typewriter ? 0 : text.length);
+	useEffect(() => {
+		if (!spec.typewriter) {
+			setShown(text.length);
+			return;
+		}
+		setShown(0);
+		let i = 0;
+		const timer = window.setInterval(() => {
+			i += 1;
+			setShown(i);
+			if (i % 3 === 0) sound.play("type");
+			if (i >= text.length) window.clearInterval(timer);
+		}, speed);
+		return () => window.clearInterval(timer);
+	}, [text, spec.typewriter, speed]);
+	if (!spec.typewriter) {
+		return (
+			<motion.span
+				className={className}
+				initial={{ opacity: 0, filter: "blur(6px)" }}
+				animate={{ opacity: 1, filter: "blur(0px)" }}
+				transition={{ duration: 0.5 }}
+			>
+				{text}
+			</motion.span>
+		);
+	}
+	return (
+		<span className={className}>
+			{text.slice(0, shown)}
+			{shown < text.length && <span className="animate-blink">▌</span>}
+		</span>
+	);
+}
+
+/** Celebration burst in the style's colours. */
+export function celebrate(intensity: "small" | "big" = "small") {
+	const css = getComputedStyle(document.documentElement);
+	const colors = ["--s-accent", "--s-pop", "--s-sun", "--s-bot", "--s-good"].map((v) => css.getPropertyValue(v).trim()).filter(Boolean);
+	const shapes: confetti.Shape[] = document.documentElement.dataset.style === "retro" ? ["square"] : ["circle", "square"];
+	const base = { colors, shapes, disableForReducedMotion: true, zIndex: 60 };
+	if (intensity === "small") {
+		void confetti({ ...base, particleCount: 60, spread: 70, origin: { y: 0.7 }, scalar: 0.9 });
+		return;
+	}
+	const end = Date.now() + 900;
+	const frame = () => {
+		void confetti({ ...base, particleCount: 6, angle: 60, spread: 60, origin: { x: 0, y: 0.75 } });
+		void confetti({ ...base, particleCount: 6, angle: 120, spread: 60, origin: { x: 1, y: 0.75 } });
+		if (Date.now() < end) requestAnimationFrame(frame);
+	};
+	frame();
+}
+
+export function Sheet({ open, onClose, children, title }: { open: boolean; onClose: () => void; children: ReactNode; title?: string }) {
+	const spec = useStyle();
+	useEffect(() => {
+		if (!open) return;
+		const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+		window.addEventListener("keydown", onKey);
+		return () => window.removeEventListener("keydown", onKey);
+	}, [open, onClose]);
+	return (
+		<AnimatePresence>
+			{open && (
+				<motion.div
+					className="fixed inset-0 z-50 grid items-end sm:place-items-center"
+					initial={{ opacity: 0 }}
+					animate={{ opacity: 1 }}
+					exit={{ opacity: 0 }}
+				>
+					<button type="button" aria-label="close" className="absolute inset-0 bg-black/40 backdrop-blur-sm" onClick={onClose} />
+					<motion.div
+						role="dialog"
+						aria-modal="true"
+						aria-label={title}
+						className="card relative max-h-[90dvh] w-full overflow-y-auto p-6 sm:max-w-lg"
+						data-title={title}
+						initial={{ y: 80, opacity: 0 }}
+						animate={{ y: 0, opacity: 1 }}
+						exit={{ y: 80, opacity: 0 }}
+						transition={spec.motion.enter}
+					>
+						{children}
+					</motion.div>
+				</motion.div>
+			)}
+		</AnimatePresence>
+	);
+}
+
+export function Toast({ message }: { message: string | null }) {
+	return (
+		<div className="pointer-events-none fixed inset-x-0 top-4 z-50 flex justify-center px-4">
+			<AnimatePresence>
+				{message && (
+					<motion.div
+						className="card px-5 py-3 font-semibold"
+						initial={{ y: -30, opacity: 0 }}
+						animate={{ y: 0, opacity: 1 }}
+						exit={{ y: -30, opacity: 0 }}
+						role="status"
+					>
+						{message}
+					</motion.div>
+				)}
+			</AnimatePresence>
+		</div>
+	);
+}

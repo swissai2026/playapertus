@@ -1,0 +1,206 @@
+import { AnimatePresence, motion } from "motion/react";
+import type { ReactNode } from "react";
+import type { GameId } from "../../shared/games";
+import type { PlayerView, Reaction, RoomView, StageView } from "../../shared/protocol";
+import { REACTIONS } from "../../shared/protocol";
+import { useT } from "../i18n";
+import type { PartyHandle, ReactionEvent } from "../lib/party";
+import { sound } from "../sound/engine";
+import { useStyle } from "../styles/StyleProvider";
+import { Avatar } from "../ui/Avatar";
+import { Button, cx } from "../ui/core";
+import { Timer } from "../ui/feedback";
+import { Icon, type IconName } from "../ui/icons";
+
+export type GameStage = Extract<StageView, { kind: "game" }>;
+
+/** What every game view receives. */
+export interface GameViewProps<V> {
+	view: V;
+	room: RoomView;
+	stage: GameStage;
+	party: PartyHandle;
+	/** Rendered on the shared big screen rather than a phone. */
+	screen: boolean;
+	me: PlayerView | null;
+}
+
+export function playerById(room: RoomView, id: string): PlayerView | undefined {
+	return room.players.find((p) => p.id === id);
+}
+
+/** Round counter, phase title, timer and the host's skip button. */
+export function RoundBar({ stage, party, title, me }: { stage: GameStage; party: PartyHandle; title?: ReactNode; me: PlayerView | null }) {
+	const t = useT();
+	return (
+		<div className="mb-4 flex items-center gap-3">
+			<div className="flex-1">
+				<div className="label">{t.party.round(stage.round, stage.rounds)}</div>
+				{title && <h2 className="text-2xl sm:text-3xl screen:text-5xl">{title}</h2>}
+			</div>
+			{me?.host && (
+				<Button variant="ghost" size="sm" onClick={() => party.send({ t: "skip" })}>
+					{t.party.skip} <Icon name="skip" className="size-4" />
+				</Button>
+			)}
+			<Timer deadline={stage.deadline} skew={party.skew} total={stage.duration ?? 1} />
+		</div>
+	);
+}
+
+/** Row of avatars that tick off as players finish. */
+export function Progress({ room, done, ids }: { room: RoomView; done: string[]; ids?: string[] }) {
+	const t = useT();
+	const players = room.players.filter((p) => (ids ? ids.includes(p.id) : p.connected));
+	return (
+		<div className="flex flex-wrap items-center gap-2">
+			{players.map((p) => {
+				const finished = done.includes(p.id);
+				return (
+					<motion.div key={p.id} className="relative" animate={finished ? { y: [0, -10, 0] } : {}} transition={{ duration: 0.4 }}>
+						<Avatar id={p.id} name={p.name} size={36} dim={!finished} />
+						<AnimatePresence>
+							{finished && (
+								<motion.span
+									className="absolute -right-1 -bottom-1 grid size-4 place-items-center rounded-full bg-good text-[10px] text-white"
+									initial={{ scale: 0 }}
+									animate={{ scale: 1 }}
+									exit={{ scale: 0 }}
+								>
+									<Icon name="check" className="size-3" strokeWidth={3.5} />
+								</motion.span>
+							)}
+						</AnimatePresence>
+					</motion.div>
+				);
+			})}
+			<span className="label ml-1">{t.party.everyoneIn(done.filter((id) => players.some((p) => p.id === id)).length, players.length)}</span>
+		</div>
+	);
+}
+
+export function Waiting({ children, title }: { children?: ReactNode; title?: ReactNode }) {
+	const t = useT();
+	return (
+		<motion.div className="py-8 text-center" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }}>
+			{title !== null && <div className="display text-3xl">{title ?? t.party.submitted}</div>}
+			<p className="mt-2 text-muted">{children ?? t.party.waitingOthers}</p>
+		</motion.div>
+	);
+}
+
+/** Each reaction is an icon on its own colour, the same in every style. */
+const REACTION_LOOK: Record<Reaction, { icon: IconName; bg: string; fg: string }> = {
+	laugh: { icon: "laugh", bg: "bg-sun", fg: "text-ink" },
+	wow: { icon: "wow", bg: "bg-pop", fg: "text-on-pop" },
+	bot: { icon: "bot", bg: "bg-bot", fg: "text-on-bot" },
+	heart: { icon: "heart", bg: "bg-bad", fg: "text-white" },
+	fire: { icon: "fire", bg: "bg-accent", fg: "text-on-accent" },
+};
+
+export function ReactionBadge({ reaction, size = "md" }: { reaction: Reaction; size?: "md" | "lg" }) {
+	const look = REACTION_LOOK[reaction];
+	return (
+		<span className={cx("grid place-items-center rounded-pill", look.bg, look.fg, size === "lg" ? "size-14" : "size-11")}>
+			<Icon name={look.icon} className={size === "lg" ? "size-8" : "size-6"} />
+		</span>
+	);
+}
+
+export function ReactionBar({ party }: { party: PartyHandle }) {
+	const t = useT();
+	return (
+		<div className="flex justify-center gap-2" role="toolbar" aria-label={t.party.react}>
+			{REACTIONS.map((r) => (
+				<motion.button
+					key={r}
+					type="button"
+					aria-label={t.reactions[r]}
+					whileTap={{ scale: 1.5, rotate: -10 }}
+					className="rounded-pill shadow-control"
+					onClick={() => {
+						sound.play("pop");
+						navigator.vibrate?.(10);
+						party.send({ t: "react", reaction: r });
+					}}
+				>
+					<ReactionBadge reaction={r} />
+				</motion.button>
+			))}
+		</div>
+	);
+}
+
+/** Floating emoji from everyone's reactions. */
+export function ReactionLayer({ reactions, room }: { reactions: ReactionEvent[]; room: RoomView | null }) {
+	return (
+		<div className="pointer-events-none fixed inset-0 z-40 overflow-hidden" aria-hidden>
+			<AnimatePresence>
+				{reactions.map((r) => {
+					const x = 8 + ((r.id * 37) % 84);
+					const name = room?.players.find((p) => p.id === r.from)?.name;
+					return (
+						<motion.div
+							key={r.id}
+							className="absolute bottom-0 flex flex-col items-center"
+							style={{ left: `${x}%` }}
+							initial={{ y: 40, opacity: 0, scale: 0.5 }}
+							animate={{ y: -420, opacity: [0, 1, 1, 0], scale: [0.5, 1.4, 1.2, 1], rotate: (r.id % 2 ? 1 : -1) * 15 }}
+							exit={{ opacity: 0 }}
+							transition={{ duration: 2.4, ease: "easeOut" }}
+						>
+							<ReactionBadge reaction={r.reaction} size="lg" />
+							{name && <span className="chip mt-1 text-xs">{name}</span>}
+						</motion.div>
+					);
+				})}
+			</AnimatePresence>
+		</div>
+	);
+}
+
+/** Animated "+points" badge. */
+export function PointsBadge({ points }: { points: number }) {
+	const t = useT();
+	const spec = useStyle();
+	if (!points) return null;
+	return (
+		<motion.span
+			className="chip bg-sun font-bold text-ink"
+			initial={{ scale: 0, rotate: -20 }}
+			animate={{ scale: 1, rotate: spec.motion.tilt ? -4 : 0 }}
+			transition={{ ...spec.motion.snap, delay: 0.6 }}
+		>
+			{t.party.points(points)}
+		</motion.span>
+	);
+}
+
+/** Apertus as a character, with a speech bubble. */
+export function ApertusSays({
+	children,
+	thinking = false,
+	className,
+	model,
+}: {
+	children?: ReactNode;
+	thinking?: boolean;
+	className?: string;
+	model?: string;
+}) {
+	const t = useT();
+	return (
+		<div className={cx("flex items-end gap-3", className)}>
+			<Avatar id="apertus" name={t.party.apertus} size={52} bot />
+			<motion.div className="card max-w-md px-4 py-3" initial={{ opacity: 0, scale: 0.8, x: -10 }} animate={{ opacity: 1, scale: 1, x: 0 }}>
+				<div className="label mb-1 flex items-baseline gap-2 text-bot">
+					{t.party.apertus}
+					{model && <span className="font-mono text-[10px] normal-case tracking-normal opacity-70">{model}</span>}
+				</div>
+				{thinking ? <span className="text-muted">{t.party.apertusThinking}</span> : children}
+			</motion.div>
+		</div>
+	);
+}
+
+export type GameViews = Record<GameId, (props: GameViewProps<never>) => ReactNode>;

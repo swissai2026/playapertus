@@ -1,0 +1,86 @@
+/* Retro: a 1979 mission-control terminal. Amber phosphor, scanlines, caps. */
+[data-style="retro"] {
+	color-scheme: dark;
+	--s-bg: #120d05;
+	--s-surface: #1a1308;
+	--s-raised: #22190a;
+	--s-ink: #ffb641;
+	--s-muted: #a8792f;
+	--s-line: #ffb641;
+	--s-accent: #ffb641;
+	--s-on-accent: #120d05;
+	--s-pop: #63f2c9;
+	--s-on-pop: #04140f;
+	--s-sun: #ff6a3d;
+	--s-bot: #63f2c9;
+	--s-on-bot: #04140f;
+	--s-good: #63f2c9;
+	--s-bad: #ff6a3d;
+
+	--s-font-display: "VT323", "Space Mono", monospace;
+	--s-font-body: "Space Mono", monospace;
+	--s-font-mono: "Space Mono", monospace;
+	--s-font-hand: "VT323", monospace;
+	--s-font-size: 15px;
+	--s-display-case: uppercase;
+	--s-display-tracking: 0.04em;
+	--s-button-case: uppercase;
+	--s-button-tracking: 0.1em;
+	--s-font-button: "Space Mono", monospace;
+
+	--s-radius-card: 0;
+	--s-radius-control: 0;
+	--s-radius-pill: 0;
+	--s-card-border: 2px double var(--s-ink);
+	--s-control-border: 2px solid var(--s-ink);
+	--s-shadow-card: 0 0 18px rgb(255 182 65 / 0.12);
+	--s-shadow-lift: 0 0 30px rgb(255 182 65 / 0.25);
+	--s-shadow-control: none;
+	--s-shadow-glow: 0 0 0 2px var(--s-pop);
+	--s-press: none;
+	--s-field-bg: transparent;
+	--s-field-focus: 0 0 0 2px var(--s-pop);
+	--s-rule: 2px dashed var(--s-ink);
+	--s-space: 0.24rem;
+	--s-fast: 0ms;
+	--s-focus: 2px dashed var(--s-pop);
+}
+
+[data-style="retro"] body {
+	text-shadow: 0 0 6px rgb(255 182 65 / 0.35);
+}
+[data-style="retro"] body::after {
+	content: "";
+	position: fixed;
+	inset: 0;
+	pointer-events: none;
+	z-index: 100;
+	background: repeating-linear-gradient(to bottom, rgb(0 0 0 / 0.18) 0 1px, transparent 1px 3px);
+	mix-blend-mode: multiply;
+}
+[data-style="retro"] .btn::before {
+	content: "[";
+}
+[data-style="retro"] .btn::after {
+	content: "]";
+}
+[data-style="retro"] .btn:not(:disabled):hover {
+	background: var(--s-ink);
+	color: var(--s-bg);
+	text-shadow: none;
+}
+[data-style="retro"] .card::before {
+	content: attr(data-title);
+	position: absolute;
+	top: -0.8em;
+	left: 1em;
+	padding: 0 0.5em;
+	background: var(--s-bg);
+	font-family: var(--s-font-display);
+	text-transform: uppercase;
+	font-size: 1.1rem;
+	line-height: 1.4;
+}
+[data-style="retro"] .card:not([data-title])::before {
+	display: none;
+}

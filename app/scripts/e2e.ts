@@ -1,0 +1,121 @@
+/**
+ * Plays a full game in a real browser (phone viewport) as the host, with
+ * headless bots filling the room, and screenshots every phase.
+ *
+ *   bun scripts/e2e.ts [--game impostor] [--bots 2] [--style fete] [--screen] [--out /tmp/e2e]
+ */
+import { spawn } from "node:child_process";
+import { chromium, type Page } from "playwright";
+import { parseArgs } from "./args";
+
+const args = parseArgs();
+
+const base = args.get("host") ?? "http://localhost:5173";
+const game = args.get("game") ?? "impostor";
+const bots = Number(args.get("bots") ?? 2);
+const style = args.get("style") ?? "fete";
+const out = args.get("out") ?? "/tmp/e2e";
+const locale = args.get("locale") ?? "en";
+
+const browser = await chromium.launch();
+const phone = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
+const page = await phone.newPage();
+page.on("pageerror", (e) => console.error("page error:", e.message));
+page.on("console", (m) => m.type() === "error" && console.error("console:", m.text()));
+
+await page.goto(base);
+await page.evaluate(
+	([s, l]) =>
+		localStorage.setItem(
+			"apertus-party",
+			JSON.stringify({ style: s, locale: l, name: "Ana", canton: "VD", onboarded: true, sound: false }),
+		),
+	[style, locale],
+);
+await page.goto(base);
+await page.getByRole("button", { name: /start a party|lancer|starten|avvia/i }).click();
+await page.waitForURL(/\/p\/[A-Z]{4}/);
+const code = page.url().match(/\/p\/([A-Z]{4})/)?.[1] as string;
+console.log("party", code);
+
+let screen: Page | null = null;
+if (args.has("screen")) {
+	const tv = await browser.newContext({ viewport: { width: 1920, height: 1080 } });
+	screen = await tv.newPage();
+	await screen.goto(base);
+	await screen.evaluate((s) => localStorage.setItem("apertus-party", JSON.stringify({ style: s, sound: false })), style);
+	await screen.goto(`${base}/p/${code}?screen=1`);
+}
+
+// The browser must join first so it hosts; bots otherwise race it and one of them hosts.
+const startButton = page.getByRole("button", { name: /^(start|lancer|starten|avvia)/i }).last();
+await startButton.waitFor({ timeout: 30_000 });
+
+const botProcess = spawn(
+	"bun",
+	["scripts/bots.ts", "--code", code, "--players", String(bots), "--game", game, "--host", new URL(base).host],
+	{ stdio: "inherit" },
+);
+
+let shot = 0;
+async function capture(name: string) {
+	shot += 1;
+	const file = `${out}/${String(shot).padStart(2, "0")}-${name}.png`;
+	await page.screenshot({ path: file });
+	if (screen) await screen.screenshot({ path: file.replace(".png", "-tv.png") });
+	console.log(file);
+}
+
+await page
+	.waitForFunction((n) => document.querySelectorAll("li img, li svg[role=img]").length >= n + 1, bots, { timeout: 20_000 })
+	.catch(() => {});
+await page.waitForTimeout(800);
+await capture("lobby");
+await startButton.click();
+
+const seen = new Set<string>();
+const deadline = Date.now() + 8 * 60_000;
+while (Date.now() < deadline) {
+	await page.waitForTimeout(700);
+	const textarea = page.locator("textarea");
+	if (await textarea.isVisible().catch(() => false)) {
+		const key = `write-${await page.locator(".label").first().textContent()}`;
+		if (!seen.has(key)) {
+			seen.add(key);
+			await capture("write");
+			await textarea.fill("chuis à la bourre, commande-moi une bière stp");
+			await page.getByRole("button", { name: /send|envoyer|senden|invia/i }).click();
+			await page.waitForTimeout(400);
+			await capture("sent");
+		}
+		continue;
+	}
+	const options = page.locator("button.card:not([disabled])");
+	if ((await options.count()) > 1 && !(await page.locator(".ring-pop").count())) {
+		const key = `vote-${await page.locator(".label").first().textContent()}`;
+		if (!seen.has(key)) {
+			seen.add(key);
+			await capture("vote");
+			await options.first().click();
+		}
+		continue;
+	}
+	const body = (await page.textContent("body")) ?? "";
+	if (/caught|got away|attrapé|erwischt|preso/i.test(body)) {
+		const key = `reveal-${[...seen].filter((k) => k.startsWith("vote")).length}`;
+		if (!seen.has(key)) {
+			seen.add(key);
+			await page.waitForTimeout(3500);
+			await capture("reveal");
+		}
+	}
+	if (/final scores|wins|rematch/i.test(body) && (await page.getByRole("button", { name: /play again/i }).count())) {
+		await page.waitForTimeout(2500);
+		await capture("podium");
+		break;
+	}
+}
+
+botProcess.kill();
+await browser.close();
+process.exit(0);

@@ -1,0 +1,54 @@
+import { createContext, type ReactNode, useContext, useEffect } from "react";
+import type { Locale } from "../../shared/locale";
+import { useSettings } from "../lib/settings";
+import { de } from "./de";
+import { en, type Messages } from "./en";
+import { fr } from "./fr";
+import { it } from "./it";
+
+export const MESSAGES: Record<Locale, Messages> = { en, fr, de, it };
+
+export const LOCALE_NAMES: Record<Locale, string> = {
+	en: "English",
+	fr: "Français",
+	de: "Deutsch",
+	it: "Italiano",
+};
+
+const I18n = createContext<{ t: Messages; locale: Locale }>({ t: en, locale: "en" });
+
+export function I18nProvider({ children }: { children: ReactNode }) {
+	const locale = useSettings((s) => s.locale);
+	useEffect(() => {
+		document.documentElement.lang = locale;
+	}, [locale]);
+	return <I18n.Provider value={{ t: MESSAGES[locale], locale }}>{children}</I18n.Provider>;
+}
+
+export function useT(): Messages {
+	return useContext(I18n).t;
+}
+
+export function useLocale(): Locale {
+	return useContext(I18n).locale;
+}
+
+export function useFormat() {
+	const locale = useLocale();
+	const tag = `${locale}-CH`;
+	return {
+		number: (n: number) => new Intl.NumberFormat(tag).format(n),
+		percent: (n: number) => new Intl.NumberFormat(tag, { style: "percent", maximumFractionDigits: 0 }).format(n),
+		compact: (n: number) => new Intl.NumberFormat(tag, { notation: "compact" }).format(n),
+		date: (t: number) => new Intl.DateTimeFormat(tag, { dateStyle: "medium" }).format(t),
+		time: (t: number) => new Intl.DateTimeFormat(tag, { timeStyle: "short" }).format(t),
+		relative: (t: number) => {
+			const rtf = new Intl.RelativeTimeFormat(tag, { numeric: "auto" });
+			const s = (t - Date.now()) / 1000;
+			if (Math.abs(s) < 60) return rtf.format(Math.round(s), "second");
+			if (Math.abs(s) < 3600) return rtf.format(Math.round(s / 60), "minute");
+			if (Math.abs(s) < 86400) return rtf.format(Math.round(s / 3600), "hour");
+			return rtf.format(Math.round(s / 86400), "day");
+		},
+	};
+}

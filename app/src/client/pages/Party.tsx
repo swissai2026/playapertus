@@ -1,0 +1,417 @@
+import { Link } from "@tanstack/react-router";
+import { AnimatePresence, motion } from "motion/react";
+import { useEffect, useRef, useState } from "react";
+import { GAME_IDS, GAMES, type GameId } from "../../shared/games";
+import { pick } from "../../shared/locale";
+import type { PlayerView, RoomView } from "../../shared/protocol";
+import { GAME_VIEWS } from "../games";
+import { GameIcon } from "../games/icons";
+import { ReactionBar, ReactionLayer } from "../games/kit";
+import { useLocale, useT } from "../i18n";
+import { type PartyHandle, useParty } from "../lib/party";
+import { getSettings } from "../lib/settings";
+import { sound } from "../sound/engine";
+import { useStyle } from "../styles/StyleProvider";
+import { Avatar } from "../ui/Avatar";
+import { Button, Card, Chip, cx, Spinner, Swap } from "../ui/core";
+import { CountUp, celebrate, QrCode, Toast } from "../ui/feedback";
+import { Icon } from "../ui/icons";
+import { ProfileSheet } from "../ui/ProfileSheet";
+import { SettingsSheet, Shell } from "../ui/Shell";
+
+export default function PartyPage({ code, screen }: { code: string; screen: boolean }) {
+	const [onboarded, setOnboarded] = useState(() => screen || getSettings().onboarded);
+	if (!onboarded) return <Onboard onDone={() => setOnboarded(true)} />;
+	return <Party code={code} screen={screen} />;
+}
+
+function Onboard({ onDone }: { onDone: () => void }) {
+	return (
+		<Shell bare>
+			<ProfileSheet open onClose={() => getSettings().onboarded && onDone()} />
+		</Shell>
+	);
+}
+
+function Party({ code, screen }: { code: string; screen: boolean }) {
+	const t = useT();
+	const party = useParty(code, screen ? "screen" : "player");
+	const { room, connection, error } = party;
+	const me = room?.players.find((p) => p.id === room.you) ?? null;
+	usePlayerSounds(room);
+
+	useEffect(() => {
+		document.documentElement.dataset.view = screen ? "screen" : "phone";
+		return () => {
+			delete document.documentElement.dataset.view;
+		};
+	}, [screen]);
+
+	if (error === "kicked") {
+		return (
+			<Shell>
+				<Card className="mx-auto mt-10 max-w-md p-8 text-center">
+					<p className="text-xl">{t.party.kicked}</p>
+					<Link to="/" className="btn btn-primary mt-6">
+						{t.notFound.home}
+					</Link>
+				</Card>
+			</Shell>
+		);
+	}
+
+	const toast =
+		connection === "offline" ? t.party.offline : connection === "closed" && room ? t.party.reconnecting : error ? t.common.error : null;
+
+	return (
+		<Shell bare>
+			<Toast message={toast} />
+			<ReactionLayer reactions={party.reactions} room={room} />
+			{!room ? (
+				<div className="grid min-h-dvh place-items-center text-accent">
+					<Spinner />
+				</div>
+			) : screen ? (
+				<ScreenLayout room={room} party={party} />
+			) : (
+				<PhoneLayout room={room} party={party} me={me} />
+			)}
+		</Shell>
+	);
+}
+
+/** Join and leave sounds for everyone in the room. */
+function usePlayerSounds(room: RoomView | null) {
+	const seen = useRef<Set<string> | null>(null);
+	useEffect(() => {
+		if (!room) return;
+		const now = new Set(room.players.filter((p) => p.connected).map((p) => p.id));
+		if (seen.current) {
+			for (const id of now) if (!seen.current.has(id)) sound.play("join");
+			for (const id of seen.current) if (!now.has(id)) sound.play("leave");
+		}
+		seen.current = now;
+	}, [room]);
+}
+
+function stageKey(room: RoomView): string {
+	const s = room.stage;
+	if (s.kind !== "game") return s.kind;
+	return `${s.game}-${s.round}-${s.phase}`;
+}
+
+function StageContent({ room, party, me, screen }: { room: RoomView; party: PartyHandle; me: PlayerView | null; screen: boolean }) {
+	const stage = room.stage;
+	if (stage.kind === "lobby") return screen ? <ScreenLobby room={room} /> : <Lobby room={room} party={party} me={me} />;
+	if (stage.kind === "podium") return <Podium room={room} party={party} me={me} screen={screen} />;
+	const View = GAME_VIEWS[stage.game];
+	if (!stage.view) return <Spinner />;
+	return <View view={stage.view} room={room} stage={stage} party={party} screen={screen} me={me} />;
+}
+
+function PhoneLayout({ room, party, me }: { room: RoomView; party: PartyHandle; me: PlayerView | null }) {
+	const t = useT();
+	const [settings, setSettings] = useState(false);
+	const [profile, setProfile] = useState(false);
+	return (
+		<div className={cx("mx-auto flex min-h-dvh max-w-xl flex-col px-4 pt-3", room.stage.kind === "lobby" && "pb-6")}>
+			<header className="mb-4 flex items-center gap-2">
+				<Link to="/" className="btn btn-ghost px-2 text-sm" aria-label={t.party.leave}>
+					<Icon name="back" />
+				</Link>
+				<span className="chip font-mono tracking-widest">{room.code}</span>
+				<span className="mr-auto" />
+				{me && (
+					<button type="button" onClick={() => setProfile(true)} className="flex items-center gap-2" aria-label={t.profile.edit}>
+						<span className="font-bold">
+							<CountUp value={me.score} />
+						</span>
+						<Avatar id={me.id} name={me.name} size={36} />
+					</button>
+				)}
+				<button type="button" className="btn btn-plain px-2.5 py-2 text-sm" onClick={() => setSettings(true)} aria-label={t.nav.style}>
+					<Icon name="settings" />
+				</button>
+			</header>
+			<Swap id={stageKey(room)} className="flex-1">
+				<StageContent room={room} party={party} me={me} screen={false} />
+			</Swap>
+			{room.stage.kind !== "lobby" && (
+				<div className="sticky bottom-0 -mx-4 mt-6 border-line/40 border-t bg-surface/85 px-4 pt-2 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-md">
+					<ReactionBar party={party} />
+				</div>
+			)}
+			<SettingsSheet open={settings} onClose={() => setSettings(false)} />
+			<ProfileSheet open={profile} onClose={() => setProfile(false)} />
+		</div>
+	);
+}
+
+function joinUrl(code: string): string {
+	return `${window.location.origin}/p/${code}`;
+}
+
+function ScreenLayout({ room, party }: { room: RoomView; party: PartyHandle }) {
+	const t = useT();
+	const spec = useStyle();
+	const playing = room.stage.kind === "game";
+	return (
+		<div className="grid min-h-dvh grid-cols-[1fr_22rem] gap-8 p-8 tv:grid-cols-[1fr_28rem] tv:p-12">
+			<main className="min-w-0">
+				<Swap id={stageKey(room)}>
+					<StageContent room={room} party={party} me={null} screen />
+				</Swap>
+			</main>
+			<aside className="flex flex-col gap-6">
+				<Card className="p-5 text-center" title="JOIN">
+					<div className="label">{t.party.joinAt}</div>
+					<div className="font-mono text-lg">{window.location.host}</div>
+					<div className="display my-2 text-6xl tracking-[0.2em] tv:text-7xl">{room.code}</div>
+					{!playing && <QrCode value={joinUrl(room.code)} className="mx-auto w-48 tv:w-64" />}
+				</Card>
+				<Card className="flex-1 p-5" title="PLAYERS">
+					<div className="label mb-3">{t.party.players}</div>
+					<ul className="space-y-2">
+						<AnimatePresence>
+							{[...room.players]
+								.sort((a, b) => b.score - a.score)
+								.map((p) => (
+									<motion.li
+										key={p.id}
+										layout
+										className="flex items-center gap-3"
+										initial={{ opacity: 0, x: 30 }}
+										animate={{ opacity: p.connected ? 1 : 0.4, x: 0 }}
+										exit={{ opacity: 0 }}
+										transition={spec.motion.enter}
+									>
+										<Avatar id={p.id} name={p.name} size={40} />
+										<span className="flex-1 truncate font-bold text-lg">{p.name}</span>
+										{p.canton && <span className="font-mono text-muted text-sm">{p.canton}</span>}
+										<span className="display text-xl tabular-nums">
+											<CountUp value={p.score} />
+										</span>
+									</motion.li>
+								))}
+						</AnimatePresence>
+					</ul>
+				</Card>
+			</aside>
+		</div>
+	);
+}
+
+function PlayerGrid({ room, me, party, big = false }: { room: RoomView; me: PlayerView | null; party?: PartyHandle; big?: boolean }) {
+	const t = useT();
+	const spec = useStyle();
+	return (
+		<ul className={cx("grid gap-3", big ? "grid-cols-3 tv:grid-cols-4" : "grid-cols-3 sm:grid-cols-4")}>
+			<AnimatePresence>
+				{room.players.map((p, i) => (
+					<motion.li
+						key={p.id}
+						layout
+						className="flex flex-col items-center gap-1 text-center"
+						initial={{ scale: 0, rotate: spec.motion.tilt ? -20 : 0 }}
+						animate={{ scale: 1, rotate: 0, opacity: p.connected ? 1 : 0.4 }}
+						exit={{ scale: 0 }}
+						transition={{ ...spec.motion.enter, delay: i * 0.03 }}
+					>
+						<Avatar id={p.id} name={p.name} size={big ? 96 : 60} />
+						<span className={cx("max-w-full truncate font-bold", big && "text-2xl")}>{p.name}</span>
+						<span className="flex gap-1">
+							{p.host && <Chip tone="accent">{t.party.host}</Chip>}
+							{p.id === me?.id && <Chip>{t.party.you}</Chip>}
+							{!p.connected && <Chip>{t.party.away}</Chip>}
+						</span>
+						{me?.host && party && p.id !== me.id && (
+							<button type="button" className="text-muted text-xs underline" onClick={() => party.send({ t: "kick", player: p.id })}>
+								{t.party.kick}
+							</button>
+						)}
+					</motion.li>
+				))}
+			</AnimatePresence>
+		</ul>
+	);
+}
+
+function Lobby({ room, party, me }: { room: RoomView; party: PartyHandle; me: PlayerView | null }) {
+	const t = useT();
+	const locale = useLocale();
+	const [chosen, setChosen] = useState<GameId>("impostor");
+	const host = room.players.find((p) => p.host);
+	const online = room.players.filter((p) => p.connected).length;
+	const [copied, setCopied] = useState(false);
+
+	return (
+		<div className="space-y-6">
+			<Card className="p-5 text-center" title="PARTY">
+				<div className="label">{t.party.code}</div>
+				<div className="display my-1 text-5xl tracking-[0.25em]">{room.code}</div>
+				<div className="mt-3 flex flex-wrap justify-center gap-2">
+					<Button
+						variant="plain"
+						size="sm"
+						onClick={() => {
+							void navigator.clipboard?.writeText(joinUrl(room.code));
+							setCopied(true);
+							setTimeout(() => setCopied(false), 1500);
+						}}
+					>
+						{copied ? t.common.copied : t.common.copy}
+					</Button>
+					<a
+						className="btn btn-plain text-sm"
+						href={`/p/${room.code}?screen=1`}
+						target="_blank"
+						rel="noreferrer"
+						title={t.party.screenHelp}
+					>
+						<Icon name="tv" className="size-4" /> {t.party.screenMode}
+					</a>
+				</div>
+			</Card>
+
+			<section>
+				<div className="label mb-3">
+					{t.party.players} · {online}
+				</div>
+				<PlayerGrid room={room} me={me} party={party} />
+			</section>
+
+			{me?.host ? (
+				<section className="space-y-3">
+					<p className="text-muted">{t.party.youAreHost}</p>
+					<div className="grid gap-2">
+						{GAME_IDS.map((id) => {
+							const enough = online >= GAMES[id].minPlayers;
+							return (
+								<button
+									key={id}
+									type="button"
+									onClick={() => {
+										sound.play("tap");
+										setChosen(id);
+									}}
+									className={cx(
+										"card flex items-center gap-3 p-3 text-left",
+										chosen === id && "ring-4 ring-accent",
+										!enough && "opacity-50",
+									)}
+								>
+									<GameIcon game={id} className="size-12 shrink-0" />
+									<span className="flex-1">
+										<span className="block font-bold text-lg">{pick(GAMES[id].name, locale)}</span>
+										<span className="block text-muted text-sm">
+											{enough ? pick(GAMES[id].tagline, locale) : t.party.needPlayers(GAMES[id].minPlayers)}
+										</span>
+									</span>
+									<span className="label">{t.party.minutes(GAMES[id].minutes)}</span>
+								</button>
+							);
+						})}
+					</div>
+					<Button
+						size="xl"
+						className="sticky bottom-3 w-full"
+						cue="phase"
+						disabled={online < GAMES[chosen].minPlayers}
+						onClick={() => party.send({ t: "start", game: chosen })}
+					>
+						{t.party.start} {pick(GAMES[chosen].name, locale)}
+					</Button>
+				</section>
+			) : (
+				<Card className="p-5 text-center">
+					<p className="text-lg">{host ? t.party.hostPicks(host.name) : t.party.waiting}</p>
+				</Card>
+			)}
+		</div>
+	);
+}
+
+function ScreenLobby({ room }: { room: RoomView }) {
+	const t = useT();
+	return (
+		<div className="space-y-10">
+			<div>
+				<h1 className="text-7xl tv:text-9xl">{t.app.name}</h1>
+				<p className="mt-4 max-w-3xl text-2xl">{t.app.tagline}</p>
+			</div>
+			{room.players.length === 0 ? (
+				<p className="display animate-float text-4xl text-muted">{t.party.waiting}</p>
+			) : (
+				<PlayerGrid room={room} me={null} big />
+			)}
+		</div>
+	);
+}
+
+function Podium({ room, party, me, screen }: { room: RoomView; party: PartyHandle; me: PlayerView | null; screen: boolean }) {
+	const t = useT();
+	const locale = useLocale();
+	const spec = useStyle();
+	const stage = room.stage;
+	const standings = stage.kind === "podium" ? stage.standings : [];
+	const apertus = stage.kind === "podium" ? stage.apertusScore : 0;
+	const top = standings[0];
+	const apertusWins = !top || apertus > top.score;
+	const max = Math.max(apertus, ...standings.map((s) => s.score), 1);
+	const rows = [...standings.map((s) => ({ ...s, bot: false })), { id: "apertus", name: t.party.apertus, score: apertus, bot: true }].sort(
+		(a, b) => b.score - a.score,
+	);
+
+	useEffect(() => {
+		const timer = window.setTimeout(() => {
+			sound.play(apertusWins ? "lose" : "win");
+			if (!apertusWins) celebrate("big");
+		}, 600);
+		return () => window.clearTimeout(timer);
+	}, [apertusWins]);
+
+	return (
+		<div className="space-y-6">
+			<div className="text-center">
+				<div className="label">{stage.kind === "podium" && pick(GAMES[stage.game].name, locale)}</div>
+				<h2 className={cx("text-5xl", screen && "text-8xl")}>{apertusWins ? t.party.apertusWins : t.party.winner(top?.name ?? "")}</h2>
+			</div>
+			<ul className="space-y-3">
+				{rows.map((r, i) => (
+					<motion.li
+						key={r.id}
+						className="flex items-center gap-3"
+						initial={{ opacity: 0, x: -40 }}
+						animate={{ opacity: 1, x: 0 }}
+						transition={{ ...spec.motion.enter, delay: 0.15 * (rows.length - i) }}
+					>
+						<span className="display w-8 text-right text-2xl">{i + 1}</span>
+						<Avatar id={r.id} name={r.name} size={screen ? 64 : 44} bot={r.bot} />
+						<div className="flex-1">
+							<div className={cx("font-bold", screen && "text-2xl", r.id === me?.id && "text-accent")}>{r.name}</div>
+							<motion.div
+								className={cx("mt-1 h-3 rounded-pill", r.bot ? "bg-bot" : i === 0 ? "bg-accent" : "bg-pop")}
+								initial={{ width: 0 }}
+								animate={{ width: `${Math.max(4, (r.score / max) * 100)}%` }}
+								transition={{ duration: 1, delay: 0.2 + 0.15 * (rows.length - i), ease: [0.2, 0.8, 0.2, 1] }}
+							/>
+						</div>
+						<span className={cx("display text-2xl tabular-nums", screen && "text-4xl")}>
+							<CountUp value={r.score} />
+						</span>
+					</motion.li>
+				))}
+			</ul>
+			{me?.host && stage.kind === "podium" && (
+				<div className="grid gap-2 sm:grid-cols-2">
+					<Button size="lg" cue="phase" onClick={() => party.send({ t: "start", game: stage.game })}>
+						{t.party.playAgain}
+					</Button>
+					<Button size="lg" variant="plain" onClick={() => party.send({ t: "lobby" })}>
+						{t.party.otherGame}
+					</Button>
+				</div>
+			)}
+		</div>
+	);
+}
