@@ -116,7 +116,7 @@ function useGlide(initial: View): [View, (goal: View, instant?: boolean) => void
 export interface MapPin {
 	id: string;
 	at: [number, number];
-	label?: ReactNode;
+	label?: string;
 	/** Where the label sits; "below" keeps two labels on one spot apart. */
 	labelAt?: "above" | "below";
 	tone: "accent" | "pop" | "bot" | "good" | "ink";
@@ -164,6 +164,35 @@ export function projectLonLat(lonLat: [number, number]): [number, number] {
  * Switzerland by canton, from swisstopo boundaries. Used as a choropleth,
  * a canton picker and a board for guesses.
  */
+/** Rough size of a label chip in CSS pixels, for keeping labels apart. */
+const labelBox = (label: string) => ({ w: label.length * 9 + 32, h: 30 });
+
+/**
+ * Where each pin's label goes: the biggest pins choose first, each label takes its preferred side or the other
+ * one, and a label that would cover one already placed is left out (the pin and its tooltip remain).
+ */
+function placeLabels(pins: MapPin[], view: { x: number; y: number }, scale: number): Map<string, "above" | "below"> {
+	const taken: { x: number; y: number; w: number; h: number }[] = [];
+	const result = new Map<string, "above" | "below">();
+	const overlaps = (a: (typeof taken)[number]) =>
+		taken.some((b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h);
+	for (const p of [...pins].sort((a, b) => (b.size ?? 14) - (a.size ?? 14))) {
+		if (!p.label) continue;
+		const { w, h } = labelBox(p.label);
+		const x = (p.at[0] - view.x) * scale - w / 2;
+		const y = (p.at[1] - view.y) * scale;
+		const sides: ("above" | "below")[] = p.labelAt === "below" ? ["below", "above"] : ["above", "below"];
+		for (const side of sides) {
+			const box = { x, y: side === "above" ? y - 12 - h : y + 12, w, h };
+			if (overlaps(box)) continue;
+			taken.push(box);
+			result.set(p.id, side);
+			break;
+		}
+	}
+	return result;
+}
+
 export function SwissMap({
 	fill,
 	tooltip,
@@ -188,17 +217,19 @@ export function SwissMap({
 	const zoomed = view.w < WIDTH - 1;
 	const rootRef = useRef<HTMLDivElement>(null);
 	const [width, setWidth] = useState(320);
+	const labelled = pins.some((p) => p.label);
 	useEffect(() => {
 		const el = rootRef.current;
-		if (!zoomable || !el) return;
+		if ((!zoomable && !labelled) || !el) return;
 		const observer = new ResizeObserver(() => setWidth(el.clientWidth));
 		observer.observe(el);
 		setWidth(el.clientWidth);
 		return () => observer.disconnect();
-	}, [zoomable]);
+	}, [zoomable, labelled]);
 	/** CSS pixels per map unit. */
 	const scale = width / view.w;
 	const height = viewHeight(view.w);
+	const placed = placeLabels(pins, view, scale);
 
 	const zoomBy = (factor: number, at: [number, number] = [view.x + view.w / 2, view.y + height / 2]) => {
 		const w = Math.min(WIDTH, Math.max(WIDTH / MAX_ZOOM, view.w / factor));
@@ -408,6 +439,7 @@ export function SwissMap({
 			{pins.map(
 				(p, i) =>
 					p.label &&
+					placed.has(p.id) &&
 					inView(p.at[0], p.at[1]) && (
 						<motion.div
 							key={p.id}
@@ -420,7 +452,9 @@ export function SwissMap({
 							<span
 								className={cx(
 									"chip absolute left-0 max-w-none whitespace-nowrap bg-raised text-sm screen:text-lg",
-									p.labelAt === "below" ? "top-0 -translate-x-1/2 translate-y-[0.9em]" : "bottom-0 -translate-x-1/2 -translate-y-[0.9em]",
+									placed.get(p.id) === "below"
+										? "top-0 -translate-x-1/2 translate-y-[0.9em]"
+										: "bottom-0 -translate-x-1/2 -translate-y-[0.9em]",
 								)}
 							>
 								{p.label}
