@@ -69,7 +69,7 @@
 	border-top: 2px solid var(--s-ink);
 	padding-top: 0.25rem;
 }
-[data-style="swiss"] .btn-primary {
+[data-style="swiss"] .btn-primary:not(:disabled) {
 	border-color: var(--s-accent);
 }
 [data-style="swiss"] .btn-primary:not(:disabled):hover {

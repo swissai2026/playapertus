@@ -74,16 +74,14 @@ function Mountains() {
 			<svg className="absolute bottom-0 w-full" viewBox="0 0 1440 420" preserveAspectRatio="none">
 				<path
 					d="M0 300 L180 170 L300 240 L470 90 L620 230 L760 140 L930 260 L1090 120 L1260 230 L1440 160 V420 H0Z"
-					fill="#a9c6d3"
-					opacity="0.55"
+					fill="var(--s-range-far)"
 				/>
 				<path
 					d="M470 90 L520 135 L495 132 L470 150 L450 128 L430 140Z M1090 120 L1135 160 L1110 158 L1090 172 L1070 155 L1050 165Z"
-					fill="white"
-					opacity="0.9"
+					fill="var(--s-snow)"
 				/>
-				<path d="M0 340 L220 240 L380 310 L560 200 L740 300 L900 230 L1100 320 L1300 250 L1440 300 V420 H0Z" fill="#7fa6a0" opacity="0.5" />
-				<path d="M0 380 L260 330 L520 370 L780 320 L1040 365 L1300 330 L1440 350 V420 H0Z" fill="#4f7f6f" opacity="0.45" />
+				<path d="M0 340 L220 240 L380 310 L560 200 L740 300 L900 230 L1100 320 L1300 250 L1440 300 V420 H0Z" fill="var(--s-range-mid)" />
+				<path d="M0 380 L260 330 L520 370 L780 320 L1040 365 L1300 330 L1440 350 V420 H0Z" fill="var(--s-range-near)" />
 			</svg>
 		</div>
 	);

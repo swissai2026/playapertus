@@ -86,7 +86,7 @@
 [data-scheme="light"][data-style="neon"] .display {
 	text-shadow: 0 0 14px rgb(196 0 154 / 0.35);
 }
-[data-style="neon"] .btn-primary {
+[data-style="neon"] .btn-primary:not(:disabled) {
 	background: transparent;
 	color: var(--s-accent);
 	text-shadow: 0 0 8px var(--s-accent);
@@ -96,7 +96,7 @@
 	color: var(--s-on-accent);
 	text-shadow: none;
 }
-[data-style="neon"] .btn-pop {
+[data-style="neon"] .btn-pop:not(:disabled) {
 	background: transparent;
 	color: var(--s-pop);
 	box-shadow: 0 0 14px rgb(0 240 255 / 0.5);
