@@ -114,5 +114,6 @@ Checks: `bun run lint`, `bun run typecheck`, `bun run test`. Deploy with `bun ru
 </p>
 
 <p align="center">
-  Built at the Swiss {ai} Weeks 2026 Lausanne hackathon, Public AI track.
+  Built at the Swiss {ai} Weeks 2026 Lausanne hackathon, Public AI track.<br>
+  <a href="LICENSE">MIT License</a>
 </p>
