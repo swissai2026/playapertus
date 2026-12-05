@@ -68,9 +68,9 @@ function NeonFloor() {
 function Mountains() {
 	return (
 		<div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden>
-			{/* Phones: rising behind the far ridge, clear of the page title. Wider screens: high in the sky, right of the content. */}
+			{/* Rising behind the far ridge: low on the screen, so titles and the room code never sit on it. */}
 			<motion.div
-				className="absolute right-[8%] bottom-[15vw] size-20 rounded-full sm:top-[12%] sm:right-[14%] sm:bottom-auto sm:size-28 bg-[radial-gradient(circle,#fff6d8,#f5b94a_60%,transparent_70%)] opacity-80 blur-[2px]"
+				className="absolute right-[8%] bottom-[13vw] size-[max(5rem,8vw)] rounded-full bg-[radial-gradient(circle,#fff6d8,#f5b94a_60%,transparent_70%)] opacity-80 blur-[2px]"
 				animate={{ y: [0, -12, 0] }}
 				transition={{ duration: 14, repeat: Number.POSITIVE_INFINITY, ease: "easeInOut" }}
 			/>
