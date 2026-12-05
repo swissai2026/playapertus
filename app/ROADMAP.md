@@ -10,7 +10,8 @@ Rules for every stage:
   case that does not justify it.
 - No legacy: when a better data model or architecture appears, rewrite it.
   The schema is one init migration, regenerated from scratch (local prototype,
-  no users).
+  no users). While we iterate, the production database may be wiped and
+  rebuilt from the init migration plus the simulated seed at any deploy.
 - Onion architecture: decisions in a pure core (games, runner, scoring), side
   effects at the edges (Durable Objects, D1, Apertus HTTP, React). Interfaces
   between them are explicit.
