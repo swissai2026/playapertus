@@ -1,14 +1,21 @@
-/* Browsers only download the faces a style actually uses. */
-@import "@fontsource/bagel-fat-one/400.css";
+/* Browsers only download the faces a style actually uses. Latin scripts only: the four languages and Romansh. */
+@import "@fontsource/bagel-fat-one/latin-400.css";
+@import "@fontsource/bagel-fat-one/latin-ext-400.css";
 @import "@fontsource-variable/nunito/wght.css";
-@import "@fontsource/caveat-brush/400.css";
+@import "@fontsource/caveat-brush/latin-400.css";
+@import "@fontsource/caveat-brush/latin-ext-400.css";
 @import "@fontsource-variable/inter-tight/wght.css";
 @import "@fontsource-variable/instrument-sans/wght.css";
 @import "@fontsource-variable/tilt-neon/index.css";
-@import "@fontsource/chakra-petch/400.css";
-@import "@fontsource/chakra-petch/600.css";
-@import "@fontsource/vt323/400.css";
-@import "@fontsource/space-mono/400.css";
-@import "@fontsource/space-mono/700.css";
+@import "@fontsource/chakra-petch/latin-400.css";
+@import "@fontsource/chakra-petch/latin-ext-400.css";
+@import "@fontsource/chakra-petch/latin-600.css";
+@import "@fontsource/chakra-petch/latin-ext-600.css";
+@import "@fontsource/vt323/latin-400.css";
+@import "@fontsource/vt323/latin-ext-400.css";
+@import "@fontsource/space-mono/latin-400.css";
+@import "@fontsource/space-mono/latin-ext-400.css";
+@import "@fontsource/space-mono/latin-700.css";
+@import "@fontsource/space-mono/latin-ext-700.css";
 @import "@fontsource-variable/fraunces/wght.css";
 @import "@fontsource-variable/jetbrains-mono/wght.css";

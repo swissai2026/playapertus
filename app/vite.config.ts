@@ -12,6 +12,8 @@ export default defineConfig({
 		cloudflare({ persistState: process.env.STATE_DIR ? { path: process.env.STATE_DIR } : true }),
 	],
 	server: { host: true },
+	// Fonts stay separate files: cached on their own and fetched only by the style that uses them.
+	build: { assetsInlineLimit: (file) => (/\.woff2?$/.test(file) ? false : undefined) },
 	// A second server (tests) keeps its own dependency cache next to its own state.
 	cacheDir: process.env.STATE_DIR ? "node_modules/.vite-e2e" : undefined,
 });
