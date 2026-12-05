@@ -57,7 +57,7 @@ function bot(k: Kit, x: number, y: number, s = 1, mood: "awake" | "asleep" | "lo
 				</>
 			) : (
 				<>
-					{k.disc(-8, 9, 4, "ink")}
+					{k.disc(-8, 8, 3, "ink")}
 					{k.line("M4 10q4 -5 8 0")}
 					{k.path("M-7 16q7 8 14 0z", "accent")}
 				</>
