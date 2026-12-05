@@ -82,6 +82,16 @@ export function Label({ children, className }: { children: ReactNode; className?
 	return <div className={cx("label", className)}>{children}</div>;
 }
 
+/** A region that scrolls sideways on narrow screens; focusable, so keyboards can scroll it too. */
+export function ScrollX({ label, className, children }: { label: string; className?: string; children: ReactNode }) {
+	return (
+		// biome-ignore lint/a11y/noNoninteractiveTabindex: a scrollable region must be focusable to scroll by keyboard.
+		<section tabIndex={0} aria-label={label} className={cx("overflow-x-auto rounded-control", className)}>
+			{children}
+		</section>
+	);
+}
+
 export function Chip({
 	children,
 	className,
@@ -96,7 +106,7 @@ export function Chip({
 		pop: "bg-pop text-on-pop",
 		bot: "bg-bot text-on-bot",
 		good: "bg-good text-white",
-		bad: "bg-bad text-white",
+		bad: "bg-bad text-bg",
 	};
 	return <span className={cx("chip", tone && tones[tone], className)}>{children}</span>;
 }

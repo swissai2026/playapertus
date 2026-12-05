@@ -69,7 +69,7 @@ function Party({ code, screen }: { code: string; screen: boolean }) {
 			<Toast message={toast} />
 			<ReactionLayer reactions={party.reactions} room={room} />
 			{!room ? (
-				<div className="grid min-h-dvh place-items-center text-accent">
+				<div className="grid min-h-dvh place-items-center text-accent-ink">
 					<Spinner />
 				</div>
 			) : screen ? (
@@ -408,7 +408,7 @@ function Podium({ room, party, me, screen }: { room: RoomView; party: PartyHandl
 						<span className="display w-8 text-right text-2xl">{i + 1}</span>
 						<Avatar id={r.id} name={r.name} size={screen ? 64 : 44} bot={r.bot} />
 						<div className="flex-1">
-							<div className={cx("font-bold", screen && "text-2xl", r.id === me?.id && "text-accent")}>{r.name}</div>
+							<div className={cx("font-bold", screen && "text-2xl", r.id === me?.id && "text-accent-ink")}>{r.name}</div>
 							<motion.div
 								className={cx("mt-1 h-3 rounded-pill", r.bot ? "bg-bot" : i === 0 ? "bg-accent" : "bg-pop")}
 								initial={{ width: 0 }}

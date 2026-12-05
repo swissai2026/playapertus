@@ -74,27 +74,26 @@
 	--s-glow-l: 0.55;
 }
 
+/* Glow as a filter: it follows the glyphs like a text shadow, without changing how the text itself reads. */
 [data-style="neon"] h1,
 [data-style="neon"] .display {
-	text-shadow:
-		0 0 8px rgb(255 43 214 / 0.8),
-		0 0 24px rgb(255 43 214 / 0.5);
+	filter: drop-shadow(0 0 8px rgb(255 43 214 / 0.8)) drop-shadow(0 0 24px rgb(255 43 214 / 0.5));
 }
 [data-scheme="light"] [data-style="neon"] h1,
 [data-scheme="light"] [data-style="neon"] .display,
 [data-scheme="light"][data-style="neon"] h1,
 [data-scheme="light"][data-style="neon"] .display {
-	text-shadow: 0 0 14px rgb(196 0 154 / 0.35);
+	filter: drop-shadow(0 0 14px rgb(196 0 154 / 0.35));
 }
 [data-style="neon"] .btn-primary:not(:disabled) {
 	background: transparent;
 	color: var(--s-accent);
-	text-shadow: 0 0 8px var(--s-accent);
+	filter: drop-shadow(0 0 8px var(--s-accent));
 }
 [data-style="neon"] .btn-primary:not(:disabled):hover {
 	background: var(--s-accent);
 	color: var(--s-on-accent);
-	text-shadow: none;
+	filter: none;
 }
 [data-style="neon"] .btn-pop:not(:disabled) {
 	background: transparent;

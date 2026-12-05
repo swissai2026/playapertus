@@ -19,7 +19,7 @@ export default function ProfilePage({ handle }: { handle: string }) {
 	return (
 		<Shell>
 			{profile.isPending && (
-				<div className="grid place-items-center py-20 text-accent">
+				<div className="grid place-items-center py-20 text-accent-ink">
 					<Spinner />
 				</div>
 			)}

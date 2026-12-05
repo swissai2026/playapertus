@@ -6,7 +6,7 @@ import { OUTCOMES } from "../../shared/evidence";
 import { GAME_IDS, GAMES } from "../../shared/games";
 import { pick } from "../../shared/locale";
 import { useFormat, useLocale, useT } from "../i18n";
-import { Button, cx } from "../ui/core";
+import { Button, cx, ScrollX } from "../ui/core";
 import { Icon } from "../ui/icons";
 import { knowledge } from "./charts";
 
@@ -89,7 +89,7 @@ export function Explorer({ scope }: { scope: Scope }) {
 				/>
 			</div>
 
-			<div className="overflow-x-auto">
+			<ScrollX label={t.atlas.explorer}>
 				<table className={cx("w-full min-w-[44rem] text-left text-sm", page.isFetching && "opacity-60")}>
 					<thead>
 						<tr className="label">
@@ -118,7 +118,7 @@ export function Explorer({ scope }: { scope: Scope }) {
 						))}
 					</tbody>
 				</table>
-			</div>
+			</ScrollX>
 
 			<div className="flex flex-wrap items-center gap-3">
 				<Button

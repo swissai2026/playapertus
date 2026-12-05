@@ -52,7 +52,7 @@ export default function AtlasPage() {
 				)}
 			</header>
 			{atlas.isLoading && (
-				<div className="grid place-items-center py-20 text-accent">
+				<div className="grid place-items-center py-20 text-accent-ink">
 					<Spinner />
 				</div>
 			)}
@@ -465,6 +465,7 @@ function CantonTopicGrid({ data }: { data: AtlasData }) {
 	return (
 		<>
 			<HeatGrid
+				label={t.atlas.gridTitle}
 				rows={cantons}
 				cols={topics}
 				cells={data.cantonTopic.map((d) => ({ row: d.canton, col: d.topic, value: d.score, n: d.n }))}

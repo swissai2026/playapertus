@@ -76,7 +76,7 @@ function Row({ hunter, place, you }: { hunter: Hunter; place: number; you: boole
 				params={{ handle: hunter.handle }}
 				className={cx("flex min-h-11 items-center gap-3 rounded-control px-2 hover:bg-raised", you && "bg-raised ring-2 ring-accent")}
 			>
-				<span className={cx("display w-8 text-center text-xl", place <= 3 && "text-accent")}>{place}</span>
+				<span className={cx("display w-8 text-center text-xl", place <= 3 && "text-accent-ink")}>{place}</span>
 				<span className="min-w-0 flex-1">
 					<span className="block truncate font-semibold">@{hunter.handle}</span>
 					<span className="text-muted text-xs">

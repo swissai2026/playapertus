@@ -1,7 +1,7 @@
 import { motion } from "motion/react";
 import { type ReactNode, useMemo, useState } from "react";
 import { useStyle } from "../styles/StyleProvider";
-import { cx } from "../ui/core";
+import { cx, ScrollX } from "../ui/core";
 
 /**
  * Sequential colour in the current style: one hue (the accent) from the
@@ -216,7 +216,9 @@ export function HeatGrid({
 	rowLabel,
 	colLabel,
 	tooltip,
+	label,
 }: {
+	label: string;
 	rows: string[];
 	cols: string[];
 	cells: HeatCell[];
@@ -228,7 +230,7 @@ export function HeatGrid({
 	const map = new Map(cells.map((c) => [`${c.row}|${c.col}`, c]));
 	const [hover, setHover] = useState<HeatCell | null>(null);
 	return (
-		<div className="relative overflow-x-auto">
+		<ScrollX label={label} className="relative">
 			<table className="w-full table-fixed border-separate border-spacing-[2px] text-xs">
 				<colgroup>
 					<col style={{ width: "3rem" }} />
@@ -271,7 +273,7 @@ export function HeatGrid({
 				</tbody>
 			</table>
 			{hover && <div className="card pointer-events-none sticky bottom-0 left-0 mt-2 inline-block px-3 py-2 text-xs">{tooltip(hover)}</div>}
-		</div>
+		</ScrollX>
 	);
 }
 

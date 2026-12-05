@@ -21,6 +21,8 @@
 	--color-muted: var(--s-muted);
 	--color-line: var(--s-line);
 	--color-accent: var(--s-accent);
+	/* Accent read as text: a style whose accent is too light for text sets a deeper one. */
+	--color-accent-ink: var(--s-accent-ink, var(--s-accent));
 	--color-on-accent: var(--s-on-accent);
 	--color-pop: var(--s-pop);
 	--color-on-pop: var(--s-on-pop);

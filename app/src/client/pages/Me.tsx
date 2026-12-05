@@ -28,7 +28,7 @@ export default function MePage() {
 	return (
 		<Shell>
 			{me.isPending && (
-				<div className="grid place-items-center py-20 text-accent">
+				<div className="grid place-items-center py-20 text-accent-ink">
 					<Spinner />
 				</div>
 			)}
@@ -246,7 +246,7 @@ function DataControls() {
 						<Button variant="plain" onClick={() => setConfirm(false)}>
 							{t.common.cancel}
 						</Button>
-						<Button className="bg-bad text-white" onClick={() => remove.mutate()} disabled={remove.isPending}>
+						<Button className="bg-bad text-bg" onClick={() => remove.mutate()} disabled={remove.isPending}>
 							{t.me.deleteAccount}
 						</Button>
 					</div>

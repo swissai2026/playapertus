@@ -22,7 +22,7 @@ createRoot(root).render(
 					<MotionConfig reducedMotion="user">
 						<Suspense
 							fallback={
-								<div className="grid min-h-dvh place-items-center text-accent">
+								<div className="grid min-h-dvh place-items-center text-accent-ink">
 									<Spinner />
 								</div>
 							}

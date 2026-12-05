@@ -30,7 +30,14 @@ function palettes(file: string): Record<(typeof SCHEMES)[number], Palette> {
 	const other = native === "light" ? "dark" : "light";
 	const override = block(css, `[data-scheme="${other}"][data-style="${id}"],\n[data-scheme="${other}"] [data-style="${id}"]`);
 	expect(Object.keys(override).length, `${id} has a ${other} palette`).toBeGreaterThan(0);
-	return { [native]: base, [other]: { ...base, ...override } } as Record<(typeof SCHEMES)[number], Palette>;
+	const light = native === "light" ? base : { ...base, ...override };
+	const dark = native === "dark" ? base : { ...base, ...override };
+	return { light: withDefaults(light), dark: withDefaults(dark) };
+}
+
+/** Tokens a style may leave out, as the app resolves them. */
+function withDefaults(p: Palette): Palette {
+	return { "accent-ink": p.accent as string, ...p };
 }
 
 function parse(color: string): Rgba {
@@ -65,7 +72,10 @@ function ratio(fg: string, bgName: string, p: Palette): number {
 	return (a + 0.05) / (b + 0.05);
 }
 
-/** [foreground, background, minimum]: 4.5 for body text, 3 for bold labels on fills and large display text. */
+/**
+ * [foreground, background, minimum]: 4.5 for anything read as text (labels in
+ * good, links and the active nav in accent, small text on fills), 3 for marks.
+ */
 const PAIRS: [string, string, number][] = [
 	["ink", "bg", 4.5],
 	["ink", "surface", 4.5],
@@ -73,12 +83,15 @@ const PAIRS: [string, string, number][] = [
 	["muted", "bg", 4.5],
 	["muted", "surface", 4.5],
 	["bad", "surface", 4.5],
-	["good", "surface", 3],
+	["bad", "bg", 4.5],
+	["good", "surface", 4.5],
+	["accent-ink", "bg", 4.5],
+	["accent-ink", "surface", 4.5],
 	["accent", "surface", 3],
 	["bot", "surface", 3],
-	["on-accent", "accent", 3],
-	["on-pop", "pop", 3],
-	["on-bot", "bot", 3],
+	["on-accent", "accent", 4.5],
+	["on-pop", "pop", 4.5],
+	["on-bot", "bot", 4.5],
 ];
 
 const files = readdirSync(DIR).filter((f) => f.endsWith(".css"));

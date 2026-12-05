@@ -17,7 +17,7 @@ export function NotFoundPage() {
 				>
 					<Avatar id="apertus" name="Apertus" size={120} bot />
 				</motion.div>
-				<div className="display mt-6 text-8xl text-accent">404</div>
+				<div className="display mt-6 text-8xl text-accent-ink">404</div>
 				<h1 className="mt-2 text-4xl">{t.notFound.title}</h1>
 				<p className="mt-3 text-lg text-muted">{t.notFound.body}</p>
 				<Link to="/" className="btn btn-primary mt-8">

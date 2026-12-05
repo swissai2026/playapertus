@@ -52,7 +52,7 @@ function Wordmark() {
 				Apertus Party
 			</span>
 		);
-	if (spec.shell === "cabinet") return <span className="display text-2xl text-accent">APERTUS★PARTY</span>;
+	if (spec.shell === "cabinet") return <span className="display text-2xl text-accent-ink">APERTUS★PARTY</span>;
 	return (
 		<motion.span className="display text-2xl" whileHover={{ rotate: spec.motion.tilt ? -3 : 0 }}>
 			{t.app.name}
@@ -77,7 +77,7 @@ function Header() {
 					"relative flex min-h-11 items-center px-3 font-bold transition-colors",
 					spec.shell === "grid" && "px-0 font-display text-lg",
 					spec.shell === "terminal" && "uppercase",
-					active ? "text-accent" : "text-ink hover:text-accent",
+					active ? "text-accent-ink" : "text-ink hover:text-accent-ink",
 				)}
 			>
 				{spec.shell === "grid" && <span className="mr-1 font-mono text-muted text-xs">0{i + 1}</span>}
@@ -273,13 +273,13 @@ function Footer() {
 		>
 			{spec.shell === "terminal" && <span>SYS OK · {clock.toLocaleTimeString("de-CH")}</span>}
 			<span className="flex gap-4">
-				<Link to="/privacy" className="hover:text-accent">
+				<Link to="/privacy" className="hover:text-accent-ink">
 					{t.legal.privacy}
 				</Link>
-				<Link to="/terms" className="hover:text-accent">
+				<Link to="/terms" className="hover:text-accent-ink">
 					{t.legal.terms}
 				</Link>
-				<a href="https://publicai.co" className="hover:text-accent" target="_blank" rel="noreferrer">
+				<a href="https://publicai.co" className="hover:text-accent-ink" target="_blank" rel="noreferrer">
 					Public AI
 				</a>
 			</span>

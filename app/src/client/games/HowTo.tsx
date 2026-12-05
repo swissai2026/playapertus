@@ -51,7 +51,7 @@ export function HowToPlay({ game, screen = false, aside }: { game: GameId; scree
 				))}
 			</ol>
 			<Card className="flex items-start gap-3 p-4" delay={0.9}>
-				<Icon name="star" className="mt-0.5 size-5 shrink-0 text-accent" />
+				<Icon name="star" className="mt-0.5 size-5 shrink-0 text-accent-ink" />
 				<p className={cx(screen && "text-2xl")}>
 					<span className="label mr-2">{t.howTo.scoring}</span>
 					{rules.score}

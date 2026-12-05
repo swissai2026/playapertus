@@ -109,7 +109,12 @@ export function SwissMap({
 	const [hover, setHover] = useState<{ code: CantonCode; x: number; y: number } | null>(null);
 	return (
 		<div className={cx("relative", className)}>
-			<svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} className="h-auto w-full overflow-visible" role="img" aria-label={ariaLabel}>
+			<svg
+				viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+				className="h-auto w-full overflow-visible"
+				role={onSelect ? "group" : "img"}
+				aria-label={ariaLabel}
+			>
 				<g>
 					{s.cantons.map((c) => {
 						const d = s.path(c) ?? "";
@@ -142,7 +147,7 @@ export function SwissMap({
 								}}
 								role={onSelect ? "button" : undefined}
 								tabIndex={onSelect ? 0 : undefined}
-								aria-label={canton(c.code).name}
+								aria-label={onSelect ? canton(c.code).name : undefined}
 							/>
 						);
 					})}
