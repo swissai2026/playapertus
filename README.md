@@ -6,7 +6,7 @@
 
 <p align="center">
   <b>Party games where one player is an AI.</b><br>
-  Catch it, and map what it doesn't know.
+  Facts are online. Feelings are not. Every round gives Apertus the Swiss human judgment it never had.
 </p>
 
 <p align="center">
@@ -19,17 +19,27 @@
 
 ## The problem
 
-> Sovereign AI is open to the people, but it is not yet built by the people.
+**Apertus has read what Switzerland writes. It never learned what Switzerland does not write down.**
 
-People can use [Apertus](https://huggingface.co/swiss-ai), the Swiss open language model, but they have no
-simple way to see where it fails *for them*: their dialect, their canton, their jokes. Facts can be looked
-up. How people really speak, only they can judge.
+- **Facts** (what a word means, where a festival takes place) are online. Pre-training picks them up.
+- **Subtlety** (how we sound, joke and judge, what gives a region away) is not written anywhere. It lives in
+  people, and a model only learns it from human judgment.
+- Apertus 1.5 was trained with [no user data and no human feedback](https://github.com/swiss-ai/apertus-legal/raw/main/apertus_1.5/Apertus_1_5_EU_Public_Summary.pdf).
+  Switzerland's own AI learned how to behave without Swiss people.
+- In [our tests](research/findings.md) it got 39% of language and culture probes wrong, gave five Swiss
+  German dialects the same sentence, and said "poutzer" means to brag (it means to clean).
 
 ## Our answer
 
-Friends join a party from their phones with a QR code. Apertus plays with them: it bluffs, guesses and
-pretends to be local. When it slips, the room laughs, and the slip goes on a public map of what Apertus
-knows about Switzerland.
+**A party game where Apertus is one of the players.** Every AI app needs the model to be right. Ours needs
+it to be wrong: when Apertus slips, the room laughs, and a local knows exactly why.
+
+- Phones and a big screen, join by QR code, no account, four languages.
+- Apertus plays for real: it pretends to be a local, bluffs, and guesses where you are from.
+- Every vote is a preference pair. A written answer is a natural example from a real local, a vote says
+  which answer sounds more human, and a flag says "this sounds wrong".
+- Every round lands on a public map of where Apertus knows Switzerland and where it does not, retested on
+  each new Apertus version.
 
 <p align="center">
   <img src="assets/readme/big-screen.png" alt="Cliché on the big screen: Apertus's guesses with their probabilities beside what the players said" width="760">
@@ -47,9 +57,9 @@ knows about Switzerland.
 
 ## The data
 
-Every round feeds the [Data page](https://playapertus.ch/data): how well Apertus knows each canton, where
-it mixes them up, and how its versions compare. Players choose if their answers are shared. The dataset is
-open.
+The [Data page](https://playapertus.ch/data) shows how well Apertus knows each canton, where it mixes them
+up, and how its versions compare. Players choose if their answers are shared, and the dataset is open.
+Every row says which model answered and whether the players were real or simulated.
 
 <p align="center">
   <img src="assets/readme/data.png" alt="The Data page: a map of how well Apertus knows each canton, with its mix-ups drawn as arcs" width="900">
@@ -74,6 +84,7 @@ Checks: `bun run lint`, `bun run typecheck`, `bun run test`. Deploy with `npx vi
 
 ## More
 
+- [Pitch](docs/pitch.md): problem, solution, impact, numbers and their sources
 - [Concept](docs/concept.md): the problem, the three ideas and the game ideas
 - [Difficulty](docs/difficulty.md): levels, room coverage and the two game families
 - [Roadmap](app/ROADMAP.md)
