@@ -121,8 +121,9 @@ export async function playGame(browser: Browser, game: GameId, options: Options)
 		}
 
 		// The browser must join first so it hosts; bots otherwise race it and one of them hosts.
-		const startButton = host.getByRole("button", { name: new RegExp(`^${t.party.start}`, "i") }).last();
-		await startButton.waitFor({ timeout: 30_000 });
+		const lobby = host.locator('[data-swap="lobby"]');
+		await lobby.getByText(t.party.youAreHost).waitFor({ timeout: 30_000 });
+		const startButton = lobby.getByRole("button", { name: new RegExp(`^${t.party.start}`, "i") }).last();
 
 		botProcess = spawn(
 			"bun",
