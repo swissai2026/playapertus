@@ -115,6 +115,10 @@ export const de: Messages = {
 		skip: "Überspringen",
 		backToLobby: "Zurück zur Lobby",
 		playAgain: "Nochmals spielen",
+		share: "Mein Ergebnis teilen",
+		copied: "Kopiert, füg es ein, wo du willst.",
+		shareText: (game: string, place: number, of: number, beat: boolean) =>
+			`${place === 1 ? "🥇" : place === 2 ? "🥈" : place === 3 ? "🥉" : "🎉"} Platz ${place} von ${of} bei ${game} auf Apertus Party. ${beat ? "Ich habe die KI geschlagen." : "Diesmal hat die KI gewonnen."}`,
 		otherGame: "Anderes Spiel",
 		screenMode: "Grosser Bildschirm",
 		screenHelp: "Auf einem TV oder Beamer öffnen",

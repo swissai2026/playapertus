@@ -221,21 +221,32 @@ export function SwissMap({
 						pointerEvents="none"
 					>
 						<circle cx={p.at[0]} cy={p.at[1]} r={p.size ?? 14} fill={TONES[p.tone]} stroke="var(--s-bg)" strokeWidth={4} />
-						{p.label && (
-							<foreignObject
-								x={p.at[0] - 80}
-								y={p.labelAt === "below" ? p.at[1] + (p.size ?? 14) + 4 : p.at[1] - (p.size ?? 14) - 44}
-								width={160}
-								height={40}
-							>
-								<div className="flex justify-center">
-									<span className="chip bg-raised text-sm">{p.label}</span>
-								</div>
-							</foreignObject>
-						)}
 					</motion.g>
 				))}
 			</svg>
+			{/* Labels live outside the SVG so they keep a readable size however small the map is drawn. */}
+			{pins.map(
+				(p, i) =>
+					p.label && (
+						<motion.div
+							key={p.id}
+							className="pointer-events-none absolute"
+							style={{ left: `${(p.at[0] / WIDTH) * 100}%`, top: `${(p.at[1] / HEIGHT) * 100}%` }}
+							initial={{ opacity: 0 }}
+							animate={{ opacity: 1 }}
+							transition={{ delay: i * 0.12 + 0.3 }}
+						>
+							<span
+								className={cx(
+									"chip absolute left-0 max-w-none whitespace-nowrap bg-raised text-sm screen:text-lg",
+									p.labelAt === "below" ? "top-0 -translate-x-1/2 translate-y-[0.9em]" : "bottom-0 -translate-x-1/2 -translate-y-[0.9em]",
+								)}
+							>
+								{p.label}
+							</span>
+						</motion.div>
+					),
+			)}
 			{hover && tooltip && (
 				<div
 					className="card pointer-events-none absolute z-10 min-w-36 px-3 py-2 text-sm"

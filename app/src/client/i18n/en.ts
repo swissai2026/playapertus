@@ -113,6 +113,10 @@ export const en = {
 		skip: "Skip",
 		backToLobby: "Back to lobby",
 		playAgain: "Play again",
+		share: "Share my result",
+		copied: "Copied, paste it anywhere.",
+		shareText: (game: string, place: number, of: number, beat: boolean) =>
+			`${place === 1 ? "🥇" : place === 2 ? "🥈" : place === 3 ? "🥉" : "🎉"} #${place} of ${of} in ${game} on Apertus Party. ${beat ? "I beat the AI." : "The AI beat me this time."}`,
 		otherGame: "Another game",
 		screenMode: "Big screen",
 		screenHelp: "Open this on a TV or projector",

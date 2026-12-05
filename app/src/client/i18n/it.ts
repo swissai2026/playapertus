@@ -115,6 +115,10 @@ export const it: Messages = {
 		skip: "Salta",
 		backToLobby: "Torna alla lobby",
 		playAgain: "Rigioca",
+		share: "Condividi il mio risultato",
+		copied: "Copiato, incollalo dove vuoi.",
+		shareText: (game: string, place: number, of: number, beat: boolean) =>
+			`${place === 1 ? "🥇" : place === 2 ? "🥈" : place === 3 ? "🥉" : "🎉"} ${place}° su ${of} a ${game} su Apertus Party. ${beat ? "Ho battuto l’IA." : "Stavolta l’IA mi ha battuto."}`,
 		otherGame: "Altro gioco",
 		screenMode: "Grande schermo",
 		screenHelp: "Aprilo su una TV o un proiettore",
