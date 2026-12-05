@@ -64,48 +64,61 @@ function startRound(state: State, ctx: Ctx): State {
  * token probabilities are still the model's own.
  */
 const FILL: Record<Locale, (sentence: string) => string> = {
-	en: (s) => `Fill in the blank with one word.\nSentence: ${s}\nMissing word: "`,
-	fr: (s) => `Complète le trou avec un seul mot.\nPhrase : ${s}\nMot manquant : "`,
-	de: (s) => `Ergänze die Lücke mit einem Wort.\nSatz: ${s}\nFehlendes Wort: "`,
-	it: (s) => `Completa lo spazio con una sola parola.\nFrase: ${s}\nParola mancante: "`,
+	en: (s) => `Fill in the blank.\nSentence: ${s}\nMissing words: "`,
+	fr: (s) => `Complète le trou.\nPhrase : ${s}\nMots manquants : "`,
+	de: (s) => `Ergänze die Lücke.\nSatz: ${s}\nFehlende Wörter: "`,
+	it: (s) => `Completa lo spazio vuoto.\nFrase: ${s}\nParole mancanti: "`,
 };
 
 export const fillPrompt = (sentence: string, locale: Locale) => FILL[locale](sentence);
 
-/** Most first-word alternatives worth completing into whole words. */
+/** Most first-token alternatives worth completing into whole answers. */
 const BRANCHES = 10;
-/** A token that starts with one of these ends the word before it. */
-const WORD_END = /^[\s.,!?;:()"'“”„«»…-]/;
+/** A first token that starts with one of these is not the start of an answer. */
+const NOT_A_START = /^[\s.,!?;:()"'“”„«»…-]/;
+/** The answer ends where Apertus closes the quote or the line. */
+const ANSWER_END = /["“”„«»\n]/;
+/** Longest answer, in tokens after the first: a few words, like the players'. */
+const MAX_TOKENS = 10;
 
 /**
- * Apertus's ranked words for the blank, with true probabilities. The next
- * token's alternatives are often fragments ("Pap" for "Papet"), so each one
- * is continued greedily until its word ends; the word's probability is the
- * product of its tokens.
+ * Apertus's ranked answers for the blank, a word or a few, with true
+ * probabilities. Each of the first token's alternatives is continued greedily
+ * until Apertus closes the quote; an answer's probability is the product of its
+ * tokens.
  */
 export async function expectedWords(apertus: Apertus, prompt: string): Promise<Candidate[]> {
 	const first = await apertus.complete(prompt, { purpose: "cliche.rank", maxTokens: 1, temperature: 0, topLogprobs: 20 });
 	const branches = (first.tokens[0]?.top ?? [])
-		.filter((alt) => alt.token.trim() && !WORD_END.test(alt.token.trimStart()))
+		.filter((alt) => alt.token.trim() && !NOT_A_START.test(alt.token.trimStart()))
 		.slice(0, BRANCHES);
-	const words = await Promise.all(
+	const answers = await Promise.all(
 		branches.map(async (alt) => {
 			const rest = await apertus
-				.complete(prompt + alt.token, { purpose: "cliche.word", maxTokens: 6, temperature: 0, topLogprobs: 1 })
+				.complete(prompt + alt.token, { purpose: "cliche.word", maxTokens: MAX_TOKENS, temperature: 0, topLogprobs: 1 })
 				.catch(() => null);
-			// Without its ending, a fragment ("p") is not a word anyone could have said.
+			// Without its ending, a fragment ("p") is not an answer anyone could have given.
 			if (!rest) return null;
-			let word = alt.token.trim();
+			let text = alt.token;
 			let probability = alt.probability;
+			let closed = false;
 			for (const t of rest.tokens) {
-				if (WORD_END.test(t.token)) break;
-				word += t.token;
+				const end = t.token.search(ANSWER_END);
+				if (end >= 0) {
+					text += t.token.slice(0, end);
+					if (end > 0) probability *= t.probability;
+					closed = true;
+					break;
+				}
+				text += t.token;
 				probability *= t.probability;
 			}
-			return { token: word, probability };
+			// An answer still running after the token limit is a sentence, not a fill.
+			if (!closed && rest.tokens.length >= MAX_TOKENS) return null;
+			return { token: text.trim().replace(/[.,!?;:…]+$/, ""), probability };
 		}),
 	);
-	return candidates(words.filter((w) => w !== null));
+	return candidates(answers.filter((w) => w !== null));
 }
 
 function askApertus(state: State, ctx: Ctx) {

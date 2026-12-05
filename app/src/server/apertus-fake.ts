@@ -20,7 +20,7 @@ function result(model: string, text: string, tokens: ChatResult["tokens"] = []):
 	return { text, model, usage: USAGE, latencyMs: 1, tokens };
 }
 
-/** What a raw continuation returns: ranked alternatives for the cliche ranking, a short ending otherwise. */
+/** What a raw continuation returns: ranked alternatives for the cliche ranking, a closed answer for each, a short ending otherwise. */
 function continuation(model: string, purpose: string): ChatResult {
 	if (purpose === "cliche.rank") {
 		return result(model, " slow", [
@@ -33,6 +33,13 @@ function continuation(model: string, purpose: string): ChatResult {
 					{ token: " the", probability: 0.1 },
 				],
 			},
+		]);
+	}
+	if (purpose === "cliche.word") {
+		return result(model, ' and steady"', [
+			{ token: " and", probability: 0.6, top: [] },
+			{ token: " steady", probability: 0.9, top: [] },
+			{ token: '"', probability: 0.9, top: [] },
 		]);
 	}
 	return result(model, "ctual.", [

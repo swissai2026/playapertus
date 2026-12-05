@@ -1,6 +1,6 @@
 import { normalizeWord } from "./common";
 
-/** A word Apertus expects in the blank, with the probability of its first token. */
+/** What Apertus expects in the blank, one word or a few, with its probability. */
 export interface Candidate {
 	word: string;
 	probability: number;
@@ -21,36 +21,52 @@ const FUNCTION_WORDS = new Set(
 		.split(" "),
 );
 
+/** Is there nothing in this answer but filler ("a", "called", "le", "sehr")? */
 export function isFunctionWord(text: string): boolean {
-	return FUNCTION_WORDS.has(firstWord(text));
+	return words(text).every((w) => FUNCTION_WORDS.has(w));
 }
 
-function firstWord(text: string): string {
-	return normalizeWord(text).split(" ")[0] ?? "";
+function words(text: string): string[] {
+	return normalizeWord(text).split(/\s+/).filter(Boolean);
 }
 
-/**
- * Do two short answers name the same thing? Compares first words, allowing
- * one to be a prefix of the other ("stop" / "stops", a token / its word).
- */
-export function sameWord(a: string, b: string): boolean {
-	const x = firstWord(a);
-	const y = firstWord(b);
-	if (!x || !y) return false;
+/** The words that carry meaning, in order; an answer of filler only keeps its filler. */
+function contentWords(text: string): string[] {
+	const all = words(text);
+	const content = all.filter((w) => !FUNCTION_WORDS.has(w));
+	return content.length ? content : all;
+}
+
+/** One word for the other, allowing one to be a prefix of the other ("stop" / "stops", a token / its word). */
+function sameSingle(x: string, y: string): boolean {
 	if (x === y) return true;
 	const [short, long] = x.length <= y.length ? [x, y] : [y, x];
 	return short.length >= 3 && long.startsWith(short);
 }
 
 /**
- * Turn the first token's alternatives into distinct words: drop
- * punctuation-only tokens, merge tokens naming the same word, best first.
+ * Do two short answers name the same thing? Their meaningful words are compared
+ * in order, as far as the shorter one goes: "make" and "make noise" agree,
+ * "make noise" and "make a cake" do not.
+ */
+export function sameWord(a: string, b: string): boolean {
+	const x = contentWords(a);
+	const y = contentWords(b);
+	if (!x.length || !y.length) return false;
+	const n = Math.min(x.length, y.length);
+	for (let i = 0; i < n; i++) if (!sameSingle(x[i] as string, y[i] as string)) return false;
+	return true;
+}
+
+/**
+ * Turn Apertus's answers into distinct ones: drop punctuation and filler,
+ * merge answers naming the same thing, best first.
  */
 export function candidates(top: { token: string; probability: number }[], limit = 5): Candidate[] {
 	const merged: Candidate[] = [];
 	for (const { token, probability } of top) {
 		const word = token.trim();
-		if (!firstWord(word) || isFunctionWord(word)) continue;
+		if (!words(word).length || isFunctionWord(word)) continue;
 		const existing = merged.find((c) => sameWord(c.word, word));
 		if (existing) existing.probability += probability;
 		else merged.push({ word, probability });

@@ -8,6 +8,14 @@ describe("sameWord", () => {
 		expect(sameWord("stop", "stops")).toBe(true);
 	});
 
+	it("compares answers of several words word by word, as far as the shorter goes", () => {
+		expect(sameWord("make noise", "Make noises")).toBe(true);
+		expect(sameWord("make", "make noise")).toBe(true);
+		expect(sameWord("the bells", "bells")).toBe(true);
+		expect(sameWord("make noise", "make a cake")).toBe(false);
+		expect(sameWord("noise", "make noise")).toBe(false);
+	});
+
 	it("does not match short or different words", () => {
 		expect(sameWord("ca", "cash")).toBe(false);
 		expect(sameWord("slow", "polite")).toBe(false);
