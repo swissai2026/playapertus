@@ -86,7 +86,7 @@ export function Label({ children, className }: { children: ReactNode; className?
 export function ScrollX({ label, className, children }: { label: string; className?: string; children: ReactNode }) {
 	return (
 		// biome-ignore lint/a11y/noNoninteractiveTabindex: a scrollable region must be focusable to scroll by keyboard.
-		<section tabIndex={0} aria-label={label} className={cx("overflow-x-auto rounded-control", className)}>
+		<section tabIndex={0} aria-label={label} className={cx("overflow-x-auto", className)}>
 			{children}
 		</section>
 	);
