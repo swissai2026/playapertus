@@ -5,6 +5,13 @@ import react, { reactCompilerPreset } from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 
 export default defineConfig({
-	plugins: [react(), babel({ presets: [reactCompilerPreset()] }), tailwindcss(), cloudflare()],
+	plugins: [
+		react(),
+		babel({ presets: [reactCompilerPreset()] }),
+		tailwindcss(),
+		cloudflare({ persistState: process.env.STATE_DIR ? { path: process.env.STATE_DIR } : true }),
+	],
 	server: { host: true },
+	// A second server (tests) keeps its own dependency cache next to its own state.
+	cacheDir: process.env.STATE_DIR ? "node_modules/.vite-e2e" : undefined,
 });

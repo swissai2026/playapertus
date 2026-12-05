@@ -2,8 +2,9 @@
  * Plays a full game in a real browser (phone viewport) as the host, with
  * headless bots filling the room, and screenshots every phase. With --a11y,
  * each phase is also audited for WCAG AA; any violation fails the run.
+ * Runs on a fresh server with its own database unless --host names one.
  *
- *   bun scripts/e2e.ts [--game impostor] [--bots 2] [--style fete] [--scheme dark] [--screen] [--locale fr] [--out /tmp/e2e] [--a11y]
+ *   bun scripts/e2e.ts [--game impostor] [--bots 2] [--style fete] [--scheme dark] [--screen] [--locale fr] [--out /tmp/e2e] [--a11y] [--host http://localhost:5173]
  */
 import { spawn } from "node:child_process";
 import { chromium, type Page } from "playwright";
@@ -16,10 +17,12 @@ import { GAMES, type GameId } from "../src/shared/games";
 import { isLocale, pick } from "../src/shared/locale";
 import { parseArgs } from "./args";
 import { audit } from "./axe";
+import { startTestServer } from "./test-server";
 
 const args = parseArgs();
 
-const base = args.get("host") ?? "http://localhost:5173";
+// Against a given server, or a fresh isolated one so test rounds stay out of the dev data.
+const base = args.get("host") ?? (await startTestServer()).base;
 const game = (args.get("game") ?? "impostor") as GameId;
 const bots = Number(args.get("bots") ?? 2);
 const style = args.get("style") ?? "fete";
