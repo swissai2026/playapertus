@@ -227,6 +227,7 @@ export const it: Messages = {
 			label: "Quali round",
 			all: "Tutti i round",
 			play: "Solo partite vere",
+			sim: "simulato",
 			note: (n: number) =>
 				`${n} round sono simulati: risposte vere di Apertus, giudicate da giocatori simulati, così la mappa non è vuota fin dal primo giorno.`,
 		},

@@ -1,21 +1,11 @@
 import { GAMES } from "../../shared/games";
 import { SAYING, type TelephoneAction, type TelephoneView, telephoneActions } from "../../shared/games/telephone";
 import type { Locale } from "../../shared/locale";
+import { majorityLocale } from "../../shared/locale";
 import { cleanLine } from "../apertus";
 import { PROVERBS } from "../content";
 import { type GameContext, type GameServer, mulberry32, sample, shuffle } from "../engine";
-import {
-	allDone,
-	humanAnswers,
-	LANGUAGE_NAMES,
-	labelOptions,
-	languageName,
-	MAX_WRITERS,
-	pickWriters,
-	SECOND,
-	tableLocale,
-	votersOf,
-} from "./common";
+import { allDone, humanAnswers, LANGUAGE_NAMES, labelOptions, languageName, MAX_WRITERS, pickWriters, SECOND, votersOf } from "./common";
 
 const WRITE_MS = 75 * SECOND;
 const MATCH_MS = 35 * SECOND;
@@ -264,7 +254,7 @@ export const telephone: GameServer<State, TelephoneAction> = {
 		ctx.deadline(WRITE_MS);
 		return {
 			phase: "write",
-			locale: tableLocale(ctx.players()),
+			locale: majorityLocale(ctx.players()),
 			writers: pickWriters(ctx.players(), 0),
 			written: {},
 			originals: [],

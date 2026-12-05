@@ -16,3 +16,10 @@ export function pick(text: LocalizedText, locale: Locale): string {
 export function same(text: string): LocalizedText {
 	return { en: text, fr: text, de: text, it: text };
 }
+
+/** The language most people in a group use, so something shared by everyone reads in one language. */
+export function majorityLocale(people: { locale: Locale }[]): Locale {
+	const counts = new Map<Locale, number>();
+	for (const p of people) counts.set(p.locale, (counts.get(p.locale) ?? 0) + 1);
+	return [...counts].sort((a, b) => b[1] - a[1])[0]?.[0] ?? "en";
+}

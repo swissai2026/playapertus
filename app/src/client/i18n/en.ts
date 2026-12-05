@@ -225,6 +225,7 @@ export const en = {
 			label: "Which rounds",
 			all: "All rounds",
 			play: "Real play only",
+			sim: "sim",
 			note: (n: number) =>
 				`${n} rounds are simulated: real Apertus answers, judged by simulated players, so the map is not empty on day one.`,
 		},

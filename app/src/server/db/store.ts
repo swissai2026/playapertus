@@ -1,5 +1,6 @@
 import { eq, sql } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/d1";
+import type { Source } from "../../shared/api";
 import type { Evidence } from "../../shared/evidence";
 import type { Profile } from "../../shared/protocol";
 import type { CallRecord } from "../apertus";
@@ -28,8 +29,6 @@ export async function upsertPlayer(d1: D1Database, player: Profile & { id: strin
 			set: { name: player.name, canton: player.canton, locale: player.locale, share: player.share, lastSeen: now },
 		});
 }
-
-export type Source = "play" | "sim";
 
 /** Store one round's evidence with its contributions and consented answers. */
 export async function recordEvidence(

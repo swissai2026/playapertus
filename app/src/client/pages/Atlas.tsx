@@ -167,7 +167,7 @@ function AtlasBody({ data, scope }: { data: AtlasData; scope: Scope }) {
 			{data.nailed.length > 0 && <StoryWall title={t.atlas.nailedTitle} items={data.nailed} />}
 
 			<ChartCard title={t.atlas.explorer} help={t.atlas.licence}>
-				<Explorer />
+				<Explorer scope={scope} />
 			</ChartCard>
 
 			<p className="text-center text-muted text-xs">{t.atlas.bfsSource}</p>

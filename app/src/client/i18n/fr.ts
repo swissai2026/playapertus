@@ -227,6 +227,7 @@ export const fr: Messages = {
 			label: "Quelles manches",
 			all: "Toutes les manches",
 			play: "Vraies parties seulement",
+			sim: "simulée",
 			note: (n: number) =>
 				`${n} manches sont simulées : vraies réponses d’Apertus, jugées par des joueurs simulés, pour que la carte ne soit pas vide au départ.`,
 		},

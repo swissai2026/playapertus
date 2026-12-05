@@ -2,9 +2,10 @@ import type { Topic } from "../../shared/evidence";
 import { GAMES } from "../../shared/games";
 import { type ClicheAction, type ClicheView, clicheActions } from "../../shared/games/cliche";
 import type { Locale } from "../../shared/locale";
+import { majorityLocale } from "../../shared/locale";
 import { CLICHES, type Cliche } from "../content";
 import { type GameContext, type GameServer, shuffle } from "../engine";
-import { allDone, humanAnswers, SECOND, tableLocale } from "./common";
+import { allDone, humanAnswers, SECOND } from "./common";
 import { type Candidate, candidates, groupAnswers, isFunctionWord, sameWord } from "./words";
 
 const WRITE_MS = 40 * SECOND;
@@ -179,7 +180,7 @@ export const cliche: GameServer<State, ClicheAction> = {
 		const players = ctx.players();
 		const home = new Set(players.map((p) => p.canton));
 		// Clichés about the players' own cantons first: they are the experts, and it is funnier.
-		const locale = tableLocale(players);
+		const locale = majorityLocale(players);
 		// Apertus continues the text before the blank, so it needs a real start.
 		const playable = CLICHES.filter((c) => prefixOf(c, locale).length >= 10);
 		const ranked = shuffle(playable, ctx.random).sort((a, b) => Number(home.has(b.canton)) - Number(home.has(a.canton)));

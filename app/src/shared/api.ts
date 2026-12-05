@@ -34,9 +34,10 @@ export interface Lens extends Aggregate {
 	slip: EvidenceStory | null;
 }
 
-/** Which rounds a view counts: everything, or only real play without the simulated seed. */
-export const SCOPES = ["all", "play"] as const;
-export type Scope = (typeof SCOPES)[number];
+/** Where a row comes from: real players, or the simulated seed population. */
+export type Source = "play" | "sim";
+/** Which rounds a view counts: everything, or one source. */
+export type Scope = Source | "all";
 
 export interface AtlasData {
 	/** Simulated rounds in the whole dataset, whatever the scope. */

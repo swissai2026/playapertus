@@ -2,10 +2,11 @@ import type { Topic } from "../../shared/evidence";
 import { GAMES } from "../../shared/games";
 import { type BluffAction, type BluffView, bluffActions, TRUTH } from "../../shared/games/bluff";
 import type { Locale } from "../../shared/locale";
+import { majorityLocale } from "../../shared/locale";
 import { parseJsonObject } from "../apertus";
 import { EXPRESSIONS, type Expression } from "../content";
 import { type GameContext, type GameServer, shuffle } from "../engine";
-import { allDone, humanAnswers, labelOptions, MAX_WRITERS, normalizeWord, pickWriters, SECOND, tableLocale, votersOf } from "./common";
+import { allDone, humanAnswers, labelOptions, MAX_WRITERS, normalizeWord, pickWriters, SECOND, votersOf } from "./common";
 
 const WRITE_MS = 60 * SECOND;
 const VOTE_MS = 35 * SECOND;
@@ -231,7 +232,7 @@ export const bluff: GameServer<State, BluffAction> = {
 		const state = {
 			phase: "write",
 			index: 0,
-			locale: tableLocale(ctx.players()),
+			locale: majorityLocale(ctx.players()),
 			words: shuffle(PLAYABLE, ctx.random).slice(0, GAMES.bluff.rounds),
 		} as State;
 		return startRound(state, ctx);

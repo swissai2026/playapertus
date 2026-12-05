@@ -1,6 +1,6 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import { useState } from "react";
-import type { EvidencePage, EvidenceQuery } from "../../shared/api";
+import { useEffect, useState } from "react";
+import type { EvidencePage, EvidenceQuery, Scope } from "../../shared/api";
 import { CANTONS } from "../../shared/cantons";
 import { OUTCOMES } from "../../shared/evidence";
 import { GAME_IDS, GAMES } from "../../shared/games";
@@ -48,11 +48,12 @@ function Select({
 }
 
 /** Browse every round in the open dataset, with filters and a download. */
-export function Explorer() {
+export function Explorer({ scope }: { scope: Scope }) {
 	const t = useT();
 	const f = useFormat();
 	const locale = useLocale();
 	const [q, setQ] = useState<EvidenceQuery>({ offset: 0 });
+	useEffect(() => setQ((old) => ({ ...old, offset: 0, source: scope === "play" ? "play" : undefined })), [scope]);
 	const page = useQuery({ queryKey: ["evidence", q], queryFn: () => fetchPage(q), placeholderData: keepPreviousData });
 	const set = (patch: Partial<EvidenceQuery>) => setQ((old) => ({ ...old, ...patch, offset: 0 }));
 	const total = page.data?.total ?? 0;
@@ -106,6 +107,7 @@ export function Explorer() {
 								<td className="py-2 pr-3">
 									<span className="inline-block size-3 rounded-full" style={{ background: knowledge(r.score) }} />{" "}
 									<span className="text-xs">{t.outcome[r.outcome] ?? r.outcome}</span>
+									{r.source === "sim" && <span className="chip ml-1 text-xs">{t.atlas.scope.sim}</span>}
 								</td>
 								<td className="py-2 pr-3 whitespace-nowrap">{pick(GAMES[r.game].name, locale)}</td>
 								<td className="py-2 pr-3 font-mono">{r.canton ?? "-"}</td>

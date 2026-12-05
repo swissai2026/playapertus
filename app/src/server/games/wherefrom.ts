@@ -2,10 +2,11 @@ import { CANTON_CODES, type CantonCode, distanceKm, isCantonCode } from "../../s
 import { GAMES } from "../../shared/games";
 import { type WherefromAction, type WherefromGuess, type WherefromView, wherefromActions } from "../../shared/games/wherefrom";
 import type { Locale } from "../../shared/locale";
+import { majorityLocale } from "../../shared/locale";
 import { cleanLine, parseJsonObject } from "../apertus";
 import { SITUATIONS, type Situation } from "../content";
 import { type GameContext, type GameServer, shuffle } from "../engine";
-import { allDone, humanAnswers, languageName, placeOf, SECOND, tableLocale } from "./common";
+import { allDone, humanAnswers, languageName, placeOf, SECOND } from "./common";
 
 const WRITE_MS = 60 * SECOND;
 const GUESS_MS = 30 * SECOND;
@@ -188,7 +189,7 @@ export const wherefrom: GameServer<State, WherefromAction> = {
 		const state = {
 			phase: "done",
 			index: 0,
-			locale: tableLocale(ctx.players()),
+			locale: majorityLocale(ctx.players()),
 			subjects,
 			situations: shuffle(SITUATIONS, ctx.random).slice(0, rounds),
 		} as State;

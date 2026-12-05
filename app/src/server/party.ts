@@ -1,6 +1,7 @@
 import { type Connection, type ConnectionContext, Server, type WSMessage } from "partyserver";
 import type { Evidence } from "../shared/evidence";
 import { GAMES, type GameId } from "../shared/games";
+import { majorityLocale } from "../shared/locale";
 import {
 	type ClientMessage,
 	clientMessageSchema,
@@ -16,7 +17,6 @@ import { type Apertus, createApertus } from "./apertus";
 import { amendEvidence, recordCall, recordEvidence, recordGame, upsertPlayer } from "./db/store";
 import type { EvidenceDraft, EvidencePatch, GamePlayer, Viewer } from "./engine";
 import { GAME_SERVERS } from "./games";
-import { tableLocale } from "./games/common";
 import { type GameEvent, GameRunner } from "./runner";
 import { PLAYER_HEADER } from "./session";
 
@@ -395,7 +395,7 @@ export class Party extends Server<Env> {
 			stage: this.stageView(viewer),
 			now: Date.now(),
 			model: this.apertus.model,
-			locale: tableLocale(Object.values(this.room.players)),
+			locale: majorityLocale(Object.values(this.room.players)),
 		};
 	}
 

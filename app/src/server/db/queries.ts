@@ -11,7 +11,6 @@ import type {
 	PublicProfile,
 	Scope,
 } from "../../shared/api";
-
 import { SEED_SOURCES } from "../content";
 
 async function all<T>(d1: D1Database, query: string, ...params: unknown[]): Promise<T[]> {
@@ -33,7 +32,7 @@ function story(row: StoryRow): EvidenceStory {
 
 /** SQL list of the sources a scope counts. */
 function sources(scope: Scope): string {
-	return scope === "play" ? "('play')" : "('play', 'sim')";
+	return scope === "all" ? "('play', 'sim')" : `('${scope}')`;
 }
 
 export async function atlas(d1: D1Database, scope: Scope): Promise<AtlasData> {

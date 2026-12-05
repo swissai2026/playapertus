@@ -227,6 +227,7 @@ export const de: Messages = {
 			label: "Welche Runden",
 			all: "Alle Runden",
 			play: "Nur echte Spiele",
+			sim: "simuliert",
 			note: (n: number) =>
 				`${n} Runden sind simuliert: echte Antworten von Apertus, bewertet von simulierten Spielern, damit die Karte vom ersten Tag an nicht leer ist.`,
 		},
