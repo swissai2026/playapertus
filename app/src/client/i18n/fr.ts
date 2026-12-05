@@ -386,7 +386,7 @@ export const fr: Messages = {
 			clues: "Ses indices",
 			beatApertus: "Tu as battu Apertus",
 			writing: (name: string) => `${name} écrit…`,
-			from: (name: string, place: string) => `${name} vient de ${place}`,
+			from: (name: string, place: string) => `Le canton de ${name} : ${place}`,
 			pickList: "Ou choisis dans la liste",
 			lockIn: "Valider",
 		},

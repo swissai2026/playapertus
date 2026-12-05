@@ -390,7 +390,7 @@ export const it: Messages = {
 			clues: "I suoi indizi",
 			beatApertus: "Hai battuto Apertus",
 			writing: (name: string) => `${name} sta scrivendo…`,
-			from: (name: string, place: string) => `${name} è di ${place}`,
+			from: (name: string, place: string) => `Il cantone di ${name}: ${place}`,
 			pickList: "Oppure scegli dalla lista",
 			lockIn: "Conferma",
 		},

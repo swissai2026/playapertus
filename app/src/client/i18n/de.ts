@@ -394,7 +394,7 @@ export const de: Messages = {
 			clues: "Ihre Hinweise",
 			beatApertus: "Du hast Apertus geschlagen",
 			writing: (name: string) => `${name} schreibt…`,
-			from: (name: string, place: string) => `${name} kommt aus ${place}`,
+			from: (name: string, place: string) => `Kanton von ${name}: ${place}`,
 			pickList: "Oder aus der Liste wählen",
 			lockIn: "Festlegen",
 		},
