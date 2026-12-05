@@ -1,0 +1,9 @@
+/*
+ * Layout a style imposes over the spacing utilities a component asks for.
+ * Unlayered on purpose: everything else in a style yields to utilities.
+ */
+
+/* Swiss cards sit tight under their top rule, like a poster column. */
+[data-style="swiss"] .card {
+	padding-top: 0.25rem;
+}
