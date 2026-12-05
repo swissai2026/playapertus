@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { lazy, type ReactNode, Suspense } from "react";
 import type { GameId } from "../../shared/games";
 import { useT } from "../i18n";
 import { BluffExample } from "./examples/bluff";
@@ -6,7 +6,9 @@ import { ClicheExample } from "./examples/cliche";
 import { ImpostorExample } from "./examples/impostor";
 import { TelephoneExample } from "./examples/telephone";
 import { TourExample } from "./examples/tour";
-import { WherefromExample } from "./examples/wherefrom";
+
+/** Its scene draws the Swiss map, which is fetched apart from the other games (see `preloadGameViews`). */
+const WherefromExample = lazy(() => import("./examples/wherefrom").then((m) => ({ default: m.WherefromExample })));
 
 const SCENES: Record<GameId, ReactNode> = {
 	impostor: <ImpostorExample />,
@@ -28,7 +30,7 @@ export function ExampleRound({ game, className }: { game: GameId; className?: st
 			<figcaption className="label mb-2">{t.example.title}</figcaption>
 			<p className="sr-only">{t.example[game].alt}</p>
 			<div aria-hidden className="card p-3">
-				{SCENES[game]}
+				<Suspense fallback={<div className="aspect-[4/3]" />}>{SCENES[game]}</Suspense>
 			</div>
 		</figure>
 	);

@@ -1,6 +1,6 @@
 import { getRouteApi, Link } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "motion/react";
-import { memo, useEffect, useRef, useState } from "react";
+import { memo, Suspense, useEffect, useRef, useState } from "react";
 import { GAME_IDS, GAMES, type GameId } from "../../shared/games";
 import { LEVELS, type Level } from "../../shared/levels";
 import { pick } from "../../shared/locale";
@@ -8,7 +8,7 @@ import { knownModel, MODEL_SIZES, MODEL_VERSIONS, type ModelSize, type ModelVers
 import type { PlayerView, RoomView } from "../../shared/protocol";
 import { BOARD_PHASE, isRoomCode, startProblem } from "../../shared/protocol";
 import { Art, GameArt } from "../art/scenes";
-import { GAME_VIEWS } from "../games";
+import { GAME_VIEWS, preloadGameViews } from "../games";
 import { ExampleRound } from "../games/ExampleRound";
 import { Intro } from "../games/Intro";
 import { DOCK_CLEARANCE, ModelTag, PhaseHint, ReactionDock, ReactionLayer, ScreenContext } from "../games/kit";
@@ -35,6 +35,11 @@ export default function PartyPage() {
 	const code = route.useParams({ select: (p) => p.code.toUpperCase() });
 	const screen = route.useSearch({ select: (s) => s.screen === true });
 	const [onboarded, setOnboarded] = useState(() => screen || getSettings().onboarded);
+	// Views fetched on demand come in once the page has settled, well before a game needs them.
+	useEffect(() => {
+		const timer = window.setTimeout(preloadGameViews, 2000);
+		return () => window.clearTimeout(timer);
+	}, []);
 	if (!isRoomCode(code)) return <BadCode />;
 	if (!onboarded) return <Onboard code={code} onDone={() => setOnboarded(true)} />;
 	return <Party code={code} screen={screen} />;
@@ -236,7 +241,9 @@ function StageContent({ room, party, me, screen }: { room: RoomView; party: Part
 	return (
 		<>
 			{stage.round === 1 && <PhaseHint game={stage.game} phase={stage.phase} screen={screen} />}
-			<View view={stage.view} room={room} stage={stage} party={party} screen={screen} me={me} />
+			<Suspense fallback={<Spinner />}>
+				<View view={stage.view} room={room} stage={stage} party={party} screen={screen} me={me} />
+			</Suspense>
 		</>
 	);
 }
