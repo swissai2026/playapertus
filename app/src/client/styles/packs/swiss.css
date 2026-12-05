@@ -1,5 +1,5 @@
 /* Loaded on its own: only a visitor of this style downloads its tokens, chrome and font faces. */
-@import "@fontsource-variable/inter-tight/wght.css";
+@import "../fonts/inter-tight.css";
 @import "@fontsource-variable/instrument-sans/wght.css";
 @import "@fontsource-variable/jetbrains-mono/wght.css";
 @import "../themes/swiss.css" layer(components);

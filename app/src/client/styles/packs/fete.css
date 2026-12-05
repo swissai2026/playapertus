@@ -1,6 +1,5 @@
 /* Loaded on its own: only a visitor of this style downloads its tokens, chrome and font faces. */
-@import "@fontsource/bagel-fat-one/latin-400.css";
-@import "@fontsource/bagel-fat-one/latin-ext-400.css";
+@import "../fonts/bagel-fat-one.css";
 @import "@fontsource-variable/nunito/wght.css";
 @import "@fontsource/caveat-brush/latin-400.css";
 @import "@fontsource/caveat-brush/latin-ext-400.css";

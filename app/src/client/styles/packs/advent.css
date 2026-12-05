@@ -1,6 +1,5 @@
 /* Loaded on its own: only a visitor of this style downloads its tokens, chrome and font faces. */
-@import "@fontsource-variable/playfair-display/wght.css";
-@import "@fontsource-variable/playfair-display/wght-italic.css";
+@import "../fonts/playfair-display.css";
 @import "@fontsource-variable/figtree/wght.css";
 @import "@fontsource-variable/jetbrains-mono/wght.css";
 @import "../themes/advent.css" layer(components);
