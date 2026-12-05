@@ -13,8 +13,8 @@
 	--s-sun: #ffd23f;
 	--s-bot: #8f5cff;
 	--s-on-bot: #fff;
-	--s-good: #1bb36b;
-	--s-bad: #ff3864;
+	--s-good: #12985b;
+	--s-bad: #d91c4b;
 
 	--s-font-display: "Bagel Fat One", "Nunito Variable", system-ui, sans-serif;
 	--s-font-body: "Nunito Variable", system-ui, sans-serif;
@@ -40,6 +40,29 @@
 	--s-focus: 3px dashed var(--s-pop);
 }
 
+[data-scheme="dark"][data-style="fete"],
+[data-scheme="dark"] [data-style="fete"] {
+	color-scheme: dark;
+	--s-bg: #1c1828;
+	--s-surface: #262036;
+	--s-raised: #302943;
+	--s-ink: #fbf3e4;
+	--s-muted: #aea6c2;
+	--s-line: #fbf3e4;
+	--s-accent: #ff6e4d;
+	--s-on-accent: #1c1828;
+	--s-pop: #7d8fff;
+	--s-on-pop: #12142a;
+	--s-sun: #ffd23f;
+	--s-bot: #ad8bff;
+	--s-on-bot: #1c1828;
+	--s-good: #3ddc8f;
+	--s-bad: #ff6b8a;
+	--s-shadow-card: 6px 6px 0 #0c0a12;
+	--s-shadow-lift: 10px 10px 0 #0c0a12;
+	--s-shadow-control: 4px 4px 0 #0c0a12;
+}
+
 html[data-style="fete"] {
 	background-image:
 		radial-gradient(circle at 1px 1px, rgb(31 27 46 / 0.13) 1.2px, transparent 0),
@@ -51,8 +74,15 @@ html[data-style="fete"] {
 		100% 100%;
 }
 
+html[data-scheme="dark"][data-style="fete"] {
+	background-image:
+		radial-gradient(circle at 1px 1px, rgb(251 243 228 / 0.08) 1.2px, transparent 0),
+		radial-gradient(circle at 15% 10%, rgb(255 210 63 / 0.1), transparent 30%),
+		radial-gradient(circle at 85% 80%, rgb(125 143 255 / 0.12), transparent 35%);
+}
+
 [data-style="fete"] .btn:not(:disabled):active {
-	box-shadow: 1px 1px 0 var(--s-ink);
+	box-shadow: 1px 1px 0 var(--s-line);
 }
 [data-style="fete"] .btn:not(:disabled):hover {
 	transform: rotate(-1.5deg) scale(1.03);

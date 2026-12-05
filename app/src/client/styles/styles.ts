@@ -10,8 +10,6 @@ export type StyleId = (typeof STYLE_IDS)[number];
 export interface StyleSpec {
 	id: StyleId;
 	name: string;
-	/** Browser chrome color. */
-	themeColor: string;
 	/** Overall page structure. */
 	shell: "scatter" | "grid" | "cabinet" | "terminal" | "float";
 	motion: {
@@ -35,7 +33,6 @@ export const STYLES: Record<StyleId, StyleSpec> = {
 	fete: {
 		id: "fete",
 		name: "Fête",
-		themeColor: "#fbf3e4",
 		shell: "scatter",
 		motion: {
 			enter: { type: "spring", stiffness: 420, damping: 18, mass: 0.9 },
@@ -50,7 +47,6 @@ export const STYLES: Record<StyleId, StyleSpec> = {
 	swiss: {
 		id: "swiss",
 		name: "Helvetica",
-		themeColor: "#f2f1ec",
 		shell: "grid",
 		motion: {
 			enter: { type: "tween", ease: [0.2, 0, 0, 1], duration: 0.28 },
@@ -65,7 +61,6 @@ export const STYLES: Record<StyleId, StyleSpec> = {
 	neon: {
 		id: "neon",
 		name: "Neon",
-		themeColor: "#07040f",
 		shell: "cabinet",
 		motion: {
 			enter: { type: "spring", stiffness: 500, damping: 30 },
@@ -80,7 +75,6 @@ export const STYLES: Record<StyleId, StyleSpec> = {
 	retro: {
 		id: "retro",
 		name: "Terminal 79",
-		themeColor: "#120d05",
 		shell: "terminal",
 		motion: {
 			enter: { type: "tween", ease: "linear", duration: 0.12 },
@@ -95,7 +89,6 @@ export const STYLES: Record<StyleId, StyleSpec> = {
 	alpine: {
 		id: "alpine",
 		name: "Alpine",
-		themeColor: "#e9f1f5",
 		shell: "float",
 		motion: {
 			enter: { type: "spring", stiffness: 160, damping: 22 },

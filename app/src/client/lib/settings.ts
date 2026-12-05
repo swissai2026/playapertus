@@ -4,6 +4,9 @@ import { isLocale, type Locale } from "../../shared/locale";
 import type { Profile } from "../../shared/protocol";
 import { isStyleId, type StyleId } from "../styles/styles";
 
+export const SCHEMES = ["system", "light", "dark"] as const;
+export type Scheme = (typeof SCHEMES)[number];
+
 /** Everything this device remembers. Nothing here leaves the device except the profile. */
 export interface Settings {
 	name: string;
@@ -11,6 +14,8 @@ export interface Settings {
 	locale: Locale;
 	share: boolean;
 	style: StyleId;
+	/** Light or dark palette, independent of the style. */
+	scheme: Scheme;
 	sound: boolean;
 	music: boolean;
 	/** The player has gone through the first-time profile sheet. */
@@ -34,6 +39,7 @@ function load(): Settings {
 		locale: browserLocale(),
 		share: false,
 		style: "fete",
+		scheme: "system",
 		sound: true,
 		music: false,
 		onboarded: false,
@@ -43,6 +49,7 @@ function load(): Settings {
 		const merged = { ...defaults, ...stored };
 		if (!isStyleId(merged.style)) merged.style = defaults.style;
 		if (!isLocale(merged.locale)) merged.locale = defaults.locale;
+		if (!SCHEMES.includes(merged.scheme)) merged.scheme = defaults.scheme;
 		return merged;
 	} catch {
 		return defaults;

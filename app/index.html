@@ -6,6 +6,16 @@
 		<meta name="theme-color" content="#000000" />
 		<title>Apertus Party</title>
 		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+		<script>
+			// Apply the saved style and scheme before the first paint, so the page never flashes the wrong palette.
+			try {
+				const saved = JSON.parse(localStorage.getItem("apertus-party") || "{}");
+				const root = document.documentElement;
+				if (saved.style) root.dataset.style = saved.style;
+				const dark = saved.scheme === "dark" || (saved.scheme !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+				root.dataset.scheme = dark ? "dark" : "light";
+			} catch {}
+		</script>
 	</head>
 	<body>
 		<div id="root"></div>

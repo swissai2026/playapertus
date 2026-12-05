@@ -14,7 +14,7 @@
 	--s-bot: #0047ff;
 	--s-on-bot: #fff;
 	--s-good: #008a3e;
-	--s-bad: #e30613;
+	--s-bad: #cc0511;
 
 	--s-font-display: "Inter Tight Variable", "Helvetica Neue", Helvetica, Arial, sans-serif;
 	--s-font-body: "Instrument Sans Variable", "Helvetica Neue", Helvetica, sans-serif;
@@ -43,6 +43,26 @@
 	--s-space: 0.25rem;
 	--s-fast: 90ms;
 	--s-focus: 2px solid var(--s-accent);
+}
+
+[data-scheme="dark"][data-style="swiss"],
+[data-scheme="dark"] [data-style="swiss"] {
+	color-scheme: dark;
+	--s-bg: #121211;
+	--s-surface: #121211;
+	--s-raised: #1d1d1b;
+	--s-ink: #f2f1ec;
+	--s-muted: #a3a39c;
+	--s-line: #f2f1ec;
+	--s-accent: #ff3b3b;
+	--s-on-accent: #121211;
+	--s-pop: #f2f1ec;
+	--s-on-pop: #121211;
+	--s-sun: #ff3b3b;
+	--s-bot: #6b8cff;
+	--s-on-bot: #121211;
+	--s-good: #2fc06e;
+	--s-bad: #ff5a5a;
 }
 
 [data-style="swiss"] .card {

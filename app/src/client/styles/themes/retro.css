@@ -46,8 +46,33 @@
 	--s-focus: 2px dashed var(--s-pop);
 }
 
+[data-scheme="light"][data-style="retro"],
+[data-scheme="light"] [data-style="retro"] {
+	color-scheme: light;
+	--s-bg: #f3e8cf;
+	--s-surface: #eee1c3;
+	--s-raised: #f9f1de;
+	--s-ink: #4a2c00;
+	--s-muted: #7a5518;
+	--s-line: #4a2c00;
+	--s-accent: #4a2c00;
+	--s-on-accent: #f3e8cf;
+	--s-pop: #006b5c;
+	--s-on-pop: #f3e8cf;
+	--s-sun: #b8400f;
+	--s-bot: #006b5c;
+	--s-on-bot: #f3e8cf;
+	--s-good: #006b5c;
+	--s-bad: #b3261e;
+	--s-shadow-card: none;
+	--s-shadow-lift: 0 0 0 2px var(--s-ink);
+}
+
 [data-style="retro"] body {
 	text-shadow: 0 0 6px rgb(255 182 65 / 0.35);
+}
+[data-scheme="light"][data-style="retro"] body {
+	text-shadow: none;
 }
 [data-style="retro"] body::after {
 	content: "";
@@ -57,6 +82,9 @@
 	z-index: 100;
 	background: repeating-linear-gradient(to bottom, rgb(0 0 0 / 0.18) 0 1px, transparent 1px 3px);
 	mix-blend-mode: multiply;
+}
+[data-scheme="light"][data-style="retro"] body::after {
+	background: repeating-linear-gradient(to bottom, rgb(74 44 0 / 0.06) 0 1px, transparent 1px 3px);
 }
 [data-style="retro"] .btn::before {
 	content: "[";

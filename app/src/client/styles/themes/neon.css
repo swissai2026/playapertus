@@ -46,11 +46,45 @@
 	--s-focus: 2px solid var(--s-pop);
 }
 
+[data-scheme="light"][data-style="neon"],
+[data-scheme="light"] [data-style="neon"] {
+	color-scheme: light;
+	--s-bg: #fbf6ff;
+	--s-surface: rgb(255 255 255 / 0.78);
+	--s-raised: rgb(255 255 255 / 0.95);
+	--s-ink: #1b0b30;
+	--s-muted: #66588a;
+	--s-line: rgb(200 0 160 / 0.4);
+	--s-accent: #c4009a;
+	--s-on-accent: #fff;
+	--s-pop: #007f99;
+	--s-on-pop: #fff;
+	--s-sun: #ffe14d;
+	--s-bot: #4a7a00;
+	--s-on-bot: #fff;
+	--s-good: #00754a;
+	--s-bad: #d1002c;
+	--s-card-border: 1px solid rgb(200 0 160 / 0.35);
+	--s-shadow-card: 0 0 0 1px rgb(200 0 160 / 0.08), 0 10px 30px -10px rgb(200 0 160 / 0.3);
+	--s-shadow-lift: 0 16px 40px -12px rgb(0 127 153 / 0.4);
+	--s-shadow-control: 0 4px 14px -4px rgb(200 0 160 / 0.45);
+	--s-field-focus: 0 0 0 1px var(--s-pop), 0 0 14px rgb(0 127 153 / 0.3);
+	--s-rule: 1px solid rgb(200 0 160 / 0.3);
+	/* Lightness of the glowing avatar strokes. */
+	--s-glow-l: 0.55;
+}
+
 [data-style="neon"] h1,
 [data-style="neon"] .display {
 	text-shadow:
 		0 0 8px rgb(255 43 214 / 0.8),
 		0 0 24px rgb(255 43 214 / 0.5);
+}
+[data-scheme="light"] [data-style="neon"] h1,
+[data-scheme="light"] [data-style="neon"] .display,
+[data-scheme="light"][data-style="neon"] h1,
+[data-scheme="light"][data-style="neon"] .display {
+	text-shadow: 0 0 14px rgb(196 0 154 / 0.35);
 }
 [data-style="neon"] .btn-primary {
 	background: transparent;

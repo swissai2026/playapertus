@@ -3,14 +3,14 @@ import { motion } from "motion/react";
 import { type ReactNode, useEffect, useState } from "react";
 import { LOCALES } from "../../shared/locale";
 import { LOCALE_NAMES, useT } from "../i18n";
-import { updateSettings, useSettings } from "../lib/settings";
+import { SCHEMES, updateSettings, useSettings } from "../lib/settings";
 import { sound } from "../sound/engine";
 import { useStyle } from "../styles/StyleProvider";
 import { STYLE_IDS, STYLES, type StyleId } from "../styles/styles";
 import { Backdrop } from "./Backdrop";
-import { cx } from "./core";
+import { cx, Segmented } from "./core";
 import { Sheet } from "./feedback";
-import { Icon } from "./icons";
+import { Icon, type IconName } from "./icons";
 
 const NAV = [
 	{ to: "/", key: "play" },
@@ -118,7 +118,7 @@ function Header() {
 				<nav className={cx("hidden items-center sm:flex", spec.shell === "grid" ? "gap-6" : "gap-1")}>{navItems}</nav>
 				<button
 					type="button"
-					aria-label={t.nav.style}
+					aria-label={t.nav.settings}
 					onClick={() => setSettingsOpen(true)}
 					className="btn btn-plain ml-2 px-3 py-2 text-sm"
 				>
@@ -145,48 +145,61 @@ export function SettingsSheet({ open, onClose }: { open: boolean; onClose: () =>
 	const t = useT();
 	const settings = useSettings();
 	return (
-		<Sheet open={open} onClose={onClose} title={t.nav.style}>
+		<Sheet open={open} onClose={onClose} title={t.nav.settings}>
 			<div className="space-y-6">
 				<section>
 					<div className="label mb-3">{t.nav.style}</div>
 					<StylePicker value={settings.style} onChange={(style) => updateSettings({ style })} />
 				</section>
 				<section>
+					<div className="label mb-3">{t.nav.scheme}</div>
+					<Segmented
+						label={t.nav.scheme}
+						value={settings.scheme}
+						onChange={(scheme) => updateSettings({ scheme })}
+						options={SCHEMES.map((value) => ({
+							value,
+							label: (
+								<>
+									<Icon name={value} className="size-4" /> {t.nav.schemes[value]}
+								</>
+							),
+						}))}
+					/>
+				</section>
+				<section>
 					<div className="label mb-3">{t.nav.language}</div>
-					<div className="flex flex-wrap gap-2">
-						{LOCALES.map((l) => (
-							<button
-								key={l}
-								type="button"
-								onClick={() => {
-									sound.play("tap");
-									updateSettings({ locale: l });
-								}}
-								className={cx("chip cursor-pointer", settings.locale === l && "bg-ink text-bg")}
-							>
-								{LOCALE_NAMES[l]}
-							</button>
-						))}
-					</div>
+					<Segmented
+						label={t.nav.language}
+						value={settings.locale}
+						onChange={(locale) => updateSettings({ locale })}
+						options={LOCALES.map((value) => ({ value, label: LOCALE_NAMES[value] }))}
+					/>
 				</section>
 				<section className="flex flex-wrap gap-2">
-					<button
-						type="button"
-						className={cx("chip cursor-pointer", settings.sound && "bg-ink text-bg")}
-						onClick={() => updateSettings({ sound: !settings.sound })}
-					>
-						<Icon name={settings.sound ? "sound" : "mute"} className="size-4" /> {t.nav.sound}
-					</button>
-					<button
-						type="button"
-						className={cx("chip cursor-pointer", settings.music && "bg-ink text-bg")}
-						onClick={() => updateSettings({ music: !settings.music })}
-					>
-						<Icon name="music" className="size-4" /> {t.nav.music}
-					</button>
+					<Toggle
+						on={settings.sound}
+						icon={settings.sound ? "sound" : "mute"}
+						label={t.nav.sound}
+						onChange={(sound) => updateSettings({ sound })}
+					/>
+					<Toggle on={settings.music} icon="music" label={t.nav.music} onChange={(music) => updateSettings({ music })} />
 				</section>
 			</div>
 		</Sheet>
+	);
+}
+
+function Toggle({ on, icon, label, onChange }: { on: boolean; icon: IconName; label: string; onChange: (on: boolean) => void }) {
+	return (
+		<button
+			type="button"
+			aria-pressed={on}
+			className={cx("chip min-h-11 cursor-pointer", on && "bg-ink text-bg")}
+			onClick={() => onChange(!on)}
+		>
+			<Icon name={icon} className="size-4" /> {label}
+		</button>
 	);
 }
 

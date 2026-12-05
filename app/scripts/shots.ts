@@ -1,7 +1,7 @@
 /**
  * Screenshots of pages in every site style, for visual review.
  *
- *   bun scripts/shots.ts [--styles fete,neon] [--pages /,/atlas] [--out /tmp/shots] [--phone]
+ *   bun scripts/shots.ts [--styles fete,neon] [--schemes light,dark] [--pages /,/atlas] [--out /tmp/shots] [--phone]
  */
 import { chromium } from "playwright";
 import { parseArgs } from "./args";
@@ -10,6 +10,7 @@ const args = parseArgs();
 
 const base = args.get("host") ?? "http://localhost:5173";
 const styles = (args.get("styles") ?? "fete,swiss,neon,retro,alpine").split(",");
+const schemes = (args.get("schemes") ?? "light").split(",");
 const pages = (args.get("pages") ?? "/").split(",");
 const out = args.get("out") ?? "/tmp/shots";
 const phone = args.has("phone");
@@ -26,24 +27,26 @@ page.on("pageerror", (e) => console.error("page error:", e.message));
 page.on("console", (m) => m.type() === "error" && console.error("console:", m.text()));
 
 for (const style of styles) {
-	await page.goto(base);
-	await page.evaluate(
-		([s, l]) => {
-			const key = "apertus-party";
-			const current = JSON.parse(localStorage.getItem(key) ?? "{}");
-			localStorage.setItem(
-				key,
-				JSON.stringify({ ...current, style: s, locale: l, name: current.name || "Tester", onboarded: true, sound: false }),
-			);
-		},
-		[style, locale],
-	);
-	for (const path of pages) {
-		await page.goto(base + path, { waitUntil: "networkidle" });
-		await page.waitForTimeout(600);
-		const file = `${out}/${style}${path.replaceAll("/", "_") || "_home"}${phone ? "-phone" : ""}.png`;
-		await page.screenshot({ path: file, fullPage: args.has("full") });
-		console.log(file);
+	for (const scheme of schemes) {
+		await page.goto(base);
+		await page.evaluate(
+			([s, c, l]) => {
+				const key = "apertus-party";
+				const current = JSON.parse(localStorage.getItem(key) ?? "{}");
+				localStorage.setItem(
+					key,
+					JSON.stringify({ ...current, style: s, scheme: c, locale: l, name: current.name || "Tester", onboarded: true, sound: false }),
+				);
+			},
+			[style, scheme, locale],
+		);
+		for (const path of pages) {
+			await page.goto(base + path, { waitUntil: "networkidle" });
+			await page.waitForTimeout(600);
+			const file = `${out}/${style}-${scheme}${path.replaceAll("/", "_") || "_home"}${phone ? "-phone" : ""}.png`;
+			await page.screenshot({ path: file, fullPage: args.has("full") });
+			console.log(file);
+		}
 	}
 }
 await browser.close();

@@ -86,8 +86,15 @@ export function Avatar({ id, name, size = 48, bot = false, dim = false, classNam
 		case "outline":
 			body = (
 				<>
-					<circle cx="24" cy="24" r="20" fill="none" stroke={bot ? "var(--s-bot)" : `oklch(0.8 0.2 ${hue})`} strokeWidth="2.5" />
-					<Face eyes={eyes} mouth={mouth} color={bot ? "var(--s-bot)" : `oklch(0.85 0.18 ${hue})`} />
+					<circle
+						cx="24"
+						cy="24"
+						r="20"
+						fill="none"
+						stroke={bot ? "var(--s-bot)" : `oklch(var(--s-glow-l, 0.8) 0.2 ${hue})`}
+						strokeWidth="2.5"
+					/>
+					<Face eyes={eyes} mouth={mouth} color={bot ? "var(--s-bot)" : `oklch(calc(var(--s-glow-l, 0.8) + 0.05) 0.18 ${hue})`} />
 				</>
 			);
 			break;

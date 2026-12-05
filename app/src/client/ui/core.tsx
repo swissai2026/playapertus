@@ -183,7 +183,7 @@ export function Segmented<T extends string>({
 						sound.play("tap");
 						onChange(o.value);
 					}}
-					className={cx("chip cursor-pointer", o.value === value && "bg-ink text-bg")}
+					className={cx("chip min-h-11 cursor-pointer", o.value === value && "bg-ink text-bg")}
 				>
 					{o.label}
 				</button>

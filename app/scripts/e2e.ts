@@ -2,7 +2,7 @@
  * Plays a full game in a real browser (phone viewport) as the host, with
  * headless bots filling the room, and screenshots every phase.
  *
- *   bun scripts/e2e.ts [--game impostor] [--bots 2] [--style fete] [--screen] [--locale fr] [--out /tmp/e2e]
+ *   bun scripts/e2e.ts [--game impostor] [--bots 2] [--style fete] [--scheme dark] [--screen] [--locale fr] [--out /tmp/e2e]
  */
 import { spawn } from "node:child_process";
 import { chromium, type Page } from "playwright";
@@ -20,6 +20,7 @@ const base = args.get("host") ?? "http://localhost:5173";
 const game = (args.get("game") ?? "impostor") as GameId;
 const bots = Number(args.get("bots") ?? 2);
 const style = args.get("style") ?? "fete";
+const scheme = args.get("scheme") ?? "light";
 const out = args.get("out") ?? "/tmp/e2e";
 const locale = args.get("locale") ?? "en";
 if (!isLocale(locale)) throw new Error(`unknown locale ${locale}`);
@@ -33,12 +34,12 @@ page.on("console", (m) => m.type() === "error" && console.error("console:", m.te
 
 await page.goto(base);
 await page.evaluate(
-	([s, l]) =>
+	([s, c, l]) =>
 		localStorage.setItem(
 			"apertus-party",
-			JSON.stringify({ style: s, locale: l, name: "Ana", canton: "VD", onboarded: true, sound: false }),
+			JSON.stringify({ style: s, scheme: c, locale: l, name: "Ana", canton: "VD", onboarded: true, sound: false }),
 		),
-	[style, locale],
+	[style, scheme, locale],
 );
 await page.goto(base);
 await page.getByRole("button", { name: t.home.create }).click();
@@ -51,7 +52,10 @@ if (args.has("screen")) {
 	const tv = await browser.newContext({ viewport: { width: 1920, height: 1080 } });
 	screen = await tv.newPage();
 	await screen.goto(base);
-	await screen.evaluate((s) => localStorage.setItem("apertus-party", JSON.stringify({ style: s, sound: false })), style);
+	await screen.evaluate(
+		([s, c]) => localStorage.setItem("apertus-party", JSON.stringify({ style: s, scheme: c, sound: false })),
+		[style, scheme],
+	);
 	await screen.goto(`${base}/p/${code}?screen=1`);
 }
 
