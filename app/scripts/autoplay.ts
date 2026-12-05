@@ -31,8 +31,11 @@ export function botMove(game: GameId, view: View, me: string, random: () => numb
 			const options = open(view.options);
 			return view.author !== me && options.length && view.mine === null ? { type: "match", option: pick(options).key } : null;
 		}
-		case "guess":
-			return view.subject !== me && view.mine === null ? { type: "guess", canton: pick(BOT_CANTONS) } : null;
+		case "guess": {
+			if (view.subject === me || view.mine !== null) return null;
+			// A guess among lettered options (a painting), or a canton on the map.
+			return view.options ? { type: "guess", option: pick(open(view.options)).key } : { type: "guess", canton: pick(BOT_CANTONS) };
+		}
 		case "vote": {
 			const options = open(view.options);
 			return options.length && view.mine === null ? { type: "vote", option: pick(options).key } : null;

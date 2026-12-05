@@ -200,6 +200,19 @@ export const en = {
 					reveal: "See the real answer, its source and how the room voted. Tap Not right? if the answer itself is wrong.",
 				},
 			},
+			painter: {
+				rules: [
+					"A famous painting is turned into data: its pixels become a network of dots that slowly grows.",
+					"Name it while it is still abstract. The earlier you are right, the more you score. Your first tap counts.",
+					"Apertus never sees the picture. It guesses from colour numbers alone.",
+				],
+				score:
+					"+100 for the right painting, up to +100 more for naming it early. Apertus scores when the numbers lead it to the right one.",
+				hints: {
+					guess: "Your first tap counts, and earlier is worth more.",
+					reveal: "See the real painting, and what Apertus made of the numbers.",
+				},
+			},
 		},
 	},
 	example: {
@@ -236,6 +249,9 @@ export const en = {
 			alt: "Example round: Apertus explains a Swiss word. Two players say Not quite and one says Sounds right. The reveal shows it was a trap, and the players who spotted it score points.",
 			claim: "A small soft cheese from central Switzerland.",
 			truth: "It means kitchen cupboard.",
+		},
+		painter: {
+			alt: "Example round: a portrait slowly emerges from a network of coloured dots, the players pick a painting, and the ones who named it early score the most.",
 		},
 	},
 	party: {
@@ -433,6 +449,35 @@ export const en = {
 			local: "Could know this",
 			localHelp: "Marked players speak this language or live where it is used.",
 		},
+		painter: {
+			title: "Which masterpiece is emerging?",
+			help: "Each dot is a pixel of the painting. Lines join neighbours of a similar colour.",
+			locked: "Locked in. Watch the picture appear.",
+			canvas: "A painting slowly emerging as a network of coloured dots",
+			numbers: "What Apertus got: numbers only",
+			palette: "Share of each colour in the painting",
+			hues: {
+				black: "black",
+				gray: "grey",
+				white: "white",
+				brown: "brown",
+				red: "red",
+				orange: "orange",
+				yellow: "yellow",
+				olive: "olive",
+				green: "green",
+				blue: "blue",
+				pink: "pink",
+			},
+			brightness: (value: string) => `brightness ${value}`,
+			ratio: (value: string) => `width/height ${value}`,
+			credit: "Public domain, via Wikimedia Commons",
+			apertusPicked: "From the numbers alone, Apertus picked",
+			apertusRight: "Right, without ever seeing it.",
+			apertusWrong: "Wrong. The numbers were not enough.",
+			apertusNone: "Apertus gave no answer this round.",
+			museumFact: "In the museum",
+		},
 	},
 	atlas: {
 		title: "The Atlas",
@@ -475,7 +520,7 @@ export const en = {
 			misses: "Most common mix-ups",
 			finding: (name: string, n: number, total: number) => `Apertus says ${name} for ${n} of ${total} speakers`,
 		},
-		lensesTitle: "Six ways to test it",
+		lensesTitle: "Seven ways to test it",
 		lensesHelp: "Each game looks at Apertus from another angle, with its own measure of success.",
 		lens: {
 			impostor: "passed as human",
@@ -484,6 +529,7 @@ export const en = {
 			cliche: "shared the players' cliché",
 			telephone: "kept the meaning",
 			tour: "judged right by the room",
+			painter: "named a painting from its colours",
 		} as Record<string, string>,
 		kmOff: (km: number) => `${Math.round(km)} km off on average`,
 		topicsTitle: "Knowledge areas",
@@ -681,6 +727,7 @@ export const en = {
 		gaveAway: "What gave it away",
 		said: "Apertus said",
 		trap: "A trap we set",
+		painting: "The painting",
 	},
 	me: {
 		title: "You",
@@ -742,6 +789,7 @@ export const en = {
 		traditions: "Traditions",
 		stereotypes: "Stereotypes",
 		translation: "Translation",
+		art: "Art",
 	} as Record<string, string>,
 	reason: {
 		vocabulary: "Wrong words",

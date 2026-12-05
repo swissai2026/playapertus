@@ -4,6 +4,7 @@ import { useT } from "../i18n";
 import { BluffExample } from "./examples/bluff";
 import { ClicheExample } from "./examples/cliche";
 import { ImpostorExample } from "./examples/impostor";
+import { PainterExample } from "./examples/painter";
 import { TelephoneExample } from "./examples/telephone";
 import { TourExample } from "./examples/tour";
 
@@ -17,6 +18,7 @@ const SCENES: Record<GameId, ReactNode> = {
 	cliche: <ClicheExample />,
 	telephone: <TelephoneExample />,
 	tour: <TourExample />,
+	painter: <PainterExample />,
 };
 
 /**

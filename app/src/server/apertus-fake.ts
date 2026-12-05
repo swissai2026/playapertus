@@ -10,6 +10,7 @@ const REPLIES: Record<string, string> = {
 	"telephone.translate": "Ich bin im Zug, bestell mir ein Bier",
 	"tour.explain": '{"explanation": "People use this word every day around here. Locals know it well and say it without thinking."}',
 	"tour.judge": '{"verdict": "match"}',
+	"painter.guess": '{"pick": "A", "why": "Mostly dark, with a little warm brown"}',
 };
 
 const FAKE_MODEL = "fake-apertus";

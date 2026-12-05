@@ -1,6 +1,6 @@
 import type { LocalizedText } from "./locale";
 
-export const GAME_IDS = ["impostor", "bluff", "wherefrom", "cliche", "telephone", "tour"] as const;
+export const GAME_IDS = ["impostor", "bluff", "wherefrom", "cliche", "telephone", "tour", "painter"] as const;
 export type GameId = (typeof GAME_IDS)[number];
 
 export interface GameMeta {
@@ -106,6 +106,19 @@ export const GAMES: Record<GameId, GameMeta> = {
 		maxPlayers: 12,
 		rounds: 6,
 		minutes: 7,
+	},
+	painter: {
+		id: "painter",
+		name: { en: "Data Museum", fr: "Le musée des données", de: "Das Datenmuseum", it: "Il museo dei dati" },
+		tagline: {
+			en: "A masterpiece rebuilt from its pixels. Name it before it appears. Apertus only gets the numbers.",
+			fr: "Un chef-d'œuvre reconstruit à partir de ses pixels. Nommez-le avant qu'il apparaisse. Apertus n'a que les chiffres.",
+			de: "Ein Meisterwerk, aus seinen Pixeln neu gebaut. Erkennt es, bevor es erscheint. Apertus hat nur die Zahlen.",
+			it: "Un capolavoro ricostruito dai suoi pixel. Riconoscetelo prima che appaia. Apertus ha solo i numeri.",
+		},
+		minPlayers: 1,
+		rounds: 4,
+		minutes: 5,
 	},
 };
 

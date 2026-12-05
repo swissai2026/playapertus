@@ -71,6 +71,16 @@ export function StoryBody({ story }: { story: EvidenceStory }) {
 				</div>
 			);
 		}
+		case "painter":
+			return (
+				<div className="space-y-2">
+					<p className="font-mono text-muted text-xs">{story.prompt}</p>
+					<Line label={t.story.guessed} tone={toneOf(story)}>
+						{story.modelOutput}
+					</Line>
+					<Line label={t.story.painting}>{story.detail.title}</Line>
+				</div>
+			);
 		case "tour":
 			return (
 				<div className="space-y-2">

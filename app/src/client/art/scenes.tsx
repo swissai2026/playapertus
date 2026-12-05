@@ -300,6 +300,17 @@ const SCENES: Record<Scene, (k: Kit) => ReactNode> = {
 			{flag(k, 372, 160, 0.7)}
 		</>
 	),
+	painter: (k) => (
+		<>
+			{k.rect(110, 18, 180, 150, "raised")}
+			{k.path("M130 150L185 60L215 105L235 82L270 150z", "pop")}
+			{k.disc(252, 50, 15, "sun")}
+			{k.disc(62, 70, 17, "accent")}
+			{k.disc(74, 122, 13, "good")}
+			{k.disc(338, 96, 20, "sun")}
+			{k.line("M62 70L74 122M338 96L252 50M74 122L185 60", { dash: true })}
+		</>
+	),
 	home: (k) => (
 		<>
 			{k.disc(322, 44, 17, "sun")}

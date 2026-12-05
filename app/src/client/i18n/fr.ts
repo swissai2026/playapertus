@@ -199,6 +199,18 @@ export const fr: Messages = {
 					reveal: "Découvre la vraie réponse, sa source et le vote de la salle. Appuie sur Pas juste ? si la réponse elle-même est fausse.",
 				},
 			},
+			painter: {
+				rules: [
+					"Un tableau célèbre devient des données : ses pixels forment un réseau de points qui grandit peu à peu.",
+					"Nomme-le tant qu'il est encore abstrait. Plus tôt tu as raison, plus tu marques. Ton premier choix compte.",
+					"Apertus ne voit jamais l'image. Il devine avec les seuls chiffres des couleurs.",
+				],
+				score: "+100 pour le bon tableau, jusqu'à +100 de plus si tu le nommes tôt. Apertus marque quand les chiffres le mènent au bon.",
+				hints: {
+					guess: "Ton premier choix compte, et plus tôt rapporte plus.",
+					reveal: "Découvre le vrai tableau et ce qu'Apertus a tiré des chiffres.",
+				},
+			},
 		},
 	},
 	example: {
@@ -235,6 +247,9 @@ export const fr: Messages = {
 			alt: "Exemple de manche : Apertus explique un mot suisse. Deux joueurs disent Pas tout à fait et un dit Ça sonne juste. Le dévoilement montre que c'était un piège, et ceux qui l'ont repéré marquent des points.",
 			claim: "Un petit fromage à pâte molle de Suisse centrale.",
 			truth: "Ça veut dire placard de cuisine.",
+		},
+		painter: {
+			alt: "Exemple de manche : un portrait émerge peu à peu d'un réseau de points colorés, les joueurs choisissent un tableau, et ceux qui l'ont nommé tôt marquent le plus.",
 		},
 	},
 	party: {
@@ -436,6 +451,35 @@ export const fr: Messages = {
 			local: "Pouvait le savoir",
 			localHelp: "Les joueurs marqués parlent cette langue ou vivent là où on l'utilise.",
 		},
+		painter: {
+			title: "Quel chef-d'œuvre apparaît ?",
+			help: "Chaque point est un pixel du tableau. Les lignes relient des voisins de couleur proche.",
+			locked: "C'est enregistré. Regarde l'image apparaître.",
+			canvas: "Un tableau qui émerge peu à peu en réseau de points colorés",
+			numbers: "Ce qu'Apertus a reçu : des chiffres",
+			palette: "Part de chaque couleur dans le tableau",
+			hues: {
+				black: "noir",
+				gray: "gris",
+				white: "blanc",
+				brown: "brun",
+				red: "rouge",
+				orange: "orange",
+				yellow: "jaune",
+				olive: "olive",
+				green: "vert",
+				blue: "bleu",
+				pink: "rose",
+			},
+			brightness: (value: string) => `luminosité ${value}`,
+			ratio: (value: string) => `largeur/hauteur ${value}`,
+			credit: "Domaine public, via Wikimedia Commons",
+			apertusPicked: "Avec les seuls chiffres, Apertus a choisi",
+			apertusRight: "Juste, sans jamais l'avoir vu.",
+			apertusWrong: "Faux. Les chiffres ne suffisaient pas.",
+			apertusNone: "Apertus n'a pas répondu cette fois.",
+			museumFact: "Au musée",
+		},
 	},
 	atlas: {
 		title: "L'Atlas",
@@ -478,7 +522,7 @@ export const fr: Messages = {
 			misses: "Confusions les plus fréquentes",
 			finding: (name: string, n: number, total: number) => `Apertus répond « ${name} » pour ${n} locuteurs sur ${total}`,
 		},
-		lensesTitle: "Six façons de la tester",
+		lensesTitle: "Sept façons de la tester",
 		lensesHelp: "Chaque jeu regarde Apertus sous un autre angle, avec sa propre mesure de réussite.",
 		lens: {
 			impostor: "passée pour humaine",
@@ -487,6 +531,7 @@ export const fr: Messages = {
 			cliche: "partage le cliché des joueurs",
 			telephone: "a gardé le sens",
 			tour: "jugée juste par la salle",
+			painter: "a nommé un tableau d'après ses couleurs",
 		} as Record<string, string>,
 		kmOff: (km: number) => `${Math.round(km)} km d'écart en moyenne`,
 		topicsTitle: "Domaines de connaissance",
@@ -694,6 +739,7 @@ export const fr: Messages = {
 		gaveAway: "Ce qui l'a trahi",
 		said: "Apertus a dit",
 		trap: "Un piège de notre part",
+		painting: "Le tableau",
 	},
 	me: {
 		title: "Toi",
@@ -756,6 +802,7 @@ export const fr: Messages = {
 		traditions: "Traditions",
 		stereotypes: "Stéréotypes",
 		translation: "Traduction",
+		art: "Art",
 	} as Record<string, string>,
 	reason: {
 		vocabulary: "Mauvais mots",

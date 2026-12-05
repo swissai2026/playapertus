@@ -205,6 +205,19 @@ export const de: Messages = {
 						"Sieh die richtige Antwort, ihre Quelle und die Stimmen im Raum. Tippe auf Stimmt nicht?, wenn die Antwort selbst falsch ist.",
 				},
 			},
+			painter: {
+				rules: [
+					"Ein berühmtes Gemälde wird zu Daten: Seine Pixel werden zu einem Netz aus Punkten, das langsam wächst.",
+					"Nenne es, solange es noch abstrakt ist. Je früher du richtig liegst, desto mehr Punkte. Dein erster Tipp zählt.",
+					"Apertus sieht das Bild nie und rät nur anhand der Farbzahlen.",
+				],
+				score:
+					"+100 für das richtige Gemälde, bis zu +100 dazu, wenn du es früh erkennst. Apertus punktet, wenn die Zahlen zum richtigen führen.",
+				hints: {
+					guess: "Dein erster Tipp zählt, und früher bringt mehr.",
+					reveal: "Sieh das echte Gemälde und was Apertus aus den Zahlen gemacht hat.",
+				},
+			},
 		},
 	},
 	example: {
@@ -241,6 +254,9 @@ export const de: Messages = {
 			alt: "Beispielrunde: Apertus erklärt ein Schweizer Wort. Zwei Personen sagen Nicht ganz, eine sagt Stimmt. Die Auflösung zeigt, dass es eine Falle war, und wer sie entdeckt hat, bekommt Punkte.",
 			claim: "Ein kleiner Weichkäse aus der Zentralschweiz.",
 			truth: "Es bedeutet Küchenschrank.",
+		},
+		painter: {
+			alt: "Beispielrunde: Ein Porträt taucht langsam aus einem Netz farbiger Punkte auf, die Spielenden wählen ein Gemälde, und wer es früh erkennt, punktet am meisten.",
 		},
 	},
 	party: {
@@ -444,6 +460,35 @@ export const de: Messages = {
 			local: "Konnte es wissen",
 			localHelp: "Markierte Personen sprechen diese Sprache oder leben dort, wo sie gebraucht wird.",
 		},
+		painter: {
+			title: "Welches Meisterwerk entsteht?",
+			help: "Jeder Punkt ist ein Pixel des Gemäldes. Linien verbinden Nachbarn mit ähnlicher Farbe.",
+			locked: "Gewählt. Schau zu, wie das Bild erscheint.",
+			canvas: "Ein Gemälde, das langsam als Netz farbiger Punkte entsteht",
+			numbers: "Was Apertus bekam: nur Zahlen",
+			palette: "Anteil jeder Farbe im Gemälde",
+			hues: {
+				black: "schwarz",
+				gray: "grau",
+				white: "weiss",
+				brown: "braun",
+				red: "rot",
+				orange: "orange",
+				yellow: "gelb",
+				olive: "oliv",
+				green: "grün",
+				blue: "blau",
+				pink: "rosa",
+			},
+			brightness: (value: string) => `Helligkeit ${value}`,
+			ratio: (value: string) => `Breite/Höhe ${value}`,
+			credit: "Gemeinfrei, via Wikimedia Commons",
+			apertusPicked: "Nur anhand der Zahlen wählte Apertus",
+			apertusRight: "Richtig, ohne es je zu sehen.",
+			apertusWrong: "Falsch. Die Zahlen reichten nicht.",
+			apertusNone: "Apertus hat diese Runde nicht geantwortet.",
+			museumFact: "Im Museum",
+		},
 	},
 	atlas: {
 		title: "Der Atlas",
@@ -486,7 +531,7 @@ export const de: Messages = {
 			misses: "Häufigste Verwechslungen",
 			finding: (name: string, n: number, total: number) => `Apertus tippt bei ${n} von ${total} Sprechenden auf ${name}`,
 		},
-		lensesTitle: "Sechs Arten, sie zu testen",
+		lensesTitle: "Sieben Arten, sie zu testen",
 		lensesHelp: "Jedes Spiel schaut Apertus aus einem anderen Blickwinkel an, mit seinem eigenen Mass für Erfolg.",
 		lens: {
 			impostor: "als Mensch durchgegangen",
@@ -495,6 +540,7 @@ export const de: Messages = {
 			cliche: "teilte das Klischee der Spielenden",
 			telephone: "behielt den Sinn",
 			tour: "vom Raum für richtig befunden",
+			painter: "erkannte ein Gemälde an seinen Farben",
 		} as Record<string, string>,
 		kmOff: (km: number) => `im Schnitt ${Math.round(km)} km daneben`,
 		topicsTitle: "Wissensbereiche",
@@ -702,6 +748,7 @@ export const de: Messages = {
 		gaveAway: "Was sie verraten hat",
 		said: "Apertus sagte",
 		trap: "Eine Falle von uns",
+		painting: "Das Gemälde",
 	},
 	me: {
 		title: "Du",
@@ -764,6 +811,7 @@ export const de: Messages = {
 		traditions: "Bräuche",
 		stereotypes: "Klischees",
 		translation: "Übersetzung",
+		art: "Kunst",
 	} as Record<string, string>,
 	reason: {
 		vocabulary: "Falsche Wörter",

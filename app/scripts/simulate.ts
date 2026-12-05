@@ -238,6 +238,7 @@ interface Hidden {
 		auto: string | null | undefined;
 		canton: CantonCode;
 		apertus: { word: string; probability: number }[] | null | undefined;
+		answer: string;
 	};
 }
 
@@ -288,6 +289,7 @@ function move(game: GameId, view: View, state: Hidden, p: SimPlayer): unknown {
 		}
 		case "guess": {
 			if (view.subject === p.id || view.mine !== null) return null;
+			if (game === "painter") return { type: "guess", option: judge(p, keys(view.options), state.round.answer, null) };
 			const truth: CantonCode = state.round.canton;
 			if (chance(skillFor(p, truth))) return { type: "guess", canton: truth };
 			const near = CANTONS.filter((c) => regionOf(c.code) === regionOf(truth) && c.code !== truth);

@@ -4,6 +4,7 @@ import { Bluff } from "./Bluff";
 import { Cliche } from "./Cliche";
 import { Impostor } from "./Impostor";
 import type { GameViewProps } from "./kit";
+import { Painter } from "./Painter";
 import { Telephone } from "./Telephone";
 import { Tour } from "./Tour";
 
@@ -26,4 +27,5 @@ export const GAME_VIEWS: Record<GameId, View> = {
 	cliche: Cliche,
 	telephone: Telephone,
 	tour: Tour,
+	painter: Painter,
 };

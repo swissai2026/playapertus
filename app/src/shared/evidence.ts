@@ -1,5 +1,6 @@
 import type { CantonCode } from "./cantons";
 import type { GameId } from "./games";
+import type { Measures } from "./games/painter";
 import type { CardKind, Check } from "./games/tour";
 import type { RoundLevel } from "./levels";
 import type { LocalizedText } from "./locale";
@@ -17,6 +18,7 @@ export const TOPICS = [
 	"traditions",
 	"stereotypes",
 	"translation",
+	"art",
 ] as const;
 export type Topic = (typeof TOPICS)[number];
 
@@ -146,6 +148,17 @@ export interface EvidenceDetails {
 		chain: string[];
 		proverb: string | null;
 		options: number;
+	};
+	painter: {
+		/** The painting, and what Apertus was given of it. */
+		work: string;
+		title: string;
+		measures: Measures;
+		/** The work Apertus picked. */
+		guess: string;
+		options: number;
+		/** Share of the players who named the painting, null when nobody answered. */
+		humansRight: number | null;
 	};
 	tour: {
 		/** The seed entry shown: an expression, or a trap. */

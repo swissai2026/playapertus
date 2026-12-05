@@ -6,8 +6,10 @@ import { CLICHES, EXPRESSIONS, SITUATIONS } from "../src/server/content";
 import { type GamePlayer, mulberry32 } from "../src/server/engine";
 import { GAME_SERVERS } from "../src/server/games";
 import { canKnow, clichesFor, fairExpressions, personasFor, situationsFor } from "../src/server/games/coverage";
+import { worksFor } from "../src/server/games/painter";
 import { GameRunner } from "../src/server/runner";
 import { GAME_IDS, type GameId } from "../src/shared/games";
+import type { PainterView } from "../src/shared/games/painter";
 import { defaultLanguages } from "../src/shared/languages";
 import { ROUND_LEVELS, roundLevels } from "../src/shared/levels";
 
@@ -234,6 +236,64 @@ describe("clichés and situations by level", () => {
 			expect(new Set(situations).size).toBe(4);
 			expect(["bureaucracy", "humour"]).not.toContain(situations[0]?.topic);
 			expect(["bureaucracy", "humour"]).toContain(situations[3]?.topic);
+		}
+	});
+});
+
+describe("data museum", () => {
+	function start() {
+		const jobs: number[] = [];
+		const evidence: { outcome: string; topic: string }[] = [];
+		const runner = new GameRunner("painter-test", "painter", GAME_SERVERS.painter, working, {
+			record: () => {},
+			run: (job) => jobs.push(job),
+			emit: (_id, draft) => evidence.push(draft),
+			amend: () => {},
+		});
+		runner.start(players, 0, 42);
+		const view = (id: string | null, at: number) => runner.view(id, at) as PainterView;
+		return { runner, jobs, evidence, view };
+	}
+
+	it("pays more for naming the painting early, and only the first tap counts", () => {
+		const { runner, jobs, view } = start();
+		const guess = view("p0", 0);
+		expect(guess.phase).toBe("guess");
+		const right = (runner.state as { round: { answer: string } }).round.answer;
+		const wrong = guess.options.find((o) => o.key !== right)?.key as string;
+		runner.act("p0", { type: "guess", option: right }, 1000);
+		runner.act("p0", { type: "guess", option: wrong }, 1500);
+		runner.act("p1", { type: "guess", option: right }, 30_000);
+		runner.act("p2", { type: "guess", option: wrong }, 31_000);
+		runner.act("p3", { type: "guess", option: wrong }, 32_000);
+		// Everyone answered before Apertus did: the reveal waits for it.
+		expect(view(null, 32_000).phase).toBe("waiting");
+		runner.settle(jobs[0] as number, true, { text: `{"pick": "${wrong}", "why": "dark"}` }, 33_000);
+		const reveal = view("p0", 33_000);
+		if (reveal.phase !== "reveal") throw new Error(reveal.phase);
+		expect(reveal.votes.p0).toBe(right);
+		expect(reveal.points.p0).toBeGreaterThan(reveal.points.p1 as number);
+		expect(reveal.points.p1).toBeGreaterThanOrEqual(100);
+		expect(reveal.points.p2).toBeUndefined();
+		expect(reveal.apertus).toEqual({ key: wrong, why: "dark" });
+		expect(runner.card("p0").caught).toBe(1);
+	});
+
+	it("records what Apertus made of the numbers as art evidence", () => {
+		const { runner, jobs, evidence } = start();
+		runner.settle(jobs[0] as number, true, { text: "B" }, 1000);
+		runner.timeout(36_000);
+		expect(evidence).toHaveLength(1);
+		expect(evidence[0]?.topic).toBe("art");
+		expect(["right", "wrong"]).toContain(evidence[0]?.outcome);
+	});
+
+	it("opens with famous paintings and ends with ones known mostly at home", () => {
+		for (let seed = 1; seed <= 50; seed++) {
+			const works = worksFor(roundLevels("mixed", 4), mulberry32(seed));
+			expect(new Set(works).size).toBe(4);
+			expect(works[0]?.level).toBe("easy");
+			expect(works[3]?.level).toBe("hard");
 		}
 	});
 });

@@ -53,6 +53,14 @@ export function GameIcon({ game, className }: { game: GameId; className?: string
 					<circle cx="52" cy="22" r="3" fill="var(--s-ink)" />
 				</g>
 			)}
+			{game === "painter" && (
+				<g {...common}>
+					<path d="M32 12 c-26 0 -26 40 0 40 c10 0 2 -10 10 -12 c20 -4 14 -28 -10 -28z" fill="var(--s-raised)" />
+					<circle cx="24" cy="25" r="3" fill="var(--s-accent)" />
+					<circle cx="37" cy="23" r="3" fill="var(--s-good)" />
+					<circle cx="22" cy="38" r="3" fill="var(--s-bot)" />
+				</g>
+			)}
 		</svg>
 	);
 }
@@ -65,6 +73,7 @@ export const GAME_TONE = {
 	cliche: "good",
 	telephone: "bot",
 	tour: "pop",
+	painter: "sun",
 } as const satisfies Record<GameId, string>;
 
 const BG: Record<GameId, string> = {
@@ -74,4 +83,5 @@ const BG: Record<GameId, string> = {
 	cliche: `var(--s-${GAME_TONE.cliche})`,
 	telephone: `var(--s-${GAME_TONE.telephone})`,
 	tour: `var(--s-${GAME_TONE.tour})`,
+	painter: `var(--s-${GAME_TONE.painter})`,
 };

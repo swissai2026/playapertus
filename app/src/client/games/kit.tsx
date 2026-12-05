@@ -409,24 +409,26 @@ export function AnswerForm({
 	);
 }
 
-/** Lettered options to vote on. The viewer's own option is shown but locked. */
+/** Lettered options to vote on. The viewer's own option is shown but locked. `stacked` keeps them in one column on the big screen too. */
 export function VoteOptions({
 	options,
 	own,
 	mine,
 	screen,
+	stacked = false,
 	onVote,
 }: {
-	options: { key: string; text: string }[];
+	options: { key: string; text: ReactNode }[];
 	own: string | null;
 	mine: string | null;
 	screen: boolean;
+	stacked?: boolean;
 	onVote: (key: string) => void;
 }) {
 	const t = useT();
 	const spec = useStyle();
 	return (
-		<div className={optionGrid(screen)}>
+		<div className={optionGrid(screen && !stacked)}>
 			{options.map((o, i) => {
 				const isOwn = o.key === own;
 				const chosen = o.key === mine;
