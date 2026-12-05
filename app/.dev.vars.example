@@ -1,0 +1,6 @@
+PUBLICAI_API_KEY=
+# Recovery email. Leave these unset in development: mails are logged to the console.
+# Send endpoint copied from the Infomaniak console, API token, and the sender address.
+INFOMANIAK_MAIL_SEND_URL=
+INFOMANIAK_MAIL_TOKEN=
+MAIL_FROM=

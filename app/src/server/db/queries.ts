@@ -246,7 +246,7 @@ export async function dataset(d1: D1Database) {
 
 /** Everything stored about one player, for export. */
 export async function exportPlayer(d1: D1Database, playerId: string) {
-	const [profile, contributions, answers, daily, sessions, passkeys, retiredHandles, reports] = await Promise.all([
+	const [profile, contributions, answers, daily, sessions, passkeys, retiredHandles, reports, pendingEmail] = await Promise.all([
 		all(d1, "SELECT * FROM players WHERE id = ?", playerId),
 		all(d1, "SELECT * FROM contributions WHERE player_id = ?", playerId),
 		all(d1, "SELECT * FROM answers WHERE player_id = ?", playerId),
@@ -256,6 +256,7 @@ export async function exportPlayer(d1: D1Database, playerId: string) {
 		all(d1, "SELECT id, transports, created_at FROM passkeys WHERE player_id = ?", playerId),
 		all(d1, "SELECT handle, retired_at FROM retired_handles WHERE player_id = ?", playerId),
 		all(d1, "SELECT handle, created_at FROM reports WHERE reporter_id = ?", playerId),
+		all(d1, "SELECT email, expires_at FROM email_tokens WHERE player_id = ? AND kind = 'confirm'", playerId),
 	]);
 	return {
 		exportedAt: Date.now(),
@@ -267,6 +268,7 @@ export async function exportPlayer(d1: D1Database, playerId: string) {
 		passkeys,
 		retiredHandles,
 		reports,
+		pendingEmail: pendingEmail[0] ?? null,
 	};
 }
 
@@ -279,6 +281,7 @@ export async function deletePlayer(d1: D1Database, playerId: string) {
 		d1.prepare("DELETE FROM retired_handles WHERE player_id = ?").bind(playerId),
 		d1.prepare("DELETE FROM reports WHERE reporter_id = ?").bind(playerId),
 		d1.prepare("DELETE FROM passkeys WHERE player_id = ?").bind(playerId),
+		d1.prepare("DELETE FROM email_tokens WHERE player_id = ?").bind(playerId),
 		d1.prepare("DELETE FROM players WHERE id = ?").bind(playerId),
 	]);
 }
@@ -286,8 +289,11 @@ export async function deletePlayer(d1: D1Database, playerId: string) {
 export async function me(d1: D1Database, playerId: string): Promise<MeData | null> {
 	const profile = await d1
 		.prepare(`SELECT id, name, canton, locale, share, created_at AS createdAt, handle, credit,
-			 (SELECT COUNT(*) FROM passkeys WHERE player_id = players.id) AS passkeys FROM players WHERE id = ?`)
-		.bind(playerId)
+			 (SELECT COUNT(*) FROM passkeys WHERE player_id = players.id) AS passkeys,
+			 recovery_email AS email,
+			 (SELECT email FROM email_tokens WHERE player_id = players.id AND kind = 'confirm' AND expires_at > ?) AS pendingEmail
+			 FROM players WHERE id = ?`)
+		.bind(Date.now(), playerId)
 		.first<MeData["profile"]>();
 	if (!profile) return null;
 	const [totals, byGame, byDay, cantons, recent, sharedAnswers, rank] = await Promise.all([
@@ -377,6 +383,18 @@ async function hunters(d1: D1Database, since: number): Promise<Hunter[]> {
 }
 
 /** The sharpest players (claimed, credited names only) and cantons, each ranked by their share of right answers. */
+/** Credited contributors with a public page, for the sitemap. */
+export async function publicHandles(d1: D1Database): Promise<string[]> {
+	const rows = await all<{ handle: string }>(
+		d1,
+		`SELECT p.handle FROM players p
+		 WHERE p.credit = 1 AND p.handle IS NOT NULL AND ${UNREPORTED}
+		   AND EXISTS (SELECT 1 FROM contributions c WHERE c.player_id = p.id)
+		 ORDER BY p.handle LIMIT 5000`,
+	);
+	return rows.map((r) => r.handle);
+}
+
 export async function leaderboard(d1: D1Database, viewer: string | null, scope: Scope): Promise<Leaderboard> {
 	const weekAgo = Date.now() - WEEK_MS;
 	const [week, allTime, cantons, you] = await Promise.all([

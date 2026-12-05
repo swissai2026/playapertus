@@ -1,5 +1,6 @@
-import { createRootRoute, createRoute, createRouter, Outlet } from "@tanstack/react-router";
+import { createRootRoute, createRoute, createRouter, Outlet, redirect } from "@tanstack/react-router";
 import { lazy } from "react";
+import { useSeo } from "./lib/seo";
 import { HomePage } from "./pages/Home";
 import { NotFoundPage } from "./pages/NotFound";
 
@@ -10,7 +11,12 @@ const MePage = lazy(() => import("./pages/Me"));
 const LegalPage = lazy(() => import("./pages/Legal"));
 const ProfilePage = lazy(() => import("./pages/Profile"));
 
-const root = createRootRoute({ component: Outlet, notFoundComponent: NotFoundPage });
+function RootRoute() {
+	useSeo();
+	return <Outlet />;
+}
+
+const root = createRootRoute({ component: RootRoute, notFoundComponent: NotFoundPage });
 
 const home = createRoute({ getParentRoute: () => root, path: "/", component: HomePage });
 
@@ -22,6 +28,15 @@ const party = createRoute({
 		const { code } = party.useParams();
 		const { screen } = party.useSearch();
 		return <PartyPage code={code.toUpperCase()} screen={screen === true} />;
+	},
+});
+
+// A shared result link is a picture for chat apps; people who open it land on home.
+const result = createRoute({
+	getParentRoute: () => root,
+	path: "/r/$code",
+	beforeLoad: () => {
+		throw redirect({ to: "/", replace: true });
 	},
 });
 
@@ -39,7 +54,7 @@ const profile = createRoute({
 const privacy = createRoute({ getParentRoute: () => root, path: "/privacy", component: () => <LegalPage doc="privacy" /> });
 const terms = createRoute({ getParentRoute: () => root, path: "/terms", component: () => <LegalPage doc="terms" /> });
 
-const tree = root.addChildren([home, party, daily, atlas, me, profile, privacy, terms]);
+const tree = root.addChildren([home, party, result, daily, atlas, me, profile, privacy, terms]);
 
 export const router = createRouter({ routeTree: tree, defaultPreload: "intent", scrollRestoration: true });
 

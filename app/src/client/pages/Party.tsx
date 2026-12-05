@@ -5,6 +5,7 @@ import { GAME_IDS, GAMES, type GameId } from "../../shared/games";
 import { pick } from "../../shared/locale";
 import type { PlayerView, RoomView } from "../../shared/protocol";
 import { startProblem } from "../../shared/protocol";
+import { encodeResult } from "../../shared/result";
 import { Art, GameArt } from "../art/scenes";
 import { GAME_VIEWS } from "../games";
 import { ExampleRound } from "../games/ExampleRound";
@@ -105,13 +106,18 @@ function stageKey(room: RoomView): string {
 	return `${s.game}-${s.round}-${s.phase}`;
 }
 
-/** Every new game phase gets a sound cue; reveals get their own. */
+/** Every new game phase gets a sound cue, reveals their own; the music grooves while a round is running. */
 function usePhaseSound(room: RoomView) {
 	const phase = room.stage.kind === "game" ? stageKey(room) : null;
 	const reveal = room.stage.kind === "game" && room.stage.phase === "reveal";
 	useEffect(() => {
 		if (phase) sound.play(reveal ? "reveal" : "phase");
 	}, [phase, reveal]);
+	const playing = phase !== null && !reveal;
+	useEffect(() => {
+		sound.setMood(playing ? "play" : "calm");
+		return () => sound.setMood("calm");
+	}, [playing]);
 }
 
 function StageContent({ room, party, me, screen }: { room: RoomView; party: PartyHandle; me: PlayerView | null; screen: boolean }) {
@@ -434,7 +440,7 @@ function ShareResult({
 	const mine = rows.find((r) => r.id === me.id)?.score ?? 0;
 	const share = async () => {
 		const text = t.party.shareText(pick(GAMES[game].name, locale), place, rows.length, mine > apertus);
-		const url = window.location.origin;
+		const url = `${window.location.origin}/r/${encodeResult({ game, place, of: rows.length, beat: mine > apertus, locale, name: me.name })}`;
 		if (navigator.share) {
 			await navigator.share({ text, url }).catch(() => {});
 			return;

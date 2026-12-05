@@ -3,6 +3,7 @@
  * site style gets its own instrument. Cues are short melodic gestures.
  */
 import type { StyleSpec } from "../styles/styles";
+import { type Mood, Music } from "./music";
 
 export type Cue =
 	| "tap"
@@ -136,6 +137,8 @@ const CUES: Record<Cue, [number, number, number][]> = {
 const ROOT: Record<Pack, number> = { toy: 523.25, click: 880, synth: 220, bleep: 440, bell: 659.25 };
 const BEAT: Record<Pack, number> = { toy: 0.42, click: 0.3, synth: 0.36, bleep: 0.3, bell: 0.5 };
 
+const MUSIC_LEVEL = 0.2;
+
 class SoundEngine {
 	private ctx: AudioContext | null = null;
 	private master: GainNode | null = null;
@@ -145,6 +148,7 @@ class SoundEngine {
 	private enabled = true;
 	private music: Music | null = null;
 	private musicWanted = false;
+	private mood: Mood = "calm";
 
 	/** Must be called from a user gesture once, to unlock audio on mobile. Muted, no audio context is created at all. */
 	unlock() {
@@ -162,7 +166,7 @@ class SoundEngine {
 		this.sfx = ctx.createGain();
 		this.sfx.connect(this.master);
 		this.musicBus = ctx.createGain();
-		this.musicBus.gain.value = 0.18;
+		this.musicBus.gain.value = MUSIC_LEVEL;
 		this.musicBus.connect(this.master);
 		if (this.musicWanted) this.startMusic();
 	}
@@ -183,8 +187,16 @@ class SoundEngine {
 		} else if (!this.music) this.startMusic();
 	}
 
+	/** Calm between games, the full groove during a round. */
+	setMood(mood: Mood) {
+		if (mood === this.mood) return;
+		this.mood = mood;
+		this.music?.setMood(mood);
+	}
+
 	play(cue: Cue) {
 		if (!this.enabled || !this.ctx || !this.sfx) return;
+		if (cue !== "type" && cue !== "tick") this.duck();
 		if (cue === "whoosh") return this.noise(0.35, 0.25);
 		if (this.pack === "click" && (cue === "tap" || cue === "tick")) this.noise(0.02, 0.4);
 		const beat = BEAT[this.pack];
@@ -194,7 +206,7 @@ class SoundEngine {
 		}
 	}
 
-	note(freq: number, at: number, length: number, voice: Voice, bus: AudioNode, level = 1) {
+	private note(freq: number, at: number, length: number, voice: Voice, bus: AudioNode, level = 1) {
 		const ctx = this.ctx;
 		if (!ctx) return;
 		const env = ctx.createGain();
@@ -254,66 +266,24 @@ class SoundEngine {
 		src.start();
 	}
 
+	/** Music steps back while a cue plays, so cues stay clear over it. */
+	private duck() {
+		const gain = this.musicBus?.gain;
+		if (!gain || !this.ctx) return;
+		const now = this.ctx.currentTime;
+		gain.cancelScheduledValues(now);
+		gain.setTargetAtTime(MUSIC_LEVEL * 0.4, now, 0.02);
+		gain.setTargetAtTime(MUSIC_LEVEL, now + 0.4, 0.3);
+	}
+
 	private startMusic() {
 		if (!this.ctx || !this.musicBus || this.music) return;
-		this.music = new Music(this, this.ctx, this.musicBus, this.pack);
+		this.music = new Music(this.ctx, this.musicBus, this.pack, this.mood);
 	}
 
 	private stopMusic() {
 		this.music?.stop();
 		this.music = null;
-	}
-
-	voice(pack: Pack): Voice {
-		return VOICES[pack];
-	}
-}
-
-/** A light looping progression with a soft arpeggio, per style. */
-class Music {
-	private timer: number;
-	private step = 0;
-	private next: number;
-
-	constructor(
-		private engine: SoundEngine,
-		private ctx: AudioContext,
-		private bus: GainNode,
-		private pack: Pack,
-	) {
-		this.next = ctx.currentTime + 0.1;
-		this.timer = window.setInterval(() => this.schedule(), 100);
-	}
-
-	private schedule() {
-		const progression = [
-			[0, 4, 7],
-			[-3, 0, 4],
-			[-7, -3, 0],
-			[-5, -1, 2],
-		];
-		const sixteenth = (BEAT[this.pack] * 1.4) / 2;
-		const root = ROOT[this.pack] / (this.pack === "synth" ? 1 : 2);
-		const voice = { ...this.engine.voice(this.pack), release: this.pack === "bell" ? 1.2 : 0.3 };
-		while (this.next < this.ctx.currentTime + 0.3) {
-			const chord = progression[Math.floor(this.step / 16) % progression.length] as number[];
-			const position = this.step % 16;
-			if (position === 0) {
-				for (const semi of chord)
-					this.engine.note(root * 2 ** ((semi - 12) / 12), this.next, sixteenth * 14, { ...voice, attack: 0.3, release: 1 }, this.bus, 0.5);
-			}
-			if (position % 2 === 0) {
-				const semi = chord[(position / 2) % chord.length] as number;
-				const octave = position % 8 === 4 ? 12 : 0;
-				this.engine.note(root * 2 ** ((semi + octave) / 12), this.next, sixteenth, voice, this.bus, 0.6);
-			}
-			this.step += 1;
-			this.next += sixteenth;
-		}
-	}
-
-	stop() {
-		window.clearInterval(this.timer);
 	}
 }
 

@@ -39,6 +39,11 @@ export const api = {
 	exportMe: () => request<unknown>("/api/me/export"),
 	forgetAnswers: () => request<null>("/api/me/answers", { method: "DELETE" }),
 	deleteMe: () => request<null>("/api/me", { method: "DELETE" }),
+	/** Mail a confirmation link for a recovery address. */
+	setEmail: (email: string) => post<null>("/api/me/email", { email }),
+	removeEmail: () => request<null>("/api/me/email", { method: "DELETE" }),
+	/** Mail a sign-in link; the answer is the same whether or not the address belongs to anyone. */
+	emailLink: (email: string) => post<{ ok: true }>("/api/email/link", { email }),
 
 	/** Claim or change the public handle; a taken or invalid handle comes back as a problem, not an error. */
 	async claimHandle(handle: string, credit: boolean, profile: Profile): Promise<ClaimResult> {

@@ -1,6 +1,6 @@
 import { browserSupportsWebAuthn } from "@simplewebauthn/browser";
 import { useQueryClient } from "@tanstack/react-query";
-import { useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import type { MeData } from "../../shared/api";
 import { handleProblem, normalizeHandle } from "../../shared/handle";
 import { useT } from "../i18n";
@@ -11,6 +11,7 @@ import { ChartCard } from "../viz/charts";
 import { Button, cx } from "./core";
 import { Toast, useFlash } from "./feedback";
 import { Icon } from "./icons";
+import { EmailSignIn, RecoveryEmail } from "./RecoveryEmail";
 
 type Profile = MeData["profile"];
 
@@ -22,12 +23,24 @@ export function Account({ profile }: { profile: Profile | null }) {
 	const t = useT();
 	const [message, flash] = useFlash();
 	const queries = useQueryClient();
-	const refresh = () => queries.invalidateQueries({ queryKey: ["me"] });
+	const refresh = useCallback(() => queries.invalidateQueries({ queryKey: ["me"] }), [queries]);
 	const supported = browserSupportsWebAuthn();
+	useEffect(() => {
+		const url = new URL(window.location.href);
+		const result = url.searchParams.get("email");
+		if (!result) return;
+		flash(result === "confirmed" ? t.account.email.confirmed : t.account.email.invalidLink);
+		url.searchParams.delete("email");
+		window.history.replaceState(null, "", url);
+		refresh();
+	}, [flash, refresh, t]);
 	return (
 		<>
 			{profile?.handle ? (
-				<Contributor profile={profile} supported={supported} flash={flash} refresh={refresh} />
+				<div className="space-y-6">
+					<Contributor profile={profile} supported={supported} flash={flash} refresh={refresh} />
+					<RecoveryEmail profile={profile} flash={flash} refresh={refresh} />
+				</div>
 			) : (
 				<Claim profile={profile} supported={supported} flash={flash} refresh={refresh} />
 			)}
@@ -136,11 +149,12 @@ function Claim({ supported, flash, refresh }: Props & { profile: Profile | null 
 					}}
 				/>
 			</ChartCard>
-			{supported && (
-				<ChartCard title={t.account.signInTitle}>
-					<SignIn flash={flash} refresh={refresh} />
-				</ChartCard>
-			)}
+			<ChartCard title={t.account.signInTitle}>
+				<div className="space-y-4">
+					{supported && <SignIn flash={flash} refresh={refresh} />}
+					<EmailSignIn flash={flash} />
+				</div>
+			</ChartCard>
 		</div>
 	);
 }

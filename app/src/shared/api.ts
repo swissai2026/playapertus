@@ -139,6 +139,10 @@ export interface MeData {
 		handle: string | null;
 		credit: number;
 		passkeys: number;
+		/** Confirmed recovery email; only ever shown to its owner. */
+		email: string | null;
+		/** Address waiting for its confirmation link. */
+		pendingEmail: string | null;
 	};
 	totals: { rounds: number; points: number; correct: number; judged: number };
 	byGame: { game: GameId; n: number; points: number; correct: number }[];

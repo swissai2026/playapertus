@@ -10,6 +10,8 @@ export const players = sqliteTable("players", {
 	handle: text("handle").unique(),
 	/** Credit the handle in the dataset and on leaderboards. */
 	credit: integer("credit", { mode: "boolean" }).notNull().default(false),
+	/** Confirmed recovery address, lower case. Private: never public, never in the dataset. */
+	recoveryEmail: text("recovery_email").unique(),
 	/** "play" for real people, "sim" for the simulated population. */
 	source: text("source").notNull().default("play"),
 	createdAt: integer("created_at").notNull(),
@@ -189,4 +191,28 @@ export const reports = sqliteTable(
 		createdAt: integer("created_at").notNull(),
 	},
 	(t) => [primaryKey({ columns: [t.handle, t.reporterId] })],
+);
+
+/** A one-time emailed link: to confirm a recovery address or to sign in. Only a hash of the token is stored. */
+export const emailTokens = sqliteTable(
+	"email_tokens",
+	{
+		tokenHash: text("token_hash").primaryKey(),
+		/** "confirm" saves `email` on the player; "signin" starts a session for them. */
+		kind: text("kind").notNull(),
+		playerId: text("player_id").notNull(),
+		email: text("email").notNull(),
+		expiresAt: integer("expires_at").notNull(),
+	},
+	(t) => [index("email_tokens_player").on(t.playerId)],
+);
+
+/** Sign-in link requests by hashed address and by IP, counted to rate limit both. */
+export const mailAttempts = sqliteTable(
+	"mail_attempts",
+	{
+		key: text("key").notNull(),
+		at: integer("at").notNull(),
+	},
+	(t) => [index("mail_attempts_key").on(t.key, t.at)],
 );

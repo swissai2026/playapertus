@@ -20,13 +20,18 @@ import {
 	reportHandle,
 } from "./db/queries";
 import { upsertPlayer } from "./db/store";
+import { confirmEmail, emailSchema, removeEmail, startConfirmation, startSignIn, verifySignIn } from "./emailAuth";
+import { mailerFor } from "./mail";
+import { ogResponse } from "./og";
 import { profileSchema } from "./schemas";
+import { seoResponse } from "./seo";
 import { endAllSessions, endSession, existingSession, PLAYER_HEADER, session, startSession } from "./session";
 
 export { Party } from "./party";
 export { Pulse } from "./pulse";
 
 const dailySchema = z.object({ choice: z.string().max(4) });
+const emailBody = z.object({ email: emailSchema });
 const claimSchema = z.object({ handle: z.string().max(40), credit: z.boolean(), profile: profileSchema });
 /** The browser's WebAuthn JSON is checked by the verifier itself; here only its envelope. */
 const answerSchema = z.object({ id: z.string().uuid(), response: z.object({ id: z.string() }).passthrough() });
@@ -45,7 +50,13 @@ function scopeOf(request: Request): Scope {
 	return new URL(request.url).searchParams.get("scope") === "play" ? "play" : "all";
 }
 
-async function api(request: Request, env: Env, path: string): Promise<Response> {
+function redirect(to: string, headers: HeadersInit = {}): Response {
+	return new Response(null, { status: 302, headers: { Location: to, "Cache-Control": "no-store", ...headers } });
+}
+
+const clientIp = (request: Request) => request.headers.get("cf-connecting-ip") ?? "local";
+
+async function api(request: Request, env: Env, ctx: ExecutionContext, path: string): Promise<Response> {
 	if (path === "/api/party" && request.method === "POST") {
 		return Response.json({ code: newRoomCode() });
 	}
@@ -119,6 +130,27 @@ async function api(request: Request, env: Env, path: string): Promise<Response> 
 		const s = await startSession(env.DB, player);
 		return Response.json({ player }, { headers: { "Set-Cookie": s.setCookie as string } });
 	}
+	if (path === "/api/email/link" && request.method === "POST") {
+		const asked = await body(request, emailBody);
+		if (!asked) return new Response("bad request", { status: 400 });
+		const send = await startSignIn(env.DB, mailerFor(env), new URL(request.url).origin, clientIp(request), asked.email);
+		if (send) ctx.waitUntil(send().catch((e) => console.error("mail failed", e)));
+		return Response.json({ ok: true });
+	}
+	if (path === "/api/email/verify" && request.method === "GET") {
+		const token = new URL(request.url).searchParams.get("token") ?? "";
+		const player = /^[a-f0-9]{64}$/.test(token) ? await verifySignIn(env.DB, token) : null;
+		if (!player) return redirect("/me?email=invalid");
+		// This browser now plays as the contributor; its old guest session ends.
+		await endSession(env.DB, request);
+		const s = await startSession(env.DB, player);
+		return redirect("/me", { "Set-Cookie": s.setCookie as string });
+	}
+	if (path === "/api/email/confirm" && request.method === "GET") {
+		const token = new URL(request.url).searchParams.get("token") ?? "";
+		const ok = /^[a-f0-9]{64}$/.test(token) && (await confirmEmail(env.DB, token));
+		return redirect(ok ? "/me?email=confirmed" : "/me?email=invalid");
+	}
 	if (path.startsWith("/api/me")) {
 		const player = await existingSession(env.DB, request);
 		if (!player) return new Response("no session", { status: 401 });
@@ -144,6 +176,17 @@ async function api(request: Request, env: Env, path: string): Promise<Response> 
 				answer && (await verifyRegistration(env.DB, request, player, answer.id, answer.response as unknown as RegistrationResponseJSON));
 			return ok ? new Response(null, { status: 204 }) : new Response("not verified", { status: 400 });
 		}
+		if (path === "/api/me/email" && request.method === "POST") {
+			const asked = await body(request, emailBody);
+			if (!asked) return new Response("bad request", { status: 400 });
+			const sent = await startConfirmation(env.DB, mailerFor(env), new URL(request.url).origin, clientIp(request), player, asked.email);
+			if (sent === "no-handle") return new Response("claim a handle first", { status: 409 });
+			return sent === "sent" ? new Response(null, { status: 204 }) : new Response("try again later", { status: 429 });
+		}
+		if (path === "/api/me/email" && request.method === "DELETE") {
+			await removeEmail(env.DB, player);
+			return new Response(null, { status: 204 });
+		}
 		if (path === "/api/me/export" && request.method === "GET") {
 			return Response.json(await exportPlayer(env.DB, player));
 		}
@@ -161,9 +204,13 @@ async function api(request: Request, env: Env, path: string): Promise<Response> 
 }
 
 export default {
-	async fetch(request, env) {
+	async fetch(request, env, ctx) {
 		const url = new URL(request.url);
-		if (url.pathname.startsWith("/api/")) return api(request, env, url.pathname);
+		if (url.pathname.startsWith("/api/")) return api(request, env, ctx, url.pathname);
+		const card = await ogResponse(request, env, ctx);
+		if (card) return card;
+		const seo = await seoResponse(request, env);
+		if (seo) return seo;
 		const party = await routePartykitRequest(request, env, {
 			onBeforeConnect: async (req, lobby) => {
 				if (lobby.className !== "Party") return;

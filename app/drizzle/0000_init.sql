@@ -70,6 +70,15 @@ CREATE TABLE `daily_puzzles` (
 	FOREIGN KEY (`evidence_id`) REFERENCES `evidence`(`id`) ON UPDATE no action ON DELETE no action
 );
 --> statement-breakpoint
+CREATE TABLE `email_tokens` (
+	`token_hash` text PRIMARY KEY NOT NULL,
+	`kind` text NOT NULL,
+	`player_id` text NOT NULL,
+	`email` text NOT NULL,
+	`expires_at` integer NOT NULL
+);
+--> statement-breakpoint
+CREATE INDEX `email_tokens_player` ON `email_tokens` (`player_id`);--> statement-breakpoint
 CREATE TABLE `evidence` (
 	`id` text PRIMARY KEY NOT NULL,
 	`game_id` text NOT NULL,
@@ -104,6 +113,12 @@ CREATE TABLE `games` (
 	`source` text DEFAULT 'play' NOT NULL
 );
 --> statement-breakpoint
+CREATE TABLE `mail_attempts` (
+	`key` text NOT NULL,
+	`at` integer NOT NULL
+);
+--> statement-breakpoint
+CREATE INDEX `mail_attempts_key` ON `mail_attempts` (`key`,`at`);--> statement-breakpoint
 CREATE TABLE `passkeys` (
 	`id` text PRIMARY KEY NOT NULL,
 	`player_id` text NOT NULL,
@@ -122,12 +137,14 @@ CREATE TABLE `players` (
 	`share` integer DEFAULT false NOT NULL,
 	`handle` text,
 	`credit` integer DEFAULT false NOT NULL,
+	`recovery_email` text,
 	`source` text DEFAULT 'play' NOT NULL,
 	`created_at` integer NOT NULL,
 	`last_seen` integer NOT NULL
 );
 --> statement-breakpoint
 CREATE UNIQUE INDEX `players_handle_unique` ON `players` (`handle`);--> statement-breakpoint
+CREATE UNIQUE INDEX `players_recovery_email_unique` ON `players` (`recovery_email`);--> statement-breakpoint
 CREATE TABLE `reports` (
 	`handle` text NOT NULL,
 	`reporter_id` text NOT NULL,

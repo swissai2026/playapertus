@@ -15,8 +15,11 @@ const NAME_MAX = 20;
 const MAX_PLAYERS = 99;
 
 export function cleanName(name: string): string {
-	// biome-ignore lint/suspicious/noControlCharactersInRegex: control characters are exactly what is removed
-	return name.replace(/[\u0000-\u001f\u007f<>&"]/g, "").replace(/\s+/g, " ").trim().slice(0, NAME_MAX);
+	return name
+		.replace(/[\p{Cc}<>&"]/gu, "")
+		.replace(/\s+/g, " ")
+		.trim()
+		.slice(0, NAME_MAX);
 }
 
 /** The path segment after `/r/`, such as `bluff-2-5-1-fr-Leo`. */

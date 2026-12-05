@@ -29,8 +29,14 @@ interface Copy {
 
 const COPY: Record<Locale, Copy> = {
 	en: {
-		home: ["Apertus Party: catch the AI, fool the AI", "Party games where one player is an AI. Catch it, and map what it doesn't know about Switzerland."],
-		atlas: ["The Atlas: how well does Apertus know Switzerland?", "Every round anyone plays adds to a live, open map of what the Swiss LLM Apertus knows, canton by canton."],
+		home: [
+			"Apertus Party: catch the AI, fool the AI",
+			"Party games where one player is an AI. Catch it, and map what it doesn't know about Switzerland.",
+		],
+		atlas: [
+			"The Atlas: how well does Apertus know Switzerland?",
+			"Every round anyone plays adds to a live, open map of what the Swiss LLM Apertus knows, canton by canton.",
+		],
 		daily: ["Daily puzzle", "One puzzle a day, the same for everyone. Can you tell what Apertus got wrong? Takes a minute."],
 		me: ["My profile", "Your rounds, your handle and your data."],
 		privacy: ["Privacy", "How Apertus Party handles your data, under Swiss law."],
@@ -44,8 +50,14 @@ const COPY: Record<Locale, Copy> = {
 		],
 	},
 	fr: {
-		home: ["Apertus Party : piège l'IA, trompe l'IA", "Des jeux de soirée où l'un des joueurs est une IA. Démasquez-la et cartographiez ce qu'elle ignore de la Suisse."],
-		atlas: ["L'Atlas : Apertus connaît-il bien la Suisse ?", "Chaque partie enrichit une carte ouverte et vivante de ce que le LLM suisse Apertus sait, canton par canton."],
+		home: [
+			"Apertus Party : piège l'IA, trompe l'IA",
+			"Des jeux de soirée où l'un des joueurs est une IA. Démasquez-la et cartographiez ce qu'elle ignore de la Suisse.",
+		],
+		atlas: [
+			"L'Atlas : Apertus connaît-il bien la Suisse ?",
+			"Chaque partie enrichit une carte ouverte et vivante de ce que le LLM suisse Apertus sait, canton par canton.",
+		],
 		daily: ["Énigme du jour", "Une énigme par jour, la même pour tout le monde. Saurez-vous voir où Apertus s'est trompé ? Une minute."],
 		me: ["Mon profil", "Vos parties, votre pseudo et vos données."],
 		privacy: ["Confidentialité", "Comment Apertus Party traite vos données, selon le droit suisse."],
@@ -59,8 +71,14 @@ const COPY: Record<Locale, Copy> = {
 		],
 	},
 	de: {
-		home: ["Apertus Party: Erwische die KI, täusche die KI", "Partyspiele, bei denen eine Mitspielerin eine KI ist. Entlarve sie und kartiere, was sie über die Schweiz nicht weiss."],
-		atlas: ["Der Atlas: Wie gut kennt Apertus die Schweiz?", "Jede gespielte Runde erweitert eine offene Live-Karte dessen, was das Schweizer LLM Apertus weiss, Kanton für Kanton."],
+		home: [
+			"Apertus Party: Erwische die KI, täusche die KI",
+			"Partyspiele, bei denen eine Mitspielerin eine KI ist. Entlarve sie und kartiere, was sie über die Schweiz nicht weiss.",
+		],
+		atlas: [
+			"Der Atlas: Wie gut kennt Apertus die Schweiz?",
+			"Jede gespielte Runde erweitert eine offene Live-Karte dessen, was das Schweizer LLM Apertus weiss, Kanton für Kanton.",
+		],
 		daily: ["Tagesrätsel", "Ein Rätsel pro Tag, für alle dasselbe. Siehst du, wo Apertus danebenlag? Dauert eine Minute."],
 		me: ["Mein Profil", "Deine Runden, dein Name und deine Daten."],
 		privacy: ["Datenschutz", "Wie Apertus Party mit deinen Daten umgeht, nach Schweizer Recht."],
@@ -74,8 +92,14 @@ const COPY: Record<Locale, Copy> = {
 		],
 	},
 	it: {
-		home: ["Apertus Party: scova l'IA, inganna l'IA", "Giochi in compagnia in cui uno dei giocatori è un'IA. Scovala e mappa ciò che non sa della Svizzera."],
-		atlas: ["L'Atlante: quanto conosce la Svizzera Apertus?", "Ogni partita arricchisce una mappa aperta e dal vivo di ciò che l'LLM svizzero Apertus sa, cantone per cantone."],
+		home: [
+			"Apertus Party: scova l'IA, inganna l'IA",
+			"Giochi in compagnia in cui uno dei giocatori è un'IA. Scovala e mappa ciò che non sa della Svizzera.",
+		],
+		atlas: [
+			"L'Atlante: quanto conosce la Svizzera Apertus?",
+			"Ogni partita arricchisce una mappa aperta e dal vivo di ciò che l'LLM svizzero Apertus sa, cantone per cantone.",
+		],
 		daily: ["Enigma del giorno", "Un enigma al giorno, uguale per tutti. Sai vedere dove Apertus ha sbagliato? Ci vuole un minuto."],
 		me: ["Il mio profilo", "Le tue partite, il tuo nome e i tuoi dati."],
 		privacy: ["Privacy", "Come Apertus Party tratta i tuoi dati, secondo il diritto svizzero."],
@@ -123,7 +147,13 @@ export function pageMeta(pathname: string, locale: Locale): PageMeta {
 	if (path.startsWith("/p/")) return make(c.party, path, site, true);
 	const shared = path.startsWith("/r/") ? decodeResult(path.slice(3)) : null;
 	if (shared) {
-		const [title, description] = c.result(pick(GAMES[shared.game].name, shared.locale), shared.place, shared.of, shared.beat, shared.name);
+		const [title, description] = COPY[shared.locale].result(
+			pick(GAMES[shared.game].name, shared.locale),
+			shared.place,
+			shared.of,
+			shared.beat,
+			shared.name,
+		);
 		return { title: `${title} | ${SITE_NAME}`, description, path, noindex: true, image: `/og/r/${path.slice(3)}.png` };
 	}
 	return make(c.notFound, path, site, true);
@@ -131,3 +161,40 @@ export function pageMeta(pathname: string, locale: Locale): PageMeta {
 
 /** Pages worth listing in the sitemap. */
 export const STATIC_PAGES = ["/", "/atlas", "/daily", "/privacy", "/terms"] as const;
+
+export interface MetaTag {
+	/** `name`, `property` or `rel` attribute, whichever identifies the tag. */
+	key: "name" | "property" | "rel";
+	id: string;
+	/** `content` for meta tags, `href` for links. */
+	value: string;
+}
+
+const OG_LOCALE: Record<Locale, string> = { en: "en_US", fr: "fr_CH", de: "de_CH", it: "it_CH" };
+
+/** Every head tag a page needs, as data, so the Worker and the client write the same ones. */
+export function metaTags(meta: PageMeta, origin: string, locale: Locale): MetaTag[] {
+	const url = origin + (meta.path === "/" ? "/" : meta.path);
+	const image = origin + meta.image;
+	const m = (key: "name" | "property", id: string, value: string): MetaTag => ({ key, id, value });
+	return [
+		m("name", "description", meta.description),
+		m("name", "robots", meta.noindex ? "noindex, nofollow" : "index, follow"),
+		{ key: "rel", id: "canonical", value: url },
+		m("property", "og:type", "website"),
+		m("property", "og:site_name", SITE_NAME),
+		m("property", "og:locale", OG_LOCALE[locale]),
+		m("property", "og:title", meta.title),
+		m("property", "og:description", meta.description),
+		m("property", "og:url", url),
+		m("property", "og:image", image),
+		m("property", "og:image:type", "image/png"),
+		m("property", "og:image:width", "1200"),
+		m("property", "og:image:height", "630"),
+		m("property", "og:image:alt", meta.title),
+		m("name", "twitter:card", "summary_large_image"),
+		m("name", "twitter:title", meta.title),
+		m("name", "twitter:description", meta.description),
+		m("name", "twitter:image", image),
+	];
+}

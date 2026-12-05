@@ -5,8 +5,24 @@
 	"compatibility_date": "2026-11-01",
 	"compatibility_flags": ["nodejs_compat"],
 	"assets": {
+		"binding": "ASSETS",
 		"not_found_handling": "single-page-application",
-		"run_worker_first": ["/api/*", "/parties/*"]
+		"run_worker_first": [
+			"/api/*",
+			"/parties/*",
+			"/og/*",
+			"/robots.txt",
+			"/sitemap.xml",
+			"/",
+			"/atlas",
+			"/daily",
+			"/me",
+			"/privacy",
+			"/terms",
+			"/p/*",
+			"/u/*",
+			"/r/*"
+		]
 	},
 	"durable_objects": {
 		"bindings": [{ "name": "Party", "class_name": "Party" }, { "name": "Pulse", "class_name": "Pulse" }]
