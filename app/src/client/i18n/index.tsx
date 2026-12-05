@@ -1,13 +1,32 @@
-import { createContext, type ReactNode, useContext, useEffect } from "react";
+import { createContext, type ReactNode, useContext, useEffect, useReducer } from "react";
 import { type CantonCode, canton } from "../../shared/cantons";
 import { type Locale, pick } from "../../shared/locale";
 import { useSettings } from "../lib/settings";
-import { de } from "./de";
 import { en, type Messages } from "./en";
-import { fr } from "./fr";
-import { it } from "./it";
 
-export const MESSAGES: Record<Locale, Messages> = { en, fr, de, it };
+/** English ships with the app; the other languages load when someone reads them. */
+const LOADERS: Record<Exclude<Locale, "en">, () => Promise<Messages>> = {
+	fr: () => import("./fr").then((m) => m.fr),
+	de: () => import("./de").then((m) => m.de),
+	it: () => import("./it").then((m) => m.it),
+};
+const loaded: Partial<Record<Locale, Messages>> = { en };
+const pending = new Map<Locale, Promise<Messages>>();
+
+export function loadMessages(locale: Locale): Promise<Messages> {
+	const ready = loaded[locale];
+	if (ready) return Promise.resolve(ready);
+	if (locale === "en") return Promise.resolve(en);
+	let load = pending.get(locale);
+	if (!load) {
+		load = LOADERS[locale]().then((messages) => {
+			loaded[locale] = messages;
+			return messages;
+		});
+		pending.set(locale, load);
+	}
+	return load;
+}
 
 /** A language's name in the reader's language, from its tag ("gsw" reads "Schweizerdeutsch" in German). */
 export function languageLabel(tag: string, locale: Locale): string {
@@ -23,17 +42,31 @@ export const LOCALE_NAMES: Record<Locale, string> = {
 
 const I18n = createContext<{ t: Messages; locale: Locale }>({ t: en, locale: "en" });
 
-export function I18nProvider({ children }: { children: ReactNode }) {
-	const locale = useSettings((s) => s.locale);
+/**
+ * The messages for a locale once loaded; until then whatever the surrounding
+ * tree already reads, so switching language never blanks or remounts the page.
+ */
+function useLocaleValue(locale: Locale): { t: Messages; locale: Locale } {
+	const outer = useContext(I18n);
+	const [, rerender] = useReducer((n: number) => n + 1, 0);
+	const t = loaded[locale];
 	useEffect(() => {
-		document.documentElement.lang = locale;
-	}, [locale]);
-	return <I18n.Provider value={{ t: MESSAGES[locale], locale }}>{children}</I18n.Provider>;
+		if (!t) void loadMessages(locale).then(rerender);
+	}, [locale, t]);
+	return t ? { t, locale } : outer;
+}
+
+export function I18nProvider({ children }: { children: ReactNode }) {
+	const value = useLocaleValue(useSettings((s) => s.locale));
+	useEffect(() => {
+		document.documentElement.lang = value.locale;
+	}, [value.locale]);
+	return <I18n.Provider value={value}>{children}</I18n.Provider>;
 }
 
 /** Show a part of the page in another language, e.g. the big screen in the table's language. */
 export function LocaleScope({ locale, children }: { locale: Locale; children: ReactNode }) {
-	return <I18n.Provider value={{ t: MESSAGES[locale], locale }}>{children}</I18n.Provider>;
+	return <I18n.Provider value={useLocaleValue(locale)}>{children}</I18n.Provider>;
 }
 
 export function useT(): Messages {

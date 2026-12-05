@@ -4,7 +4,8 @@ import { RouterProvider } from "@tanstack/react-router";
 import { MotionConfig } from "motion/react";
 import { StrictMode, Suspense } from "react";
 import { createRoot } from "react-dom/client";
-import { I18nProvider } from "./i18n";
+import { I18nProvider, loadMessages } from "./i18n";
+import { getSettings } from "./lib/settings";
 import { router } from "./router";
 import { StyleProvider } from "./styles/StyleProvider";
 import { Spinner } from "./ui/core";
@@ -13,6 +14,9 @@ const queries = new QueryClient({ defaultOptions: { queries: { staleTime: 15_000
 
 const root = document.getElementById("root");
 if (!root) throw new Error("missing #root");
+
+// The first screen reads in its own language, never a flash of English.
+await loadMessages(getSettings().locale);
 
 createRoot(root).render(
 	<StrictMode>
