@@ -333,7 +333,7 @@ function Lobby({ room, party, me }: { room: RoomView; party: PartyHandle; me: Pl
 					</div>
 					<Button
 						size="xl"
-						className="sticky bottom-3 w-full"
+						className="sticky bottom-3 w-full backdrop-blur-md"
 						cue="phase"
 						disabled={online < GAMES[chosen].minPlayers}
 						onClick={() => party.send({ t: "start", game: chosen })}
