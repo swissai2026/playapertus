@@ -483,9 +483,9 @@ export const de: Messages = {
 	account: {
 		claimTitle: "Sichere dir deinen Namen",
 		claimHelpFresh:
-			"Wähle einen öffentlichen Namen, damit deine künftigen Runden im offenen Datensatz genannt werden und du auf den Bestenlisten erscheinst. Kein Passwort. Die E-Mail ist optional und dient nur dazu, deinen Namen wiederzufinden.",
+			"Wähle einen öffentlichen Namen, damit deine künftigen Runden im offenen Datensatz genannt werden und du auf den Bestenlisten erscheinst. Kein Passwort.",
 		claimHelp:
-			"Werde im offenen Datensatz genannt, erscheine auf den Bestenlisten und behalte deinen Verlauf auf jedem Gerät. Kein Passwort. Die E-Mail ist optional und dient nur dazu, deinen Namen wiederzufinden.",
+			"Werde im offenen Datensatz genannt, erscheine auf den Bestenlisten und behalte deinen Verlauf auf jedem Gerät. Kein Passwort.",
 		handle: "Dein öffentlicher Name",
 		credit: (handle: string) => `Nenn mich als @${handle} im offenen Datensatz`,
 		creditPlain: "Nenn mich mit Namen im offenen Datensatz",
@@ -524,6 +524,8 @@ export const de: Messages = {
 		recoverable: "Auf anderen Geräten sicher",
 		atRisk: "Noch nicht gesichert",
 		atRiskHelp: "Verlierst du dieses Gerät, verlierst du deinen Namen. Füge einen Passkey oder eine Wiederherstellungs-E-Mail hinzu.",
+		atRiskHelpPasskey: "Verlierst du dieses Gerät, verlierst du deinen Namen. Füge einen Passkey hinzu, um ihn zu behalten.",
+		emailOptional: "Die E-Mail ist optional und dient nur dazu, deinen Namen wiederzufinden.",
 		noPasskeys: "Dieser Browser unterstützt keine Passkeys.",
 		email: {
 			title: "Wiederherstellungs-E-Mail",

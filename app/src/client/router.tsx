@@ -1,5 +1,5 @@
 import { createRootRoute, createRoute, createRouter, lazyRouteComponent, Outlet, redirect } from "@tanstack/react-router";
-import { atlasQuery, dailyQuery, queries, roundsQuery } from "./lib/queries";
+import { atlasQuery, dailyQuery, featuresQuery, queries, roundsQuery } from "./lib/queries";
 import { useSeo } from "./lib/seo";
 import { HomePage } from "./pages/Home";
 import { NotFoundPage } from "./pages/NotFound";
@@ -55,7 +55,12 @@ const atlas = createRoute({
 	component: lazyRouteComponent(() => import("./pages/Atlas")),
 	loader: () => briefly(queries.prefetchQuery(atlasQuery("all"))),
 });
-const me = createRoute({ getParentRoute: () => root, path: "/me", component: lazyRouteComponent(() => import("./pages/Me")) });
+const me = createRoute({
+	getParentRoute: () => root,
+	path: "/me",
+	component: lazyRouteComponent(() => import("./pages/Me")),
+	loader: () => briefly(queries.prefetchQuery(featuresQuery)),
+});
 const emailLink = createRoute({
 	getParentRoute: () => root,
 	path: "/email",

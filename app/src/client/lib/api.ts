@@ -3,7 +3,7 @@ import type { startAuthentication, startRegistration } from "@simplewebauthn/bro
 /** Passkeys are rare: the WebAuthn helper loads only when one is used. */
 const webauthn = () => import("@simplewebauthn/browser");
 
-import type { AtlasData, Leaderboard, MeData, PublicProfile, Scope } from "../../shared/api";
+import type { AtlasData, Features, Leaderboard, MeData, PublicProfile, Scope } from "../../shared/api";
 import type { DailyState } from "../../shared/daily";
 import type { HandleProblem } from "../../shared/handle";
 import type { Profile } from "../../shared/protocol";
@@ -35,6 +35,7 @@ export const api = {
 	async report(handle: string): Promise<void> {
 		await fetch(`/api/u/${handle}/report`, { method: "POST" });
 	},
+	features: () => request<Features>("/api/features"),
 	me: () => request<MeData | null>("/api/me"),
 	exportMe: () => request<unknown>("/api/me/export"),
 	forgetAnswers: () => request<null>("/api/me/answers", { method: "DELETE" }),

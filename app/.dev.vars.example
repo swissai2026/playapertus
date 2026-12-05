@@ -1,5 +1,6 @@
 PUBLICAI_API_KEY=
-# Recovery email. Leave SMTP_USER and SMTP_PASSWORD unset in development: mails are logged to the console.
+# Recovery email. Optional: without SMTP_USER and SMTP_PASSWORD, production switches recovery email off
+# and development logs mails to the console.
 # Infomaniak has no HTTP send API, so mail goes through its SMTP (mail.infomaniak.com, port 587, STARTTLS).
 # SMTP_USER is the full address of a mailbox, SMTP_PASSWORD a password generated for it in the Infomaniak manager.
 SMTP_USER=

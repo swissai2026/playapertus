@@ -480,9 +480,9 @@ export const it: Messages = {
 	account: {
 		claimTitle: "Riserva il tuo nome",
 		claimHelpFresh:
-			"Scegli un nome pubblico per essere citato nel dataset aperto per i tuoi prossimi round e comparire nelle classifiche. Nessuna password. L'e-mail è facoltativa e serve solo a recuperare il tuo nome.",
+			"Scegli un nome pubblico per essere citato nel dataset aperto per i tuoi prossimi round e comparire nelle classifiche. Nessuna password.",
 		claimHelp:
-			"Fatti citare nel dataset aperto, compari nelle classifiche e ritrova la tua cronologia su ogni dispositivo. Nessuna password. L'e-mail è facoltativa e serve solo a recuperare il tuo nome.",
+			"Fatti citare nel dataset aperto, compari nelle classifiche e ritrova la tua cronologia su ogni dispositivo. Nessuna password.",
 		handle: "Il tuo nome pubblico",
 		credit: (handle: string) => `Citami come @${handle} nel dataset aperto`,
 		creditPlain: "Citami per nome nel dataset aperto",
@@ -521,6 +521,8 @@ export const it: Messages = {
 		recoverable: "Al sicuro su altri dispositivi",
 		atRisk: "Non ancora al sicuro",
 		atRiskHelp: "Se perdi questo dispositivo perdi il tuo nome. Aggiungi una passkey o un'e-mail di recupero.",
+		atRiskHelpPasskey: "Se perdi questo dispositivo perdi il tuo nome. Aggiungi una passkey per tenerlo.",
+		emailOptional: "L'e-mail è facoltativa e serve solo a recuperare il tuo nome.",
 		noPasskeys: "Questo browser non supporta le passkey.",
 		email: {
 			title: "E-mail di recupero",

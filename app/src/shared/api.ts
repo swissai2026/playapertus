@@ -20,6 +20,8 @@ export interface EvidenceCard {
 	score: number;
 	reactions: number;
 	createdAt: number;
+	/** How many players said Apertus's answer on this round was not right. */
+	flags?: number;
 	/** Who got the round right, on cards that show it: credited handles, the rest counted. */
 	foundBy?: { handles: string[]; others: number } | null;
 }
@@ -126,6 +128,12 @@ export interface PublicProfile {
 	rate: number;
 	byGame: { game: GameId; n: number }[];
 	recent: EvidenceStory[];
+}
+
+/** Optional features this deployment has switched on. */
+export interface Features {
+	/** Recovery email and sign-in links: on only where mail can be sent. */
+	mail: boolean;
 }
 
 export interface MeData {

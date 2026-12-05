@@ -1,7 +1,7 @@
 import type { AuthenticationResponseJSON, RegistrationResponseJSON } from "@simplewebauthn/server";
 import { routePartykitRequest } from "partyserver";
 import { z } from "zod";
-import type { Scope } from "../shared/api";
+import type { Features, Scope } from "../shared/api";
 import { dayKey } from "../shared/daily";
 import { isRoomCode, ROOM_ALPHABET, ROOM_CODE_LENGTH } from "../shared/protocol";
 import { authenticationOptions, claimHandle, registrationOptions, verifyAuthentication, verifyRegistration } from "./auth";
@@ -33,6 +33,8 @@ export { Pulse } from "./pulse";
 const dailySchema = z.object({ choice: z.string().max(4) });
 const emailBody = z.object({ email: emailSchema });
 const tokenBody = z.object({ token: z.string().regex(/^[a-f0-9]{64}$/) });
+/** Mail endpoints on a deployment without SMTP settings. */
+const MAIL_OFF = () => new Response("mail is off", { status: 404 });
 const linkBody = tokenBody.extend({ kind: z.enum(["confirm", "signin"]) });
 const claimSchema = z.object({ handle: z.string().max(40), credit: z.boolean(), profile: profileSchema });
 /** The browser's WebAuthn JSON is checked by the verifier itself; here only its envelope. */
@@ -117,6 +119,9 @@ async function api(request: Request, env: Env, ctx: ExecutionContext, path: stri
 			}),
 		);
 	}
+	if (path === "/api/features" && request.method === "GET") {
+		return Response.json({ mail: mailerFor(env) !== null } satisfies Features);
+	}
 	if (path === "/api/dataset.json" && request.method === "GET") {
 		return Response.json(await dataset(env.DB), {
 			headers: { "Content-Disposition": 'attachment; filename="apertus-party-dataset.json"' },
@@ -143,9 +148,11 @@ async function api(request: Request, env: Env, ctx: ExecutionContext, path: stri
 		return Response.json({ player }, { headers: { "Set-Cookie": s.setCookie as string } });
 	}
 	if (path === "/api/email/link" && request.method === "POST") {
+		const mailer = mailerFor(env);
+		if (!mailer) return MAIL_OFF();
 		const asked = await body(request, emailBody);
 		if (!asked) return new Response("bad request", { status: 400 });
-		const send = await startSignIn(env.DB, mailerFor(env), new URL(request.url).origin, clientIp(request), asked.email);
+		const send = await startSignIn(env.DB, mailer, new URL(request.url).origin, clientIp(request), asked.email);
 		if (send) ctx.waitUntil(send().catch((e) => console.error("mail failed", e)));
 		return Response.json({ ok: true });
 	}
@@ -195,9 +202,11 @@ async function api(request: Request, env: Env, ctx: ExecutionContext, path: stri
 			return ok ? new Response(null, { status: 204 }) : new Response("not verified", { status: 400 });
 		}
 		if (path === "/api/me/email" && request.method === "POST") {
+			const mailer = mailerFor(env);
+			if (!mailer) return MAIL_OFF();
 			const asked = await body(request, emailBody);
 			if (!asked) return new Response("bad request", { status: 400 });
-			const sent = await startConfirmation(env.DB, mailerFor(env), new URL(request.url).origin, clientIp(request), player, asked.email);
+			const sent = await startConfirmation(env.DB, mailer, new URL(request.url).origin, clientIp(request), player, asked.email);
 			if (sent === "no-handle") return new Response("claim a handle first", { status: 409 });
 			return sent === "sent" ? new Response(null, { status: 204 }) : new Response("try again later", { status: 429 });
 		}

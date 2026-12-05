@@ -476,9 +476,9 @@ export const fr: Messages = {
 	account: {
 		claimTitle: "Réserve ton nom",
 		claimHelpFresh:
-			"Choisis un nom public pour être crédité·e de tes prochaines manches dans le jeu de données ouvert et apparaître dans les classements. Sans mot de passe. L'e-mail est facultatif et ne sert qu'à récupérer ton nom.",
+			"Choisis un nom public pour être crédité·e de tes prochaines manches dans le jeu de données ouvert et apparaître dans les classements. Sans mot de passe.",
 		claimHelp:
-			"Sois crédité·e dans le jeu de données ouvert, apparais dans les classements et retrouve ton historique sur tous tes appareils. Sans mot de passe. L'e-mail est facultatif et ne sert qu'à récupérer ton nom.",
+			"Sois crédité·e dans le jeu de données ouvert, apparais dans les classements et retrouve ton historique sur tous tes appareils. Sans mot de passe.",
 		handle: "Ton nom public",
 		credit: (handle: string) => `Me créditer en tant que @${handle} dans le jeu de données ouvert`,
 		creditPlain: "Me créditer par mon nom dans le jeu de données ouvert",
@@ -517,6 +517,8 @@ export const fr: Messages = {
 		recoverable: "En sécurité sur d'autres appareils",
 		atRisk: "Pas encore en sécurité",
 		atRiskHelp: "Si tu perds cet appareil, tu perds ton nom. Ajoute une clé d'accès ou un e-mail de récupération.",
+		atRiskHelpPasskey: "Si tu perds cet appareil, tu perds ton nom. Ajoute une clé d'accès pour le garder.",
+		emailOptional: "L'e-mail est facultatif et ne sert qu'à récupérer ton nom.",
 		noPasskeys: "Ce navigateur ne gère pas les clés d'accès.",
 		email: {
 			title: "E-mail de récupération",

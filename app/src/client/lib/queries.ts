@@ -7,6 +7,9 @@ export const queries = new QueryClient({ defaultOptions: { queries: { staleTime:
 /** The queries of screens reached from elsewhere: shared so a link can warm them before the click. */
 export const roundsQuery = queryOptions({ queryKey: ["rounds"], queryFn: api.rounds });
 
+/** What this deployment has switched on; fixed for the life of the page. */
+export const featuresQuery = queryOptions({ queryKey: ["features"], queryFn: api.features, staleTime: Number.POSITIVE_INFINITY });
+
 export const dailyQuery = queryOptions({ queryKey: ["daily"], queryFn: api.daily, retry: false });
 
 export const atlasQuery = (scope: Scope) =>

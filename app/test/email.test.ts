@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
 	ADDRESS_LIMIT,
 	allowMail,
@@ -14,7 +14,7 @@ import {
 	TOKEN_MS,
 	verifySignIn,
 } from "../src/server/emailAuth";
-import { devMailer, outbox } from "../src/server/mail";
+import { devMailer, mailerFor, outbox } from "../src/server/mail";
 import { addPlayer, memoryD1 } from "./d1";
 
 const ORIGIN = "https://party.test";
@@ -160,5 +160,27 @@ describe("rate limit", () => {
 		await allowMail(d1, "secret@example.ch", "ip", 1000);
 		const rows = await d1.prepare("SELECT key FROM mail_attempts").all<{ key: string }>();
 		expect(rows.results.some((r) => r.key.includes("secret"))).toBe(false);
+	});
+});
+
+describe("mailer", () => {
+	afterEach(() => vi.unstubAllEnvs());
+	const env = (vars: Partial<Env>) => vars as Env;
+
+	it("sends through SMTP when it is configured", () => {
+		const mailer = mailerFor(env({ SMTP_USER: "hello@party.test", SMTP_PASSWORD: "secret" }));
+		expect(mailer).not.toBeNull();
+		expect(mailer).not.toBe(devMailer);
+	});
+
+	it("logs mail in development without SMTP settings", () => {
+		vi.stubEnv("DEV", true);
+		expect(mailerFor(env({}))).toBe(devMailer);
+	});
+
+	it("is off in production without SMTP settings", () => {
+		vi.stubEnv("DEV", false);
+		expect(mailerFor(env({}))).toBeNull();
+		expect(mailerFor(env({ SMTP_USER: "hello@party.test" }))).toBeNull();
 	});
 });

@@ -472,9 +472,9 @@ export const en = {
 	account: {
 		claimTitle: "Claim your name",
 		claimHelpFresh:
-			"Pick a public name to be credited for your future rounds in the open dataset and to appear on the leaderboards. No password. Email is optional and only used to recover your name.",
+			"Pick a public name to be credited for your future rounds in the open dataset and to appear on the leaderboards. No password.",
 		claimHelp:
-			"Get credit in the open dataset, appear on the leaderboards, and keep your history on every device. No password. Email is optional and only used to recover your name.",
+			"Get credit in the open dataset, appear on the leaderboards, and keep your history on every device. No password.",
 		handle: "Your public name",
 		credit: (handle: string) => `Credit me as @${handle} in the open dataset`,
 		creditPlain: "Credit me by name in the open dataset",
@@ -509,6 +509,8 @@ export const en = {
 		recoverable: "Safe on other devices",
 		atRisk: "Not safe yet",
 		atRiskHelp: "If you lose this device you lose your name. Add a passkey or a recovery email.",
+		atRiskHelpPasskey: "If you lose this device you lose your name. Add a passkey to keep it.",
+		emailOptional: "Email is optional and only used to recover your name.",
 		noPasskeys: "This browser cannot use passkeys.",
 		email: {
 			title: "Recovery email",

@@ -1,6 +1,6 @@
 import type { Locale } from "../shared/locale";
 
-/** Settings of the production mail account (Infomaniak SMTP); without a user and password mail is only logged. */
+/** Settings of the production mail account (Infomaniak SMTP). Without a user and password, mail is off in production and only logged in development. */
 interface MailConfig {
 	/** The mailbox that sends: its full address. */
 	SMTP_USER: string;
@@ -57,9 +57,11 @@ function smtpMailer(host: string, user: string, password: string, from: string):
 	};
 }
 
-export function mailerFor(env: Env): Mailer {
+/** The mailer of this deployment, or null when mail is off: a production build without SMTP settings. */
+export function mailerFor(env: Env): Mailer | null {
 	const { SMTP_USER: user, SMTP_PASSWORD: password } = env;
-	return user && password ? smtpMailer(env.SMTP_HOST ?? "mail.infomaniak.com", user, password, env.MAIL_FROM ?? user) : devMailer;
+	if (user && password) return smtpMailer(env.SMTP_HOST ?? "mail.infomaniak.com", user, password, env.MAIL_FROM ?? user);
+	return import.meta.env.DEV ? devMailer : null;
 }
 
 export type MailKind = "confirm" | "signin";

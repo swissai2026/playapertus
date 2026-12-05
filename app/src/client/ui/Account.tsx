@@ -1,11 +1,12 @@
 import { browserSupportsWebAuthn } from "@simplewebauthn/browser";
-import { useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useState } from "react";
 import type { MeData } from "../../shared/api";
 import { handleProblem, normalizeHandle } from "../../shared/handle";
 import { useT } from "../i18n";
 import { api } from "../lib/api";
 import { forgetDevice, renewSession } from "../lib/identity";
+import { featuresQuery } from "../lib/queries";
 import { getSettings, profileOf, resetProfile } from "../lib/settings";
 import { ChartCard } from "../viz/charts";
 import { Button, Chip, cx } from "./core";
@@ -25,6 +26,8 @@ export function Account({ profile, fresh = false }: { profile: Profile | null; f
 	const queries = useQueryClient();
 	const refresh = useCallback(() => queries.invalidateQueries({ queryKey: ["me"] }), [queries]);
 	const supported = browserSupportsWebAuthn();
+	// Until the server says otherwise, mail is off: no email form that might not work.
+	const mail = useQuery(featuresQuery).data?.mail ?? false;
 	useEffect(() => {
 		const url = new URL(window.location.href);
 		const result = url.searchParams.get("email");
@@ -38,11 +41,11 @@ export function Account({ profile, fresh = false }: { profile: Profile | null; f
 		<>
 			{profile?.handle ? (
 				<div className="space-y-6">
-					<Contributor profile={profile} supported={supported} flash={flash} refresh={refresh} />
-					<RecoveryEmail profile={profile} flash={flash} refresh={refresh} />
+					<Contributor profile={profile} supported={supported} mail={mail} flash={flash} refresh={refresh} />
+					{mail && <RecoveryEmail profile={profile} flash={flash} refresh={refresh} />}
 				</div>
 			) : (
-				<Claim profile={profile} fresh={fresh} supported={supported} flash={flash} refresh={refresh} />
+				<Claim profile={profile} fresh={fresh} supported={supported} mail={mail} flash={flash} refresh={refresh} />
 			)}
 			<Toast message={message} />
 			{!supported && <p className="mt-2 text-muted text-sm">{t.account.noPasskeys}</p>}
@@ -52,6 +55,8 @@ export function Account({ profile, fresh = false }: { profile: Profile | null; f
 
 interface Props {
 	supported: boolean;
+	/** Recovery email and sign-in links are available. */
+	mail: boolean;
 	flash: (message: string) => void;
 	refresh: () => void;
 }
@@ -128,7 +133,7 @@ function HandleForm({
 	);
 }
 
-function Claim({ fresh, supported, flash, refresh }: Props & { profile: Profile | null; fresh: boolean }) {
+function Claim({ fresh, supported, mail, flash, refresh }: Props & { profile: Profile | null; fresh: boolean }) {
 	const t = useT();
 	return (
 		<div className="space-y-6">
@@ -136,8 +141,11 @@ function Claim({ fresh, supported, flash, refresh }: Props & { profile: Profile 
 				<Chip>{t.account.guest}</Chip>
 				<span className="text-muted">{t.account.guestHelp}</span>
 			</p>
-			<div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-				<ChartCard title={t.account.claimTitle} help={fresh ? t.account.claimHelpFresh : t.account.claimHelp}>
+			<div className={cx("grid grid-cols-1 gap-6", (supported || mail) && "lg:grid-cols-2")}>
+				<ChartCard
+					title={t.account.claimTitle}
+					help={`${fresh ? t.account.claimHelpFresh : t.account.claimHelp}${mail ? ` ${t.account.emailOptional}` : ""}`}
+				>
 					<HandleForm
 						initial=""
 						credit
@@ -154,18 +162,20 @@ function Claim({ fresh, supported, flash, refresh }: Props & { profile: Profile 
 						}}
 					/>
 				</ChartCard>
-				<ChartCard title={t.account.signInTitle}>
-					<div className="space-y-4">
-						{supported && <SignIn flash={flash} refresh={refresh} />}
-						<EmailSignIn flash={flash} />
-					</div>
-				</ChartCard>
+				{(supported || mail) && (
+					<ChartCard title={t.account.signInTitle}>
+						<div className="space-y-4">
+							{supported && <SignIn flash={flash} refresh={refresh} />}
+							{mail && <EmailSignIn flash={flash} />}
+						</div>
+					</ChartCard>
+				)}
 			</div>
 		</div>
 	);
 }
 
-function SignIn({ flash, refresh }: Omit<Props, "supported">) {
+function SignIn({ flash, refresh }: Omit<Props, "supported" | "mail">) {
 	const t = useT();
 	const [busy, setBusy] = useState(false);
 	return (
@@ -191,7 +201,7 @@ function SignIn({ flash, refresh }: Omit<Props, "supported">) {
 	);
 }
 
-function Contributor({ profile, supported, flash, refresh }: Props & { profile: Profile }) {
+function Contributor({ profile, supported, mail, flash, refresh }: Props & { profile: Profile }) {
 	const t = useT();
 	const [editing, setEditing] = useState(false);
 	const handle = profile.handle as string;
@@ -229,7 +239,7 @@ function Contributor({ profile, supported, flash, refresh }: Props & { profile: 
 							<Icon name={safe ? "check" : "close"} className="size-3.5" />
 							{safe ? t.account.recoverable : t.account.atRisk}
 						</Chip>
-						{!safe && <p className="text-muted text-sm">{t.account.atRiskHelp}</p>}
+						{!safe && <p className="text-muted text-sm">{mail ? t.account.atRiskHelp : t.account.atRiskHelpPasskey}</p>}
 					</div>
 					<div className="grid gap-3 sm:flex sm:flex-wrap">
 						{supported && (
