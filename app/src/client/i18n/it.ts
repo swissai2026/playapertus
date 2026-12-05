@@ -532,6 +532,18 @@ export const it: Messages = {
 		cached: "in cache",
 		reasoning: "ragionamento",
 		latency: "latenza mediana",
+		filter: {
+			level: "Livello",
+			model: "Modello",
+			all: "Tutti",
+			levels: { easy: "Facile", medium: "Medio", hard: "Difficile" },
+		},
+		compare: {
+			title: "Modelli a confronto",
+			help: "Quota di risposte giuste per modello, divisa per livello. I round facili lusingano Apertus: confronta solo barre dello stesso livello.",
+			notEnough: "ancora troppi pochi round",
+			allModels: "Tutti i modelli",
+		},
 		headline: (rounds: string) => `su ${rounds} round, Apertus ha risposto bene.`,
 		headlineArea: (area: string, share: string) => `Area più debole: ${area}, ${share} giuste.`,
 		headlineCanton: (name: string, share: string) => `Cantone più difficile: ${name}, ${share} giuste.`,

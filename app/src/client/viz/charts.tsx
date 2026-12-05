@@ -302,3 +302,92 @@ export function ScaleLegend({ stops, left, right }: { stops: string[]; left: Rea
 		</div>
 	);
 }
+
+export interface GroupedBar {
+	key: string;
+	label: ReactNode;
+	/** 0 to 1, or null when there is too little data to show a bar. */
+	value: number | null;
+	/** The text after the bar: the number and its sample size. */
+	display: ReactNode;
+}
+
+export interface BarGroup {
+	key: string;
+	label: ReactNode;
+	bars: GroupedBar[];
+}
+
+/** Series k of n: the accent from light to full strength, always with an outline so it reads on any surface. */
+export function seriesFill(index: number, count: number): string {
+	const share = count < 2 ? 100 : Math.round(40 + (60 * index) / (count - 1));
+	return `color-mix(in oklab, var(--s-accent) ${share}%, transparent)`;
+}
+
+/**
+ * Groups of horizontal bars on one 0 to 100% axis. Each bar has its own text label and sample size, so
+ * meaning never rests on colour alone; the legend names the series in the same order as the bars.
+ */
+export function GroupedBars({
+	groups,
+	legend,
+	empty,
+}: {
+	groups: BarGroup[];
+	legend: { key: string; label: ReactNode }[];
+	empty: ReactNode;
+}) {
+	if (groups.length === 0) return <p className="text-muted">{empty}</p>;
+	return (
+		<div className="max-w-3xl space-y-4">
+			<ul className="flex flex-wrap gap-x-4 gap-y-1 text-xs" aria-hidden="true">
+				{legend.map((l, i) => (
+					<li key={l.key} className="flex items-center gap-1.5">
+						<span className="size-3 rounded-[3px] border border-accent" style={{ background: seriesFill(i, legend.length) }} />
+						{l.label}
+					</li>
+				))}
+			</ul>
+			{groups.map((g) => (
+				<div key={g.key}>
+					<h3 className="mb-1 font-semibold text-sm">{g.label}</h3>
+					<ul className="space-y-1">
+						{g.bars.map((b, i) => (
+							<li key={b.key} className="grid grid-cols-[4.5rem_1fr] items-center gap-x-3 text-sm sm:grid-cols-[5.5rem_1fr]">
+								<span className="truncate text-muted text-xs">{b.label}</span>
+								{b.value === null ? (
+									<span className="text-muted text-xs">{b.display}</span>
+								) : (
+									<span className="flex items-center gap-2">
+										<span className="relative h-4 flex-1 border-line/40 border-l">
+											<motion.span
+												className="absolute inset-y-0 left-0 rounded-r-[4px] border border-accent"
+												style={{ background: seriesFill(i, g.bars.length) }}
+												initial={{ width: 0 }}
+												whileInView={{ width: `${Math.max(1.5, b.value * 100)}%` }}
+												viewport={{ once: true }}
+												transition={{ duration: 0.6, ease: [0.2, 0.8, 0.2, 1] }}
+											/>
+										</span>
+										<span className="w-28 shrink-0 font-mono text-xs tabular-nums">{b.display}</span>
+									</span>
+								)}
+							</li>
+						))}
+					</ul>
+				</div>
+			))}
+			<div className="grid grid-cols-[4.5rem_1fr] gap-x-3 text-muted text-xs sm:grid-cols-[5.5rem_1fr]" aria-hidden="true">
+				<span />
+				<span className="flex gap-2">
+					<span className="flex flex-1 justify-between font-mono">
+						<span>0%</span>
+						<span>50%</span>
+						<span>100%</span>
+					</span>
+					<span className="w-28 shrink-0" />
+				</span>
+			</div>
+		</div>
+	);
+}

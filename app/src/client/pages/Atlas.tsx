@@ -5,6 +5,7 @@ import type { AtlasData, EvidenceStory, Lens, Scope } from "../../shared/api";
 import { CANTONS, type CantonCode, canton } from "../../shared/cantons";
 import { TOPICS } from "../../shared/evidence";
 import { GAMES } from "../../shared/games";
+import { ROUND_LEVELS, type RoundLevel } from "../../shared/levels";
 import { pick } from "../../shared/locale";
 import { modelLabel } from "../../shared/models";
 import { Art } from "../art/scenes";
@@ -16,7 +17,19 @@ import { Button, Card, Chip, DOT, Segmented, Spinner } from "../ui/core";
 import { CountUp } from "../ui/feedback";
 import { Icon } from "../ui/icons";
 import { Shell } from "../ui/Shell";
-import { Bars, ChartCard, HeatGrid, KNOWLEDGE_STOPS, knowledge, knowledgeInk, ScaleLegend, StatTile, seq, TimeBars } from "../viz/charts";
+import {
+	Bars,
+	ChartCard,
+	GroupedBars,
+	HeatGrid,
+	KNOWLEDGE_STOPS,
+	knowledge,
+	knowledgeInk,
+	ScaleLegend,
+	StatTile,
+	seq,
+	TimeBars,
+} from "../viz/charts";
 import { StoryBody, StoryCard } from "../viz/EvidenceStory";
 import { Explorer } from "../viz/Explorer";
 import { Leaderboard } from "../viz/Leaderboard";
@@ -26,27 +39,53 @@ import { SwissMap } from "../viz/SwissMap";
 export default function AtlasPage() {
 	const t = useT();
 	const [scope, setScope] = useState<Scope>("all");
-	const atlas = useQuery(atlasQuery(scope));
+	const [level, setLevel] = useState<RoundLevel | null>(null);
+	const [model, setModel] = useState<string | null>(null);
+	const atlas = useQuery(atlasQuery(scope, { level: level ?? undefined, model: model ?? undefined }));
 	const simulated = atlas.data?.simulated ?? 0;
+	const models = [...new Set(atlas.data?.compare.map((c) => c.model))];
 	return (
 		<Shell>
 			<header className="mb-8">
 				<h1 className="text-5xl sm:text-6xl">{t.atlas.title}</h1>
 				<p className="mt-3 max-w-2xl text-lg text-muted">{t.atlas.subtitle}</p>
-				{simulated > 0 && (
-					<div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
+				<div className="mt-5 flex flex-wrap items-end gap-x-6 gap-y-3">
+					{simulated > 0 && (
+						<Filter label={t.atlas.scope.label}>
+							<Segmented
+								label={t.atlas.scope.label}
+								value={scope}
+								onChange={setScope}
+								options={[
+									{ value: "all", label: t.atlas.scope.all },
+									{ value: "play", label: t.atlas.scope.play },
+								]}
+							/>
+						</Filter>
+					)}
+					<Filter label={t.atlas.filter.level}>
 						<Segmented
-							label={t.atlas.scope.label}
-							value={scope}
-							onChange={setScope}
+							label={t.atlas.filter.level}
+							value={level ?? "all"}
+							onChange={(v) => setLevel(v === "all" ? null : v)}
 							options={[
-								{ value: "all", label: t.atlas.scope.all },
-								{ value: "play", label: t.atlas.scope.play },
+								{ value: "all", label: t.atlas.filter.all },
+								...ROUND_LEVELS.map((l) => ({ value: l, label: t.atlas.filter.levels[l] })),
 							]}
 						/>
-						<p className="max-w-md text-muted text-sm">{t.atlas.scope.note(simulated)}</p>
-					</div>
-				)}
+					</Filter>
+					{models.length > 1 && (
+						<Filter label={t.atlas.filter.model}>
+							<Segmented
+								label={t.atlas.filter.model}
+								value={model ?? "all"}
+								onChange={(v) => setModel(v === "all" ? null : v)}
+								options={[{ value: "all", label: t.atlas.filter.all }, ...models.map((m) => ({ value: m, label: modelLabel(m) }))]}
+							/>
+						</Filter>
+					)}
+				</div>
+				{simulated > 0 && <p className="mt-3 max-w-2xl text-muted text-sm">{t.atlas.scope.note(simulated)}</p>}
 			</header>
 			{atlas.isLoading && (
 				<div className="grid place-items-center gap-3 py-20 text-accent-ink" role="status">
@@ -62,12 +101,22 @@ export default function AtlasPage() {
 					</Button>
 				</Card>
 			)}
-			{atlas.data && <AtlasBody data={atlas.data} scope={scope} />}
+			{atlas.data && <AtlasBody data={atlas.data} scope={scope} level={level} model={model} />}
 		</Shell>
 	);
 }
 
-function AtlasBody({ data, scope }: { data: AtlasData; scope: Scope }) {
+/** A short label above one control of the filter row. */
+function Filter({ label, children }: { label: string; children: ReactNode }) {
+	return (
+		<div className="space-y-1.5">
+			<div className="label">{label}</div>
+			{children}
+		</div>
+	);
+}
+
+function AtlasBody({ data, scope, level, model }: { data: AtlasData; scope: Scope; level: RoundLevel | null; model: string | null }) {
 	const t = useT();
 	const f = useFormat();
 	const [selected, setSelected] = useState<CantonCode | null>(null);
@@ -81,7 +130,9 @@ function AtlasBody({ data, scope }: { data: AtlasData; scope: Scope }) {
 	}
 	return (
 		<div className="space-y-6">
-			<Headline data={data} />
+			<Headline data={data} level={level} model={model} />
+
+			<ModelsCompared data={data} />
 
 			<div className="grid grid-cols-1 gap-6 lg:grid-cols-[3fr_2fr]">
 				<CantonMap data={data} selected={selected} onSelect={setSelected} />
@@ -189,7 +240,7 @@ function AtlasBody({ data, scope }: { data: AtlasData; scope: Scope }) {
 const MIN_SAMPLE = 5;
 
 /** The finding first: how often Apertus is right and where it is weakest, then the size of the dataset. */
-function Headline({ data }: { data: AtlasData }) {
+function Headline({ data, level, model }: { data: AtlasData; level: RoundLevel | null; model: string | null }) {
 	const cantonName = useCantonName();
 	const t = useT();
 	const f = useFormat();
@@ -199,21 +250,34 @@ function Headline({ data }: { data: AtlasData }) {
 	};
 	const area = weakest(data.byTopic);
 	const place = weakest(data.byCanton);
+	const enough = data.totals.rounds >= MIN_SAMPLE;
+	const covers = [level && `${t.atlas.filter.level}: ${t.atlas.filter.levels[level]}`, model && modelLabel(model)]
+		.filter(Boolean)
+		.join(DOT);
 	return (
 		<section className="space-y-4" aria-labelledby="atlas-finding">
 			<div className="card p-6 sm:p-8">
+				{covers && <p className="mb-2 font-semibold text-muted">{covers}</p>}
 				<p id="atlas-finding" className="flex flex-wrap items-baseline gap-x-5 gap-y-1">
-					<span
-						className="display text-7xl tabular-nums sm:text-8xl"
-						style={{ color: data.totals.score < 0.5 ? "var(--s-bad)" : "var(--s-bot)" }}
-					>
-						{f.percent(data.totals.score)}
-					</span>
-					<span className="max-w-md text-xl sm:text-2xl">{t.atlas.headline(f.number(data.totals.rounds))}</span>
+					{enough ? (
+						<>
+							<span
+								className="display text-7xl tabular-nums sm:text-8xl"
+								style={{ color: data.totals.score < 0.5 ? "var(--s-bad)" : "var(--s-bot)" }}
+							>
+								{f.percent(data.totals.score)}
+							</span>
+							<span className="max-w-md text-xl sm:text-2xl">{t.atlas.headline(f.number(data.totals.rounds))}</span>
+						</>
+					) : (
+						<span className="display text-3xl sm:text-4xl">
+							{t.atlas.compare.notEnough} ({data.totals.rounds})
+						</span>
+					)}
 				</p>
 				<ul className="mt-4 space-y-1 text-lg text-muted">
-					{area && <li>{t.atlas.headlineArea(t.topic[area.topic] ?? area.topic, f.percent(area.score))}</li>}
-					{place && <li>{t.atlas.headlineCanton(cantonName(place.canton), f.percent(place.score))}</li>}
+					{enough && area && <li>{t.atlas.headlineArea(t.topic[area.topic] ?? area.topic, f.percent(area.score))}</li>}
+					{enough && place && <li>{t.atlas.headlineCanton(cantonName(place.canton), f.percent(place.score))}</li>}
 				</ul>
 			</div>
 			<div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
@@ -223,6 +287,36 @@ function Headline({ data }: { data: AtlasData }) {
 				<StatTile label={t.atlas.answers} value={<CountUp value={data.totals.answers} />} />
 			</div>
 		</section>
+	);
+}
+
+/**
+ * Accuracy per model, split by level, with the number of rounds behind each bar. Levels are never averaged
+ * together: an easy round flatters Apertus, so only bars of one level compare fairly.
+ */
+function ModelsCompared({ data }: { data: AtlasData }) {
+	const t = useT();
+	const f = useFormat();
+	const models = [...new Set(data.compare.map((c) => c.model))];
+	const levelBars = (rows: { level: RoundLevel; n: number; score: number }[]) =>
+		ROUND_LEVELS.map((l) => {
+			const row = rows.find((r) => r.level === l);
+			const solid = row && row.n >= MIN_SAMPLE;
+			return {
+				key: l,
+				label: t.atlas.filter.levels[l],
+				value: solid ? row.score : null,
+				display: solid ? `${f.percent(row.score)}  n = ${row.n}` : `${t.atlas.compare.notEnough}${row ? ` (n = ${row.n})` : ""}`,
+			};
+		});
+	const groups = [
+		...(models.length > 1 ? [{ key: "all", label: t.atlas.compare.allModels, bars: levelBars(data.byLevel) }] : []),
+		...models.map((m) => ({ key: m, label: modelLabel(m), bars: levelBars(data.compare.filter((c) => c.model === m)) })),
+	];
+	return (
+		<ChartCard title={t.atlas.compare.title} help={t.atlas.compare.help}>
+			<GroupedBars groups={groups} legend={ROUND_LEVELS.map((l) => ({ key: l, label: t.atlas.filter.levels[l] }))} empty={t.atlas.noData} />
+		</ChartCard>
 	);
 }
 

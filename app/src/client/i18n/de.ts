@@ -539,6 +539,18 @@ export const de: Messages = {
 		cached: "gecacht",
 		reasoning: "Reasoning",
 		latency: "Median-Latenz",
+		filter: {
+			level: "Stufe",
+			model: "Modell",
+			all: "Alle",
+			levels: { easy: "Leicht", medium: "Mittel", hard: "Schwer" },
+		},
+		compare: {
+			title: "Modelle im Vergleich",
+			help: "Anteil richtiger Antworten pro Modell, nach Stufe getrennt. Leichte Runden schmeicheln Apertus, vergleiche darum nur Balken derselben Stufe.",
+			notEnough: "noch zu wenige Runden",
+			allModels: "Alle Modelle",
+		},
 		headline: (rounds: string) => `von ${rounds} Runden hat Apertus richtig gelegen.`,
 		headlineArea: (area: string, share: string) => `Schwächstes Gebiet: ${area}, ${share} richtig.`,
 		headlineCanton: (name: string, share: string) => `Schwierigster Kanton: ${name}, ${share} richtig.`,

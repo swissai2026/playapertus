@@ -100,6 +100,8 @@ function fakeAtlas(): AtlasData {
 		byReason: REASONS.map((reason, i) => ({ reason, n: 3 + i })),
 		byLanguage: ["fr", "de", "it", "rm"].map((language, i) => ({ language, ...agg(i) })),
 		byModel: [{ model: "apertus", first: 0, ...agg(1) }],
+		byLevel: [{ level: "medium", ...agg(1) }],
+		compare: [{ model: "apertus", level: "medium", first: 0, ...agg(1) }],
 		timeline: Array.from({ length: 42 }, (_, i) => ({ t: Date.now() - (42 - i) * day, ...agg(i) })),
 		slips: [],
 		nailed: [],

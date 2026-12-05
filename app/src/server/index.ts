@@ -1,8 +1,9 @@
 import type { AuthenticationResponseJSON, RegistrationResponseJSON } from "@simplewebauthn/server";
 import { routePartykitRequest } from "partyserver";
 import { z } from "zod";
-import type { Features, Scope } from "../shared/api";
+import type { AtlasFilter, Features, Scope } from "../shared/api";
 import { dayKey } from "../shared/daily";
+import { ROUND_LEVELS } from "../shared/levels";
 import { isRoomCode, ROOM_ALPHABET, ROOM_CODE_LENGTH } from "../shared/protocol";
 import { authenticationOptions, claimHandle, registrationOptions, verifyAuthentication, verifyRegistration } from "./auth";
 import { answerDaily, dailyState } from "./daily";
@@ -54,6 +55,16 @@ function scopeOf(request: Request): Scope {
 	return new URL(request.url).searchParams.get("scope") === "play" ? "play" : "all";
 }
 
+function atlasFilterOf(request: Request): AtlasFilter {
+	const params = new URL(request.url).searchParams;
+	const level = params.get("level");
+	const model = params.get("model");
+	return {
+		level: ROUND_LEVELS.find((l) => l === level),
+		model: model || undefined,
+	};
+}
+
 const vitalsSchema = z.object({
 	name: z.enum(["CLS", "FCP", "INP", "LCP", "TTFB"]),
 	value: z.number().int().min(0).max(600_000),
@@ -87,7 +98,7 @@ async function api(request: Request, env: Env, ctx: ExecutionContext, path: stri
 		return state ? Response.json(state, { headers }) : new Response("bad request", { status: 400, headers });
 	}
 	if (path === "/api/atlas" && request.method === "GET") {
-		return Response.json(await atlas(env.DB, scopeOf(request)), { headers: { "Cache-Control": "no-store" } });
+		return Response.json(await atlas(env.DB, scopeOf(request), atlasFilterOf(request)), { headers: { "Cache-Control": "no-store" } });
 	}
 	if (path === "/api/rounds" && request.method === "GET") {
 		return Response.json({ rounds: await realRounds(env.DB) }, { headers: { "Cache-Control": "no-store" } });

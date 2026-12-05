@@ -528,6 +528,18 @@ export const en = {
 		cached: "cached",
 		reasoning: "reasoning",
 		latency: "median latency",
+		filter: {
+			level: "Level",
+			model: "Model",
+			all: "All",
+			levels: { easy: "Easy", medium: "Medium", hard: "Hard" },
+		},
+		compare: {
+			title: "Models compared",
+			help: "Share of right answers per model, split by level. Easy rounds flatter Apertus, so compare bars of the same level only.",
+			notEnough: "not enough rounds yet",
+			allModels: "All models",
+		},
 		headline: (rounds: string) => `of ${rounds} rounds, Apertus got it right.`,
 		headlineArea: (area: string, share: string) => `Weakest area: ${area}, ${share} right.`,
 		headlineCanton: (name: string, share: string) => `Hardest canton: ${name}, ${share} right.`,

@@ -1,6 +1,7 @@
 import type { CantonCode } from "./cantons";
 import type { EvidenceDetails, Outcome, Reason, Topic } from "./evidence";
 import type { GameId } from "./games";
+import type { RoundLevel } from "./levels";
 
 interface Aggregate {
 	n: number;
@@ -43,6 +44,12 @@ export type Source = "play" | "sim";
 /** Which rounds a view counts: everything, or one source. */
 export type Scope = Source | "all";
 
+/** Narrows the Atlas to one round level and one model; each is optional. */
+export interface AtlasFilter {
+	level?: RoundLevel;
+	model?: string;
+}
+
 export interface AtlasData {
 	/** Simulated rounds in the whole dataset, whatever the scope. */
 	simulated: number;
@@ -53,6 +60,10 @@ export interface AtlasData {
 	byReason: { reason: Reason; n: number }[];
 	byLanguage: (Aggregate & { language: string })[];
 	byModel: (Aggregate & { model: string; first: number })[];
+	/** Per level over all models, whatever level and model are chosen. */
+	byLevel: (Aggregate & { level: RoundLevel })[];
+	/** Per model and level, whatever model and level are chosen: the fair comparison. */
+	compare: (Aggregate & { model: string; level: RoundLevel; first: number })[];
 	timeline: (Aggregate & { t: number })[];
 	/** Rounds where Apertus got it wrong, most reacted first. */
 	slips: EvidenceStory[];

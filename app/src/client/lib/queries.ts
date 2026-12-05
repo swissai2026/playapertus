@@ -1,5 +1,5 @@
 import { keepPreviousData, QueryClient, queryOptions } from "@tanstack/react-query";
-import type { Scope } from "../../shared/api";
+import type { AtlasFilter, Scope } from "../../shared/api";
 import { api } from "./api";
 
 export const queries = new QueryClient({ defaultOptions: { queries: { staleTime: 15_000, refetchOnWindowFocus: false } } });
@@ -12,10 +12,10 @@ export const featuresQuery = queryOptions({ queryKey: ["features"], queryFn: api
 
 export const dailyQuery = queryOptions({ queryKey: ["daily"], queryFn: api.daily, retry: false });
 
-export const atlasQuery = (scope: Scope) =>
+export const atlasQuery = (scope: Scope, filter: AtlasFilter = {}) =>
 	queryOptions({
-		queryKey: ["atlas", scope],
-		queryFn: () => api.atlas(scope),
+		queryKey: ["atlas", scope, filter.level ?? null, filter.model ?? null],
+		queryFn: () => api.atlas(scope, filter),
 		refetchInterval: 30_000,
 		placeholderData: keepPreviousData,
 	});

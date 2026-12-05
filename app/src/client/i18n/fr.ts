@@ -531,6 +531,18 @@ export const fr: Messages = {
 		cached: "en cache",
 		reasoning: "raisonnement",
 		latency: "latence médiane",
+		filter: {
+			level: "Niveau",
+			model: "Modèle",
+			all: "Tous",
+			levels: { easy: "Facile", medium: "Moyen", hard: "Difficile" },
+		},
+		compare: {
+			title: "Les modèles comparés",
+			help: "Part de bonnes réponses par modèle, selon le niveau. Les manches faciles flattent Apertus : ne comparez que des barres du même niveau.",
+			notEnough: "pas encore assez de manches",
+			allModels: "Tous les modèles",
+		},
 		headline: (rounds: string) => `sur ${rounds} manches, Apertus a eu juste.`,
 		headlineArea: (area: string, share: string) => `Domaine le plus faible : ${area}, ${share} juste.`,
 		headlineCanton: (name: string, share: string) => `Canton le plus difficile : ${name}, ${share} juste.`,

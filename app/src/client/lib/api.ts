@@ -3,7 +3,7 @@ import type { startAuthentication, startRegistration } from "@simplewebauthn/bro
 /** Passkeys are rare: the WebAuthn helper loads only when one is used. */
 const webauthn = () => import("@simplewebauthn/browser");
 
-import type { AtlasData, Features, Leaderboard, MeData, PublicProfile, Scope } from "../../shared/api";
+import type { AtlasData, AtlasFilter, Features, Leaderboard, MeData, PublicProfile, Scope } from "../../shared/api";
 import type { DailyState } from "../../shared/daily";
 import type { HandleProblem } from "../../shared/handle";
 import type { Profile } from "../../shared/protocol";
@@ -29,7 +29,12 @@ export const api = {
 	daily: () => request<DailyState>("/api/daily"),
 	answerDaily: (choice: string) => post<DailyState>("/api/daily", { choice }),
 	rounds: () => request<{ rounds: number }>("/api/rounds"),
-	atlas: (scope: Scope) => request<AtlasData>(`/api/atlas?scope=${scope}`),
+	atlas: (scope: Scope, filter: AtlasFilter = {}) => {
+		const params = new URLSearchParams({ scope });
+		if (filter.level) params.set("level", filter.level);
+		if (filter.model) params.set("model", filter.model);
+		return request<AtlasData>(`/api/atlas?${params}`);
+	},
 	leaderboard: (scope: Scope) => request<Leaderboard>(`/api/leaderboard?scope=${scope}`),
 	profile: (handle: string) => request<PublicProfile>(`/api/u/${handle}`),
 	async report(handle: string): Promise<void> {
