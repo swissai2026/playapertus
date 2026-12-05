@@ -71,6 +71,8 @@ const botProcess = spawn(
 	["scripts/bots.ts", "--code", code, "--players", String(bots), "--game", game, "--host", new URL(base).host],
 	{ stdio: "inherit" },
 );
+// The bots belong to this run: a failed step must not leave them playing on.
+process.on("exit", () => botProcess.kill());
 
 let shot = 0;
 async function capture(name: string) {
@@ -180,8 +182,6 @@ while (Date.now() < deadline) {
 		break;
 	}
 }
-
-botProcess.kill();
 
 // The host's own page afterwards: their contributions should be there.
 await page.goto(`${base}/me`);
