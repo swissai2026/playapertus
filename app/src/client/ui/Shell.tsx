@@ -109,7 +109,7 @@ function Header() {
 					spec.shell === "grid" && "py-4",
 				)}
 			>
-				<Link to="/" className="site-brand mr-auto">
+				<Link to="/" className="site-brand mr-auto flex">
 					<Logo />
 				</Link>
 				{spec.nav === "inline" && (
