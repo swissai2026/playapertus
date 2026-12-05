@@ -112,8 +112,14 @@ function Header() {
 				<Link to="/" className="site-brand mr-auto flex">
 					<Logo />
 				</Link>
+				{/* One nav for every width: beside the brand on wide screens, on its own row below on phones. */}
 				{spec.nav === "inline" && (
-					<nav className={cx("site-nav hidden items-center sm:flex", spec.shell === "grid" ? "gap-6" : "gap-1")}>
+					<nav
+						className={cx(
+							"site-nav order-last flex basis-full items-center justify-center gap-1 sm:order-none sm:basis-auto",
+							spec.shell === "grid" && "sm:gap-6",
+						)}
+					>
 						<NavLinks />
 					</nav>
 				)}
@@ -128,11 +134,6 @@ function Header() {
 				>
 					<SettingsIcon />
 				</button>
-				{spec.nav === "inline" && (
-					<nav className="site-nav flex basis-full justify-center gap-1 sm:hidden">
-						<NavLinks />
-					</nav>
-				)}
 			</div>
 			<SettingsSheet open={settingsOpen} onClose={() => setSettingsOpen(false)} />
 		</header>
