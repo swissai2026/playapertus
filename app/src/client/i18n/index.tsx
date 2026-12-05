@@ -30,8 +30,15 @@ export function loadMessages(locale: Locale): Promise<Messages> {
 
 /** A language's name in the reader's language, from its tag ("gsw" reads "Schweizerdeutsch" in German). */
 export function languageLabel(tag: string, locale: Locale): string {
-	return new Intl.DisplayNames([locale], { type: "language" }).of(tag) ?? tag;
+	const name = new Intl.DisplayNames([locale], { type: "language" }).of(tag);
+	return name && name !== tag ? name : (SWISS_LANGUAGES[tag]?.[locale] ?? tag);
 }
+
+/** Names for the Swiss languages that trimmed browser ICU data leaves out. */
+const SWISS_LANGUAGES: Record<string, Record<Locale, string>> = {
+	gsw: { en: "Swiss German", fr: "suisse allemand", de: "Schweizerdeutsch", it: "svizzero tedesco" },
+	rm: { en: "Romansh", fr: "romanche", de: "Rätoromanisch", it: "romancio" },
+};
 
 export const LOCALE_NAMES: Record<Locale, string> = {
 	en: "English",
