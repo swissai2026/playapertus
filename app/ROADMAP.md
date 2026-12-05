@@ -42,18 +42,18 @@ Live at [playapertus.ch](https://playapertus.ch). Lint, typecheck and 186 unit
 tests are green. The bot script plays all seven games end to end, on phones
 alone and with a big screen; Cliché also passes against the real Apertus.
 
-| Stage | Status |
-|---|---|
-| 1. Foundations | Done. Anonymous sessions, QR rooms, phone and big-screen views, reconnection, a pure game runner replayable from its events, Apertus retries and fallbacks, every call logged with its model. |
-| 2. Games | Done. Not From Here, Bluff, Where Are You From?, Cliché (multi-word answers with true probabilities), Lost in Translation, Sounds Right? and Data Museum, each with How to play, levels and a "Not right?" flag. |
-| 3. Data and /me | Done. Data page with the canton map, mix-up arcs, model filter, lenses, story wall and open dataset; /me with history; public profiles. |
-| 3b. Identity and credit | Done. Handles, passkeys, optional recovery email, leaderboards. |
-| 4. Feel | Done. Motion, synthesised sound effects, a clock tick for the last seconds, lobby and question music on by default (never on the home page). |
-| 5. Styles | Done. Fête, Swiss, Retro, Chalet and Advent, each in light and dark, AA contrast checked. |
-| 6. Data | Done. Seed content with sources and licences; simulated players flagged `sim`. The Daily challenge uses real rounds only, so it appears once people have played. |
-| 7. Performance and sharing | Done. Entry bundle within budget, web-vitals logged, static share cards per language. |
-| 8. Trust | Done. Consent-first sharing, privacy and terms, export and delete. |
-| 9. Final pass | Ongoing polish until the freeze; no known bugs. |
+| Stage                      | Status                                                                                                                                                                                                           |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1. Foundations             | Done. Anonymous sessions, QR rooms, phone and big-screen views, reconnection, a pure game runner replayable from its events, Apertus retries and fallbacks, every call logged with its model.                    |
+| 2. Games                   | Done. Not From Here, Bluff, Where Are You From?, Cliché (multi-word answers with true probabilities), Lost in Translation, Sounds Right? and Data Museum, each with How to play, levels and a "Not right?" flag. |
+| 3. Data and /me            | Done. Data page with the canton map, mix-up arcs, model filter, lenses, story wall and open dataset; /me with history; public profiles.                                                                          |
+| 3b. Identity and credit    | Done. Handles, passkeys, optional recovery email, leaderboards.                                                                                                                                                  |
+| 4. Feel                    | Done. Motion, synthesised sound effects, a clock tick for the last seconds, lobby and question music on by default (never on the home page).                                                                     |
+| 5. Styles                  | Done. Fête, Swiss, Retro, Chalet and Advent, each in light and dark, AA contrast checked.                                                                                                                        |
+| 6. Data                    | Done. Seed content with sources and licences; simulated players flagged `sim`. The Daily challenge uses real rounds only, so it appears once people have played.                                                 |
+| 7. Performance and sharing | Done. Entry bundle within budget, web-vitals logged, static share cards per language.                                                                                                                            |
+| 8. Trust                   | Done. Consent-first sharing, privacy and terms, export and delete.                                                                                                                                               |
+| 9. Final pass              | Ongoing polish until the freeze; no known bugs.                                                                                                                                                                  |
 
 Open after the freeze:
 
