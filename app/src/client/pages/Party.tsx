@@ -7,10 +7,10 @@ import type { PlayerView, RoomView } from "../../shared/protocol";
 import { GAME_VIEWS } from "../games";
 import { Intro } from "../games/Intro";
 import { GameIcon } from "../games/icons";
-import { ReactionBar, ReactionLayer } from "../games/kit";
+import { PhaseHint, ReactionBar, ReactionLayer } from "../games/kit";
 import { LocaleScope, useLocale, useT } from "../i18n";
 import { type PartyHandle, useParty } from "../lib/party";
-import { getSettings } from "../lib/settings";
+import { getSettings, updateSettings } from "../lib/settings";
 import { sound } from "../sound/engine";
 import { useStyle } from "../styles/StyleProvider";
 import { Avatar } from "../ui/Avatar";
@@ -120,7 +120,12 @@ function StageContent({ room, party, me, screen }: { room: RoomView; party: Part
 	if (stage.kind === "intro") return <Intro room={room} stage={stage} party={party} me={me} screen={screen} />;
 	const View = GAME_VIEWS[stage.game];
 	if (!stage.view) return <Spinner />;
-	return <View view={stage.view} room={room} stage={stage} party={party} screen={screen} me={me} />;
+	return (
+		<>
+			{stage.round === 1 && <PhaseHint game={stage.game} phase={stage.phase} screen={screen} />}
+			<View view={stage.view} room={room} stage={stage} party={party} screen={screen} me={me} />
+		</>
+	);
 }
 
 function PhoneLayout({ room, party, me }: { room: RoomView; party: PartyHandle; me: PlayerView | null }) {
@@ -399,11 +404,19 @@ function ScreenLobby({ room }: { room: RoomView }) {
 }
 
 /** One line to send to friends: the game, your place and whether you beat Apertus, with the way to play. */
-function ShareResult({ game, rows, me }: { game: GameId; rows: { id: string; score: number; bot: boolean }[]; me: PlayerView }) {
+function ShareResult({
+	game,
+	rows,
+	me,
+}: {
+	game: GameId;
+	rows: { id: string; score: number; bot: boolean; place: number }[];
+	me: PlayerView;
+}) {
 	const t = useT();
 	const locale = useLocale();
 	const [toast, setToast] = useFlash();
-	const place = rows.findIndex((r) => r.id === me.id) + 1;
+	const place = rows.find((r) => r.id === me.id)?.place ?? rows.length;
 	const apertus = rows.find((r) => r.bot)?.score ?? 0;
 	const mine = rows.find((r) => r.id === me.id)?.score ?? 0;
 	const share = async () => {
@@ -433,12 +446,22 @@ function Podium({ room, party, me, screen }: { room: RoomView; party: PartyHandl
 	const stage = room.stage;
 	const standings = stage.kind === "podium" ? stage.standings : [];
 	const apertus = stage.kind === "podium" ? stage.apertusScore : 0;
-	const top = standings[0];
-	const apertusWins = !top || apertus > top.score;
+	const best = standings[0]?.score;
+	const winners = standings.filter((s) => s.score === best);
+	const apertusWins = best === undefined || apertus > best;
 	const max = Math.max(apertus, ...standings.map((s) => s.score), 1);
-	const rows = [...standings.map((s) => ({ ...s, bot: false })), { id: "apertus", name: t.party.apertus, score: apertus, bot: true }].sort(
-		(a, b) => b.score - a.score,
-	);
+	const sorted = [
+		...standings.map((s) => ({ ...s, bot: false })),
+		{ id: "apertus", name: t.party.apertus, score: apertus, bot: true },
+	].sort((a, b) => b.score - a.score);
+	// Equal scores share a place: 1, 2, 2, 4.
+	const rows = sorted.map((r) => ({ ...r, place: 1 + sorted.filter((o) => o.score > r.score).length }));
+
+	const game = stage.kind === "podium" ? stage.game : null;
+	useEffect(() => {
+		const known = getSettings().known;
+		if (game && !known.includes(game)) updateSettings({ known: [...known, game] });
+	}, [game]);
 
 	useEffect(() => {
 		const timer = window.setTimeout(() => {
@@ -452,7 +475,9 @@ function Podium({ room, party, me, screen }: { room: RoomView; party: PartyHandl
 		<div className="space-y-6">
 			<div className="text-center">
 				<div className="label">{stage.kind === "podium" && pick(GAMES[stage.game].name, locale)}</div>
-				<h2 className={cx("text-5xl", screen && "text-8xl")}>{apertusWins ? t.party.apertusWins : t.party.winner(top?.name ?? "")}</h2>
+				<h2 className={cx("text-5xl", screen && "text-8xl")}>
+					{apertusWins ? t.party.apertusWins : t.party.winner(winners.map((w) => w.name))}
+				</h2>
 			</div>
 			<ul className="space-y-3">
 				{rows.map((r, i) => (
@@ -463,12 +488,12 @@ function Podium({ room, party, me, screen }: { room: RoomView; party: PartyHandl
 						animate={{ opacity: 1, x: 0 }}
 						transition={{ ...spec.motion.enter, delay: 0.15 * (rows.length - i) }}
 					>
-						<span className="display w-8 text-right text-2xl">{i + 1}</span>
+						<span className="display w-8 text-right text-2xl">{r.place}</span>
 						<Avatar id={r.id} name={r.name} size={screen ? 64 : 44} bot={r.bot} />
 						<div className="flex-1">
 							<div className={cx("font-bold", screen && "text-2xl", r.id === me?.id && "text-accent-ink")}>{r.name}</div>
 							<motion.div
-								className={cx("mt-1 h-3 rounded-pill", r.bot ? "bg-bot" : i === 0 ? "bg-accent" : "bg-pop")}
+								className={cx("mt-1 h-3 rounded-pill", r.bot ? "bg-bot" : r.place === 1 ? "bg-accent" : "bg-pop")}
 								initial={{ width: 0 }}
 								animate={{ width: `${Math.max(4, (r.score / max) * 100)}%` }}
 								transition={{ duration: 1, delay: 0.2 + 0.15 * (rows.length - i), ease: [0.2, 0.8, 0.2, 1] }}

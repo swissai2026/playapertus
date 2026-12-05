@@ -24,12 +24,12 @@ export const it: Messages = {
 		codeHelp: "Hai un codice dal grande schermo? Scrivilo qui.",
 		or: "oppure",
 		mission:
-			"Apertus è l'IA aperta della Svizzera. Parla 1800 lingue, ma sa come parli davvero tu? Ogni round che giochi mostra dove sbaglia il tuo modo di parlare. Il risultato è una mappa pubblica, fatta da tutti.",
+			"Apertus è l'IA aperta della Svizzera. Parla 1800 lingue, ma sa come parli davvero tu? Ogni round che giochi mostra dove sbaglia con il tuo modo di parlare. Il risultato è una mappa pubblica, fatta da tutti.",
 		howTitle: "Come funziona",
 		how: [
 			"Una persona crea una partita e mette il codice su un grande schermo.",
 			"Tutti entrano dal telefono. Nessun account necessario.",
-			"Anche Apertus gioca. Bluffalo, smascheralo, ridigli dietro.",
+			"Anche Apertus gioca. Bluffalo, smascheralo, prendilo in giro.",
 		],
 		live: "round giocati finora",
 		games: "Giochi",
@@ -41,7 +41,7 @@ export const it: Messages = {
 		namePlaceholder: "p. es. Nonna Rosa",
 		canton: "Di dove sei?",
 		cantonHelp: "Aiuta il gioco a scegliere posti che conosci. Facoltativo.",
-		noCanton: "Non dalla Svizzera / preferisco non dirlo",
+		noCanton: "Non vivo in Svizzera / preferisco non dirlo",
 		share: "Condividi le mie risposte nel dataset aperto",
 		shareHelp:
 			"Le tue risposte vengono salvate in forma anonima e pubblicate, così chiunque può studiare dove sbaglia Apertus. Disattivato di default; puoi cambiarlo o cancellare tutto in qualsiasi momento.",
@@ -51,7 +51,7 @@ export const it: Messages = {
 	howTo: {
 		title: "Come si gioca",
 		scoring: "Punti",
-		ready: "Sono pronto",
+		ready: "Ci sono",
 		waitingReady: "Aspettiamo gli altri…",
 		startNow: "Inizia ora",
 		info: "Regole",
@@ -63,6 +63,11 @@ export const it: Messages = {
 					"Tutti votano: quale messaggio ha scritto Apertus?",
 				],
 				score: "+100 se trovi Apertus. +50 se nessuno sospetta del tuo messaggio. Apertus fa punti per ogni giocatore che inganna.",
+				hints: {
+					write: "Scrivi come a un amico. Breve e locale batte perfetto.",
+					vote: "Apertus ha scritto uno di questi messaggi. Trovalo.",
+					reveal: "Chi ha trovato Apertus, e quale messaggio è passato per umano?",
+				},
 			},
 			bluff: {
 				rules: [
@@ -71,6 +76,11 @@ export const it: Messages = {
 					"Trova il vero significato tra i bluff. Anche Apertus prova a indovinare.",
 				],
 				score: "+100 per il vero significato. +50 per ogni amico che sceglie il tuo bluff, +100 se ci casca Apertus.",
+				hints: {
+					write: "Inventa un significato credibile. Ogni amico che ci casca ti dà punti.",
+					vote: "Un solo significato è vero. Sceglilo ed evita i bluff.",
+					reveal: "Ecco il vero significato, e chi è caduto in quale bluff.",
+				},
 			},
 			wherefrom: {
 				rules: [
@@ -79,6 +89,11 @@ export const it: Messages = {
 					"Più ti avvicini, più punti fai.",
 				],
 				score: "Punti per chi ci va vicino. Batti Apertus nel capire da dove vengono le persone.",
+				hints: {
+					write: "Rispondi con parole tue, come parli a casa.",
+					guess: "Leggi la risposta e tocca il cantone da cui secondo te viene.",
+					reveal: "Più vicino è il tuo segno, più punti fai.",
+				},
 			},
 			cliche: {
 				rules: [
@@ -87,6 +102,10 @@ export const it: Messages = {
 					"Guarda le risposte preferite di Apertus, in ordine di sicurezza.",
 				],
 				score: "+50 per ogni giocatore che ha detto come te. Apertus segna per ogni risposta che aveva previsto.",
+				hints: {
+					write: "Scrivi la prima cosa che ti viene in mente. Dici come gli altri per fare punti.",
+					reveal: "Le ipotesi di Apertus sono ordinate per quanto era sicuro.",
+				},
 			},
 			telephone: {
 				rules: [
@@ -95,6 +114,11 @@ export const it: Messages = {
 					"Leggi cosa ne è uscito. Qual era la frase?",
 				],
 				score: "+100 per ogni frase che riconosci. Apertus fa punti quando le sue traduzioni mantengono il senso.",
+				hints: {
+					write: "Scrivi qualcosa di speciale: un detto, una battuta, una frase di famiglia.",
+					match: "Ecco cosa è rimasto dopo tutte le traduzioni. Quale frase era?",
+					reveal: "Segui la frase attraverso ogni lingua.",
+				},
 			},
 		},
 	},
@@ -135,7 +159,7 @@ export const it: Messages = {
 		apertusThinking: "Apertus sta pensando…",
 		podium: "Classifica finale",
 		apertusScore: (n: number) => (n === 1 ? "Apertus ha fatto 1 punto" : `Apertus ha fatto ${n} punti`),
-		winner: (name: string) => `Vince ${name}!`,
+		winner: (names: string[]) => `${names.length > 1 ? "Vincono" : "Vince"} ${names.join(" & ")}!`,
 		apertusWins: "Stavolta vince Apertus. Rivincita?",
 		submitted: "Inviato!",
 		waitingOthers: "Aspettiamo gli altri…",
@@ -151,7 +175,7 @@ export const it: Messages = {
 			placeLine: (town: string) => `Scrivilo come lo scriverebbe qualcuno di ${town}.`,
 			writePlaceholder: "Scrivilo come lo scriveresti davvero…",
 			voterRound: "In questo round fai da giudice. Preparati a smascherare il bot!",
-			voteTitle: "Quale è Apertus?",
+			voteTitle: "Quale l'ha scritto Apertus?",
 			voteHelp: "Uno di questi l'ha scritto l'IA fingendosi del posto.",
 			yours: "tuo",
 			caught: "Preso!",
@@ -198,16 +222,17 @@ export const it: Messages = {
 		},
 		cliche: {
 			title: "Completa la frase",
-			writeHelp: "Una o due parole. Sii sincero, o divertente.",
+			writeHelp: "Una o due parole. Di' la verità, oppure fai ridere.",
 			answerIn: (language: string) => `Questo round si gioca in ${language}: rispondi in ${language}.`,
 			reveal: "Cosa si aspetta Apertus",
 			humans: "Cosa avete detto",
-			noApertus: "Apertus non ha trovato una risposta in questo turno.",
+			noApertus: "Apertus non ha trovato una risposta in questo round.",
 			match: "come Apertus",
 			unique: "Solo tu",
 			probability: "probabilità",
 			placeholder: "Una o due parole…",
-			sameAs: (n: number) => (n === 1 ? "anche 1 altro l'ha detto" : `anche altri ${n} l'hanno detto`),
+			sameAs: (n: number) =>
+				n === 0 ? "nessun altro l'ha detto" : n === 1 ? "anche 1 altro l'ha detto" : `anche altri ${n} l'hanno detto`,
 		},
 		telephone: {
 			writeTitle: "Scrivi una frase",
@@ -228,7 +253,7 @@ export const it: Messages = {
 	},
 	atlas: {
 		title: "L'Atlante",
-		subtitle: "Quanto conosce la Svizzera Apertus? Ogni round giocato arricchisce questa mappa, dal vivo e alla luce del sole.",
+		subtitle: "Quanto conosce Apertus la Svizzera? Ogni round giocato arricchisce questa mappa, dal vivo e alla luce del sole.",
 		scope: {
 			label: "Quali round",
 			all: "Tutti i round",
@@ -247,12 +272,12 @@ export const it: Messages = {
 		knowsEnd: "lo sa",
 		mapTitle: "Quanto Apertus conosce ogni cantone",
 		mapHelp: "Ogni colore riassume tutti i round giocati su quel cantone. Toccane uno per guardare da vicino.",
-		perCapita: "ogni 100 000 abitanti",
+		perCapita: "ogni 100'000 abitanti",
 		population: "popolazione",
-		knowsShare: (share: string) => `${share} giusto`,
+		knowsShare: (share: string) => `${share} giuste`,
 		weakest: "Dove inciampa di più",
 		strongest: "Dove si sente a casa",
-		noData: "Ancora nessun round. Sii il primo!",
+		noData: "Ancora nessun round. Inizia tu!",
 		placements: {
 			title: "Dove Apertus colloca le persone",
 			help: (game: string) =>
@@ -330,7 +355,7 @@ export const it: Messages = {
 		you: (rate: string, votes: number) => (votes === 1 ? `Tu: ${rate} di 1 voto` : `Tu: ${rate} di ${votes} voti`),
 		claimToAppear: "Riserva il tuo nome per comparire qui.",
 		moreVotes: (n: number) => (n === 1 ? "Ancora 1 voto per comparire qui." : `Ancora ${n} voti per comparire qui.`),
-		anonymous: "Sei anonimo, quindi non compari qui.",
+		anonymous: "Sei in anonimo, quindi non compari qui.",
 	},
 	publicProfile: {
 		since: (date: string) => `Contribuisce dal ${date}`,
@@ -340,12 +365,12 @@ export const it: Messages = {
 	account: {
 		claimTitle: "Riserva il tuo nome",
 		claimHelp:
-			"Fatti riconoscere nel dataset aperto, compari nelle classifiche e ritrova la tua cronologia su ogni dispositivo. Niente password, niente e-mail.",
+			"Fatti citare nel dataset aperto, compari nelle classifiche e ritrova la tua cronologia su ogni dispositivo. Niente password, niente e-mail.",
 		handle: "Il tuo nome pubblico",
 		credit: (handle: string) => `Citami come @${handle} nel dataset aperto`,
 		creditPlain: "Citami per nome nel dataset aperto",
-		credited: (handle: string) => `Citato come @${handle} nel dataset aperto.`,
-		anonymous: "Resti anonimo nel dataset aperto.",
+		credited: (handle: string) => `Nel dataset aperto compari come @${handle}.`,
+		anonymous: "Nel dataset aperto resti anonimo.",
 		claim: "Riserva e salva con una passkey",
 		saving: "Salvataggio…",
 		problem: {
@@ -360,8 +385,8 @@ export const it: Messages = {
 			n === 0
 				? "Ancora nessuna passkey: salvane una per accedere da altri dispositivi."
 				: n === 1
-					? "Salvato con 1 passkey."
-					: `Salvato con ${n} passkey.`,
+					? "1 passkey salvata."
+					: `${n} passkey salvate.`,
 		addPasskey: "Aggiungi una passkey su questo dispositivo",
 		passkeyAdded: "Passkey salvata.",
 		passkeyFailed: "La passkey non è stata salvata.",
@@ -369,10 +394,10 @@ export const it: Messages = {
 		save: "Salva",
 		signInTitle: "Hai già un nome?",
 		signIn: "Accedi con una passkey",
-		signedIn: (handle: string) => `Bentornato, @${handle}!`,
+		signedIn: (handle: string) => `Rieccoti, @${handle}!`,
 		signInFailed: "Nessuna passkey corrispondente su questo dispositivo.",
 		signOut: "Esci da questo dispositivo",
-		signedOut: "Sei uscito. Ora sei di nuovo ospite.",
+		signedOut: "Disconnesso. Ora sei di nuovo ospite.",
 		noPasskeys: "Questo browser non supporta le passkey.",
 	},
 	outcome: {
@@ -435,7 +460,7 @@ export const it: Messages = {
 	notFound: {
 		title: "Non di qui",
 		body: "Questa pagina non esiste. Nemmeno Apertus avrebbe potuto inventarsela.",
-		home: "Portami a casa",
+		home: "Torna alla home",
 	},
 	topic: {
 		dialect: "Dialetto",

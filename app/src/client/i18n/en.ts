@@ -61,6 +61,11 @@ export const en = {
 					"Everyone votes: which message did Apertus write?",
 				],
 				score: "+100 for finding Apertus. +50 when nobody suspects your message. Apertus scores for every player it fools.",
+				hints: {
+					write: "Text it the way you would to a friend. Short and local beats perfect.",
+					vote: "Apertus wrote one of these. Find it.",
+					reveal: "See who found Apertus, and whose message passed as human.",
+				},
 			},
 			bluff: {
 				rules: [
@@ -69,6 +74,11 @@ export const en = {
 					"Find the real meaning among the bluffs. Apertus guesses too.",
 				],
 				score: "+100 for the real meaning. +50 for each friend who picks your bluff, +100 if Apertus falls for it.",
+				hints: {
+					write: "Make up a meaning that sounds real. Every friend who falls for it gives you points.",
+					vote: "One meaning is real. Pick it, and dodge the bluffs.",
+					reveal: "See the real meaning, and who fell for which bluff.",
+				},
 			},
 			wherefrom: {
 				rules: [
@@ -77,6 +87,11 @@ export const en = {
 					"The closer the guess, the more points.",
 				],
 				score: "Points for close guesses. Beat Apertus at hearing where people are from.",
+				hints: {
+					write: "Answer in your own words, the way you say it at home.",
+					guess: "Read the answer and tap the canton you think it comes from.",
+					reveal: "The closer your pin, the more points.",
+				},
 			},
 			cliche: {
 				rules: [
@@ -85,6 +100,10 @@ export const en = {
 					"See Apertus's top guesses, ranked by how sure it was.",
 				],
 				score: "+50 for each player who said the same as you. Apertus scores for every answer it saw coming.",
+				hints: {
+					write: "Type the first thing that comes to mind. Say what the others say to score.",
+					reveal: "Apertus's guesses are ranked by how sure it was.",
+				},
 			},
 			telephone: {
 				rules: [
@@ -93,6 +112,11 @@ export const en = {
 					"Read what came out. Which sentence was it?",
 				],
 				score: "+100 for each sentence you recognise. Apertus scores when its translations keep the meaning.",
+				hints: {
+					write: "Write something with a twist: a saying, a joke, a family phrase.",
+					match: "This came out after all the translations. Which sentence was it?",
+					reveal: "Follow the sentence through every language.",
+				},
 			},
 		},
 	},
@@ -133,7 +157,7 @@ export const en = {
 		apertusThinking: "Apertus is thinking…",
 		podium: "Final scores",
 		apertusScore: (n: number) => `Apertus scored ${n}`,
-		winner: (name: string) => `${name} wins!`,
+		winner: (names: string[]) => `${names.join(" & ")} ${names.length > 1 ? "win" : "wins"}!`,
 		apertusWins: "Apertus wins this one. Rematch?",
 		submitted: "Sent!",
 		waitingOthers: "Waiting for the others…",

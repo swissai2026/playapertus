@@ -5,6 +5,7 @@ import type { PlayerView, Reaction, RoomView, StageView } from "../../shared/pro
 import { REACTIONS } from "../../shared/protocol";
 import { useT } from "../i18n";
 import type { PartyHandle, ReactionEvent } from "../lib/party";
+import { getSettings, updateSettings, useSettings } from "../lib/settings";
 import { sound } from "../sound/engine";
 import { useStyle } from "../styles/StyleProvider";
 import { Avatar } from "../ui/Avatar";
@@ -399,3 +400,34 @@ export function TypingDots() {
 }
 
 export type GameViews = Record<GameId, (props: GameViewProps<never>) => ReactNode>;
+
+/** A one-line nudge for the current phase in a game's first round; gone once the player knows the game. */
+export function PhaseHint({ game, phase, screen }: { game: GameId; phase: string; screen: boolean }) {
+	const t = useT();
+	const known = useSettings((s) => s.known.includes(game));
+	const hints: Partial<Record<string, string>> = t.howTo.games[game].hints;
+	const hint = hints[phase];
+	if (!hint || (known && !screen)) return null;
+	return (
+		<motion.div
+			key={phase}
+			className={cx("mb-4 flex items-center gap-3 rounded-card border-2 border-accent border-dashed px-4 py-2", screen && "text-2xl")}
+			initial={{ opacity: 0, y: -8 }}
+			animate={{ opacity: 1, y: 0 }}
+			role="note"
+		>
+			<Icon name="info" className={cx("size-5 shrink-0 text-accent-ink", screen && "size-8")} />
+			<p className="flex-1">{hint}</p>
+			{!screen && (
+				<button
+					type="button"
+					className="-my-1 -mr-2 grid size-11 shrink-0 place-items-center rounded-pill text-muted hover:text-ink"
+					aria-label={t.common.close}
+					onClick={() => updateSettings({ known: [...getSettings().known, game] })}
+				>
+					<Icon name="close" className="size-4" />
+				</button>
+			)}
+		</motion.div>
+	);
+}

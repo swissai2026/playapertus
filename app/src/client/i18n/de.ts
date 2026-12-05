@@ -25,10 +25,10 @@ export const de: Messages = {
 		or: "oder",
 		mission:
 			"Apertus ist die offene KI der Schweiz. Sie spricht 1800 Sprachen, aber weiss sie, wie du wirklich redest? Jede Runde zeigt, wo sie deine Art zu reden falsch versteht. Daraus entsteht eine öffentliche Karte, gemacht von allen.",
-		howTitle: "So gehts",
+		howTitle: "So geht's",
 		how: [
 			"Jemand startet eine Party und zeigt den Code auf einem grossen Bildschirm.",
-			"Alle machen mit dem Handy mit. Kein Konto nötig.",
+			"Alle spielen mit dem Handy mit. Kein Konto nötig.",
 			"Apertus spielt auch mit. Bluff sie, entlarv sie, lach sie aus.",
 		],
 		live: "Runden bisher gespielt",
@@ -45,13 +45,13 @@ export const de: Messages = {
 		share: "Meine Antworten im offenen Datensatz teilen",
 		shareHelp:
 			"Deine Antworten werden anonym gespeichert und veröffentlicht, damit alle untersuchen können, wo Apertus danebenliegt. Standardmässig aus; du kannst das jederzeit ändern oder alles löschen.",
-		save: "Los gehts",
+		save: "Los geht's",
 		edit: "Profil bearbeiten",
 	},
 	howTo: {
 		title: "So wird gespielt",
 		scoring: "Punkte",
-		ready: "Bin bereit",
+		ready: "Bereit",
 		waitingReady: "Warten auf die anderen…",
 		startNow: "Jetzt starten",
 		info: "Regeln",
@@ -63,6 +63,11 @@ export const de: Messages = {
 					"Alle stimmen ab: Welche Nachricht ist von Apertus?",
 				],
 				score: "+100, wenn du Apertus findest. +50, wenn niemand deine Nachricht verdächtigt. Apertus punktet für alle, die sie reinlegt.",
+				hints: {
+					write: "Schreib so, wie du einem Freund schreibst. Kurz und lokal schlägt perfekt.",
+					vote: "Eine dieser Nachrichten stammt von Apertus. Finde sie.",
+					reveal: "Wer hat Apertus gefunden, und welche Nachricht ging als menschlich durch?",
+				},
 			},
 			bluff: {
 				rules: [
@@ -71,6 +76,11 @@ export const de: Messages = {
 					"Finde die echte Bedeutung unter den Bluffs. Apertus rät auch mit.",
 				],
 				score: "+100 für die echte Bedeutung. +50 für alle, die auf deinen Bluff reinfallen, +100, wenn Apertus darauf hereinfällt.",
+				hints: {
+					write: "Erfinde eine Bedeutung, die echt klingt. Wer darauf reinfällt, bringt dir Punkte.",
+					vote: "Nur eine Bedeutung ist echt. Wähl sie und fall nicht auf die Bluffs rein.",
+					reveal: "Das ist die echte Bedeutung, und wer auf welchen Bluff reingefallen ist.",
+				},
 			},
 			wherefrom: {
 				rules: [
@@ -78,7 +88,12 @@ export const de: Messages = {
 					"Alle tippen auf der Karte auf deinen Kanton. Apertus auch.",
 					"Je näher der Tipp, desto mehr Punkte.",
 				],
-				score: "Punkte für nahe Tipps. Hör besser als Apertus, woher die Leute kommen.",
+				score: "Punkte für nahe Tipps. Errate besser als Apertus, woher die Leute kommen.",
+				hints: {
+					write: "Antworte mit deinen eigenen Worten, so wie du zu Hause redest.",
+					guess: "Lies die Antwort und tipp auf den Kanton, aus dem sie kommt.",
+					reveal: "Je näher dein Tipp, desto mehr Punkte.",
+				},
 			},
 			cliche: {
 				rules: [
@@ -86,7 +101,11 @@ export const de: Messages = {
 					"Füll die Lücke mit dem Ersten, was dir einfällt.",
 					"Sieh die Top-Tipps von Apertus, sortiert danach, wie sicher sie war.",
 				],
-				score: "+50 für jede Person, die dasselbe gesagt hat wie du. Apertus punktet für jede Antwort, die es kommen sah.",
+				score: "+50 für jede Person, die dasselbe gesagt hat wie du. Apertus punktet für jede Antwort, die sie kommen sah.",
+				hints: {
+					write: "Schreib das Erste, was dir einfällt. Wer dasselbe sagt wie die anderen, punktet.",
+					reveal: "Die Tipps von Apertus sind danach sortiert, wie sicher es war.",
+				},
 			},
 			telephone: {
 				rules: [
@@ -95,6 +114,11 @@ export const de: Messages = {
 					"Lies, was herauskommt. Welcher Satz war das?",
 				],
 				score: "+100 für jeden Satz, den du erkennst. Apertus punktet, wenn ihre Übersetzungen den Sinn behalten.",
+				hints: {
+					write: "Schreib etwas mit Pfiff: ein Sprichwort, einen Witz, einen Familienspruch.",
+					match: "Das kam nach allen Übersetzungen heraus. Welcher Satz war es?",
+					reveal: "Verfolge den Satz durch jede Sprache.",
+				},
 			},
 		},
 	},
@@ -133,9 +157,9 @@ export const de: Messages = {
 		you: "du",
 		apertus: "Apertus",
 		apertusThinking: "Apertus überlegt…",
-		podium: "Schlussstand",
-		apertusScore: (n: number) => `Apertus hat ${n} Punkte`,
-		winner: (name: string) => `${name} gewinnt!`,
+		podium: "Schlussrangliste",
+		apertusScore: (n: number) => (n === 1 ? "Apertus hat 1 Punkt" : `Apertus hat ${n} Punkte`),
+		winner: (names: string[]) => `${names.join(" & ")} ${names.length > 1 ? "gewinnen" : "gewinnt"}!`,
 		apertusWins: "Apertus gewinnt diese Runde. Revanche?",
 		submitted: "Gesendet!",
 		waitingOthers: "Warten auf die anderen…",
@@ -157,7 +181,7 @@ export const de: Messages = {
 			caught: "Erwischt!",
 			escaped: "Apertus ist davongekommen",
 			itWas: "Apertus schrieb",
-			foundBy: (n: number) => (n === 1 ? "1 Person hats gefunden" : `${n} Personen habens gefunden`),
+			foundBy: (n: number) => (n === 1 ? "1 Person hat sie gefunden" : `${n} Personen haben sie gefunden`),
 			fooled: "reingelegt",
 			robotAward: "Roboterhafter als der Roboter",
 			trusted: "Als Mensch durchgegangen +50",
@@ -235,7 +259,7 @@ export const de: Messages = {
 			play: "Nur echte Spiele",
 			sim: "simuliert",
 			note: (n: number) =>
-				`${n} Runden sind simuliert: echte Antworten von Apertus, bewertet von simulierten Spielern, damit die Karte vom ersten Tag an nicht leer ist.`,
+				`${n} Runden sind simuliert: echte Antworten von Apertus, bewertet von simulierten Spielenden, damit die Karte vom ersten Tag an nicht leer ist.`,
 		},
 		rounds: "Runden",
 		players: "Spielende",
@@ -258,7 +282,7 @@ export const de: Messages = {
 			help: (game: string) =>
 				`Runden von «${game}»: Die Farbe zeigt, woher die Leute wirklich kommen, die Linien führen zum Kanton, den Apertus stattdessen nannte.`,
 			summary: (from: number, named: number, right: string) =>
-				`Die Spieler kamen aus ${from} Kantonen. Apertus nannte nur ${named} und traf den Kanton in ${right} der Fälle.`,
+				`Die Spielenden kamen aus ${from} Kantonen. Apertus nannte nur ${named} und traf den Kanton in ${right} der Fälle.`,
 			tooltip: (name: string, from: number, named: number) => `${name}: ${from} Leute von hier, Apertus sagte ${named}-mal hier`,
 			fewer: "weniger Leute",
 			more: "mehr Leute",
@@ -334,7 +358,7 @@ export const de: Messages = {
 		anonymous: "Du bist anonym und erscheinst deshalb nicht hier.",
 	},
 	publicProfile: {
-		since: (date: string) => `Trägt seit ${date} bei`,
+		since: (date: string) => `Dabei seit ${date}`,
 		notFound: "Kein öffentliches Profil mit diesem Namen.",
 		recent: "Letzte Runden",
 	},
@@ -394,7 +418,7 @@ export const de: Messages = {
 		from: "Eigentlich aus",
 		players: "Spielende sagten",
 		predicted: "Apertus hat es kommen sehen",
-		gaveAway: "Was es verraten hat",
+		gaveAway: "Was sie verraten hat",
 	},
 	me: {
 		title: "Du",
@@ -475,7 +499,7 @@ export const de: Messages = {
 	reactions: {
 		laugh: "Haha",
 		wow: "Wow",
-		bot: "Voll Roboter",
+		bot: "Total Bot",
 		heart: "Mega",
 		fire: "Hammer",
 	},

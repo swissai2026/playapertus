@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from "react";
 import type { CantonCode } from "../../shared/cantons";
+import type { GameId } from "../../shared/games";
 import { isLocale, type Locale } from "../../shared/locale";
 import type { Profile } from "../../shared/protocol";
 import { isStyleId, type StyleId } from "../styles/styles";
@@ -20,6 +21,8 @@ export interface Settings {
 	music: boolean;
 	/** The player has gone through the first-time profile sheet. */
 	onboarded: boolean;
+	/** Games finished on this device; their first-round hints stay hidden. */
+	known: GameId[];
 }
 
 const KEY = "apertus-party";
@@ -43,6 +46,7 @@ function load(): Settings {
 		sound: true,
 		music: false,
 		onboarded: false,
+		known: [],
 	};
 	try {
 		const stored = JSON.parse(localStorage.getItem(KEY) ?? "{}") as Partial<Settings>;
@@ -50,6 +54,7 @@ function load(): Settings {
 		if (!isStyleId(merged.style)) merged.style = defaults.style;
 		if (!isLocale(merged.locale)) merged.locale = defaults.locale;
 		if (!SCHEMES.includes(merged.scheme)) merged.scheme = defaults.scheme;
+		if (!Array.isArray(merged.known)) merged.known = [];
 		return merged;
 	} catch {
 		return defaults;

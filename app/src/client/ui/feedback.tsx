@@ -1,6 +1,7 @@
 import type confetti from "canvas-confetti";
 import { AnimatePresence, animate, motion, useMotionValue, useTransform } from "motion/react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
+import { useT } from "../i18n";
 import { sound } from "../sound/engine";
 import { useStyle } from "../styles/StyleProvider";
 import { cx } from "./core";
@@ -153,6 +154,7 @@ export async function celebrate(intensity: "small" | "big" = "small") {
 
 export function Sheet({ open, onClose, children, title }: { open: boolean; onClose: () => void; children: ReactNode; title?: string }) {
 	const spec = useStyle();
+	const t = useT();
 	useEffect(() => {
 		if (!open) return;
 		const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
@@ -168,7 +170,7 @@ export function Sheet({ open, onClose, children, title }: { open: boolean; onClo
 					animate={{ opacity: 1 }}
 					exit={{ opacity: 0 }}
 				>
-					<button type="button" aria-label="close" className="absolute inset-0 bg-black/40 backdrop-blur-sm" onClick={onClose} />
+					<button type="button" aria-label={t.common.close} className="absolute inset-0 bg-black/40 backdrop-blur-sm" onClick={onClose} />
 					<motion.div
 						role="dialog"
 						aria-modal="true"

@@ -46,7 +46,9 @@ function Route({ route, active }: { route: string[]; active?: number }) {
 				// biome-ignore lint/suspicious/noArrayIndexKey: stops are positional; a language can appear twice
 				<Fragment key={i}>
 					{i > 0 && <Icon name="back" className="size-3 rotate-180 text-muted" />}
-					<span className={cx("chip px-2 font-mono text-xs uppercase", active === i && "bg-accent text-on-accent")}>{stopLabel(language)}</span>
+					<span className={cx("chip px-2 font-mono text-xs uppercase", active === i && "bg-accent text-on-accent")}>
+						{stopLabel(language)}
+					</span>
 				</Fragment>
 			))}
 		</div>

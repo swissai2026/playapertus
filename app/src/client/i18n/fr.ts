@@ -39,9 +39,9 @@ export const fr: Messages = {
 		title: "Qui joue ?",
 		name: "Ton prénom",
 		namePlaceholder: "p. ex. Grand-maman Odette",
-		canton: "T'es d'où ?",
+		canton: "Tu viens d'où ?",
 		cantonHelp: "Pour que le jeu choisisse des lieux que tu connais. Facultatif.",
-		noCanton: "Pas de Suisse / je préfère ne pas dire",
+		noCanton: "Pas originaire de Suisse / je préfère ne pas dire",
 		share: "Partager mes réponses dans le jeu de données ouvert",
 		shareHelp:
 			"Tes réponses sont enregistrées anonymement et publiées pour que chacun puisse étudier où Apertus se plante. Désactivé par défaut ; tu peux changer d'avis ou tout effacer à tout moment.",
@@ -63,6 +63,11 @@ export const fr: Messages = {
 					"Tout le monde vote : quel message vient d'Apertus ?",
 				],
 				score: "+100 si tu démasques Apertus. +50 si personne ne soupçonne ton message. Apertus marque pour chaque joueur qu'elle piège.",
+				hints: {
+					write: "Écris comme à un ami. Court et local, c'est mieux que parfait.",
+					vote: "Apertus a écrit l'un de ces messages. Trouve-le.",
+					reveal: "Qui a démasqué Apertus, et quel message a passé pour humain ?",
+				},
 			},
 			bluff: {
 				rules: [
@@ -71,6 +76,11 @@ export const fr: Messages = {
 					"Trouve la vraie parmi les bluffs. Apertus devine aussi.",
 				],
 				score: "+100 pour la vraie définition. +50 par ami qui choisit ton bluff, +100 si Apertus tombe dans le panneau.",
+				hints: {
+					write: "Invente une définition crédible. Chaque ami qui y croit te rapporte des points.",
+					vote: "Une seule définition est vraie. Trouve-la et évite les bluffs.",
+					reveal: "Voici la vraie définition, et qui est tombé dans quel bluff.",
+				},
 			},
 			wherefrom: {
 				rules: [
@@ -79,14 +89,23 @@ export const fr: Messages = {
 					"Plus on tombe près, plus on gagne de points.",
 				],
 				score: "Des points pour les bonnes estimations. Fais mieux qu'Apertus pour deviner d'où viennent les gens.",
+				hints: {
+					write: "Réponds avec tes mots, comme tu le dis à la maison.",
+					guess: "Lis la réponse et touche le canton d'où elle vient selon toi.",
+					reveal: "Plus ton épingle est proche, plus tu marques.",
+				},
 			},
 			cliche: {
 				rules: [
 					"Une phrase sur un canton a un trou.",
 					"Complète-la avec la première chose qui te vient.",
-					"Découvre les réponses favorites d'Apertus, classées selon son degré de certitude.",
+					"Découvre les meilleures réponses d'Apertus, classées selon sa certitude.",
 				],
-				score: "+50 pour chaque joueur qui a dit comme toi. Apertus marque pour chaque réponse qu'il avait vue venir.",
+				score: "+50 pour chaque joueur qui a dit comme toi. Apertus marque pour chaque réponse qu'elle avait vue venir.",
+				hints: {
+					write: "Tape la première chose qui te vient. Dis comme les autres pour marquer.",
+					reveal: "Les idées d'Apertus sont classées selon son degré de certitude.",
+				},
 			},
 			telephone: {
 				rules: [
@@ -95,6 +114,11 @@ export const fr: Messages = {
 					"Lis ce qui en ressort. C'était quelle phrase ?",
 				],
 				score: "+100 pour chaque phrase reconnue. Apertus marque quand ses traductions gardent le sens.",
+				hints: {
+					write: "Écris une phrase qui a du caractère : un dicton, une blague, une phrase de famille.",
+					match: "Voici ce qui reste après toutes les traductions. C'était quelle phrase ?",
+					reveal: "Suis la phrase à travers chaque langue.",
+				},
 			},
 		},
 	},
@@ -110,7 +134,7 @@ export const fr: Messages = {
 		start: "Lancer",
 		needPlayers: (n: number) => `Il faut au moins ${n} joueurs`,
 		minutes: (n: number) => `~${n} min`,
-		rounds: (n: number) => (n === 1 ? "1 manche" : `${n} manches`),
+		rounds: (n: number) => (n <= 1 ? `${n} manche` : `${n} manches`),
 		round: (n: number, total: number) => `Manche ${n} sur ${total}`,
 		skip: "Passer",
 		backToLobby: "Retour au salon",
@@ -118,7 +142,7 @@ export const fr: Messages = {
 		share: "Partager mon résultat",
 		copied: "Copié, colle-le où tu veux.",
 		shareText: (game: string, place: number, of: number, beat: boolean) =>
-			`${place === 1 ? "🥇" : place === 2 ? "🥈" : place === 3 ? "🥉" : "🎉"} ${place}e sur ${of} à ${game} sur Apertus Party. ${beat ? "J’ai battu l’IA." : "L’IA m’a battu cette fois."}`,
+			`${place === 1 ? "🥇" : place === 2 ? "🥈" : place === 3 ? "🥉" : "🎉"} ${place}e sur ${of} à ${game} sur Apertus Party. ${beat ? "J'ai battu l'IA." : "L'IA m'a battu cette fois."}`,
 		otherGame: "Autre jeu",
 		screenMode: "Grand écran",
 		screenHelp: "Ouvre ceci sur une télé ou un projecteur",
@@ -133,9 +157,9 @@ export const fr: Messages = {
 		you: "toi",
 		apertus: "Apertus",
 		apertusThinking: "Apertus réfléchit…",
-		podium: "Scores finaux",
-		apertusScore: (n: number) => (n === 1 ? "Apertus a marqué 1 point" : `Apertus a marqué ${n} points`),
-		winner: (name: string) => `${name} gagne !`,
+		podium: "Classement final",
+		apertusScore: (n: number) => (n <= 1 ? `Apertus a marqué ${n} point` : `Apertus a marqué ${n} points`),
+		winner: (names: string[]) => `${names.join(" & ")} ${names.length > 1 ? "gagnent" : "gagne"} !`,
 		apertusWins: "Apertus remporte celle-ci. Revanche ?",
 		submitted: "Envoyé !",
 		waitingOthers: "On attend les autres…",
@@ -187,7 +211,7 @@ export const fr: Messages = {
 			yourTurn: "C'est toi ! Regarde-les deviner.",
 			apertusGuess: "Apertus a deviné",
 			truth: "Vient en fait de",
-			distance: (km: number) => `${Math.round(km)} km d’écart`,
+			distance: (km: number) => `${Math.round(km)} km d'écart`,
 			bullseye: "En plein dans le mille !",
 			clues: "Ses indices",
 			beatApertus: "Tu as battu Apertus",
@@ -207,7 +231,7 @@ export const fr: Messages = {
 			unique: "Toi seul·e",
 			probability: "probabilité",
 			placeholder: "Un ou deux mots…",
-			sameAs: (n: number) => (n === 1 ? "1 autre l'a dit aussi" : `${n} autres l'ont dit aussi`),
+			sameAs: (n: number) => (n === 0 ? "Personne d'autre ne l'a dit" : n === 1 ? "1 autre l'a dit aussi" : `${n} autres l'ont dit aussi`),
 		},
 		telephone: {
 			writeTitle: "Écris une phrase",
@@ -235,7 +259,7 @@ export const fr: Messages = {
 			play: "Vraies parties seulement",
 			sim: "simulée",
 			note: (n: number) =>
-				`${n} manches sont simulées : vraies réponses d’Apertus, jugées par des joueurs simulés, pour que la carte ne soit pas vide au départ.`,
+				`${n} manches sont simulées : vraies réponses d'Apertus, jugées par des joueurs simulés, pour que la carte ne soit pas vide au départ.`,
 		},
 		rounds: "manches",
 		players: "joueurs",
@@ -256,10 +280,10 @@ export const fr: Messages = {
 		placements: {
 			title: "Où Apertus situe les gens",
 			help: (game: string) =>
-				`Manches de « ${game} » : la couleur montre d’où viennent vraiment les gens, les lignes mènent au canton qu’Apertus a donné à la place.`,
+				`Manches de « ${game} » : la couleur montre d'où viennent vraiment les gens, les lignes mènent au canton qu'Apertus a donné à la place.`,
 			summary: (from: number, named: number, right: string) =>
-				`Les joueurs venaient de ${from} cantons. Apertus n’en a cité que ${named}, et a trouvé le bon canton ${right} du temps.`,
-			tooltip: (name: string, from: number, named: number) => `${name} : ${from} personnes d’ici, Apertus a dit ici ${named} fois`,
+				`Les joueurs venaient de ${from} cantons. Apertus n'en a cité que ${named}, et a trouvé le bon canton ${right} du temps.`,
+			tooltip: (name: string, from: number, named: number) => `${name} : ${from} personnes d'ici, Apertus a dit ici ${named} fois`,
 			fewer: "moins de personnes",
 			more: "plus de personnes",
 			guess: "Cantons cités par Apertus, avec le nombre de fois",
@@ -284,7 +308,7 @@ export const fr: Messages = {
 		timelineTitle: "Au fil du temps",
 		timelineHelp: "Manches jouées, chaque barre colorée selon la réussite d'Apertus.",
 		slipsTitle: "Là où elle a trébuché",
-		nailedTitle: "Là où elle a tout juste",
+		nailedTitle: "Là où elle a vu juste",
 		representationTitle: "Qui cartographie ?",
 		representationHelp: "Joueurs par canton comparés à la population (OFS 2025). Les écarts montrent qui on doit encore inviter.",
 		gridTitle: "Cantons × domaines",
@@ -393,8 +417,8 @@ export const fr: Messages = {
 		guessed: "Apertus a deviné",
 		from: "Vient en fait de",
 		players: "Les joueurs ont dit",
-		predicted: "Apertus l’avait prévu",
-		gaveAway: "Ce qui l’a trahi",
+		predicted: "Apertus l'avait prévu",
+		gaveAway: "Ce qui l'a trahi",
 	},
 	me: {
 		title: "Toi",
@@ -477,7 +501,7 @@ export const fr: Messages = {
 		wow: "Waouh",
 		bot: "Trop robot",
 		heart: "J'adore",
-		fire: "Le feu",
+		fire: "Ça chauffe",
 	},
 	common: {
 		close: "Fermer",

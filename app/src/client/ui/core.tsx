@@ -8,7 +8,6 @@ import {
 	useLayoutEffect,
 	useMemo,
 	useRef,
-	useState,
 } from "react";
 import { type Cue, sound } from "../sound/engine";
 import { useStyle } from "../styles/StyleProvider";
@@ -102,16 +101,49 @@ export function ScrollX({ label, className, children }: { label: string; classNa
  * Shrinks its content to the height it is given, never grows it: a big screen
  * shows everything at once instead of hiding the end below the fold.
  */
+/** Most a TV view grows its content to fill the screen; past this, text gets cartoonish. */
+const MAX_FIT = 1.6;
+
+/**
+ * Scales its content so it fills the box height: down when it overflows, up (to MAX_FIT) when it leaves room.
+ * To scale up it lays the content out on a narrower width, so the scaled result still spans the box exactly.
+ */
 export function FitHeight({ className, children }: { className?: string; children: ReactNode }) {
 	const outer = useRef<HTMLDivElement>(null);
 	const inner = useRef<HTMLDivElement>(null);
-	const [scale, setScale] = useState(1);
 	useLayoutEffect(() => {
 		const box = outer.current;
 		const content = inner.current;
 		if (!box || !content) return;
-		// A transform leaves layout alone, so the content's height stays its natural one and this never loops.
-		const measure = () => setScale(Math.min(1, box.clientHeight / Math.max(1, content.offsetHeight)));
+		let current = 0;
+		const measure = () => {
+			const width = box.clientWidth;
+			const height = box.clientHeight;
+			if (!width || !height) return;
+			const heightAt = (s: number) => {
+				content.style.width = `${width / Math.max(1, s)}px`;
+				return content.offsetHeight;
+			};
+			let scale = 1;
+			const natural = heightAt(1);
+			if (natural > height) scale = height / natural;
+			else {
+				let lo = 1;
+				let hi = MAX_FIT;
+				for (let i = 0; i < 6; i++) {
+					const mid = (lo + hi) / 2;
+					if (heightAt(mid) * mid <= height) lo = mid;
+					else hi = mid;
+				}
+				scale = Math.floor(lo * 100) / 100;
+			}
+			content.style.width = `${width / Math.max(1, scale)}px`;
+			// Writing the same values again would retrigger the observer for nothing.
+			if (Math.abs(scale - current) < 0.01) return;
+			current = scale;
+			content.style.transform = scale === 1 ? "" : `scale(${scale})`;
+			content.style.transformOrigin = scale > 1 ? "top left" : "top center";
+		};
 		const observer = new ResizeObserver(measure);
 		observer.observe(box);
 		observer.observe(content);
@@ -120,9 +152,7 @@ export function FitHeight({ className, children }: { className?: string; childre
 	}, []);
 	return (
 		<div ref={outer} className={cx("overflow-hidden", className)}>
-			<div ref={inner} style={{ transform: scale < 1 ? `scale(${scale})` : undefined, transformOrigin: "top center" }}>
-				{children}
-			</div>
+			<div ref={inner}>{children}</div>
 		</div>
 	);
 }
