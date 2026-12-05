@@ -145,21 +145,32 @@ function RevealPhase({ view, room, stage, party, screen, me }: GameViewProps<Ext
 	return (
 		<div className="space-y-5">
 			{!screen && <RoundBar stage={stage} party={party} me={me} />}
-			<motion.div
-				className="text-center"
-				initial={{ scale: 0.6, opacity: 0 }}
-				animate={unmasked ? { scale: 1, opacity: 1 } : { scale: 0.6, opacity: 0 }}
-				transition={spec.motion.enter}
-			>
-				<h2 className={cx("text-balance text-5xl", screen && "text-7xl", view.caught ? "text-good" : "text-bot")}>
-					{view.caught ? t.games.impostor.caught : t.games.impostor.escaped}
-				</h2>
-				{unmasked && myPoints > 0 && (
-					<div className="mt-2">
-						<PointsBadge points={myPoints} delay={1.2} />
-					</div>
-				)}
-			</motion.div>
+			<div className="grid text-center">
+				<motion.p
+					className={cx("display col-start-1 row-start-1 self-center text-3xl text-muted", screen && "text-5xl")}
+					initial={false}
+					animate={{ opacity: unmasked ? 0 : 1 }}
+					transition={{ duration: 0.2 }}
+					aria-hidden={unmasked}
+				>
+					{t.games.impostor.unmasking}
+				</motion.p>
+				<motion.div
+					className="col-start-1 row-start-1"
+					initial={{ scale: 0.6, opacity: 0 }}
+					animate={unmasked ? { scale: 1, opacity: 1 } : { scale: 0.6, opacity: 0 }}
+					transition={spec.motion.enter}
+				>
+					<h2 className={cx("text-balance text-5xl", screen && "text-7xl", view.caught ? "text-good" : "text-bot")}>
+						{view.caught ? t.games.impostor.caught : t.games.impostor.escaped}
+					</h2>
+					{unmasked && myPoints > 0 && (
+						<div className="mt-2">
+							<PointsBadge points={myPoints} delay={1.2} />
+						</div>
+					)}
+				</motion.div>
+			</div>
 
 			<div className={optionGrid(screen)}>
 				{options.map((o, i) => {

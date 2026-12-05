@@ -364,6 +364,7 @@ export const en = {
 			voteHelp: "One of these was written by the AI, posing as one of you.",
 			yours: "yours",
 			caught: "Caught!",
+			unmasking: "And Apertus was…",
 			escaped: "Apertus got away with it",
 			itWas: "Apertus wrote",
 			foundBy: (n: number) => (n === 1 ? "1 player found it" : `${n} players found it`),

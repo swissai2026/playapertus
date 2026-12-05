@@ -367,6 +367,7 @@ export const it: Messages = {
 			voteHelp: "Uno di questi l'ha scritto l'IA, fingendosi uno di voi.",
 			yours: "tuo",
 			caught: "Preso!",
+			unmasking: "E Apertus era…",
 			escaped: "Apertus l'ha fatta franca",
 			itWas: "Apertus ha scritto",
 			foundBy: (n: number) => (n === 1 ? "1 giocatore l'ha trovato" : `${n} giocatori l'hanno trovato`),

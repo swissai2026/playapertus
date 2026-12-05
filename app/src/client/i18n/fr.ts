@@ -362,6 +362,7 @@ export const fr: Messages = {
 			voteHelp: "L'un de ces messages a été écrit par l'IA, qui se fait passer pour l'un·e d'entre vous.",
 			yours: "le tien",
 			caught: "Démasquée !",
+			unmasking: "Et Apertus, c'était…",
 			escaped: "Apertus s'en est tirée",
 			itWas: "Apertus a écrit",
 			foundBy: (n: number) => (n <= 1 ? `${n} joueur l'a trouvée` : `${n} joueurs l'ont trouvée`),

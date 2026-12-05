@@ -371,6 +371,7 @@ export const de: Messages = {
 			voteHelp: "Eine davon hat die KI geschrieben, die sich als eine:r von euch ausgibt.",
 			yours: "deine",
 			caught: "Erwischt!",
+			unmasking: "Und Apertus war…",
 			escaped: "Apertus ist davongekommen",
 			itWas: "Apertus schrieb",
 			foundBy: (n: number) => (n === 1 ? "1 Person hat sie gefunden" : `${n} Personen haben sie gefunden`),
