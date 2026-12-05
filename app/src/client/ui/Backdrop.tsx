@@ -6,6 +6,7 @@ import { cx } from "./core";
 /** Height of the strip along the bottom of the big screen that quiet scenery is confined to; the screen layout leaves it free. */
 export const GROUND: Partial<Record<StyleSpec["shell"], string>> = {
 	lodge: "7vh",
+	garland: "6vh",
 };
 
 /** Ambient background art for each style, behind everything. It never sits under text: quiet mode (the big screen, which fills the width) keeps only a ground strip along the bottom edge. */
@@ -18,6 +19,8 @@ export function Backdrop({ quiet = false }: { quiet?: boolean }) {
 			return quiet ? null : <SwissCross />;
 		case "lodge":
 			return <Pines quiet={quiet} />;
+		case "garland":
+			return <Snow quiet={quiet} />;
 		case "terminal":
 			return null;
 	}
@@ -107,6 +110,61 @@ function Pines({ quiet }: { quiet: boolean }) {
 					<path d={it.d} fill="var(--s-ink)" opacity="0.82" fillRule="evenodd" />
 					<path d={it.d} fill="none" stroke="var(--s-accent)" strokeWidth="1.5" transform="translate(2 3)" opacity="0.8" />
 				</motion.svg>
+			))}
+		</div>
+	);
+}
+
+/** Advent: Swiss straw stars hanging on threads in the gutters, and a slow snowfall behind them. On the big screen, a snowdrift along the bottom. */
+function Snow({ quiet }: { quiet: boolean }) {
+	if (quiet) {
+		const drift = (base: number, amp: number, phase: number) =>
+			`M0 80V${base}${Array.from({ length: 13 }, (_, i) => `Q${i * 120 + 60} ${base - amp * Math.sin(i * 1.7 + phase)} ${(i + 1) * 120} ${base}`).join("")}V80z`;
+		return (
+			<div className="pointer-events-none fixed inset-x-0 bottom-0 -z-10 h-[6vh] overflow-hidden" aria-hidden>
+				<svg className="size-full" viewBox="0 0 1440 80" preserveAspectRatio="none">
+					<path d={drift(34, 14, 0.4)} fill="var(--s-sun)" opacity="0.28" />
+					<path d={drift(48, 12, 2.1)} fill="var(--s-raised)" stroke="var(--s-ink)" strokeOpacity="0.18" strokeWidth="1.5" />
+				</svg>
+			</div>
+		);
+	}
+	const star = "M25 1V49M1 25H49M10 10L40 40M40 10L10 40";
+	return (
+		<div className="pointer-events-none fixed inset-0 -z-10 hidden overflow-hidden min-[1400px]:block" aria-hidden>
+			{[
+				{ side: "left", y: "16%", size: "w-14", thread: 120 },
+				{ side: "right", y: "8%", size: "w-16", thread: 180 },
+				{ side: "left", y: "48%", size: "w-10", thread: 60 },
+				{ side: "right", y: "56%", size: "w-12", thread: 90 },
+			].map((it, i) => (
+				<motion.svg
+					key={`${it.side}-${it.y}`}
+					viewBox={`0 ${-it.thread} 50 ${50 + it.thread}`}
+					className={cx("absolute overflow-visible", it.size)}
+					style={{ [it.side]: GUTTER, top: it.y, transformOrigin: "50% 0" }}
+					animate={{ rotate: [-3, 3, -3] }}
+					transition={{ duration: 7 + i * 1.5, repeat: Number.POSITIVE_INFINITY, ease: "easeInOut" }}
+				>
+					<path d={`M25 ${-it.thread}V1`} stroke="var(--s-accent)" strokeWidth="1" opacity="0.6" />
+					<path d={star} stroke="var(--s-sun)" strokeWidth="3" strokeLinecap="round" />
+					<path d="M18 18L32 32M32 18L18 32" stroke="var(--s-accent)" strokeWidth="2.5" strokeLinecap="round" />
+					<circle cx="25" cy="25" r="3.5" fill="var(--s-accent)" />
+				</motion.svg>
+			))}
+			{Array.from({ length: 14 }, (_, i) => (
+				<span
+					// biome-ignore lint/suspicious/noArrayIndexKey: a fixed set of flakes
+					key={i}
+					className="snowflake absolute top-0 rounded-full"
+					style={{
+						[i % 2 ? "left" : "right"]: `calc(${GUTTER} + ${((i * 37) % 9) - 3}rem)`,
+						width: `${3 + (i % 3) * 2}px`,
+						height: `${3 + (i % 3) * 2}px`,
+						animationDuration: `${16 + ((i * 7) % 11)}s`,
+						animationDelay: `${-((i * 5.3) % 20)}s`,
+					}}
+				/>
 			))}
 		</div>
 	);

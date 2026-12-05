@@ -122,6 +122,40 @@ export const Avatar = memo(function Avatar({ id, name, size = 48, bot = false, d
 			);
 			break;
 		}
+		case "bauble": {
+			const paint = "var(--s-raised)";
+			body = (
+				<>
+					{bot ? (
+						<path d="M24 -5L27.5 6H20.5z" fill="var(--s-sun)" stroke="var(--s-ink)" strokeWidth="1.2" strokeLinejoin="round" />
+					) : (
+						<circle cx="24" cy="1" r="3" fill="none" stroke="var(--s-sun)" strokeWidth="1.6" />
+					)}
+					<circle cx="24" cy="27" r="19.5" fill={fill} stroke="var(--s-ink)" strokeWidth="1.5" />
+					<rect x="18.5" y="4" width="11" height="5.5" rx="1.5" fill="var(--s-sun)" stroke="var(--s-ink)" strokeWidth="1.2" />
+					{shape === 0 && (
+						<path
+							d="M10 39l3.5 -3 3.5 3 3.5 -3 3.5 3 3.5 -3 3.5 3 3.5 -3 3.5 3"
+							fill="none"
+							stroke={paint}
+							strokeWidth="2"
+							opacity="0.85"
+						/>
+					)}
+					{shape === 1 && (
+						<g fill={paint} opacity="0.85">
+							<circle cx="16" cy="39" r="1.8" />
+							<circle cx="24" cy="41" r="1.8" />
+							<circle cx="32" cy="39" r="1.8" />
+						</g>
+					)}
+					{shape === 2 && <path d="M9.5 15q14.5 -6 29 0" fill="none" stroke={paint} strokeWidth="2.5" opacity="0.85" />}
+					<path d="M8.5 23q1 -6.5 6 -10" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" opacity="0.5" />
+					<Face eyes={eyes} mouth={mouth} color="var(--s-ink)" />
+				</>
+			);
+			break;
+		}
 		case "doodle": {
 			const blobs = [
 				"M24 3 C37 3 45 12 45 24 C45 37 36 45 24 45 C11 45 3 36 3 24 C3 11 12 3 24 3Z",

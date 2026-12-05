@@ -126,6 +126,26 @@ const SONGS: Record<Pack, Song> = {
 		pad: { wave: "triangle", filter: 1400, gain: 0.1 },
 		bassWave: "triangle",
 	},
+	// Advent: a music box in a gentle swing, over sleigh bells.
+	bell: {
+		bpm: 100,
+		swing: 0.16,
+		root: 293.66,
+		chords: [
+			[0, 4, 7],
+			[5, 9, 12],
+			[2, 5, 9],
+			[7, 11, 14, 17],
+		],
+		arp: "0.2.b.2.1.c.2.b.",
+		bass: "0.......5.......",
+		kick: "x...............",
+		snare: "................",
+		hat: "x.xxx.x.x.xxx.x.",
+		lead: { wave: "sine", attack: 0.002, release: 0.6, filter: 0, gain: 0.3 },
+		pad: { wave: "sine", filter: 1000, gain: 0.1 },
+		bassWave: "sine",
+	},
 };
 
 /** Loudness of each pack's whole song, so no style stands out. Set from offline measurements. */
@@ -134,6 +154,7 @@ export const MUSIC_TRIM: Record<Pack, number> = {
 	click: 1.07,
 	bleep: 0.97,
 	wood: 0.99,
+	bell: 0.93,
 };
 
 /** The last bar of each loop, where hats run every sixteenth and the snare rolls in. */

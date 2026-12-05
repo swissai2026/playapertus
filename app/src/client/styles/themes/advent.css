@@ -1,0 +1,145 @@
+/* Advent: a Swiss Christmas evening. Snow-light paper, wool felt, satin ribbon and a thread of gold foil. */
+[data-style="advent"] {
+	--s-bg: #f1ece2;
+	--s-surface: #fbf8f2;
+	--s-raised: #fffdf9;
+	--s-ink: #1d2924;
+	--s-muted: #55615a;
+	--s-line: #1d2924;
+	--s-accent: #a3172d;
+	--s-accent-ink: #9a1529;
+	--s-on-accent: #fffaf1;
+	--s-pop: #1d5a3e;
+	--s-on-pop: #fffaf1;
+	--s-sun: #d6a23f;
+	--s-on-sun: #1d2924;
+	--s-bot: #2d5a8a;
+	--s-on-bot: #fffaf1;
+	--s-good: #1f6a3d;
+	--s-bad: #a3172d;
+	--foil: linear-gradient(115deg, #b5822a, #f1d48a 30%, #c08f33 52%, #f6e2a6 74%, #a9761f);
+	--felt: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .1 0 0 0 0 .15 0 0 0 0 .13 0 0 0 .5 0'/></filter><rect width='140' height='140' filter='url(%23f)' opacity='.22'/></svg>");
+
+	--s-font-display: "Playfair Display Variable", Georgia, serif;
+	--s-font-body: "Figtree Variable", system-ui, sans-serif;
+	--s-font-mono: "JetBrains Mono Variable", monospace;
+	--s-font-hand: "Playfair Display Variable", Georgia, serif;
+	--s-font-size: 16px;
+	--s-display-tracking: -0.01em;
+	--s-button-weight: 650;
+	--s-button-tracking: 0.01em;
+	--s-font-button: "Figtree Variable", system-ui, sans-serif;
+	--s-font-label: "Figtree Variable", sans-serif;
+	--s-label-case: uppercase;
+	--s-label-tracking: 0.16em;
+
+	--s-radius-card: 22px;
+	--s-radius-control: 999px;
+	--s-radius-pill: 999px;
+	--s-card-border: 1px solid rgb(29 41 36 / 0.16);
+	--s-control-border: 1.5px solid var(--s-ink);
+	--s-chip-border: 1px solid rgb(29 41 36 / 0.35);
+	--s-shadow-card: 0 1px 0 rgb(255 255 255 / 0.8) inset, 0 2px 5px -2px rgb(29 41 36 / 0.14), 0 18px 34px -18px rgb(29 41 36 / 0.32);
+	--s-shadow-lift: 0 1px 0 rgb(255 255 255 / 0.8) inset, 0 4px 10px -4px rgb(29 41 36 / 0.18), 0 28px 44px -20px rgb(29 41 36 / 0.4);
+	--s-shadow-control: 0 6px 14px -8px rgb(29 41 36 / 0.55);
+	--s-shadow-glow: 0 0 0 2px var(--s-sun), 0 0 26px 2px rgb(214 162 63 / 0.55);
+	--s-press: translateY(1px) scale(0.98);
+	--s-field-focus: 0 0 0 3px rgb(214 162 63 / 0.6);
+	--s-rule: 3px dotted var(--s-sun);
+	--s-space: 0.3rem;
+	--s-fast: 240ms;
+	--s-focus: 2.5px solid var(--s-accent);
+	/* Scores and counts stand on the line, not in Playfair's old-style figures. */
+	font-feature-settings: "lnum";
+}
+
+[data-scheme="dark"][data-style="advent"],
+[data-scheme="dark"] [data-style="advent"] {
+	color-scheme: dark;
+	--s-bg: #10161e;
+	--s-surface: #18212b;
+	--s-raised: #212c38;
+	--s-ink: #f5ebd7;
+	--s-muted: #b9ad97;
+	--s-line: #f5ebd7;
+	--s-accent: #ee6f78;
+	--s-accent-ink: #f48b92;
+	--s-on-accent: #10161e;
+	--s-pop: #82c8a0;
+	--s-on-pop: #0b1912;
+	--s-sun: #e8b75b;
+	--s-on-sun: #10161e;
+	--s-bot: #a4bfee;
+	--s-on-bot: #10161e;
+	--s-good: #8ad4a3;
+	--s-bad: #ff9289;
+	--felt: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .96 0 0 0 0 .92 0 0 0 0 .84 0 0 0 .5 0'/></filter><rect width='140' height='140' filter='url(%23f)' opacity='.1'/></svg>");
+	--s-card-border: 1px solid rgb(245 235 215 / 0.14);
+	--s-chip-border: 1px solid rgb(245 235 215 / 0.35);
+	--s-shadow-card: 0 1px 0 rgb(245 235 215 / 0.06) inset, 0 2px 5px -2px rgb(0 0 0 / 0.4), 0 18px 34px -18px rgb(0 0 0 / 0.7);
+	--s-shadow-lift: 0 1px 0 rgb(245 235 215 / 0.06) inset, 0 4px 10px -4px rgb(0 0 0 / 0.45), 0 28px 44px -20px rgb(0 0 0 / 0.8);
+	--s-shadow-control: 0 6px 16px -8px rgb(0 0 0 / 0.8);
+	--s-shadow-glow: 0 0 0 2px var(--s-sun), 0 0 30px 4px rgb(232 183 91 / 0.45);
+	--s-field-focus: 0 0 0 3px rgb(232 183 91 / 0.55);
+}
+
+/* Paper that has caught a little snow; at night, the glow of a candle from below. */
+html[data-style="advent"] {
+	background-image:
+		url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='280' height='280' fill='white' opacity='.95'><circle cx='18' cy='24' r='1.6'/><circle cx='96' cy='12' r='1'/><circle cx='170' cy='40' r='2'/><circle cx='250' cy='18' r='1.2'/><circle cx='60' cy='78' r='1.2'/><circle cx='138' cy='96' r='1.6'/><circle cx='226' cy='84' r='1'/><circle cx='20' cy='140' r='2'/><circle cx='104' cy='160' r='1.2'/><circle cx='190' cy='150' r='1.8'/><circle cx='262' cy='176' r='1.2'/><circle cx='48' cy='220' r='1.4'/><circle cx='150' cy='232' r='1'/><circle cx='230' cy='250' r='2'/><circle cx='92' cy='262' r='1'/></svg>"),
+		radial-gradient(ellipse at 50% -10%, rgb(255 255 255 / 0.7), transparent 55%), var(--felt);
+	background-size: 280px, auto, 140px;
+}
+html[data-scheme="dark"][data-style="advent"] {
+	background-image:
+		url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='280' height='280' fill='%23f5ebd7' opacity='.22'><circle cx='18' cy='24' r='1.6'/><circle cx='96' cy='12' r='1'/><circle cx='170' cy='40' r='2'/><circle cx='250' cy='18' r='1.2'/><circle cx='60' cy='78' r='1.2'/><circle cx='138' cy='96' r='1.6'/><circle cx='226' cy='84' r='1'/><circle cx='20' cy='140' r='2'/><circle cx='104' cy='160' r='1.2'/><circle cx='190' cy='150' r='1.8'/><circle cx='262' cy='176' r='1.2'/><circle cx='48' cy='220' r='1.4'/><circle cx='150' cy='232' r='1'/><circle cx='230' cy='250' r='2'/><circle cx='92' cy='262' r='1'/></svg>"),
+		radial-gradient(ellipse at 50% 115%, rgb(232 160 70 / 0.16), transparent 60%), var(--felt);
+	background-attachment: scroll, fixed, scroll;
+}
+
+/* A card is a square of felt with a gold foil line pressed in along its edge. */
+[data-style="advent"] .card {
+	isolation: isolate;
+	background-image: var(--felt);
+}
+[data-style="advent"] .card::before {
+	content: "";
+	position: absolute;
+	z-index: -1;
+	inset: 5px;
+	padding: 1px;
+	border-radius: 17px;
+	background: var(--foil);
+	-webkit-mask:
+		linear-gradient(#000 0 0) content-box,
+		linear-gradient(#000 0 0);
+	-webkit-mask-composite: xor;
+	mask-composite: exclude;
+	opacity: 0.7;
+	pointer-events: none;
+}
+[data-scheme="dark"][data-style="advent"] .card::before {
+	opacity: 0.45;
+}
+
+/* A ribbon never stands taller than it is long: the smallest button is a round seal. */
+[data-style="advent"] .btn {
+	min-width: 2.75rem;
+}
+/* Buttons are satin ribbon: a sheen across the top, a fold of shade below. */
+[data-style="advent"] .btn-primary:not(:disabled),
+[data-style="advent"] .btn-pop:not(:disabled) {
+	border-color: transparent;
+	background-image: linear-gradient(180deg, rgb(255 255 255 / 0.2), transparent 45%, rgb(0 0 0 / 0.12));
+}
+[data-style="advent"] .btn:not(:disabled):hover {
+	transform: translateY(-1px);
+	box-shadow: var(--s-shadow-glow);
+}
+[data-style="advent"] .btn-ghost:not(:disabled):hover {
+	box-shadow: none;
+}
+/* A chip is a small tag, squarer than the ribbon of a button. */
+[data-style="advent"] .chip {
+	border-radius: 10px;
+}

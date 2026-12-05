@@ -14,6 +14,7 @@ const FIRST_PAINT_FONTS: Record<string, string[]> = {
 	swiss: ["inter-tight-latin-wght-normal-", "instrument-sans-latin-wght-normal-"],
 	retro: ["vt323-latin-400-normal-", "space-mono-latin-400-normal-"],
 	chalet: ["young-serif-latin-400-normal-", "lora-latin-wght-normal-"],
+	advent: ["playfair-display-latin-wght-normal-", "playfair-display-latin-wght-italic-", "figtree-latin-wght-normal-"],
 };
 
 /**

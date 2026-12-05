@@ -21,6 +21,7 @@ export const de: Messages = {
 			swiss: "Helvetica",
 			retro: "Terminal 79",
 			chalet: "Chalet",
+			advent: "Advent",
 		},
 		scheme: "Hell oder dunkel",
 		schemes: { system: "System", light: "Hell", dark: "Dunkel" },

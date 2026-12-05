@@ -15,11 +15,13 @@
 		"cf-typegen": "wrangler types src/server/worker-configuration.d.ts"
 	},
 	"dependencies": {
+		"@fontsource-variable/figtree": "^5.3.0",
 		"@fontsource-variable/instrument-sans": "^5.3.0",
 		"@fontsource-variable/inter-tight": "^5.3.0",
 		"@fontsource-variable/jetbrains-mono": "^5.3.0",
 		"@fontsource-variable/lora": "^5.3.0",
 		"@fontsource-variable/nunito": "^5.3.0",
+		"@fontsource-variable/playfair-display": "^5.3.0",
 		"@fontsource/bagel-fat-one": "^5.3.0",
 		"@fontsource/caveat-brush": "^5.3.0",
 		"@fontsource/space-mono": "^5.3.0",

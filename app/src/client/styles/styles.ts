@@ -11,7 +11,7 @@ export { STYLE_IDS, type StyleId };
 export interface StyleSpec {
 	id: StyleId;
 	/** Overall page structure. */
-	shell: "scatter" | "grid" | "terminal" | "lodge";
+	shell: "scatter" | "grid" | "terminal" | "lodge" | "garland";
 	/** Where the page navigation lives: in the header bar, or as a dock that sticks to the bottom of the screen. */
 	nav: "inline" | "dock";
 	motion: {
@@ -24,9 +24,9 @@ export interface StyleSpec {
 		/** Random tilt in degrees for cards, 0 for none. */
 		tilt: number;
 	};
-	sound: "toy" | "click" | "bleep" | "wood";
+	sound: "toy" | "click" | "bleep" | "wood" | "bell";
 	/** Avatar drawing, shared with the art kit so scenes and faces speak one language. */
-	avatar: "doodle" | "geometric" | "pixel" | "cutout";
+	avatar: "doodle" | "geometric" | "pixel" | "cutout" | "bauble";
 	/** Reveal text letter by letter, terminal style. */
 	typewriter: boolean;
 }
@@ -86,6 +86,20 @@ export const STYLES: Record<StyleId, StyleSpec> = {
 		},
 		sound: "wood",
 		avatar: "cutout",
+		typewriter: false,
+	},
+	advent: {
+		id: "advent",
+		shell: "garland",
+		nav: "inline",
+		motion: {
+			enter: { type: "spring", stiffness: 110, damping: 20, mass: 1.2 },
+			snap: { type: "spring", stiffness: 320, damping: 26 },
+			distance: -18,
+			tilt: 0,
+		},
+		sound: "bell",
+		avatar: "bauble",
 		typewriter: false,
 	},
 };

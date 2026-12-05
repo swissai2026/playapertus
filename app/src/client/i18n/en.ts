@@ -23,6 +23,7 @@ export const en = {
 			swiss: "Helvetica",
 			retro: "Terminal 79",
 			chalet: "Chalet",
+			advent: "Advent",
 		},
 		scheme: "Light or dark",
 		schemes: { system: "System", light: "Light", dark: "Dark" },

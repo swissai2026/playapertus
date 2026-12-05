@@ -38,6 +38,15 @@ const LOOKS: Record<StyleSpec["avatar"], Look> = {
 		octagon: false,
 		cast: "drop-shadow(0 2.5px 0 color-mix(in srgb, var(--s-ink) 40%, transparent))",
 	},
+	bauble: {
+		mode: "ink",
+		width: 1.75,
+		cap: "round",
+		join: "round",
+		radius: 8,
+		octagon: false,
+		cast: "drop-shadow(0 3px 3px color-mix(in srgb, var(--s-ink) 22%, transparent))",
+	},
 };
 
 const INK = "var(--s-ink)";
@@ -147,6 +156,7 @@ export function makeKit(avatar: StyleSpec["avatar"]): Kit {
 					{avatar === "pixel" && <path d={dots(16)} {...ink} strokeWidth={4} strokeLinecap="square" opacity={0.2} />}
 					{avatar === "geometric" && <path d={grid(40)} {...ink} strokeWidth={1} opacity={0.2} />}
 					{avatar === "cutout" && <CutoutStage w={w} h={h} />}
+					{avatar === "bauble" && <SnowStage w={w} h={h} />}
 				</g>
 			);
 		},
@@ -182,6 +192,23 @@ function CutoutStage({ w, h }: { w: number; h: number }) {
 				strokeDasharray="6 5"
 				opacity={0.35}
 			/>
+		</g>
+	);
+}
+
+/** A winter evening: a light snowfall over the scene, framed by a gold hairline like the cards. */
+function SnowStage({ w, h }: { w: number; h: number }) {
+	const flakes: string[] = [];
+	for (let i = 0; i < Math.round((w * h) / 1400); i++) {
+		const x = (i * 97 + ((i * i * 13) % 41)) % w;
+		const y = (i * 53 + ((i * i * 7) % 67)) % h;
+		const r = 1 + (i % 3) * 0.6;
+		flakes.push(`M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0`);
+	}
+	return (
+		<g>
+			<path d={flakes.join("")} fill="#fff" opacity={0.6} />
+			<rect x="8" y="8" width={w - 16} height={h - 16} rx="14" fill="none" stroke="var(--s-sun)" strokeWidth="1.25" opacity={0.8} />
 		</g>
 	);
 }

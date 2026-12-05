@@ -68,6 +68,7 @@
 @custom-variant swiss (&:where([data-style="swiss"], [data-style="swiss"] *));
 @custom-variant retro (&:where([data-style="retro"], [data-style="retro"] *));
 @custom-variant chalet (&:where([data-style="chalet"], [data-style="chalet"] *));
+@custom-variant advent (&:where([data-style="advent"], [data-style="advent"] *));
 @custom-variant screen (&:where([data-view="screen"], [data-view="screen"] *));
 /* Phones on their side: height is the scarce dimension, not width. */
 @custom-variant short (@media (max-height: 30rem));

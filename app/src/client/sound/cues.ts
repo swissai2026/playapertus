@@ -65,6 +65,19 @@ const VOICES: Record<Pack, Voice> = {
 		],
 		gain: 0.5,
 	},
+	bell: {
+		wave: "sine",
+		attack: 0.002,
+		release: 0.55,
+		bend: 0,
+		filter: 0,
+		partials: [
+			[2.76, 0.3],
+			[5.4, 0.12],
+			[8.93, 0.05],
+		],
+		gain: 0.42,
+	},
 };
 
 const ROOT: Record<Pack, number> = {
@@ -72,6 +85,7 @@ const ROOT: Record<Pack, number> = {
 	click: 880,
 	bleep: 440,
 	wood: 392,
+	bell: 587.33,
 };
 
 const BEAT: Record<Pack, number> = {
@@ -79,6 +93,7 @@ const BEAT: Record<Pack, number> = {
 	click: 0.3,
 	bleep: 0.3,
 	wood: 0.4,
+	bell: 0.34,
 };
 
 /** Per-pack loudness of the whole effects bus, so no style stands out. Set from offline measurements. */
@@ -87,10 +102,8 @@ export const SFX_TRIM: Record<Pack, number> = {
 	click: 0.92,
 	bleep: 1.7,
 	wood: 0.91,
+	bell: 0.82,
 };
-
-/** Packs whose taps and ticks come with a short burst of noise, like a key snapping down. */
-const SCRATCH: Partial<Record<Pack, number>> = { click: 0.4 };
 
 /** A note: [semitones from the pack's root, start (beats), length (beats), level (default 1)]. */
 type Note = [number, number, number, number?];
@@ -106,6 +119,12 @@ interface Hit {
 	/** Rise to the peak before the decay, instead of starting at it. */
 	swell?: boolean;
 }
+
+/** Packs whose taps and ticks come with a short burst of noise: a key snapping down, a sleigh bell shaken once. */
+const SCRATCH: Partial<Record<Pack, Hit>> = {
+	click: { at: 0, length: 0.02, gain: 0.4, from: 800, to: 4000 },
+	bell: { at: 0, length: 0.09, gain: 0.12, from: 7000, to: 9500 },
+};
 
 interface CueSpec {
 	notes: Note[];
@@ -425,7 +444,7 @@ export function renderCue(ctx: BaseAudioContext, out: AudioNode, pack: Pack, cue
 	trim.gain.value = SFX_TRIM[pack];
 	trim.connect(out);
 	const scratch = SCRATCH[pack];
-	if (scratch && (cue === "tap" || cue === "tick")) hit(ctx, trim, { at: 0, length: 0.02, gain: scratch, from: 800, to: 4000 }, at);
+	if (scratch && (cue === "tap" || cue === "tick")) hit(ctx, trim, scratch, at);
 	for (const h of spec.hits ?? []) hit(ctx, trim, h, at + h.at);
 	for (const [semi, start, length, level = 1] of spec.notes) {
 		note(ctx, trim, ROOT[pack] * 2 ** ((semi + shift) / 12), at + start * beat, length * beat, VOICES[pack], level);
