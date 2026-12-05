@@ -37,7 +37,7 @@ export function HowToPlay({ game, screen = false, aside }: { game: GameId; scree
 				{aside}
 			</div>
 			{/* The big screen shows the example round beside the rules; the scene would only push both down. */}
-			{!screen && <GameArt game={game} className="h-28 w-full" />}
+			{!screen && <GameArt game={game} className="w-full" />}
 			<div className={cx(screen ? "grid grid-cols-2 items-start gap-10" : "space-y-5")}>
 				<ol className="space-y-3">
 					{rules.rules.map((rule, i) => (

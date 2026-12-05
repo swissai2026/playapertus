@@ -77,7 +77,7 @@ export function HomePage() {
 							<CountUp value={live.data.rounds} /> {t.home.live}
 						</Link>
 					)}
-					<Art scene="home" className="mt-6 hidden h-44 w-full max-w-md sm:block lg:h-56" />
+					<Art scene="home" className="mt-6 hidden w-full max-w-xl sm:block" />
 				</div>
 
 				<Card tiltKey="join" className="space-y-4 p-6" title="START">
@@ -138,11 +138,21 @@ export function HomePage() {
 
 			<section className="mt-14">
 				<h2 className="mb-4 text-3xl">{t.home.games}</h2>
-				<div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+				{/* One column on phones; on tablets the first game spans both columns; on desktop two wide cards over three. */}
+				<div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-6">
 					{GAME_IDS.map((id, i) => (
-						<Card key={id} tiltKey={id} delay={0.05 * i} className="flex flex-col gap-3 p-5" whileHover={{ y: -4 }}>
-							<GameArt game={id} className="h-32 w-full" />
-							<div>
+						<Card
+							key={id}
+							tiltKey={id}
+							delay={0.05 * i}
+							className={cx(
+								"flex flex-col overflow-hidden",
+								i === 0 ? "sm:col-span-2 sm:max-lg:flex-row lg:col-span-3" : i === 1 ? "lg:col-span-3" : "lg:col-span-2",
+							)}
+							whileHover={{ y: -4 }}
+						>
+							<GameArt game={id} bleed className={cx("w-full", i === 0 && "sm:max-lg:w-1/2")} />
+							<div className={cx("p-5", i === 0 && "sm:max-lg:flex-1 sm:max-lg:self-center")}>
 								<h3 className="text-xl">{pick(GAMES[id].name, locale)}</h3>
 								<p className="mt-1 text-muted text-sm">{pick(GAMES[id].tagline, locale)}</p>
 							</div>

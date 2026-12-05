@@ -49,7 +49,7 @@ function Empty() {
 	const t = useT();
 	return (
 		<Card className="mx-auto max-w-xl space-y-4 p-8 text-center">
-			<Art scene="idle" className="mx-auto h-36 w-full" />
+			<Art scene="idle" className="mx-auto w-full max-w-sm" />
 			<h1 className="text-4xl">{t.me.empty}</h1>
 			<p className="text-muted">{t.me.emptyHelp}</p>
 			<Link to="/" className="btn btn-primary text-lg">

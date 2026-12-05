@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "motion/react";
-import { useEffect, useRef, useState } from "react";
+import { memo, useEffect, useRef, useState } from "react";
 import { GAME_IDS, GAMES, type GameId } from "../../shared/games";
 import { pick } from "../../shared/locale";
 import type { PlayerView, RoomView } from "../../shared/protocol";
@@ -12,6 +12,7 @@ import { ExampleRound } from "../games/ExampleRound";
 import { Intro } from "../games/Intro";
 import { PhaseHint, ReactionBar, ReactionLayer } from "../games/kit";
 import { LocaleScope, useLocale, useT } from "../i18n";
+import { useMedia } from "../lib/media";
 import { type PartyHandle, useParty } from "../lib/party";
 import { getSettings, updateSettings } from "../lib/settings";
 import { sound } from "../sound/engine";
@@ -39,8 +40,7 @@ function Onboard({ onDone }: { onDone: () => void }) {
 
 function Party({ code, screen }: { code: string; screen: boolean }) {
 	const t = useT();
-	const party = useParty(code, screen ? "screen" : "player");
-	const { room, connection, error } = party;
+	const { room, connection, error, reactions, party } = useParty(code, screen ? "screen" : "player");
 	const me = room?.players.find((p) => p.id === room.you) ?? null;
 	usePlayerSounds(room);
 
@@ -70,7 +70,7 @@ function Party({ code, screen }: { code: string; screen: boolean }) {
 	return (
 		<Shell bare>
 			<Toast message={toast} />
-			<ReactionLayer reactions={party.reactions} room={room} />
+			<ReactionLayer feed={reactions} room={room} />
 			{!room ? (
 				<div className="grid min-h-dvh place-items-center text-accent-ink">
 					<Spinner />
@@ -144,6 +144,7 @@ function PhoneLayout({ room, party, me }: { room: RoomView; party: PartyHandle; 
 	const t = useT();
 	const [settings, setSettings] = useState(false);
 	const [profile, setProfile] = useState(false);
+	const laptop = useMedia("(min-width: 64rem)");
 	return (
 		// On a laptop the game keeps its phone-sized column, and a rail beside it shows the way in and the scores.
 		<div className="mx-auto max-w-xl lg:grid lg:max-w-6xl lg:grid-cols-[minmax(0,40rem)_20rem] lg:justify-center lg:gap-10 lg:px-8">
@@ -183,10 +184,12 @@ function PhoneLayout({ room, party, me }: { room: RoomView; party: PartyHandle; 
 				<SettingsSheet open={settings} onClose={() => setSettings(false)} />
 				<ProfileSheet open={profile} onClose={() => setProfile(false)} />
 			</div>
-			<aside className="sticky top-3 hidden space-y-4 self-start pt-16 lg:block">
-				<InviteCard room={room} qr={room.stage.kind !== "game"} />
-				{room.stage.kind !== "lobby" && <Roster room={room} />}
-			</aside>
+			{laptop && (
+				<aside className="sticky top-3 space-y-4 self-start pt-16">
+					<InviteCard room={room} qr={room.stage.kind !== "game"} />
+					{room.stage.kind !== "lobby" && <Roster room={room} />}
+				</aside>
+			)}
 		</div>
 	);
 }
@@ -234,7 +237,6 @@ function InviteCard({ room, qr, big = false }: { room: RoomView; qr: boolean; bi
 /** Everyone in the party, best score first. */
 function Roster({ room, big = false, className }: { room: RoomView; big?: boolean; className?: string }) {
 	const t = useT();
-	const spec = useStyle();
 	return (
 		<Card className={cx(big ? "p-5" : "p-4", className)} title="ROSTER">
 			<div className="label mb-3">{t.party.players}</div>
@@ -243,28 +245,49 @@ function Roster({ room, big = false, className }: { room: RoomView; big?: boolea
 					{[...room.players]
 						.sort((a, b) => b.score - a.score)
 						.map((p) => (
-							<motion.li
-								key={p.id}
-								layout
-								className="flex items-center gap-3"
-								initial={{ opacity: 0, x: 30 }}
-								animate={{ opacity: 1, x: 0 }}
-								exit={{ opacity: 0 }}
-								transition={spec.motion.enter}
-							>
-								<Avatar id={p.id} name={p.name} size={big ? 40 : 32} dim={!p.connected} />
-								<span className={cx("flex-1 truncate font-bold", big && "text-lg", !p.connected && "text-muted")}>{p.name}</span>
-								{p.canton && <span className="font-mono text-muted text-sm">{p.canton}</span>}
-								<span className={cx("display tabular-nums", big ? "text-xl" : "text-lg")}>
-									<CountUp value={p.score} />
-								</span>
-							</motion.li>
+							<RosterRow key={p.id} id={p.id} name={p.name} connected={p.connected} canton={p.canton} score={p.score} big={big} />
 						))}
 				</AnimatePresence>
 			</ul>
 		</Card>
 	);
 }
+
+/** One roster line; a room update that leaves this player unchanged does not render it again. */
+const RosterRow = memo(function RosterRow({
+	id,
+	name,
+	connected,
+	canton,
+	score,
+	big,
+}: {
+	id: string;
+	name: string;
+	connected: boolean;
+	canton: string | null;
+	score: number;
+	big: boolean;
+}) {
+	const spec = useStyle();
+	return (
+		<motion.li
+			layout
+			className="flex items-center gap-3"
+			initial={{ opacity: 0, x: 30 }}
+			animate={{ opacity: 1, x: 0 }}
+			exit={{ opacity: 0 }}
+			transition={spec.motion.enter}
+		>
+			<Avatar id={id} name={name} size={big ? 40 : 32} dim={!connected} />
+			<span className={cx("flex-1 truncate font-bold", big && "text-lg", !connected && "text-muted")}>{name}</span>
+			{canton && <span className="font-mono text-muted text-sm">{canton}</span>}
+			<span className={cx("display tabular-nums", big ? "text-xl" : "text-lg")}>
+				<CountUp value={score} />
+			</span>
+		</motion.li>
+	);
+});
 
 function PlayerGrid({ room, me, party, big = false }: { room: RoomView; me: PlayerView | null; party?: PartyHandle; big?: boolean }) {
 	const t = useT();
@@ -369,7 +392,11 @@ function Lobby({ room, party, me }: { room: RoomView; party: PartyHandle; me: Pl
 									}}
 									className={cx("card flex items-center gap-3 p-3 text-left", chosen === id && "ring-4 ring-accent")}
 								>
-									<GameArt game={id} className={cx("h-14 w-[4.5rem] shrink-0 transition", !enough && "opacity-40 grayscale")} />
+									<span
+										className={cx("w-28 shrink-0 overflow-hidden sm:w-36 rounded-control transition", !enough && "opacity-40 grayscale")}
+									>
+										<GameArt game={id} bleed className="w-full" />
+									</span>
 									<span className="flex-1">
 										<span className="block font-bold text-lg">{pick(GAMES[id].name, locale)}</span>
 										<span className="block text-muted text-sm">
@@ -398,7 +425,7 @@ function Lobby({ room, party, me }: { room: RoomView; party: PartyHandle; me: Pl
 				</section>
 			) : (
 				<Card className="p-5 text-center">
-					<Art scene="waiting" className="mx-auto mb-2 h-32 w-full" />
+					<Art scene="waiting" className="mx-auto mb-3 w-full max-w-sm" />
 					<p className="text-lg">{host ? t.party.hostPicks(host.name) : t.party.waiting}</p>
 				</Card>
 			)}
@@ -416,7 +443,7 @@ function ScreenLobby({ room }: { room: RoomView }) {
 			</div>
 			{room.players.length === 0 ? (
 				<div className="flex items-center gap-8">
-					<Art scene="waiting" className="h-56 w-72 shrink-0" />
+					<Art scene="waiting" className="w-96 shrink-0" />
 					<p className="display animate-float text-4xl text-muted">{t.party.waiting}</p>
 				</div>
 			) : (

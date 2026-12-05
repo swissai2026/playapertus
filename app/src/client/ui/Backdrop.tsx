@@ -1,8 +1,7 @@
 import { motion } from "motion/react";
 import { useStyle } from "../styles/StyleProvider";
-import { cx } from "./core";
 
-/** Ambient background art for each style, behind everything. Quiet mode keeps game screens calm: faint, and gone on phones where text fills the width. */
+/** Ambient background art for each style, behind everything. It never sits under text: quiet mode (game screens that fill the width) drops the doodles. */
 export function Backdrop({ quiet = false }: { quiet?: boolean }) {
 	const spec = useStyle();
 	switch (spec.shell) {
@@ -19,22 +18,26 @@ export function Backdrop({ quiet = false }: { quiet?: boolean }) {
 	}
 }
 
+/** Page content is 72rem wide and centred; decoration lives only in the side gutters beside it and appears once a gutter fits a shape. */
+const GUTTER = "calc((100vw - 72rem) / 4 - 2.5rem)";
+
 function Doodles({ quiet }: { quiet: boolean }) {
+	if (quiet) return null;
 	const items = [
-		{ d: "M10 30 q10 -25 20 0 t20 0", x: "1.5%", y: "40%", r: -12, c: "var(--s-accent)" },
-		{ d: "M25 5 l6 14 15 1 -12 9 4 15 -13 -8 -13 8 4 -15 -12 -9 15 -1z", x: "88%", y: "12%", r: 10, c: "var(--s-sun)" },
-		{ d: "M5 25 a20 20 0 1 0 40 0 a20 20 0 1 0 -40 0", x: "80%", y: "70%", r: 0, c: "var(--s-pop)" },
-		{ d: "M5 40 L25 5 L45 40 Z", x: "10%", y: "78%", r: 18, c: "var(--s-bot)" },
-		{ d: "M5 15 h40 M5 25 h40 M5 35 h40", x: "92%", y: "52%", r: -6, c: "var(--s-good)" },
-	];
+		{ d: "M10 30 q10 -25 20 0 t20 0", side: "left", y: "52%", r: -12, c: "var(--s-accent)" },
+		{ d: "M25 5 l6 14 15 1 -12 9 4 15 -13 -8 -13 8 4 -15 -12 -9 15 -1z", side: "right", y: "14%", r: 10, c: "var(--s-sun)" },
+		{ d: "M5 25 a20 20 0 1 0 40 0 a20 20 0 1 0 -40 0", side: "right", y: "62%", r: 0, c: "var(--s-pop)" },
+		{ d: "M5 40 L25 5 L45 40 Z", side: "left", y: "80%", r: 18, c: "var(--s-bot)" },
+		{ d: "M5 15 h40 M5 25 h40 M5 35 h40", side: "left", y: "22%", r: -6, c: "var(--s-good)" },
+	] as const;
 	return (
-		<div className={cx("pointer-events-none fixed inset-0 -z-10 overflow-hidden", quiet && "opacity-25 max-sm:hidden")} aria-hidden>
+		<div className="pointer-events-none fixed inset-0 -z-10 hidden overflow-hidden min-[1400px]:block" aria-hidden>
 			{items.map((it, i) => (
 				<motion.svg
 					key={it.d}
 					viewBox="0 0 50 50"
-					className="absolute size-16 sm:size-24"
-					style={{ left: it.x, top: it.y }}
+					className="absolute size-20"
+					style={{ [it.side]: GUTTER, top: it.y }}
 					initial={{ rotate: it.r, scale: 0 }}
 					animate={{ rotate: [it.r, it.r + 8, it.r], scale: 1, y: [0, -10, 0] }}
 					transition={{ duration: 7 + i, repeat: Number.POSITIVE_INFINITY, ease: "easeInOut", scale: { delay: i * 0.1, type: "spring" } }}
@@ -92,7 +95,11 @@ function Mountains() {
 
 function SwissCross() {
 	return (
-		<div className="pointer-events-none fixed -right-24 -bottom-24 -z-10 size-96 opacity-[0.06] max-sm:hidden" aria-hidden>
+		<div
+			className="pointer-events-none fixed bottom-8 -z-10 hidden size-28 opacity-30 min-[1400px]:block"
+			style={{ right: GUTTER }}
+			aria-hidden
+		>
 			<svg viewBox="0 0 32 32">
 				<path d="M13 6h6v7h7v6h-7v7h-6v-7H6v-6h7z" fill="var(--s-accent)" />
 			</svg>

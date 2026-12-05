@@ -70,7 +70,7 @@ function AtlasBody({ data, scope }: { data: AtlasData; scope: Scope }) {
 	if (data.totals.rounds === 0) {
 		return (
 			<Card className="p-10 text-center">
-				<Art scene="nodata" className="mx-auto mb-4 h-40 w-full" />
+				<Art scene="nodata" className="mx-auto mb-4 w-full max-w-sm" />
 				<p className="display text-3xl">{t.atlas.noData}</p>
 			</Card>
 		);

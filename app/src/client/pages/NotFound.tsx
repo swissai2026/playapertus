@@ -15,7 +15,7 @@ export function NotFoundPage() {
 					animate={{ rotate: spec.motion.tilt ? [0, -3, 3, 0] : 0, y: [0, -6, 0] }}
 					transition={{ duration: 3, repeat: Number.POSITIVE_INFINITY }}
 				>
-					<Art scene="lost" className="h-44 w-64 max-w-full" />
+					<Art scene="lost" className="w-80 max-w-full" />
 				</motion.div>
 				<div className="display mt-6 text-8xl text-accent-ink">404</div>
 				<h1 className="mt-2 text-4xl">{t.notFound.title}</h1>

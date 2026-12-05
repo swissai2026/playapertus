@@ -51,10 +51,19 @@ export function GameIcon({ game, className }: { game: GameId; className?: string
 	);
 }
 
+/** Each game's own colour, the same on its icon, its card and its art. */
+export const GAME_TONE = {
+	impostor: "accent",
+	bluff: "sun",
+	wherefrom: "pop",
+	cliche: "good",
+	telephone: "bot",
+} as const satisfies Record<GameId, string>;
+
 const BG: Record<GameId, string> = {
-	impostor: "var(--s-accent)",
-	bluff: "var(--s-sun)",
-	wherefrom: "var(--s-pop)",
-	cliche: "var(--s-good)",
-	telephone: "var(--s-bot)",
+	impostor: `var(--s-${GAME_TONE.impostor})`,
+	bluff: `var(--s-${GAME_TONE.bluff})`,
+	wherefrom: `var(--s-${GAME_TONE.wherefrom})`,
+	cliche: `var(--s-${GAME_TONE.cliche})`,
+	telephone: `var(--s-${GAME_TONE.telephone})`,
 };
