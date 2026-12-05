@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { dataset, evidencePage, findings, realRounds } from "../src/server/db/queries";
+import { dataStats, dataset, evidencePage, realRounds } from "../src/server/db/queries";
 import { memoryD1 } from "./d1";
 
 const MODEL_A = "swiss-ai/apertus-v1.5-70b";
@@ -28,10 +28,10 @@ async function seeded() {
 	return d1;
 }
 
-describe("findings", () => {
+describe("dataStats", () => {
 	it("count every model and level, played and simulated alike", async () => {
 		const d1 = await seeded();
-		const data = await findings(d1);
+		const data = await dataStats(d1);
 		expect(data.totals.rounds).toBe(6);
 		const cell = (model: string, level: string) => data.compare.find((c) => c.model === model && c.level === level);
 		expect(cell(MODEL_A, "easy")).toMatchObject({ n: 2, score: 1 });
@@ -44,14 +44,14 @@ describe("findings", () => {
 
 	it("narrow to one model, but keep every model in the comparison", async () => {
 		const d1 = await seeded();
-		const data = await findings(d1, MODEL_B);
+		const data = await dataStats(d1, MODEL_B);
 		expect(data.totals).toMatchObject({ rounds: 3 });
 		expect(data.compare.reduce((n, c) => n + c.n, 0)).toBe(6);
 	});
 
 	it("ignore a model that is not known", async () => {
 		const d1 = await seeded();
-		expect((await findings(d1, "x'; DROP TABLE evidence; --")).totals.rounds).toBe(6);
+		expect((await dataStats(d1, "x'; DROP TABLE evidence; --")).totals.rounds).toBe(6);
 	});
 });
 
@@ -60,7 +60,7 @@ describe("traps", () => {
 		const d1 = await seeded();
 		await add(d1, { model: MODEL_A, level: "easy", score: 0.5, trap: true });
 		await add(d1, { model: MODEL_A, level: "hard", score: 0.5, trap: true, source: "sim" });
-		const data = await findings(d1);
+		const data = await dataStats(d1);
 		expect(data.totals.rounds).toBe(6);
 		expect(data.simulated).toBe(1);
 		expect(data.compare.reduce((n, c) => n + c.n, 0)).toBe(6);

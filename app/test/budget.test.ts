@@ -24,7 +24,7 @@ const BUDGET = {
 };
 
 /** Code that belongs to one route, and must never ride with the first screen of another. */
-const ROUTE_CHUNKS = /^(Party|Findings|Daily|Me|Profile|Legal|EmailLink|SwissMap|EvidenceStory)-/;
+const ROUTE_CHUNKS = /^(Party|Data|Daily|Me|Profile|Legal|EmailLink|SwissMap|EvidenceStory)-/;
 
 /** A build outside the project makes wrangler point its deploy redirect at it; the next `vite preview` must find the real build again. */
 const REDIRECT = ".wrangler/deploy/config.json";

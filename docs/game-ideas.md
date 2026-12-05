@@ -36,7 +36,7 @@ Mixer: `asker_vs_room | open | calibrated_bets | bettor | slider | everyday_situ
 
 **Apertus** is a contestant that exposes its own confidence. The 70B supports logprobs on the public API; we read the probability of the first answer token.
 
-**Data.** Logprob versus correctness per canton and topic, plus how well humans predict the model. This is the calibration problem the roadmap findings page wants, and the only batch idea that measures "does it know when it does not know" at scale.
+**Data.** Logprob versus correctness per canton and topic, plus how well humans predict the model. This is the calibration problem the roadmap data page wants, and the only batch idea that measures "does it know when it does not know" at scale.
 
 **Scoring.** A proper scoring rule (Brier score on the slider) so honest probabilities win. It pays for good data in the strictest sense: you cannot gain by bluffing a number. Present it as "closest to the truth wins", not as a formula.
 

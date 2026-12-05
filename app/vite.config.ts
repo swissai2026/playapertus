@@ -5,7 +5,7 @@ import react, { reactCompilerPreset } from "@vitejs/plugin-react";
 import { defineConfig, type Plugin } from "vite";
 
 /** Routes whose code the page can fetch beside the main bundle, by the start of their path, and the chunk each one renders from. */
-const ROUTE_CHUNKS: Record<string, string> = { "/p": "Party", "/findings": "Findings", "/daily": "Daily", "/me": "Me", "/u": "Profile" };
+const ROUTE_CHUNKS: Record<string, string> = { "/p": "Party", "/data": "Data", "/daily": "Daily", "/me": "Me", "/u": "Profile" };
 const LOCALE_CHUNKS = ["de", "fr", "it"];
 
 /** The latin faces each style paints its first screen with, as file name prefixes. */

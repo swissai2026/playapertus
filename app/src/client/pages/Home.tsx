@@ -112,7 +112,7 @@ export function HomePage() {
 						</Link>
 					</p>
 					{live.data && live.data.rounds > 0 && (
-						<Link to="/findings" className="chip mt-4 hover:bg-ink hover:text-bg">
+						<Link to="/data" className="chip mt-4 hover:bg-ink hover:text-bg">
 							<span className="relative flex size-2.5">
 								<span className="absolute inline-flex size-full animate-ping rounded-full bg-good opacity-75" />
 								<span className="relative inline-flex size-2.5 rounded-full bg-good" />
@@ -236,8 +236,8 @@ export function HomePage() {
 			<section className="mt-14 grid gap-6 lg:grid-cols-2">
 				<Card tiltKey="mission" className="p-6" title="WHY">
 					<p className="text-lg leading-relaxed">{t.home.mission}</p>
-					<Link to="/findings" className="btn btn-plain mt-5">
-						{t.home.findingsTeaser} →
+					<Link to="/data" className="btn btn-plain mt-5">
+						{t.home.dataTeaser} →
 					</Link>
 				</Card>
 				<Card tiltKey="how" className="p-6" title="HOW">

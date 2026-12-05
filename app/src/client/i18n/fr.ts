@@ -12,7 +12,7 @@ export const fr: Messages = {
 	nav: {
 		play: "Jouer",
 		daily: "Quotidien",
-		findings: "Découvertes",
+		data: "Données",
 		me: "Moi",
 		settings: "Réglages",
 		style: "Style",
@@ -94,7 +94,7 @@ export const fr: Messages = {
 		],
 		live: "manches jouées jusqu'ici",
 		games: "Jeux",
-		findingsTeaser: "Découvre ce qu'Apertus ne sait pas encore",
+		dataTeaser: "Découvre ce qu'Apertus ne sait pas encore",
 		startWith: (game: string) => `Lancer une partie de ${game}`,
 		players: (min: number, max?: number) => (max ? `${min} à ${max} joueurs` : `Dès ${min} joueurs`),
 	},
@@ -320,7 +320,7 @@ export const fr: Messages = {
 		points: (n: number) => `+${n}`,
 		everyoneIn: (n: number, total: number) => `${n}/${total} prêts`,
 		react: "Réagir",
-		contributed: "Cette manche a été ajoutée aux découvertes.",
+		contributed: "Cette manche a été ajoutée aux données.",
 		board: {
 			title: "Scores",
 			ordinal,
@@ -483,8 +483,8 @@ export const fr: Messages = {
 			museumFact: "Au musée",
 		},
 	},
-	findings: {
-		title: "Découvertes",
+	data: {
+		title: "Données",
 		subtitle: "Apertus connaît-elle bien la Suisse ? Chaque manche jouée enrichit cette carte, en direct et en accès libre.",
 		sim: "simulée",
 		simulated: (n: number) => `${n} manches sont simulées, avec de vraies réponses d'Apertus.`,
@@ -707,7 +707,7 @@ export const fr: Messages = {
 	me: {
 		title: "Toi",
 		empty: "Rien ici pour l'instant",
-		emptyHelp: "Chaque manche que tu joues enrichit les découvertes et apparaît ici. Lance une partie ou rejoins-en une.",
+		emptyHelp: "Chaque manche que tu joues enrichit les données et apparaît ici. Lance une partie ou rejoins-en une.",
 		since: (date: string) => `Joue depuis le ${date}`,
 		rounds: "manches jouées",
 		points: "points",

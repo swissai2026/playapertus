@@ -2,7 +2,7 @@
  * Accessibility audit (axe, WCAG 2.1 AA) of pages in every site style and scheme.
  * Exits non-zero when any violation is found.
  *
- *   bun scripts/a11y.ts [--styles fete,retro] [--schemes light,dark] [--pages /,/findings] [--phone] [--host http://localhost:5173]
+ *   bun scripts/a11y.ts [--styles fete,retro] [--schemes light,dark] [--pages /,/data] [--phone] [--host http://localhost:5173]
  */
 import { chromium } from "playwright";
 import { STYLE_IDS } from "../src/shared/look";
@@ -15,7 +15,7 @@ const args = parseArgs();
 const base = args.get("host") ?? (await startTestServer({ copyDevData: true })).base;
 const styles = (args.get("styles") ?? STYLE_IDS.join(",")).split(",");
 const schemes = (args.get("schemes") ?? "light,dark").split(",");
-const pages = (args.get("pages") ?? "/,/findings,/me,/privacy").split(",");
+const pages = (args.get("pages") ?? "/,/data,/me,/privacy").split(",");
 const phone = args.has("phone");
 
 const browser = await chromium.launch();

@@ -11,7 +11,7 @@ const RESERVED = new Set([
 	"apertus",
 	"api",
 	"bot",
-	"findings",
+	"data",
 	"help",
 	"me",
 	"mod",

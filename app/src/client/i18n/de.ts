@@ -12,7 +12,7 @@ export const de: Messages = {
 	nav: {
 		play: "Spielen",
 		daily: "Täglich",
-		findings: "Erkenntnisse",
+		data: "Daten",
 		me: "Ich",
 		settings: "Einstellungen",
 		style: "Stil",
@@ -99,7 +99,7 @@ export const de: Messages = {
 		],
 		live: "Runden bisher gespielt",
 		games: "Spiele",
-		findingsTeaser: "Schau, was Apertus noch nicht weiss",
+		dataTeaser: "Schau, was Apertus noch nicht weiss",
 		startWith: (game: string) => `Party mit ${game} starten`,
 		players: (min: number, max?: number) => (max ? `${min}-${max} Personen` : `Ab ${min} Personen`),
 	},
@@ -329,7 +329,7 @@ export const de: Messages = {
 		points: (n: number) => `+${n}`,
 		everyoneIn: (n: number, total: number) => `${n}/${total} fertig`,
 		react: "Reagieren",
-		contributed: "Diese Runde fliesst jetzt in die Erkenntnisse ein.",
+		contributed: "Diese Runde fliesst jetzt in die Daten ein.",
 		board: {
 			title: "Punkte",
 			ordinal,
@@ -492,8 +492,8 @@ export const de: Messages = {
 			museumFact: "Im Museum",
 		},
 	},
-	findings: {
-		title: "Erkenntnisse",
+	data: {
+		title: "Daten",
 		subtitle: "Wie gut kennt Apertus die Schweiz? Jede Runde, die jemand spielt, ergänzt diese Karte, live und offen.",
 		sim: "simuliert",
 		simulated: (n: number) => `${n} Runden sind simuliert, mit echten Antworten von Apertus.`,
@@ -716,7 +716,7 @@ export const de: Messages = {
 	me: {
 		title: "Du",
 		empty: "Hier ist noch nichts",
-		emptyHelp: "Jede Runde, die du spielst, ergänzt die Erkenntnisse und erscheint hier. Starte eine Party oder tritt einer bei.",
+		emptyHelp: "Jede Runde, die du spielst, ergänzt die Daten und erscheint hier. Starte eine Party oder tritt einer bei.",
 		since: (date: string) => `Dabei seit ${date}`,
 		rounds: "Runden gespielt",
 		points: "Punkte",

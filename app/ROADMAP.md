@@ -49,7 +49,7 @@ Rules for every stage:
   graceful fallbacks in every game when the model fails.
 - Model transparency: show the model id in the UI; store every call (model,
   purpose, input / output / reasoning / cached tokens, latency, status) for
-  inference statistics on the findings page.
+  inference statistics on the data page.
 - Reproducibility: each game has a seed and an event log (start, actions,
   timeouts, Apertus results), so a game can be replayed exactly for debugging,
   tests and the dataset.
@@ -83,9 +83,9 @@ robot" stays as a fun badge with no points. Voters still score for finding
 Apertus, and Apertus scores per fooled voter. Apply the same check to every
 new game: what does the scoring pay people to do, and is that good data?
 
-## 3. Findings and /me
+## 3. Data and /me
 
-Public findings page with many visualizations (keep the best), open data explorer
+Public data page with many visualizations (keep the best), open data explorer
 (filters, patterns, relationships), inference statistics. /me shows personal
 contributions over time.
 
@@ -133,7 +133,7 @@ Attribution:
   anonymous" (`credit` flag, changeable). The dataset export carries the
   handle only where `credit` is true; the dataset card lists all credited
   contributors (CC BY attribution).
-- Findings: "caught by `@leo` and 3 others" on the best catches (credited
+- Data page: "caught by `@leo` and 3 others" on the best catches (credited
   handles only, the rest counted).
 
 Leaderboards (one clean metric each, independent of who else is in the room;
@@ -152,7 +152,7 @@ Data model:
 - New tables: `sessions` (hashed token, player, device label, created, last
   seen) and `passkeys` (credential id, public key, counter, transports,
   player).
-- New pages: `/u/:handle` and a leaderboard (a tab on the findings page).
+- New pages: `/u/:handle` and a leaderboard (a tab on the data page).
 
 ## 4. Feel
 
@@ -202,13 +202,13 @@ or System (default, follows `prefers-color-scheme` and updates live).
 ## 6. Data
 
 - Local seed dataset of Swiss language/culture content and open data.
-- Simulated seed database so the findings page has realistic data from day one:
+- Simulated seed database so the data page has realistic data from day one:
   - Probe the real Apertus endpoint for many rounds of every game (real model
     outputs, real logprobs).
   - Simulate players answering and voting, with a tunable generator: player
     count, skill per region, noise / mislabel rate, fatigue, time spread,
     consent rate.
-  - Every simulated row is flagged (`source = "sim"`), so the findings page can show,
+  - Every simulated row is flagged (`source = "sim"`), so the data page can show,
     hide or compare it with real play.
 
 ## 7. Performance and sharing
@@ -221,9 +221,9 @@ or System (default, follows `prefers-color-scheme` and updates live).
 - First paint: small initial bundle, lazy routes, pre-render static pages
   (home, legal, 404) and consider server rendering where it pays off.
 - Sharing and SEO: per-page meta, OG images generated with Satori on the
-  Worker (podium results, findings highlights), sitemap.
+  Worker (podium results, data page highlights), sitemap.
 - Measure, don't guess: web-vitals in the client, Lighthouse runs, React
-  profiler traces for the party and findings screens; fix the worst offenders.
+  profiler traces for the party and data screens; fix the worst offenders.
 
 ## 8. Trust and data, light and friendly, not corporate
 

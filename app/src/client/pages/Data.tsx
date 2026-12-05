@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
-import type { EvidenceStory, FindingsData, Lens } from "../../shared/api";
+import type { DataStats, EvidenceStory, Lens } from "../../shared/api";
 import { CANTONS, type CantonCode, canton } from "../../shared/cantons";
 import { TOPICS } from "../../shared/evidence";
 import { GAMES } from "../../shared/games";
@@ -11,8 +11,8 @@ import { isModel, MODEL_IDS, MODELS, type ModelId, modelLabel } from "../../shar
 import { Art } from "../art/scenes";
 import { GameIcon } from "../games/icons";
 import { useCantonName, useFormat, useLocale, useT } from "../i18n";
-import { useLiveFindings } from "../lib/pulse";
-import { findingsQuery } from "../lib/queries";
+import { useLiveData } from "../lib/pulse";
+import { dataQuery } from "../lib/queries";
 import { Button, Card, Chip, cx, DOT, Segmented, Spinner } from "../ui/core";
 import { Icon } from "../ui/icons";
 import { Shell } from "../ui/Shell";
@@ -34,48 +34,49 @@ import { Explorer } from "../viz/Explorer";
 import { Leaderboard } from "../viz/Leaderboard";
 import { cantonCentroid, SwissMap } from "../viz/SwissMap";
 
-export default function FindingsPage() {
+export default function DataPage() {
 	const t = useT();
 	const [model, setModel] = useState<ModelId | null>(null);
-	const findings = useQuery(findingsQuery(model));
+	const stats = useQuery(dataQuery(model));
 	// The comparison always covers every model, so it lists the ones with rounds whatever is picked.
-	const models = MODEL_IDS.filter((m) => findings.data?.compare.some((c) => c.model === m));
+	const models = MODEL_IDS.filter((m) => stats.data?.compare.some((c) => c.model === m));
 	return (
 		<Shell>
 			<header className="mb-6">
-				<div className="flex flex-wrap items-center justify-between gap-4">
-					<h1 className="text-5xl sm:text-6xl">{t.findings.title}</h1>
-					<a href="/api/dataset.json" className="btn btn-pop" download title={t.findings.licence}>
-						<Icon name="download" className="size-5" /> {t.findings.download}
+				<div className="flex items-center justify-between gap-4">
+					<h1 className="text-5xl sm:text-6xl">{t.data.title}</h1>
+					<a href="/api/dataset.json" className="btn btn-pop" download title={t.data.licence}>
+						<Icon name="download" className="size-5" />
+						<span className="max-sm:sr-only">{t.data.download}</span>
 					</a>
 				</div>
-				<p className="mt-3 max-w-2xl text-lg text-muted">{t.findings.subtitle}</p>
+				<p className="mt-3 max-w-2xl text-lg text-muted">{t.data.subtitle}</p>
 				{models.length > 1 && (
 					<div className="mt-5">
 						<Segmented
 							label={t.party.model}
 							value={model ?? "all"}
 							onChange={(v) => setModel(v === "all" ? null : v)}
-							options={[{ value: "all", label: t.findings.compare.allModels }, ...models.map((m) => ({ value: m, label: shortModel(m) }))]}
+							options={[{ value: "all", label: t.data.compare.allModels }, ...models.map((m) => ({ value: m, label: shortModel(m) }))]}
 						/>
 					</div>
 				)}
 			</header>
-			{findings.isLoading && (
+			{stats.isLoading && (
 				<div className="grid place-items-center gap-3 py-20 text-accent-ink" role="status">
 					<Spinner />
 					<span className="text-muted text-sm">{t.common.loading}</span>
 				</div>
 			)}
-			{findings.error && (
+			{stats.error && (
 				<Card className="space-y-4 p-8 text-center" role="alert">
 					<p className="text-bad">{t.common.error}</p>
-					<Button variant="plain" onClick={() => findings.refetch()}>
+					<Button variant="plain" onClick={() => stats.refetch()}>
 						{t.common.retry}
 					</Button>
 				</Card>
 			)}
-			{findings.data && <FindingsBody data={findings.data} />}
+			{stats.data && <DataBody data={stats.data} />}
 		</Shell>
 	);
 }
@@ -97,14 +98,14 @@ function spread<T extends { score: number; n: number }>(rows: T[]): { low: T; hi
 	return low && high && high.score > low.score ? { low, high } : null;
 }
 
-function FindingsBody({ data }: { data: FindingsData }) {
+function DataBody({ data }: { data: DataStats }) {
 	const t = useT();
-	useLiveFindings();
+	useLiveData();
 	if (data.totals.rounds === 0) {
 		return (
 			<Card className="p-10 text-center">
 				<Art scene="nodata" className="mx-auto mb-4 w-full max-w-sm" />
-				<p className="display text-3xl">{t.findings.noData}</p>
+				<p className="display text-3xl">{t.data.noData}</p>
 				<Link to="/" className="btn btn-primary mt-6 text-lg">
 					{t.home.create}
 				</Link>
@@ -121,20 +122,20 @@ function FindingsBody({ data }: { data: FindingsData }) {
 
 			<Lenses lenses={data.lenses} />
 
-			<StoryWall title={t.findings.slipsTitle} items={data.slips} />
+			<StoryWall title={t.data.slipsTitle} items={data.slips} />
 
 			<MoreNumbers data={data} />
 
 			<p className="text-center text-muted text-xs">
-				{data.simulated > 0 && `${t.findings.simulated(data.simulated)} `}
-				{t.findings.bfsSource}
+				{data.simulated > 0 && `${t.data.simulated(data.simulated)} `}
+				{t.data.bfsSource}
 			</p>
 		</div>
 	);
 }
 
 /** The three numbers that sum up the page: how often Apertus is right, and how much play stands behind it. */
-function Totals({ data }: { data: FindingsData }) {
+function Totals({ data }: { data: DataStats }) {
 	const t = useT();
 	const f = useFormat();
 	const { score, rounds, cantons } = data.totals;
@@ -142,11 +143,11 @@ function Totals({ data }: { data: FindingsData }) {
 		{
 			key: "score",
 			value: rounds >= MIN_SAMPLE ? f.percent(score) : "-",
-			label: t.findings.knows,
+			label: t.data.knows,
 			color: rounds >= MIN_SAMPLE ? (score < 0.5 ? "var(--s-bad)" : "var(--s-bot)") : undefined,
 		},
-		{ key: "rounds", value: f.compact(rounds), label: t.findings.rounds },
-		{ key: "cantons", value: `${cantons}/26`, label: t.findings.cantons },
+		{ key: "rounds", value: f.compact(rounds), label: t.data.rounds },
+		{ key: "cantons", value: `${cantons}/26`, label: t.data.cantons },
 	];
 	return (
 		<ul className="grid grid-cols-3 gap-3">
@@ -169,7 +170,7 @@ const MAX_LINKS = 12;
  * One map for the whole story: each canton coloured by how often Apertus gets it right, with arcs from where
  * speakers live to the canton Apertus placed them in instead.
  */
-function CantonMap({ data }: { data: FindingsData }) {
+function CantonMap({ data }: { data: DataStats }) {
 	const cantonName = useCantonName();
 	const t = useT();
 	const f = useFormat();
@@ -183,11 +184,11 @@ function CantonMap({ data }: { data: FindingsData }) {
 	const heaviest = misses[0]?.n ?? 1;
 	return (
 		<ChartCard
-			eyebrow={t.findings.mapTitle}
-			title={s ? t.findings.finding.canton(cantonName(s.high.canton), cantonName(s.low.canton)) : t.findings.mapTitle}
+			eyebrow={t.data.mapTitle}
+			title={s ? t.data.finding.canton(cantonName(s.high.canton), cantonName(s.low.canton)) : t.data.mapTitle}
 		>
 			<SwissMap
-				ariaLabel={t.findings.mapTitle}
+				ariaLabel={t.data.mapTitle}
 				className="mx-auto max-w-3xl"
 				labels
 				fill={(code) => {
@@ -209,20 +210,20 @@ function CantonMap({ data }: { data: FindingsData }) {
 						<>
 							<div className="font-bold">{cantonName(code)}</div>
 							<div className="text-muted">
-								{d ? `${d.n} ${t.findings.rounds}${DOT}${t.findings.knowsShare(f.percent(d.score))}` : t.findings.noData}
+								{d ? `${d.n} ${t.data.rounds}${DOT}${t.data.knowsShare(f.percent(d.score))}` : t.data.noData}
 							</div>
 						</>
 					);
 				}}
 			/>
 			<div className="mt-3 flex flex-wrap items-center gap-x-8 gap-y-2">
-				<ScaleLegend stops={KNOWLEDGE_STOPS} left={t.findings.slipsEnd} right={t.findings.knowsEnd} className="min-w-64 flex-1" />
+				<ScaleLegend stops={KNOWLEDGE_STOPS} left={t.data.slipsEnd} right={t.data.knowsEnd} className="min-w-64 flex-1" />
 				{misses.length > 0 && (
 					<p className="flex items-center gap-2 text-muted text-xs">
 						<svg className="h-3 w-6 shrink-0" viewBox="0 0 24 12" aria-hidden>
 							<path d="M2 10Q12 0 22 10" fill="none" stroke="var(--s-ink)" strokeWidth="2.5" strokeLinecap="round" />
 						</svg>
-						{t.findings.mixups(pick(GAMES.wherefrom.name, locale))}
+						{t.data.mixups(pick(GAMES.wherefrom.name, locale))}
 					</p>
 				)}
 			</div>
@@ -231,7 +232,7 @@ function CantonMap({ data }: { data: FindingsData }) {
 }
 
 /** Knowledge areas and languages side by side, weakest first, with what gave Apertus away underneath. */
-function Knowledge({ data }: { data: FindingsData }) {
+function Knowledge({ data }: { data: DataStats }) {
 	const t = useT();
 	const f = useFormat();
 	const topics = spread(data.byTopic);
@@ -247,23 +248,21 @@ function Knowledge({ data }: { data: FindingsData }) {
 				value: d.score,
 				display: d.n >= MIN_SAMPLE ? f.percent(d.score) : `${f.percent(d.score)}*`,
 				color: knowledge(d.score),
-				tooltip: `${d.n} ${t.findings.rounds}`,
+				tooltip: `${d.n} ${t.data.rounds}`,
 			}));
 	const thin = [...data.byTopic, ...data.byLanguage].some((d) => d.n < MIN_SAMPLE);
 	const reasons = data.byReason.slice(0, 3);
 	return (
 		<ChartCard
-			eyebrow={t.findings.knowledgeTitle}
-			title={topics ? t.findings.finding.topic(topicName(topics.high.topic), topicName(topics.low.topic)) : t.findings.knowledgeTitle}
+			eyebrow={t.data.knowledgeTitle}
+			title={topics ? t.data.finding.topic(topicName(topics.high.topic), topicName(topics.low.topic)) : t.data.knowledgeTitle}
 			help={
-				languages
-					? `${t.findings.finding.language(languageName(languages.high.language), languageName(languages.low.language))}.`
-					: undefined
+				languages ? `${t.data.finding.language(languageName(languages.high.language), languageName(languages.low.language))}.` : undefined
 			}
 		>
 			<div className="grid grid-cols-1 gap-x-10 gap-y-6 md:grid-cols-2">
 				<div>
-					<h3 className="label mb-2">{t.findings.topicsTitle}</h3>
+					<h3 className="label mb-2">{t.data.topicsTitle}</h3>
 					<Bars
 						data={bars(
 							data.byTopic,
@@ -274,7 +273,7 @@ function Knowledge({ data }: { data: FindingsData }) {
 					/>
 				</div>
 				<div>
-					<h3 className="label mb-2">{t.findings.languagesTitle}</h3>
+					<h3 className="label mb-2">{t.data.languagesTitle}</h3>
 					<Bars
 						data={bars(
 							data.byLanguage,
@@ -285,11 +284,11 @@ function Knowledge({ data }: { data: FindingsData }) {
 					/>
 				</div>
 			</div>
-			<ScaleLegend stops={KNOWLEDGE_STOPS} left={t.findings.slipsEnd} right={t.findings.knowsEnd} />
-			{thin && <p className="mt-2 text-muted text-xs">{t.findings.thin(MIN_SAMPLE)}</p>}
+			<ScaleLegend stops={KNOWLEDGE_STOPS} left={t.data.slipsEnd} right={t.data.knowsEnd} />
+			{thin && <p className="mt-2 text-muted text-xs">{t.data.thin(MIN_SAMPLE)}</p>}
 			{reasons.length > 0 && (
 				<p className="mt-4 flex flex-wrap items-center gap-2 border-line/30 border-t pt-4 text-sm">
-					<span className="font-semibold">{t.findings.reasonsTitle}:</span>
+					<span className="font-semibold">{t.data.reasonsTitle}:</span>
 					{reasons.map((r) => (
 						<Chip key={r.reason} tone="bad">
 							{t.reason[r.reason] ?? r.reason} <span className="font-mono tabular-nums">×{r.n}</span>
@@ -311,7 +310,7 @@ function Lenses({ lenses }: { lenses: Lens[] }) {
 	const s = spread(ordered);
 	if (ordered.length === 0) return null;
 	return (
-		<ChartCard eyebrow={t.findings.lensesTitle} title={s ? t.findings.finding.game(name(s.high), name(s.low)) : t.findings.lensesTitle}>
+		<ChartCard eyebrow={t.data.lensesTitle} title={s ? t.data.finding.game(name(s.high), name(s.low)) : t.data.lensesTitle}>
 			{/* Four across when three would leave one card alone on the last row. */}
 			<ul className={cx("grid grid-cols-1 gap-3 sm:grid-cols-2", ordered.length % 3 === 1 ? "lg:grid-cols-4" : "lg:grid-cols-3")}>
 				{ordered.map((l) => {
@@ -323,12 +322,12 @@ function Lenses({ lenses }: { lenses: Lens[] }) {
 								<div className="font-semibold leading-tight">{name(l)}</div>
 								<div className="flex items-center gap-3">
 									<span className={cx("display text-3xl tabular-nums", !solid && "text-muted")}>{f.percent(l.score)}</span>
-									<Meter value={l.score} label={`${name(l)}: ${f.percent(l.score)} ${t.findings.lens[l.game]}`} className="flex-1" />
+									<Meter value={l.score} label={`${name(l)}: ${f.percent(l.score)} ${t.data.lens[l.game]}`} className="flex-1" />
 								</div>
-								<div className="text-muted text-sm">{t.findings.lens[l.game]}</div>
+								<div className="text-muted text-sm">{t.data.lens[l.game]}</div>
 								<div className="text-muted text-xs">
-									{solid ? `${l.n} ${t.findings.rounds}` : `${t.findings.compare.notEnough} (${l.n})`}
-									{l.km !== null && `${DOT}${t.findings.kmOff(l.km)}`}
+									{solid ? `${l.n} ${t.data.rounds}` : `${t.data.compare.notEnough} (${l.n})`}
+									{l.km !== null && `${DOT}${t.data.kmOff(l.km)}`}
 								</div>
 							</div>
 						</li>
@@ -343,14 +342,14 @@ function Lenses({ lenses }: { lenses: Lens[] }) {
  * Accuracy per model and level as a grid of coloured cells, each with its sample size. Levels are never
  * averaged together: an easy round flatters Apertus, so only cells of one column compare fairly.
  */
-function ModelsCompared({ data }: { data: FindingsData }) {
+function ModelsCompared({ data }: { data: DataStats }) {
 	const t = useT();
 	const f = useFormat();
 	const seen = new Set(data.compare.map((c) => c.model));
 	const models = [...MODEL_IDS.filter((m) => seen.has(m)), ...[...seen].filter((m) => !isModel(m))];
 	if (models.length === 0) return null;
 	const rows = [
-		...(models.length > 1 ? [{ key: "all", label: t.findings.compare.allModels, cells: data.byLevel }] : []),
+		...(models.length > 1 ? [{ key: "all", label: t.data.compare.allModels, cells: data.byLevel }] : []),
 		...models.map((m) => ({ key: m, label: shortModel(m), cells: data.compare.filter((c) => c.model === m) })),
 	];
 	const leaders = ROUND_LEVELS.map((l) => {
@@ -360,14 +359,14 @@ function ModelsCompared({ data }: { data: FindingsData }) {
 	const named = leaders.filter((m): m is string => m !== null);
 	const title =
 		named.length < 2
-			? t.findings.compare.title
+			? t.data.compare.title
 			: named.every((m) => m === named[0])
-				? t.findings.compare.leads(modelLabel(named[0] as string))
-				: t.findings.compare.split;
+				? t.data.compare.leads(modelLabel(named[0] as string))
+				: t.data.compare.split;
 	return (
-		<ChartCard eyebrow={t.findings.compare.title} title={title}>
+		<ChartCard eyebrow={t.data.compare.title} title={title}>
 			<table className="w-full table-fixed border-separate border-spacing-1 text-sm">
-				<caption className="sr-only">{t.findings.compare.title}</caption>
+				<caption className="sr-only">{t.data.compare.title}</caption>
 				<colgroup>
 					<col />
 					{ROUND_LEVELS.map((l) => (
@@ -379,7 +378,7 @@ function ModelsCompared({ data }: { data: FindingsData }) {
 						<th />
 						{ROUND_LEVELS.map((l) => (
 							<th key={l} scope="col" className="label pb-1 text-center font-normal">
-								{t.findings.levels[l]}
+								{t.data.levels[l]}
 							</th>
 						))}
 					</tr>
@@ -403,7 +402,7 @@ function ModelsCompared({ data }: { data: FindingsData }) {
 												? { background: knowledge(c.score), color: knowledgeInk(c.score) }
 												: { outline: "1px dashed var(--s-line)", outlineOffset: -1 }
 										}
-										title={c ? `${c.n} ${t.findings.rounds}` : t.findings.noData}
+										title={c ? `${c.n} ${t.data.rounds}` : t.data.noData}
 									>
 										{solid ? (
 											<>
@@ -420,17 +419,17 @@ function ModelsCompared({ data }: { data: FindingsData }) {
 					))}
 				</tbody>
 			</table>
-			<ScaleLegend stops={KNOWLEDGE_STOPS} left={t.findings.slipsEnd} right={t.findings.knowsEnd} />
+			<ScaleLegend stops={KNOWLEDGE_STOPS} left={t.data.slipsEnd} right={t.data.knowsEnd} />
 			<p className="mt-2 flex items-center gap-2 text-muted text-xs">
 				<span className="inline-block size-3 shrink-0 rounded-[3px] outline-2 outline-ink" aria-hidden />
-				{t.findings.compare.legend(MIN_SAMPLE)}
+				{t.data.compare.legend(MIN_SAMPLE)}
 			</p>
 		</ChartCard>
 	);
 }
 
 /** Players per inhabitant on the map, with the most active canton and the ones still missing as the finding. */
-function Representation({ data }: { data: FindingsData }) {
+function Representation({ data }: { data: DataStats }) {
 	const cantonName = useCantonName();
 	const t = useT();
 	const f = useFormat();
@@ -441,12 +440,12 @@ function Representation({ data }: { data: FindingsData }) {
 	const missing = rows.filter((r) => r.players === 0).length;
 	return (
 		<ChartCard
-			eyebrow={t.findings.representationTitle}
-			title={top ? t.findings.representationTop(cantonName(top.code)) : t.findings.representationTitle}
-			help={t.findings.representationMissing(missing)}
+			eyebrow={t.data.representationTitle}
+			title={top ? t.data.representationTop(cantonName(top.code)) : t.data.representationTitle}
+			help={t.data.representationMissing(missing)}
 		>
 			<SwissMap
-				ariaLabel={t.findings.representationTitle}
+				ariaLabel={t.data.representationTitle}
 				fill={(code) => seq((rows.find((r) => r.code === code)?.per ?? 0) / max, "--s-pop")}
 				tooltip={(code) => {
 					const r = rows.find((x) => x.code === code);
@@ -454,9 +453,9 @@ function Representation({ data }: { data: FindingsData }) {
 						<>
 							<div className="font-bold">{cantonName(code)}</div>
 							<div className="text-muted">
-								{r?.players ?? 0} {t.findings.players}
+								{r?.players ?? 0} {t.data.players}
 								{DOT}
-								{f.number(canton(code).population)} {t.findings.population}
+								{f.number(canton(code).population)} {t.data.population}
 							</div>
 						</>
 					);
@@ -465,14 +464,14 @@ function Representation({ data }: { data: FindingsData }) {
 			<ScaleLegend
 				stops={[seq(0, "--s-pop"), seq(1, "--s-pop")]}
 				left="0"
-				right={`${f.number(Math.round(max * 10) / 10)} ${t.findings.playersPerCapita}`}
+				right={`${f.number(Math.round(max * 10) / 10)} ${t.data.playersPerCapita}`}
 			/>
 		</ChartCard>
 	);
 }
 
-/** Everything that backs the findings without being one, closed until asked for. */
-function MoreNumbers({ data }: { data: FindingsData }) {
+/** Everything that backs the headline claims without being one, closed until asked for. */
+function MoreNumbers({ data }: { data: DataStats }) {
 	const t = useT();
 	const f = useFormat();
 	const [open, setOpen] = useState(false);
@@ -485,14 +484,14 @@ function MoreNumbers({ data }: { data: FindingsData }) {
 				className="card flex w-full items-center justify-between gap-4 p-5 text-left"
 			>
 				<span>
-					<span className="block text-2xl">{t.findings.more.title}</span>
-					<span className="mt-1 block text-muted text-sm">{t.findings.more.help}</span>
+					<span className="block text-2xl">{t.data.more.title}</span>
+					<span className="mt-1 block text-muted text-sm">{t.data.more.help}</span>
 				</span>
 				<Icon name={open ? "minus" : "plus"} className="size-6 shrink-0" />
 			</button>
 			{open && (
 				<>
-					<ChartCard title={t.findings.timelineTitle} help={t.findings.timelineHelp}>
+					<ChartCard title={t.data.timelineTitle} help={t.data.timelineHelp}>
 						<TimeBars
 							data={data.timeline}
 							format={(v, step) => (step < 86_400_000 ? `${f.date(v)} ${f.time(v)}` : f.date(v))}
@@ -500,26 +499,26 @@ function MoreNumbers({ data }: { data: FindingsData }) {
 								<>
 									<div className="label">{step < 86_400_000 ? `${f.date(d.t)} ${f.time(d.t)}` : f.date(d.t)}</div>
 									<div className="font-mono">
-										{d.n} {t.findings.rounds}
+										{d.n} {t.data.rounds}
 										{DOT}
-										{t.findings.knowsShare(f.percent(d.score))}
+										{t.data.knowsShare(f.percent(d.score))}
 									</div>
 								</>
 							)}
 						/>
-						<ScaleLegend stops={KNOWLEDGE_STOPS} left={t.findings.slipsEnd} right={t.findings.knowsEnd} />
+						<ScaleLegend stops={KNOWLEDGE_STOPS} left={t.data.slipsEnd} right={t.data.knowsEnd} />
 					</ChartCard>
 					<div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
 						<ModelsCompared data={data} />
 						<Representation data={data} />
 					</div>
-					<ChartCard title={t.findings.gridTitle} help={t.findings.gridHelp}>
+					<ChartCard title={t.data.gridTitle} help={t.data.gridHelp}>
 						<CantonTopicGrid data={data} />
 					</ChartCard>
 					<Leaderboard />
 					<Inference data={data} />
-					{data.nailed.length > 0 && <StoryWall title={t.findings.nailedTitle} items={data.nailed} />}
-					<ChartCard title={t.findings.explorer} help={t.findings.licence}>
+					{data.nailed.length > 0 && <StoryWall title={t.data.nailedTitle} items={data.nailed} />}
+					<ChartCard title={t.data.explorer} help={t.data.licence}>
 						<Explorer />
 					</ChartCard>
 				</>
@@ -528,7 +527,7 @@ function MoreNumbers({ data }: { data: FindingsData }) {
 	);
 }
 
-function CantonTopicGrid({ data }: { data: FindingsData }) {
+function CantonTopicGrid({ data }: { data: DataStats }) {
 	const cantonName = useCantonName();
 	const t = useT();
 	const f = useFormat();
@@ -537,7 +536,7 @@ function CantonTopicGrid({ data }: { data: FindingsData }) {
 	return (
 		<>
 			<HeatGrid
-				label={t.findings.gridTitle}
+				label={t.data.gridTitle}
 				rows={cantons}
 				cols={topics}
 				cells={data.cantonTopic.map((d) => ({ row: d.canton, col: d.topic, value: d.score, n: d.n }))}
@@ -553,44 +552,40 @@ function CantonTopicGrid({ data }: { data: FindingsData }) {
 							{t.topic[c.col] ?? c.col}
 						</span>{" "}
 						<span className="text-muted">
-							{c.value === null ? t.findings.noData : `${c.n} ${t.findings.rounds}${DOT}${t.findings.knowsShare(f.percent(c.value))}`}
+							{c.value === null ? t.data.noData : `${c.n} ${t.data.rounds}${DOT}${t.data.knowsShare(f.percent(c.value))}`}
 						</span>
 					</>
 				)}
 			/>
-			<ScaleLegend stops={KNOWLEDGE_STOPS} left={t.findings.slipsEnd} right={t.findings.knowsEnd} />
+			<ScaleLegend stops={KNOWLEDGE_STOPS} left={t.data.slipsEnd} right={t.data.knowsEnd} />
 		</>
 	);
 }
 
-function Inference({ data }: { data: FindingsData }) {
+function Inference({ data }: { data: DataStats }) {
 	const t = useT();
 	const f = useFormat();
 	const i = data.inference;
 	if (i.calls === 0) return null;
 	return (
-		<ChartCard title={t.findings.inferenceTitle} help={t.findings.inferenceHelp}>
+		<ChartCard title={t.data.inferenceTitle} help={t.data.inferenceHelp}>
 			<div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
 				<StatTile
-					label={t.findings.calls}
+					label={t.data.calls}
 					value={f.number(i.calls)}
-					sub={`${f.percent(i.failed / i.calls)} ${t.findings.failed}${DOT}${i.retries} ${t.findings.retries}`}
+					sub={`${f.percent(i.failed / i.calls)} ${t.data.failed}${DOT}${i.retries} ${t.data.retries}`}
 				/>
 				<StatTile
-					label={t.findings.tokensIn}
+					label={t.data.tokensIn}
 					value={f.compact(i.promptTokens)}
-					sub={i.cachedTokens ? `${f.compact(i.cachedTokens)} ${t.findings.cached}` : undefined}
+					sub={i.cachedTokens ? `${f.compact(i.cachedTokens)} ${t.data.cached}` : undefined}
 				/>
 				<StatTile
-					label={t.findings.tokensOut}
+					label={t.data.tokensOut}
 					value={f.compact(i.completionTokens)}
-					sub={i.reasoningTokens ? `${f.compact(i.reasoningTokens)} ${t.findings.reasoning}` : undefined}
+					sub={i.reasoningTokens ? `${f.compact(i.reasoningTokens)} ${t.data.reasoning}` : undefined}
 				/>
-				<StatTile
-					label={t.findings.latency}
-					value={`${(i.p50Latency / 1000).toFixed(1)}s`}
-					sub={`p95 ${(i.p95Latency / 1000).toFixed(1)}s`}
-				/>
+				<StatTile label={t.data.latency} value={`${(i.p50Latency / 1000).toFixed(1)}s`} sub={`p95 ${(i.p95Latency / 1000).toFixed(1)}s`} />
 			</div>
 			<div className="mt-5">
 				<Bars
@@ -598,7 +593,7 @@ function Inference({ data }: { data: FindingsData }) {
 						key: p.purpose,
 						label: <span className="font-mono text-xs">{p.purpose}</span>,
 						value: p.n,
-						tooltip: `${(p.avgLatency / 1000).toFixed(1)}s${DOT}${f.compact(p.completionTokens)} ${t.findings.tokensOut}`,
+						tooltip: `${(p.avgLatency / 1000).toFixed(1)}s${DOT}${f.compact(p.completionTokens)} ${t.data.tokensOut}`,
 					}))}
 				/>
 			</div>
@@ -607,9 +602,9 @@ function Inference({ data }: { data: FindingsData }) {
 					<li key={m.model}>
 						{modelLabel(m.model)}
 						{DOT}
-						{m.n} {t.findings.rounds}
+						{m.n} {t.data.rounds}
 						{DOT}
-						{t.findings.knowsShare(f.percent(m.score))}
+						{t.data.knowsShare(f.percent(m.score))}
 						{DOT}
 						{f.date(m.first)}
 					</li>

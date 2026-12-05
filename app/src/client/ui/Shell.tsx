@@ -17,7 +17,7 @@ import { Logo } from "./Logo";
 const NAV = [
 	{ to: "/", key: "play" },
 	{ to: "/daily", key: "daily" },
-	{ to: "/findings", key: "findings" },
+	{ to: "/data", key: "data" },
 	{ to: "/me", key: "me" },
 ] as const;
 
@@ -49,7 +49,7 @@ export function Shell({ children, bare = false }: { children: ReactNode; bare?: 
 	);
 }
 
-const NAV_ICONS: Record<(typeof NAV)[number]["key"], IconName> = { play: "star", daily: "fire", findings: "map", me: "bot" };
+const NAV_ICONS: Record<(typeof NAV)[number]["key"], IconName> = { play: "star", daily: "fire", data: "map", me: "bot" };
 
 /** The page links, in whatever container the style puts them. */
 function NavLinks() {

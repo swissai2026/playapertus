@@ -31,7 +31,7 @@ describe("page meta", () => {
 		expect(pageMeta("/me", "en").noindex).toBe(true);
 		expect(pageMeta("/p/ABCD", "en").noindex).toBe(true);
 		expect(pageMeta("/nowhere", "en").noindex).toBe(true);
-		expect(pageMeta("/findings", "en").noindex).toBe(false);
+		expect(pageMeta("/data", "en").noindex).toBe(false);
 	});
 
 	it("points profiles and result links at their own card", () => {
@@ -40,8 +40,8 @@ describe("page meta", () => {
 	});
 
 	it("writes absolute urls", () => {
-		const tags = metaTags(pageMeta("/findings", "en"), "https://example.org", "en");
-		expect(tags.find((t) => t.id === "og:image")?.value).toBe("https://example.org/og/findings.png");
-		expect(tags.find((t) => t.id === "canonical")?.value).toBe("https://example.org/findings");
+		const tags = metaTags(pageMeta("/data", "en"), "https://example.org", "en");
+		expect(tags.find((t) => t.id === "og:image")?.value).toBe("https://example.org/og/data.png");
+		expect(tags.find((t) => t.id === "canonical")?.value).toBe("https://example.org/data");
 	});
 });

@@ -7,11 +7,11 @@ import { isRoomCode, ROOM_ALPHABET, ROOM_CODE_LENGTH } from "../shared/protocol"
 import { authenticationOptions, claimHandle, registrationOptions, verifyAuthentication, verifyRegistration } from "./auth";
 import { answerDaily, dailyState } from "./daily";
 import {
+	dataStats,
 	dataset,
 	deletePlayer,
 	evidencePage,
 	exportPlayer,
-	findings,
 	forgetAnswers,
 	leaderboard,
 	me,
@@ -82,8 +82,8 @@ async function api(request: Request, env: Env, ctx: ExecutionContext, path: stri
 		const state = answer && (await answerDaily(env.DB, s.player, dayKey(now), answer.choice, now));
 		return state ? Response.json(state, { headers }) : new Response("bad request", { status: 400, headers });
 	}
-	if (path === "/api/findings" && request.method === "GET") {
-		return Response.json(await findings(env.DB, new URL(request.url).searchParams.get("model")), {
+	if (path === "/api/data" && request.method === "GET") {
+		return Response.json(await dataStats(env.DB, new URL(request.url).searchParams.get("model")), {
 			headers: { "Cache-Control": "no-store" },
 		});
 	}

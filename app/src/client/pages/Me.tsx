@@ -130,16 +130,16 @@ function MeBody({ data }: { data: MeData }) {
 											<div className="font-bold">{cantonName(code)}</div>
 											{c && (
 												<div className="text-muted">
-													{c.n} {t.findings.rounds}
+													{c.n} {t.data.rounds}
 													{DOT}
-													{t.findings.knowsShare(f.percent(c.score))}
+													{t.data.knowsShare(f.percent(c.score))}
 												</div>
 											)}
 										</>
 									);
 								}}
 							/>
-							<ScaleLegend stops={KNOWLEDGE_STOPS} left={t.findings.slipsEnd} right={t.findings.knowsEnd} />
+							<ScaleLegend stops={KNOWLEDGE_STOPS} left={t.data.slipsEnd} right={t.data.knowsEnd} />
 						</>
 					)}
 				</ChartCard>

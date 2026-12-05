@@ -4,7 +4,7 @@
  * Reports what each page downloads on a first visit (bytes on the wire, with brotli as the CDN sends it)
  * and LCP, FCP, CLS and TBT, in every site style. Needs a build first.
  *
- *   npx vite build && bun scripts/perf.ts [--styles fete,retro] [--pages /,party,tv,/findings,/daily] [--runs 3] [--port 5193]
+ *   npx vite build && bun scripts/perf.ts [--styles fete,retro] [--pages /,party,tv,/data,/daily] [--runs 3] [--port 5193]
  *
  * --dist names another build output to measure, e.g. a copy of an earlier build.
  * "party" is /p/CODE and "tv" is /p/CODE?screen=1, for a room the script creates.
@@ -19,7 +19,7 @@ import { parseArgs } from "./args";
 
 const args = parseArgs();
 const styles = (args.get("styles") ?? STYLE_IDS.join(",")).split(",");
-const pages = (args.get("pages") ?? "/,party,tv,/findings,/daily").split(",");
+const pages = (args.get("pages") ?? "/,party,tv,/data,/daily").split(",");
 const runs = Number(args.get("runs") ?? 3);
 const port = Number(args.get("port") ?? 5193);
 const previewPort = port + 1;

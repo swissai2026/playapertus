@@ -1,9 +1,9 @@
 import type {
+	DataStats,
 	EvidenceCard,
 	EvidencePage,
 	EvidenceQuery,
 	EvidenceStory,
-	FindingsData,
 	Hunter,
 	InferenceStats,
 	Leaderboard,
@@ -51,10 +51,10 @@ export async function realRounds(d1: D1Database): Promise<number> {
 }
 
 /**
- * Everything the findings page shows, over every round played and simulated, optionally for one model.
+ * Everything the data page shows, over every round played and simulated, optionally for one model.
  * The model is whitelisted before it reaches the SQL; the model comparison always covers every model.
  */
-export async function findings(d1: D1Database, model: string | null = null): Promise<FindingsData> {
+export async function dataStats(d1: D1Database, model: string | null = null): Promise<DataStats> {
 	const every = `(SELECT * FROM evidence WHERE ${NOT_TRAP}) AS evidence`;
 	const evidence = model && isModel(model) ? `(SELECT * FROM evidence WHERE ${NOT_TRAP} AND model = '${model}') AS evidence` : every;
 	const [
@@ -77,15 +77,15 @@ export async function findings(d1: D1Database, model: string | null = null): Pro
 		inference,
 		simulated,
 	] = await Promise.all([
-		all<FindingsData["totals"]>(
+		all<DataStats["totals"]>(
 			d1,
 			`SELECT COUNT(*) AS rounds, COALESCE(AVG(score), 0) AS score, COUNT(DISTINCT canton) AS cantons FROM ${evidence}`,
 		),
-		all<FindingsData["byCanton"][number]>(
+		all<DataStats["byCanton"][number]>(
 			d1,
 			`SELECT canton, COUNT(*) AS n, AVG(score) AS score FROM ${evidence} WHERE canton IS NOT NULL GROUP BY canton`,
 		),
-		all<FindingsData["byTopic"][number]>(d1, `SELECT topic, COUNT(*) AS n, AVG(score) AS score FROM ${evidence} GROUP BY topic`),
+		all<DataStats["byTopic"][number]>(d1, `SELECT topic, COUNT(*) AS n, AVG(score) AS score FROM ${evidence} GROUP BY topic`),
 		all<Omit<Lens, "slip">>(
 			d1,
 			`SELECT game, COUNT(*) AS n, AVG(score) AS score,
@@ -99,37 +99,37 @@ export async function findings(d1: D1Database, model: string | null = null): Pro
 				   FROM ${evidence} WHERE score < 0.5
 				 ) WHERE rank = 1`,
 		),
-		all<FindingsData["byReason"][number]>(
+		all<DataStats["byReason"][number]>(
 			d1,
 			`SELECT reason, COUNT(*) AS n FROM ${evidence} WHERE reason IS NOT NULL AND reason != 'none' GROUP BY reason ORDER BY n DESC`,
 		),
-		all<FindingsData["byLanguage"][number]>(
+		all<DataStats["byLanguage"][number]>(
 			d1,
 			`SELECT language, COUNT(*) AS n, AVG(score) AS score FROM ${evidence} GROUP BY language ORDER BY n DESC`,
 		),
-		all<FindingsData["byModel"][number]>(
+		all<DataStats["byModel"][number]>(
 			d1,
 			`SELECT model, COUNT(*) AS n, AVG(score) AS score, MIN(created_at) AS first FROM ${evidence} GROUP BY model ORDER BY first`,
 		),
-		all<FindingsData["byLevel"][number]>(d1, `SELECT level, COUNT(*) AS n, AVG(score) AS score FROM ${every} GROUP BY level`),
-		all<FindingsData["compare"][number]>(
+		all<DataStats["byLevel"][number]>(d1, `SELECT level, COUNT(*) AS n, AVG(score) AS score FROM ${every} GROUP BY level`),
+		all<DataStats["compare"][number]>(
 			d1,
 			`SELECT model, level, COUNT(*) AS n, AVG(score) AS score, MIN(created_at) AS first FROM ${every}
 			 GROUP BY model, level ORDER BY first`,
 		),
-		all<FindingsData["timeline"][number]>(
+		all<DataStats["timeline"][number]>(
 			d1,
 			`SELECT (created_at / 3600000) * 3600000 AS t, COUNT(*) AS n, AVG(score) AS score
 				 FROM ${evidence} GROUP BY t ORDER BY t`,
 		),
 		all<StoryRow>(d1, `SELECT ${STORY} FROM ${evidence} WHERE score < 0.5 ORDER BY reactions DESC, created_at DESC LIMIT 18`),
 		all<StoryRow>(d1, `SELECT ${STORY} FROM ${evidence} WHERE score >= 0.8 ORDER BY reactions DESC, created_at DESC LIMIT 9`),
-		all<FindingsData["contributors"][number]>(d1, "SELECT canton, COUNT(*) AS n FROM players WHERE canton IS NOT NULL GROUP BY canton"),
-		all<FindingsData["cantonTopic"][number]>(
+		all<DataStats["contributors"][number]>(d1, "SELECT canton, COUNT(*) AS n FROM players WHERE canton IS NOT NULL GROUP BY canton"),
+		all<DataStats["cantonTopic"][number]>(
 			d1,
 			`SELECT canton, topic, COUNT(*) AS n, AVG(score) AS score FROM ${evidence} WHERE canton IS NOT NULL GROUP BY canton, topic`,
 		),
-		all<FindingsData["placements"][number]>(
+		all<DataStats["placements"][number]>(
 			d1,
 			`SELECT canton AS "from", json_extract(detail, '$.guess') AS "to", COUNT(*) AS n FROM ${evidence}
 			 WHERE game = 'wherefrom' AND canton IS NOT NULL AND json_extract(detail, '$.guess') IS NOT NULL

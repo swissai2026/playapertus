@@ -1,7 +1,7 @@
 /**
  * Simulated seed database: real games against the real Apertus endpoint,
  * played by a simulated population, written to the local D1 with
- * `source = "sim"` so the findings page can show, hide or compare it.
+ * `source = "sim"` so the data page can show, hide or compare it.
  *
  *   bun scripts/simulate.ts [--games 40] [--players 80] [--days 42] [--parallel 3] [--calls 2]
  *                           [--consent 0.75] [--noise 0.1] [--seed 1] [--batch 1] [--reset]
@@ -398,7 +398,7 @@ for (const p of people) {
 
 async function simulate(n: number) {
 	const game = GAME_IDS[n % GAME_IDS.length] as GameId;
-	// Every game meets every level and model in turn, so the findings page can compare them like for like.
+	// Every game meets every level and model in turn, so the data page can compare them like for like.
 	const level = LEVELS[Math.floor(n / GAME_IDS.length) % LEVELS.length];
 	const models = MODEL_IDS.filter((m) => game !== "cliche" || hasLogprobs(m));
 	const model = models[Math.floor(n / (GAME_IDS.length * LEVELS.length)) % models.length];

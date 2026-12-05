@@ -41,7 +41,7 @@ export interface Lens extends Aggregate {
 
 /** Where a row comes from: real players, or the simulated seed population. */
 export type Source = "play" | "sim";
-export interface FindingsData {
+export interface DataStats {
 	/** Simulated rounds among those counted. */
 	simulated: number;
 	totals: { rounds: number; score: number; cantons: number };
@@ -96,7 +96,7 @@ export interface EvidencePage {
 	total: number;
 }
 
-/** Live event pushed to findings page viewers. */
+/** Live event pushed to data page viewers. */
 export interface PulseEvent {
 	t: "evidence";
 	evidence: Omit<EvidenceCard, "reactions"> & { players: number };

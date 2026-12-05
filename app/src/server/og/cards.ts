@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { FindingsData, PublicProfile } from "../../shared/api";
+import type { DataStats, PublicProfile } from "../../shared/api";
 import { GAMES } from "../../shared/games";
 import { type Locale, pick as localized } from "../../shared/locale";
 import type { SharedResult } from "../../shared/result";
@@ -118,8 +118,8 @@ const TEXT: Record<
 	Locale,
 	{
 		tagline: string;
-		findings: string;
-		findingsSub: string;
+		data: string;
+		dataSub: string;
 		right: string;
 		rounds: string;
 		cantons: string;
@@ -134,8 +134,8 @@ const TEXT: Record<
 > = {
 	en: {
 		tagline: "Catch the AI. Fool the AI.",
-		findings: "Findings",
-		findingsSub: "How well does Apertus know Switzerland?",
+		data: "Data",
+		dataSub: "How well does Apertus know Switzerland?",
 		right: "Apertus got right",
 		rounds: "rounds played",
 		cantons: "cantons covered",
@@ -149,8 +149,8 @@ const TEXT: Record<
 	},
 	fr: {
 		tagline: "Piège l'IA. Trompe l'IA.",
-		findings: "Découvertes",
-		findingsSub: "Apertus connaît-il bien la Suisse ?",
+		data: "Données",
+		dataSub: "Apertus connaît-il bien la Suisse ?",
 		right: "réponses justes d'Apertus",
 		rounds: "parties jouées",
 		cantons: "cantons couverts",
@@ -164,8 +164,8 @@ const TEXT: Record<
 	},
 	de: {
 		tagline: "Erwische die KI. Täusche die KI.",
-		findings: "Erkenntnisse",
-		findingsSub: "Wie gut kennt Apertus die Schweiz?",
+		data: "Daten",
+		dataSub: "Wie gut kennt Apertus die Schweiz?",
 		right: "Treffer von Apertus",
 		rounds: "gespielte Runden",
 		cantons: "Kantone abgedeckt",
@@ -179,8 +179,8 @@ const TEXT: Record<
 	},
 	it: {
 		tagline: "Scova l'IA. Inganna l'IA.",
-		findings: "Scoperte",
-		findingsSub: "Quanto conosce la Svizzera Apertus?",
+		data: "Dati",
+		dataSub: "Quanto conosce la Svizzera Apertus?",
 		right: "risposte giuste di Apertus",
 		rounds: "partite giocate",
 		cantons: "cantoni coperti",
@@ -224,14 +224,14 @@ const GAME_LINE: Record<Locale, string> = {
 	it: "Giochi in compagnia in cui uno dei giocatori è un'IA.",
 };
 
-export function findingsCard(data: FindingsData, locale: Locale): ReactNode {
+export function dataCard(data: DataStats, locale: Locale): ReactNode {
 	const t = TEXT[locale];
 	return frame(
 		h(
 			"div",
 			{ flexDirection: "column", gap: 10 },
-			h("div", { fontSize: 100, lineHeight: 1.05, color: C.accent }, t.findings),
-			h("div", { fontSize: 38, color: C.muted }, t.findingsSub),
+			h("div", { fontSize: 100, lineHeight: 1.05, color: C.accent }, t.data),
+			h("div", { fontSize: 38, color: C.muted }, t.dataSub),
 		),
 		h(
 			"div",

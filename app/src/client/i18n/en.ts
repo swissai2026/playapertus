@@ -14,7 +14,7 @@ export const en = {
 	nav: {
 		play: "Play",
 		daily: "Daily",
-		findings: "Findings",
+		data: "Data",
 		me: "Me",
 		settings: "Settings",
 		style: "Style",
@@ -95,7 +95,7 @@ export const en = {
 		],
 		live: "rounds played so far",
 		games: "Games",
-		findingsTeaser: "See what Apertus doesn't know yet",
+		dataTeaser: "See what Apertus doesn't know yet",
 		startWith: (game: string) => `Start a party with ${game}`,
 		players: (min: number, max?: number) => (max ? `${min}-${max} players` : `${min}+ players`),
 	},
@@ -322,7 +322,7 @@ export const en = {
 		points: (n: number) => `+${n}`,
 		everyoneIn: (n: number, total: number) => `${n}/${total} done`,
 		react: "React",
-		contributed: "This round was added to the findings.",
+		contributed: "This round was added to the data.",
 		board: {
 			title: "Scores",
 			ordinal,
@@ -481,8 +481,8 @@ export const en = {
 			museumFact: "In the museum",
 		},
 	},
-	findings: {
-		title: "Findings",
+	data: {
+		title: "Data",
 		subtitle: "How well does Apertus know Switzerland? Every round anyone plays adds to this map, live and in the open.",
 		sim: "sim",
 		simulated: (n: number) => `${n} rounds are simulated, with real Apertus answers.`,
@@ -695,7 +695,7 @@ export const en = {
 	me: {
 		title: "You",
 		empty: "Nothing here yet",
-		emptyHelp: "Every round you play adds to the findings, and shows up here. Start a party or join one.",
+		emptyHelp: "Every round you play adds to the data, and shows up here. Start a party or join one.",
 		since: (date: string) => `Playing since ${date}`,
 		rounds: "rounds played",
 		points: "points",

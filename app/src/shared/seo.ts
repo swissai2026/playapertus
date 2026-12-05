@@ -16,7 +16,7 @@ export interface PageMeta {
 
 interface Copy {
 	home: [string, string];
-	findings: [string, string];
+	data: [string, string];
 	daily: [string, string];
 	me: [string, string];
 	privacy: [string, string];
@@ -33,8 +33,8 @@ const COPY: Record<Locale, Copy> = {
 			"Play Apertus: catch the AI, fool the AI",
 			"Party games where one player is an AI. Catch it, and map what it doesn't know about Switzerland.",
 		],
-		findings: [
-			"Findings: how well does Apertus know Switzerland?",
+		data: [
+			"Data: how well does Apertus know Switzerland?",
 			"Every round anyone plays adds to a live, open map of what the Swiss LLM Apertus knows, canton by canton.",
 		],
 		daily: ["Daily puzzle", "One puzzle a day, the same for everyone. Can you tell what Apertus got wrong? Takes a minute."],
@@ -54,8 +54,8 @@ const COPY: Record<Locale, Copy> = {
 			"Play Apertus : piège l'IA, trompe l'IA",
 			"Des jeux de soirée où l'un des joueurs est une IA. Démasquez-la et cartographiez ce qu'elle ignore de la Suisse.",
 		],
-		findings: [
-			"Découvertes : Apertus connaît-il bien la Suisse ?",
+		data: [
+			"Données : Apertus connaît-il bien la Suisse ?",
 			"Chaque partie enrichit une carte ouverte et vivante de ce que le LLM suisse Apertus sait, canton par canton.",
 		],
 		daily: ["Énigme du jour", "Une énigme par jour, la même pour tout le monde. Saurez-vous voir où Apertus s'est trompé ? Une minute."],
@@ -75,8 +75,8 @@ const COPY: Record<Locale, Copy> = {
 			"Play Apertus: Erwische die KI, täusche die KI",
 			"Partyspiele, bei denen eine Mitspielerin eine KI ist. Entlarve sie und kartiere, was sie über die Schweiz nicht weiss.",
 		],
-		findings: [
-			"Erkenntnisse: Wie gut kennt Apertus die Schweiz?",
+		data: [
+			"Daten: Wie gut kennt Apertus die Schweiz?",
 			"Jede gespielte Runde erweitert eine offene Live-Karte dessen, was das Schweizer LLM Apertus weiss, Kanton für Kanton.",
 		],
 		daily: ["Tagesrätsel", "Ein Rätsel pro Tag, für alle dasselbe. Siehst du, wo Apertus danebenlag? Dauert eine Minute."],
@@ -96,8 +96,8 @@ const COPY: Record<Locale, Copy> = {
 			"Play Apertus: scova l'IA, inganna l'IA",
 			"Giochi in compagnia in cui uno dei giocatori è un'IA. Scovala e mappa ciò che non sa della Svizzera.",
 		],
-		findings: [
-			"Scoperte: quanto conosce la Svizzera Apertus?",
+		data: [
+			"Dati: quanto conosce la Svizzera Apertus?",
 			"Ogni partita arricchisce una mappa aperta e dal vivo di ciò che l'LLM svizzero Apertus sa, cantone per cantone.",
 		],
 		daily: ["Enigma del giorno", "Un enigma al giorno, uguale per tutti. Sai vedere dove Apertus ha sbagliato? Ci vuole un minuto."],
@@ -131,8 +131,8 @@ export function pageMeta(pathname: string, locale: Locale): PageMeta {
 	switch (path) {
 		case "/":
 			return make(c.home, "/", site);
-		case "/findings":
-			return make(c.findings, "/findings", `/og/findings.png${lang(locale)}`);
+		case "/data":
+			return make(c.data, "/data", `/og/data.png${lang(locale)}`);
 		case "/daily":
 			return make(c.daily, "/daily", site);
 		case "/me":
@@ -160,7 +160,7 @@ export function pageMeta(pathname: string, locale: Locale): PageMeta {
 }
 
 /** Pages worth listing in the sitemap. */
-export const STATIC_PAGES = ["/", "/findings", "/daily", "/privacy", "/terms"] as const;
+export const STATIC_PAGES = ["/", "/data", "/daily", "/privacy", "/terms"] as const;
 
 export interface MetaTag {
 	/** `name`, `property` or `rel` attribute, whichever identifies the tag. */

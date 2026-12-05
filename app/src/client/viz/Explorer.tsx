@@ -35,7 +35,7 @@ function Select({
 		<label className="flex flex-col gap-1">
 			<span className="label">{label}</span>
 			<select className="field py-2 text-sm" value={value} onChange={(e) => onChange(e.target.value)}>
-				<option value="">{t.findings.filterAll}</option>
+				<option value="">{t.data.filterAll}</option>
 				{options.map((o) => (
 					<option key={o.value} value={o.value}>
 						{o.label}
@@ -60,16 +60,16 @@ export function Explorer() {
 
 	return (
 		<div className="space-y-4">
-			<p className="text-muted text-sm">{t.findings.explorerHelp}</p>
+			<p className="text-muted text-sm">{t.data.explorerHelp}</p>
 			<div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
 				<Select
-					label={t.findings.column.game}
+					label={t.data.column.game}
 					value={q.game ?? ""}
 					onChange={(game) => set({ game })}
 					options={GAME_IDS.map((id) => ({ value: id, label: pick(GAMES[id].name, locale) }))}
 				/>
 				<Select
-					label={t.findings.column.canton}
+					label={t.data.column.canton}
 					value={q.canton ?? ""}
 					onChange={(canton) => set({ canton })}
 					options={CANTONS.map((c) => ({ value: c.code, label: cantonName(c.code) })).sort((a, b) =>
@@ -77,29 +77,29 @@ export function Explorer() {
 					)}
 				/>
 				<Select
-					label={t.findings.column.language}
+					label={t.data.column.language}
 					value={q.language ?? ""}
 					onChange={(language) => set({ language })}
 					options={["gsw", "de", "fr", "it", "rm", "en"].map((l) => ({ value: l, label: t.language[l] ?? l }))}
 				/>
 				<Select
-					label={t.findings.column.outcome}
+					label={t.data.column.outcome}
 					value={q.outcome ?? ""}
 					onChange={(outcome) => set({ outcome })}
 					options={OUTCOMES.map((o) => ({ value: o, label: t.outcome[o] ?? o }))}
 				/>
 			</div>
 
-			<ScrollX label={t.findings.explorer}>
+			<ScrollX label={t.data.explorer}>
 				<table className={cx("w-full min-w-[44rem] text-left text-sm", page.isFetching && "opacity-60")}>
 					<thead>
 						<tr className="label">
-							<th className="py-2 pr-3">{t.findings.column.outcome}</th>
-							<th className="py-2 pr-3">{t.findings.column.game}</th>
-							<th className="py-2 pr-3">{t.findings.column.canton}</th>
-							<th className="py-2 pr-3">{t.findings.column.prompt}</th>
+							<th className="py-2 pr-3">{t.data.column.outcome}</th>
+							<th className="py-2 pr-3">{t.data.column.game}</th>
+							<th className="py-2 pr-3">{t.data.column.canton}</th>
+							<th className="py-2 pr-3">{t.data.column.prompt}</th>
 							<th className="py-2 pr-3">{t.party.apertus}</th>
-							<th className="py-2">{t.findings.column.when}</th>
+							<th className="py-2">{t.data.column.when}</th>
 						</tr>
 					</thead>
 					<tbody>
@@ -108,7 +108,7 @@ export function Explorer() {
 								<td className="py-2 pr-3">
 									<span className="inline-block size-3 rounded-full" style={{ background: knowledge(r.score) }} />{" "}
 									<span className="text-xs">{t.outcome[r.outcome] ?? r.outcome}</span>
-									{r.source === "sim" && <span className="chip ml-1 text-xs">{t.findings.sim}</span>}
+									{r.source === "sim" && <span className="chip ml-1 text-xs">{t.data.sim}</span>}
 								</td>
 								<td className="py-2 pr-3 whitespace-nowrap">{pick(GAMES[r.game].name, locale)}</td>
 								<td className="py-2 pr-3 font-mono">{r.canton ?? "-"}</td>
@@ -128,13 +128,13 @@ export function Explorer() {
 					disabled={offset === 0}
 					onClick={() => setQ((o) => ({ ...o, offset: Math.max(0, offset - PAGE) }))}
 				>
-					{t.findings.prev}
+					{t.data.prev}
 				</Button>
 				<span className="font-mono text-sm">
 					{total === 0 ? 0 : offset + 1}-{Math.min(total, offset + PAGE)} / {total}
 				</span>
 				<Button variant="plain" size="sm" disabled={offset + PAGE >= total} onClick={() => setQ((o) => ({ ...o, offset: offset + PAGE }))}>
-					{t.findings.next}
+					{t.data.next}
 				</Button>
 			</div>
 		</div>

@@ -36,8 +36,8 @@ function Doc({ id }: { id: DocId }) {
 						<Link to="/" className="btn btn-primary">
 							{t.home.create}
 						</Link>
-						<Link to="/findings" className="btn btn-plain">
-							{t.home.findingsTeaser} →
+						<Link to="/data" className="btn btn-plain">
+							{t.home.dataTeaser} →
 						</Link>
 					</div>
 				) : (

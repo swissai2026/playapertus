@@ -3,7 +3,7 @@ import type { startAuthentication, startRegistration } from "@simplewebauthn/bro
 /** Passkeys are rare: the WebAuthn helper loads only when one is used. */
 const webauthn = () => import("@simplewebauthn/browser");
 
-import type { Features, FindingsData, Leaderboard, MeData, PublicProfile } from "../../shared/api";
+import type { DataStats, Features, Leaderboard, MeData, PublicProfile } from "../../shared/api";
 import type { DailyState } from "../../shared/daily";
 import type { HandleProblem } from "../../shared/handle";
 import type { Profile } from "../../shared/protocol";
@@ -29,7 +29,7 @@ export const api = {
 	daily: () => request<DailyState>("/api/daily"),
 	answerDaily: (choice: string) => post<DailyState>("/api/daily", { choice }),
 	rounds: () => request<{ rounds: number }>("/api/rounds"),
-	findings: (model: string | null) => request<FindingsData>(model ? `/api/findings?model=${encodeURIComponent(model)}` : "/api/findings"),
+	dataStats: (model: string | null) => request<DataStats>(model ? `/api/data?model=${encodeURIComponent(model)}` : "/api/data"),
 	leaderboard: () => request<Leaderboard>("/api/leaderboard"),
 	profile: (handle: string) => request<PublicProfile>(`/api/u/${handle}`),
 	async report(handle: string): Promise<void> {
