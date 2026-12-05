@@ -41,12 +41,12 @@ const stopLabel = (code: string | undefined) => (code === "other" ? "?" : code);
 /** Language stops as chips with arrows: FR → DE → RM → EN. */
 function Route({ route, active }: { route: string[]; active?: number }) {
 	return (
-		<div className="flex flex-wrap items-center gap-1.5" role="img" aria-label={route.map(stopLabel).join(" → ")}>
+		<div className="flex flex-wrap items-center gap-1" role="img" aria-label={route.map(stopLabel).join(" → ")}>
 			{route.map((language, i) => (
 				// biome-ignore lint/suspicious/noArrayIndexKey: stops are positional; a language can appear twice
 				<Fragment key={i}>
 					{i > 0 && <Icon name="back" className="size-3 rotate-180 text-muted" />}
-					<span className={cx("chip font-mono text-xs uppercase", active === i && "bg-accent text-on-accent")}>{stopLabel(language)}</span>
+					<span className={cx("chip px-2 font-mono text-xs uppercase", active === i && "bg-accent text-on-accent")}>{stopLabel(language)}</span>
 				</Fragment>
 			))}
 		</div>
