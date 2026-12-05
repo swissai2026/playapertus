@@ -6,6 +6,7 @@ import { CANTONS, type CantonCode, canton } from "../../shared/cantons";
 import { TOPICS } from "../../shared/evidence";
 import { GAMES } from "../../shared/games";
 import { pick } from "../../shared/locale";
+import { modelLabel } from "../../shared/models";
 import { Art } from "../art/scenes";
 import { GameIcon } from "../games/icons";
 import { useCantonName, useFormat, useLocale, useT } from "../i18n";
@@ -633,7 +634,7 @@ function Inference({ data }: { data: AtlasData }) {
 			<ul className="mt-4 space-y-1 font-mono text-muted text-xs">
 				{data.byModel.map((m) => (
 					<li key={m.model}>
-						{m.model}
+						{modelLabel(m.model)}
 						{DOT}
 						{m.n} {t.atlas.rounds}
 						{DOT}

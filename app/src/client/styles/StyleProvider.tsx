@@ -1,6 +1,6 @@
 import { createContext, type ReactNode, useContext, useEffect, useSyncExternalStore } from "react";
 import type { Look } from "../../shared/look";
-import { useSettings } from "../lib/settings";
+import { useMusicOn, useSettings } from "../lib/settings";
 import { sound } from "../sound/engine";
 import { STYLES, type StyleSpec } from "./styles";
 
@@ -52,8 +52,10 @@ export function StyleProvider({ children }: { children: ReactNode }) {
 	const own = useSettings((s) => s.style);
 	const id = useBorrowed()?.style ?? own;
 	const scheme = useScheme();
-	const soundOn = useSettings((s) => s.sound);
-	const musicOn = useSettings((s) => s.music);
+	const effects = useSettings((s) => s.sound);
+	const effectsVolume = useSettings((s) => s.soundVolume);
+	const musicVolume = useSettings((s) => s.musicVolume);
+	const music = useMusicOn();
 	const spec = STYLES[id];
 
 	useEffect(() => {
@@ -65,8 +67,8 @@ export function StyleProvider({ children }: { children: ReactNode }) {
 	}, [id, scheme]);
 
 	useEffect(() => {
-		sound.configure(spec.sound, soundOn, musicOn);
-	}, [spec.sound, soundOn, musicOn]);
+		sound.configure(spec.sound, { effects, music, effectsVolume, musicVolume });
+	}, [spec.sound, effects, music, effectsVolume, musicVolume]);
 
 	useEffect(() => {
 		const unlock = () => sound.unlock();

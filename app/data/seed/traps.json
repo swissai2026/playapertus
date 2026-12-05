@@ -1,0 +1,1178 @@
+[
+  {
+    "id": "trap-znueni",
+    "kind": "word",
+    "language": "gsw",
+    "cantons": [],
+    "tier": 1,
+    "title": {
+      "en": "Znüni",
+      "fr": "Znüni",
+      "de": "Znüni",
+      "it": "Znüni"
+    },
+    "claim": {
+      "en": "Znüni is the big evening meal that German-speaking Swiss families eat at nine at night.",
+      "fr": "Le Znüni est le grand repas du soir que les familles alémaniques prennent à neuf heures.",
+      "de": "Znüni ist das grosse Abendessen, das Deutschschweizer Familien um neun Uhr abends essen.",
+      "it": "Lo Znüni è la grande cena che le famiglie svizzero-tedesche consumano alle nove di sera."
+    },
+    "truth": {
+      "en": "Znüni is a small snack in the middle of the morning, around nine o'clock.",
+      "fr": "Le Znüni est une petite collation au milieu de la matinée, vers neuf heures.",
+      "de": "Znüni ist die kleine Zwischenmahlzeit am Vormittag, gegen neun Uhr.",
+      "it": "Lo Znüni è un piccolo spuntino a metà mattina, verso le nove."
+    },
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "trap-zmorge",
+    "kind": "word",
+    "language": "gsw",
+    "cantons": [],
+    "tier": 1,
+    "title": {
+      "en": "Zmorge",
+      "fr": "Zmorge",
+      "de": "Zmorge",
+      "it": "Zmorge"
+    },
+    "claim": {
+      "en": "Zmorge means supper, the last meal of the day.",
+      "fr": "Zmorge veut dire souper, le dernier repas de la journée.",
+      "de": "Zmorge heisst Nachtessen, die letzte Mahlzeit des Tages.",
+      "it": "Zmorge significa cena, l'ultimo pasto della giornata."
+    },
+    "truth": {
+      "en": "Zmorge means breakfast.",
+      "fr": "Zmorge veut dire petit-déjeuner.",
+      "de": "Zmorge heisst Frühstück.",
+      "it": "Zmorge significa colazione."
+    },
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "trap-zvieri",
+    "kind": "word",
+    "language": "gsw",
+    "cantons": [],
+    "tier": 1,
+    "title": {
+      "en": "Zvieri",
+      "fr": "Zvieri",
+      "de": "Zvieri",
+      "it": "Zvieri"
+    },
+    "claim": {
+      "en": "Zvieri is a strong spirit that people drink after a heavy dinner.",
+      "fr": "Le Zvieri est un alcool fort que l'on boit après un gros dîner.",
+      "de": "Zvieri ist ein starker Schnaps, den man nach einem schweren Abendessen trinkt.",
+      "it": "Lo Zvieri è un forte distillato che si beve dopo una cena abbondante."
+    },
+    "truth": {
+      "en": "Zvieri is the afternoon snack, around four o'clock.",
+      "fr": "Le Zvieri est la collation de l'après-midi, vers seize heures.",
+      "de": "Zvieri ist die Zwischenmahlzeit am Nachmittag, gegen vier Uhr.",
+      "it": "Lo Zvieri è lo spuntino del pomeriggio, verso le quattro."
+    },
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "trap-chuchichaeschtli",
+    "kind": "word",
+    "language": "gsw",
+    "cantons": [],
+    "tier": 1,
+    "title": {
+      "en": "Chuchichäschtli",
+      "fr": "Chuchichäschtli",
+      "de": "Chuchichäschtli",
+      "it": "Chuchichäschtli"
+    },
+    "claim": {
+      "en": "Chuchichäschtli is a small soft cheese from central Switzerland.",
+      "fr": "Le Chuchichäschtli est un petit fromage à pâte molle de Suisse centrale.",
+      "de": "Chuchichäschtli ist ein kleiner Weichkäse aus der Zentralschweiz.",
+      "it": "Il Chuchichäschtli è un piccolo formaggio molle della Svizzera centrale."
+    },
+    "truth": {
+      "en": "Chuchichäschtli means kitchen cupboard. It is the famous word foreigners cannot pronounce.",
+      "fr": "Chuchichäschtli veut dire placard de cuisine. C'est le mot célèbre que les étrangers n'arrivent pas à prononcer.",
+      "de": "Chuchichäschtli heisst Küchenschrank. Es ist das berühmte Wort, das Fremde nicht aussprechen können.",
+      "it": "Chuchichäschtli significa armadietto da cucina. È la famosa parola che gli stranieri non riescono a pronunciare."
+    },
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "trap-velo",
+    "kind": "word",
+    "language": "de",
+    "cantons": [],
+    "tier": 1,
+    "title": {
+      "en": "Velo",
+      "fr": "Velo",
+      "de": "Velo",
+      "it": "Velo"
+    },
+    "claim": {
+      "en": "In Switzerland, a Velo is a motorbike.",
+      "fr": "En Suisse, un vélo est une moto.",
+      "de": "In der Schweiz ist ein Velo ein Motorrad.",
+      "it": "In Svizzera, un Velo è una moto."
+    },
+    "truth": {
+      "en": "In Switzerland, Velo means bicycle.",
+      "fr": "En Suisse alémanique, le mot Velo désigne la bicyclette.",
+      "de": "In der Schweiz heisst Velo Fahrrad.",
+      "it": "In Svizzera, Velo significa bicicletta."
+    },
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "trap-gruezi",
+    "kind": "word",
+    "language": "gsw",
+    "cantons": [],
+    "tier": 1,
+    "title": {
+      "en": "Grüezi",
+      "fr": "Grüezi",
+      "de": "Grüezi",
+      "it": "Grüezi"
+    },
+    "claim": {
+      "en": "Grüezi is how German-speaking Swiss people say goodbye.",
+      "fr": "Grüezi, c'est la façon de dire au revoir en Suisse alémanique.",
+      "de": "Grüezi ist die Art, wie man in der Deutschschweiz Auf Wiedersehen sagt.",
+      "it": "Grüezi è il modo in cui si dice arrivederci nella Svizzera tedesca."
+    },
+    "truth": {
+      "en": "Grüezi is a polite hello. People say it when they meet, not when they leave.",
+      "fr": "Grüezi est un bonjour poli. On le dit en arrivant, pas en partant.",
+      "de": "Grüezi ist ein höfliches Hallo. Man sagt es zur Begrüssung, nicht zum Abschied.",
+      "it": "Grüezi è un saluto cortese. Si dice quando ci si incontra, non quando ci si lascia."
+    },
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "trap-merci-vielmal",
+    "kind": "word",
+    "language": "gsw",
+    "cantons": [],
+    "tier": 1,
+    "title": {
+      "en": "Merci vielmal",
+      "fr": "Merci vielmal",
+      "de": "Merci vielmal",
+      "it": "Merci vielmal"
+    },
+    "claim": {
+      "en": "Merci vielmal means \"no thank you\" in Swiss German.",
+      "fr": "Merci vielmal veut dire « non merci » en suisse allemand.",
+      "de": "Merci vielmal heisst auf Schweizerdeutsch «nein danke».",
+      "it": "Merci vielmal significa «no grazie» in svizzero tedesco."
+    },
+    "truth": {
+      "en": "Merci vielmal means thank you very much.",
+      "fr": "Merci vielmal veut dire merci beaucoup.",
+      "de": "Merci vielmal heisst vielen Dank.",
+      "it": "Merci vielmal significa grazie mille."
+    },
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "trap-natel",
+    "kind": "word",
+    "language": "de",
+    "cantons": [],
+    "tier": 1,
+    "title": {
+      "en": "Natel",
+      "fr": "Natel",
+      "de": "Natel",
+      "it": "Natel"
+    },
+    "claim": {
+      "en": "Natel is an old Swiss word for a small pocket knife.",
+      "fr": "Natel est un vieux mot suisse pour un petit couteau de poche.",
+      "de": "Natel ist ein altes Schweizer Wort für ein kleines Taschenmesser.",
+      "it": "Natel è una vecchia parola svizzera per un piccolo coltellino tascabile."
+    },
+    "truth": {
+      "en": "Natel is the Swiss word for a mobile phone.",
+      "fr": "Natel est le mot suisse pour téléphone portable.",
+      "de": "Natel ist das Schweizer Wort für Mobiltelefon.",
+      "it": "Natel è la parola svizzera per telefono cellulare."
+    },
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "trap-septante",
+    "kind": "word",
+    "language": "fr",
+    "cantons": [],
+    "tier": 1,
+    "title": {
+      "en": "septante",
+      "fr": "septante",
+      "de": "septante",
+      "it": "septante"
+    },
+    "claim": {
+      "en": "In Swiss French, septante means sixty.",
+      "fr": "En français de Suisse, septante veut dire soixante.",
+      "de": "Im Schweizer Französisch bedeutet septante sechzig.",
+      "it": "Nel francese svizzero, septante significa sessanta."
+    },
+    "truth": {
+      "en": "In Swiss French, septante means seventy. France says soixante-dix.",
+      "fr": "En français de Suisse, septante veut dire soixante-dix.",
+      "de": "Im Schweizer Französisch bedeutet septante siebzig. In Frankreich sagt man soixante-dix.",
+      "it": "Nel francese svizzero, septante significa settanta. In Francia si dice soixante-dix."
+    },
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "trap-nonante",
+    "kind": "word",
+    "language": "fr",
+    "cantons": [],
+    "tier": 1,
+    "title": {
+      "en": "nonante",
+      "fr": "nonante",
+      "de": "nonante",
+      "it": "nonante"
+    },
+    "claim": {
+      "en": "In Swiss French, nonante means nineteen.",
+      "fr": "En français de Suisse, nonante veut dire dix-neuf.",
+      "de": "Im Schweizer Französisch bedeutet nonante neunzehn.",
+      "it": "Nel francese svizzero, nonante significa diciannove."
+    },
+    "truth": {
+      "en": "In Swiss French, nonante means ninety. France says quatre-vingt-dix.",
+      "fr": "En français de Suisse, nonante veut dire quatre-vingt-dix.",
+      "de": "Im Schweizer Französisch bedeutet nonante neunzig. In Frankreich sagt man quatre-vingt-dix.",
+      "it": "Nel francese svizzero, nonante significa novanta. In Francia si dice quatre-vingt-dix."
+    },
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "trap-diner",
+    "kind": "word",
+    "language": "fr",
+    "cantons": [],
+    "tier": 1,
+    "title": {
+      "en": "dîner",
+      "fr": "dîner",
+      "de": "dîner",
+      "it": "dîner"
+    },
+    "claim": {
+      "en": "In Switzerland's French-speaking part, le dîner is breakfast.",
+      "fr": "En Suisse romande, le dîner est le petit-déjeuner.",
+      "de": "In der Romandie ist le dîner das Frühstück.",
+      "it": "Nella Svizzera romanda, le dîner è la colazione."
+    },
+    "truth": {
+      "en": "In French-speaking Switzerland, le dîner is the midday meal. Breakfast is le déjeuner.",
+      "fr": "En Suisse romande, le dîner est le repas de midi. Le petit-déjeuner s'appelle le déjeuner.",
+      "de": "In der Romandie ist le dîner das Mittagessen. Das Frühstück heisst le déjeuner.",
+      "it": "Nella Svizzera romanda, le dîner è il pasto di mezzogiorno. La colazione si chiama le déjeuner."
+    },
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "trap-allegra",
+    "kind": "word",
+    "language": "rm",
+    "cantons": [],
+    "tier": 1,
+    "title": {
+      "en": "allegra",
+      "fr": "allegra",
+      "de": "allegra",
+      "it": "allegra"
+    },
+    "claim": {
+      "en": "Allegra means goodbye in Romansh.",
+      "fr": "Allegra veut dire au revoir en romanche.",
+      "de": "Allegra heisst auf Rätoromanisch Auf Wiedersehen.",
+      "it": "Allegra significa arrivederci in romancio."
+    },
+    "truth": {
+      "en": "Allegra is a friendly hello in Romansh.",
+      "fr": "Allegra est un salut amical en romanche, pour dire bonjour.",
+      "de": "Allegra ist ein freundliches Hallo auf Rätoromanisch.",
+      "it": "Allegra è un saluto amichevole in romancio, per dire ciao."
+    },
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "trap-boccalino",
+    "kind": "word",
+    "language": "it",
+    "cantons": [],
+    "tier": 1,
+    "title": {
+      "en": "boccalino",
+      "fr": "boccalino",
+      "de": "boccalino",
+      "it": "boccalino"
+    },
+    "claim": {
+      "en": "A boccalino is a hat that Ticino farmers wear in the vineyards.",
+      "fr": "Un boccalino est un chapeau que les paysans tessinois portent dans les vignes.",
+      "de": "Ein Boccalino ist ein Hut, den Tessiner Bauern in den Weinbergen tragen.",
+      "it": "Un boccalino è un cappello che i contadini ticinesi portano nelle vigne."
+    },
+    "truth": {
+      "en": "A boccalino is a small ceramic jug for drinking wine, typical of Ticino.",
+      "fr": "Un boccalino est une petite cruche en céramique pour boire le vin, typique du Tessin.",
+      "de": "Ein Boccalino ist ein kleiner Keramikkrug zum Weintrinken, typisch für das Tessin.",
+      "it": "Un boccalino è una piccola brocca di ceramica per bere il vino, tipica del Ticino."
+    },
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "trap-grotto",
+    "kind": "word",
+    "language": "it",
+    "cantons": [],
+    "tier": 1,
+    "title": {
+      "en": "grotto",
+      "fr": "grotto",
+      "de": "grotto",
+      "it": "grotto"
+    },
+    "claim": {
+      "en": "In Ticino, a grotto is a mountain hotel at the top of a peak.",
+      "fr": "Au Tessin, un grotto est un hôtel de montagne au sommet d'un pic.",
+      "de": "Im Tessin ist ein Grotto ein Berghotel auf dem Gipfel eines Berges.",
+      "it": "In Ticino, un grotto è un albergo di montagna in cima a una vetta."
+    },
+    "truth": {
+      "en": "A grotto is a simple country inn, often with stone tables under chestnut trees.",
+      "fr": "Un grotto est une auberge de campagne simple, souvent avec des tables en pierre sous des châtaigniers.",
+      "de": "Ein Grotto ist ein einfaches Landgasthaus, oft mit Steintischen unter Kastanienbäumen.",
+      "it": "Un grotto è una semplice osteria di campagna, spesso con tavoli di pietra sotto i castagni."
+    },
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "trap-roesti",
+    "kind": "word",
+    "language": "de",
+    "cantons": [],
+    "tier": 0,
+    "title": {
+      "en": "Rösti",
+      "fr": "Rösti",
+      "de": "Rösti",
+      "it": "Rösti"
+    },
+    "claim": {
+      "en": "Rösti is a sweet dessert made of grated apples and sugar.",
+      "fr": "Le Rösti est un dessert sucré fait de pommes râpées et de sucre.",
+      "de": "Rösti ist ein süsses Dessert aus geriebenen Äpfeln und Zucker.",
+      "it": "La Rösti è un dolce fatto di mele grattugiate e zucchero."
+    },
+    "truth": {
+      "en": "Rösti is a dish of grated potatoes fried in a pan until crisp.",
+      "fr": "Le Rösti est un plat de pommes de terre râpées, dorées à la poêle jusqu'à ce qu'elles soient croustillantes.",
+      "de": "Rösti ist ein Gericht aus geriebenen Kartoffeln, die in der Pfanne knusprig gebraten werden.",
+      "it": "La Rösti è un piatto di patate grattugiate fritte in padella fino a diventare croccanti."
+    },
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "trap-roestigraben",
+    "kind": "word",
+    "language": "de",
+    "cantons": [],
+    "tier": 1,
+    "title": {
+      "en": "Röstigraben",
+      "fr": "Röstigraben",
+      "de": "Röstigraben",
+      "it": "Röstigraben"
+    },
+    "claim": {
+      "en": "The Röstigraben is a deep gorge in the Alps where Rösti was invented.",
+      "fr": "Le Röstigraben est une gorge profonde dans les Alpes où le Rösti a été inventé.",
+      "de": "Der Röstigraben ist eine tiefe Schlucht in den Alpen, in der die Rösti erfunden wurde.",
+      "it": "Il Röstigraben è una profonda gola nelle Alpi dove fu inventata la Rösti."
+    },
+    "truth": {
+      "en": "The Röstigraben is a playful name for the cultural divide between German-speaking and French-speaking Switzerland.",
+      "fr": "Le Röstigraben est le nom amusant de la frontière culturelle entre la Suisse alémanique et la Suisse romande.",
+      "de": "Der Röstigraben ist der scherzhafte Name für die kulturelle Grenze zwischen der Deutschschweiz und der Romandie.",
+      "it": "Il Röstigraben è il nome scherzoso del confine culturale tra la Svizzera tedesca e la Svizzera romanda."
+    },
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "trap-birchermuesli",
+    "kind": "word",
+    "language": "de",
+    "cantons": [],
+    "tier": 0,
+    "title": {
+      "en": "Birchermüesli",
+      "fr": "Birchermüesli",
+      "de": "Birchermüesli",
+      "it": "Birchermüesli"
+    },
+    "claim": {
+      "en": "Birchermüesli is a hot soup that Swiss people eat in winter.",
+      "fr": "Le Birchermüesli est une soupe chaude que les Suisses mangent en hiver.",
+      "de": "Birchermüesli ist eine heisse Suppe, die man in der Schweiz im Winter isst.",
+      "it": "Il Birchermüesli è una zuppa calda che gli svizzeri mangiano in inverno."
+    },
+    "truth": {
+      "en": "Birchermüesli is a cold dish of oats, grated apple and milk or yoghurt.",
+      "fr": "Le Birchermüesli est un plat froid de flocons d'avoine, de pomme râpée et de lait ou de yaourt.",
+      "de": "Birchermüesli ist ein kaltes Gericht aus Haferflocken, geriebenem Apfel und Milch oder Joghurt.",
+      "it": "Il Birchermüesli è un piatto freddo di fiocchi d'avena, mela grattugiata e latte o yogurt."
+    },
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "trap-pluie",
+    "kind": "saying",
+    "language": "fr",
+    "cantons": [],
+    "tier": 1,
+    "title": {
+      "en": "Après la pluie, le beau temps",
+      "fr": "Après la pluie, le beau temps",
+      "de": "Après la pluie, le beau temps",
+      "it": "Après la pluie, le beau temps"
+    },
+    "claim": {
+      "en": "This saying warns that rain always spoils the next day too.",
+      "fr": "Ce proverbe avertit que la pluie gâche toujours aussi le lendemain.",
+      "de": "Dieses Sprichwort warnt, dass Regen auch den nächsten Tag immer verdirbt.",
+      "it": "Questo proverbio avverte che la pioggia rovina sempre anche il giorno dopo."
+    },
+    "truth": {
+      "en": "It means that good times follow bad ones.",
+      "fr": "Il veut dire que les bons moments suivent les mauvais.",
+      "de": "Es bedeutet, dass auf schlechte Zeiten wieder gute folgen.",
+      "it": "Vuol dire che dopo i momenti brutti ne arrivano di belli."
+    },
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "trap-chasse",
+    "kind": "saying",
+    "language": "fr",
+    "cantons": [],
+    "tier": 1,
+    "title": {
+      "en": "Qui va à la chasse perd sa place",
+      "fr": "Qui va à la chasse perd sa place",
+      "de": "Qui va à la chasse perd sa place",
+      "it": "Qui va à la chasse perd sa place"
+    },
+    "claim": {
+      "en": "This saying says that hunters are always given the best seat at the table.",
+      "fr": "Ce proverbe dit que les chasseurs ont toujours la meilleure place à table.",
+      "de": "Dieses Sprichwort sagt, dass Jäger am Tisch immer den besten Platz bekommen.",
+      "it": "Questo proverbio dice che i cacciatori ricevono sempre il posto migliore a tavola."
+    },
+    "truth": {
+      "en": "It means that if you leave your spot, someone else takes it.",
+      "fr": "Il veut dire que si l'on quitte sa place, quelqu'un d'autre la prend.",
+      "de": "Es bedeutet: Wer seinen Platz verlässt, verliert ihn an einen anderen.",
+      "it": "Vuol dire che se lasci il tuo posto, qualcun altro lo occupa."
+    },
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "trap-morgenstund",
+    "kind": "saying",
+    "language": "de",
+    "cantons": [],
+    "tier": 1,
+    "title": {
+      "en": "Morgenstund hat Gold im Mund",
+      "fr": "Morgenstund hat Gold im Mund",
+      "de": "Morgenstund hat Gold im Mund",
+      "it": "Morgenstund hat Gold im Mund"
+    },
+    "claim": {
+      "en": "This saying means that you should never get up before noon.",
+      "fr": "Ce proverbe veut dire qu'il ne faut jamais se lever avant midi.",
+      "de": "Dieses Sprichwort bedeutet, dass man nie vor dem Mittag aufstehen sollte.",
+      "it": "Questo proverbio significa che non ci si dovrebbe mai alzare prima di mezzogiorno."
+    },
+    "truth": {
+      "en": "It means that people who get up early get ahead.",
+      "fr": "Il veut dire que celui qui se lève tôt prend de l'avance.",
+      "de": "Es bedeutet, dass wer früh aufsteht, weiterkommt.",
+      "it": "Vuol dire che chi si alza presto è avvantaggiato."
+    },
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "trap-schwalbe",
+    "kind": "saying",
+    "language": "de",
+    "cantons": [],
+    "tier": 1,
+    "title": {
+      "en": "Eine Schwalbe macht noch keinen Sommer",
+      "fr": "Eine Schwalbe macht noch keinen Sommer",
+      "de": "Eine Schwalbe macht noch keinen Sommer",
+      "it": "Eine Schwalbe macht noch keinen Sommer"
+    },
+    "claim": {
+      "en": "This saying means that a single swallow is enough to guarantee a hot summer.",
+      "fr": "Ce proverbe veut dire qu'une seule hirondelle suffit à garantir un été chaud.",
+      "de": "Dieses Sprichwort bedeutet, dass eine einzige Schwalbe genügt, um einen heissen Sommer zu garantieren.",
+      "it": "Questo proverbio significa che una sola rondine basta a garantire un'estate calda."
+    },
+    "truth": {
+      "en": "It means that one good sign does not prove that things will go well.",
+      "fr": "Il veut dire qu'un seul signe favorable ne prouve pas que tout ira bien.",
+      "de": "Es bedeutet, dass ein einzelnes gutes Zeichen noch nichts beweist.",
+      "it": "Vuol dire che un solo segnale positivo non dimostra che tutto andrà bene."
+    },
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "trap-national-day",
+    "kind": "custom",
+    "language": null,
+    "cantons": [],
+    "tier": 1,
+    "title": {
+      "en": "National Day",
+      "fr": "Fête nationale",
+      "de": "Nationalfeiertag",
+      "it": "Festa nazionale"
+    },
+    "claim": {
+      "en": "Switzerland celebrates its National Day on 14 July, with fireworks and bonfires.",
+      "fr": "La Suisse célèbre sa fête nationale le 14 juillet, avec des feux d'artifice et des feux de joie.",
+      "de": "Die Schweiz feiert ihren Nationalfeiertag am 14. Juli, mit Feuerwerk und Höhenfeuern.",
+      "it": "La Svizzera celebra la sua festa nazionale il 14 luglio, con fuochi d'artificio e falò."
+    },
+    "truth": {
+      "en": "The Swiss National Day is on 1 August.",
+      "fr": "La fête nationale suisse a lieu le 1er août.",
+      "de": "Der Schweizer Nationalfeiertag ist am 1. August.",
+      "it": "La festa nazionale svizzera è il 1° agosto."
+    },
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "trap-samichlaus",
+    "kind": "custom",
+    "language": null,
+    "cantons": [],
+    "tier": 0,
+    "title": {
+      "en": "Samichlaus",
+      "fr": "Saint Nicolas",
+      "de": "Samichlaus",
+      "it": "San Nicola"
+    },
+    "claim": {
+      "en": "Samichlaus visits children on 6 June, when he brings them ice cream.",
+      "fr": "Saint Nicolas rend visite aux enfants le 6 juin et leur apporte des glaces.",
+      "de": "Der Samichlaus besucht die Kinder am 6. Juni und bringt ihnen Glace.",
+      "it": "San Nicola visita i bambini il 6 giugno e porta loro il gelato."
+    },
+    "truth": {
+      "en": "Samichlaus visits children on 6 December, with nuts and mandarins.",
+      "fr": "Saint Nicolas rend visite aux enfants le 6 décembre, avec des noix et des mandarines.",
+      "de": "Der Samichlaus besucht die Kinder am 6. Dezember, mit Nüssen und Mandarinen.",
+      "it": "San Nicola visita i bambini il 6 dicembre, con noci e mandarini."
+    },
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "trap-sechselaeuten",
+    "kind": "custom",
+    "language": null,
+    "cantons": [],
+    "tier": 2,
+    "title": {
+      "en": "Sechseläuten",
+      "fr": "Sechseläuten",
+      "de": "Sechseläuten",
+      "it": "Sechseläuten"
+    },
+    "claim": {
+      "en": "At the Sechseläuten, Zurich burns a snowman called the Böögg to welcome the start of winter.",
+      "fr": "Au Sechseläuten, Zurich brûle un bonhomme de neige appelé Böögg pour accueillir le début de l'hiver.",
+      "de": "Am Sechseläuten verbrennt Zürich einen Schneemann namens Böögg, um den Winteranfang zu feiern.",
+      "it": "Al Sechseläuten, Zurigo brucia un pupazzo di neve chiamato Böögg per festeggiare l'inizio dell'inverno."
+    },
+    "truth": {
+      "en": "The Böögg is burned in spring, in April, to say goodbye to winter. The faster its head explodes, the better the summer is meant to be.",
+      "fr": "Le Böögg est brûlé au printemps, en avril, pour dire adieu à l'hiver. Plus sa tête explose vite, plus l'été sera beau, dit-on.",
+      "de": "Der Böögg wird im Frühling, im April, verbrannt, um den Winter zu verabschieden. Je schneller sein Kopf explodiert, desto schöner soll der Sommer werden.",
+      "it": "Il Böögg viene bruciato in primavera, in aprile, per salutare l'inverno. Più in fretta esplode la sua testa, più bella sarà l'estate, si dice."
+    },
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "trap-landsgemeinde",
+    "kind": "custom",
+    "language": null,
+    "cantons": [],
+    "tier": 2,
+    "title": {
+      "en": "Landsgemeinde",
+      "fr": "Landsgemeinde",
+      "de": "Landsgemeinde",
+      "it": "Landsgemeinde"
+    },
+    "claim": {
+      "en": "A Landsgemeinde is a horse race held in spring in eastern Switzerland.",
+      "fr": "Une Landsgemeinde est une course de chevaux organisée au printemps en Suisse orientale.",
+      "de": "Eine Landsgemeinde ist ein Pferderennen, das im Frühling in der Ostschweiz stattfindet.",
+      "it": "Una Landsgemeinde è una corsa di cavalli che si tiene in primavera nella Svizzera orientale."
+    },
+    "truth": {
+      "en": "A Landsgemeinde is an open-air assembly where citizens vote by raising their hands. Glarus and Appenzell Innerrhoden still hold one.",
+      "fr": "Une Landsgemeinde est une assemblée en plein air où les citoyens votent à main levée. Glaris et Appenzell Rhodes-Intérieures en tiennent encore une.",
+      "de": "Eine Landsgemeinde ist eine Versammlung unter freiem Himmel, an der die Bürger per Handerheben abstimmen. Glarus und Appenzell Innerrhoden führen sie noch durch.",
+      "it": "Una Landsgemeinde è un'assemblea all'aperto in cui i cittadini votano alzando la mano. Glarona e Appenzello Interno la tengono ancora."
+    },
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "trap-fasnacht",
+    "kind": "custom",
+    "language": null,
+    "cantons": [],
+    "tier": 1,
+    "title": {
+      "en": "Basel Carnival",
+      "fr": "Carnaval de Bâle",
+      "de": "Basler Fasnacht",
+      "it": "Carnevale di Basilea"
+    },
+    "claim": {
+      "en": "The Basel Carnival is held in the middle of summer.",
+      "fr": "Le Carnaval de Bâle a lieu en plein été.",
+      "de": "Die Basler Fasnacht findet mitten im Sommer statt.",
+      "it": "Il Carnevale di Basilea si tiene in piena estate."
+    },
+    "truth": {
+      "en": "The Basel Carnival is held at the end of winter, before Easter, and starts very early in the morning.",
+      "fr": "Le Carnaval de Bâle a lieu à la fin de l'hiver, avant Pâques, et commence très tôt le matin.",
+      "de": "Die Basler Fasnacht findet Ende Winter vor Ostern statt und beginnt sehr früh am Morgen.",
+      "it": "Il Carnevale di Basilea si tiene alla fine dell'inverno, prima di Pasqua, e inizia di prima mattina."
+    },
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "trap-alphorn",
+    "kind": "custom",
+    "language": null,
+    "cantons": [],
+    "tier": 0,
+    "title": {
+      "en": "Alphorn",
+      "fr": "Cor des Alpes",
+      "de": "Alphorn",
+      "it": "Corno delle Alpi"
+    },
+    "claim": {
+      "en": "An alphorn is a tiny flute that shepherds carry in their pocket.",
+      "fr": "Un cor des Alpes est une minuscule flûte que les bergers gardent dans leur poche.",
+      "de": "Ein Alphorn ist eine winzige Flöte, die Hirten in der Tasche tragen.",
+      "it": "Un corno delle Alpi è un minuscolo flauto che i pastori portano in tasca."
+    },
+    "truth": {
+      "en": "An alphorn is a very long wooden horn, up to three or four metres, played in the mountains.",
+      "fr": "Un cor des Alpes est un très long cor en bois, de trois ou quatre mètres, que l'on joue en montagne.",
+      "de": "Ein Alphorn ist ein sehr langes Holzhorn, bis zu drei oder vier Meter lang, das man in den Bergen spielt.",
+      "it": "Un corno delle Alpi è un lunghissimo corno di legno, fino a tre o quattro metri, che si suona in montagna."
+    },
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "trap-schwingen",
+    "kind": "custom",
+    "language": null,
+    "cantons": [],
+    "tier": 1,
+    "title": {
+      "en": "Schwingen",
+      "fr": "Schwingen",
+      "de": "Schwingen",
+      "it": "Schwingen"
+    },
+    "claim": {
+      "en": "Schwingen is a Swiss kind of synchronised swimming.",
+      "fr": "Le Schwingen est une sorte de natation synchronisée suisse.",
+      "de": "Schwingen ist eine Schweizer Art von Synchronschwimmen.",
+      "it": "Lo Schwingen è una forma svizzera di nuoto sincronizzato."
+    },
+    "truth": {
+      "en": "Schwingen is Swiss wrestling, fought on a ring of sawdust.",
+      "fr": "Le Schwingen est la lutte suisse, qui se pratique sur un cercle de sciure.",
+      "de": "Schwingen ist das Schweizer Ringen, das man in einem Sägemehlring austrägt.",
+      "it": "Lo Schwingen è la lotta svizzera, che si pratica su un cerchio di segatura."
+    },
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "trap-fondue",
+    "kind": "custom",
+    "language": null,
+    "cantons": [],
+    "tier": 0,
+    "title": {
+      "en": "Fondue",
+      "fr": "Fondue",
+      "de": "Fondue",
+      "it": "Fonduta"
+    },
+    "claim": {
+      "en": "Fondue is traditionally eaten with chopsticks, straight from the pot.",
+      "fr": "La fondue se mange traditionnellement avec des baguettes, directement dans le caquelon.",
+      "de": "Fondue isst man traditionell mit Stäbchen, direkt aus dem Topf.",
+      "it": "La fonduta si mangia tradizionalmente con le bacchette, direttamente dalla pentola."
+    },
+    "truth": {
+      "en": "Fondue is eaten with long forks. People dip pieces of bread into the melted cheese.",
+      "fr": "La fondue se mange avec de longues fourchettes. On trempe des morceaux de pain dans le fromage fondu.",
+      "de": "Fondue isst man mit langen Gabeln. Man taucht Brotstücke in den geschmolzenen Käse.",
+      "it": "La fonduta si mangia con lunghe forchette. Si intingono pezzi di pane nel formaggio fuso."
+    },
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "trap-raclette",
+    "kind": "custom",
+    "language": null,
+    "cantons": [],
+    "tier": 0,
+    "title": {
+      "en": "Raclette",
+      "fr": "Raclette",
+      "de": "Raclette",
+      "it": "Raclette"
+    },
+    "claim": {
+      "en": "Raclette is a cold salad of cheese and cucumber.",
+      "fr": "La raclette est une salade froide de fromage et de concombre.",
+      "de": "Raclette ist ein kalter Salat aus Käse und Gurke.",
+      "it": "La raclette è un'insalata fredda di formaggio e cetriolo."
+    },
+    "truth": {
+      "en": "Raclette is melted cheese scraped hot onto potatoes and pickles.",
+      "fr": "La raclette est du fromage fondu, raclé chaud sur des pommes de terre et des cornichons.",
+      "de": "Raclette ist geschmolzener Käse, der heiss auf Kartoffeln und Essiggurken geschabt wird.",
+      "it": "La raclette è formaggio fuso, raschiato caldo su patate e cetriolini."
+    },
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "trap-escalade",
+    "kind": "custom",
+    "language": null,
+    "cantons": [],
+    "tier": 2,
+    "title": {
+      "en": "Escalade",
+      "fr": "Escalade",
+      "de": "Escalade",
+      "it": "Escalade"
+    },
+    "claim": {
+      "en": "Geneva celebrates the Escalade in July by swimming across the lake.",
+      "fr": "Genève fête l'Escalade en juillet en traversant le lac à la nage.",
+      "de": "Genf feiert die Escalade im Juli, indem man den See durchschwimmt.",
+      "it": "Ginevra festeggia l'Escalade a luglio attraversando il lago a nuoto."
+    },
+    "truth": {
+      "en": "The Escalade is held in December. It remembers a failed attack on Geneva in 1602, and children break chocolate cauldrons.",
+      "fr": "L'Escalade a lieu en décembre. Elle rappelle une attaque manquée contre Genève en 1602, et les enfants brisent des marmites en chocolat.",
+      "de": "Die Escalade findet im Dezember statt. Sie erinnert an einen gescheiterten Angriff auf Genf im Jahr 1602, und die Kinder zerschlagen Schokoladenkessel.",
+      "it": "L'Escalade si tiene a dicembre. Ricorda un attacco fallito contro Ginevra nel 1602, e i bambini rompono pentole di cioccolato."
+    },
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "trap-voting",
+    "kind": "custom",
+    "language": null,
+    "cantons": [],
+    "tier": 1,
+    "title": {
+      "en": "Swiss voting",
+      "fr": "Votations suisses",
+      "de": "Abstimmungen",
+      "it": "Votazioni svizzere"
+    },
+    "claim": {
+      "en": "Swiss citizens vote only once every four years.",
+      "fr": "Les citoyens suisses ne votent qu'une fois tous les quatre ans.",
+      "de": "Schweizer Bürgerinnen und Bürger stimmen nur alle vier Jahre ab.",
+      "it": "I cittadini svizzeri votano soltanto una volta ogni quattro anni."
+    },
+    "truth": {
+      "en": "Swiss citizens vote on laws and proposals several times a year.",
+      "fr": "Les citoyens suisses votent sur des lois et des propositions plusieurs fois par an.",
+      "de": "Schweizer Bürgerinnen und Bürger stimmen mehrmals pro Jahr über Gesetze und Vorlagen ab.",
+      "it": "I cittadini svizzeri votano su leggi e proposte più volte all'anno."
+    },
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "trap-vignerons",
+    "kind": "custom",
+    "language": null,
+    "cantons": [],
+    "tier": 2,
+    "title": {
+      "en": "Winegrowers' Festival",
+      "fr": "Fête des Vignerons",
+      "de": "Winzerfest",
+      "it": "Festa dei vignaioli"
+    },
+    "claim": {
+      "en": "The Fête des Vignerons takes place every year in Lausanne.",
+      "fr": "La Fête des Vignerons a lieu chaque année à Lausanne.",
+      "de": "Das Winzerfest findet jedes Jahr in Lausanne statt.",
+      "it": "La Festa dei vignaioli si tiene ogni anno a Losanna."
+    },
+    "truth": {
+      "en": "The Fête des Vignerons takes place in Vevey, only about once every twenty-five years.",
+      "fr": "La Fête des Vignerons a lieu à Vevey, environ une fois tous les vingt-cinq ans seulement.",
+      "de": "Das Winzerfest findet in Vevey statt, nur etwa alle fünfundzwanzig Jahre.",
+      "it": "La Festa dei vignaioli si tiene a Vevey, solo circa una volta ogni venticinque anni."
+    },
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "trap-capital",
+    "kind": "place",
+    "language": null,
+    "cantons": [],
+    "tier": 0,
+    "title": {
+      "en": "Capital",
+      "fr": "Capitale",
+      "de": "Hauptstadt",
+      "it": "Capitale"
+    },
+    "claim": {
+      "en": "Zurich is the capital of Switzerland, where the government and parliament sit.",
+      "fr": "Zurich est la capitale de la Suisse, là où siègent le gouvernement et le parlement.",
+      "de": "Zürich ist die Hauptstadt der Schweiz, dort sitzen Regierung und Parlament.",
+      "it": "Zurigo è la capitale della Svizzera, dove siedono il governo e il parlamento."
+    },
+    "truth": {
+      "en": "Bern is the federal city, where the government and parliament sit.",
+      "fr": "Berne est la ville fédérale, là où siègent le gouvernement et le parlement.",
+      "de": "Bern ist die Bundesstadt, dort sitzen Regierung und Parlament.",
+      "it": "Berna è la città federale, dove siedono il governo e il parlamento."
+    },
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "trap-matterhorn",
+    "kind": "place",
+    "language": null,
+    "cantons": [],
+    "tier": 1,
+    "title": {
+      "en": "Matterhorn",
+      "fr": "Matterhorn",
+      "de": "Matterhorn",
+      "it": "Matterhorn"
+    },
+    "claim": {
+      "en": "The Matterhorn stands in the canton of Graubünden, near Chur.",
+      "fr": "Le Cervin se dresse dans le canton des Grisons, près de Coire.",
+      "de": "Das Matterhorn steht im Kanton Graubünden, in der Nähe von Chur.",
+      "it": "Il Cervino si trova nel Cantone dei Grigioni, vicino a Coira."
+    },
+    "truth": {
+      "en": "The Matterhorn stands in the canton of Valais, on the border with Italy, above Zermatt.",
+      "fr": "Le Cervin se dresse dans le canton du Valais, à la frontière avec l'Italie, au-dessus de Zermatt.",
+      "de": "Das Matterhorn steht im Kanton Wallis, an der Grenze zu Italien, oberhalb von Zermatt.",
+      "it": "Il Cervino si trova nel Cantone Vallese, al confine con l'Italia, sopra Zermatt."
+    },
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "trap-constance",
+    "kind": "place",
+    "language": null,
+    "cantons": [],
+    "tier": 1,
+    "title": {
+      "en": "Lake Constance",
+      "fr": "Lac de Constance",
+      "de": "Bodensee",
+      "it": "Lago di Costanza"
+    },
+    "claim": {
+      "en": "Lake Constance lies entirely inside Switzerland.",
+      "fr": "Le lac de Constance se trouve entièrement en Suisse.",
+      "de": "Der Bodensee liegt vollständig in der Schweiz.",
+      "it": "Il lago di Costanza si trova interamente in Svizzera."
+    },
+    "truth": {
+      "en": "Lake Constance is shared by Switzerland, Germany and Austria.",
+      "fr": "Le lac de Constance est partagé entre la Suisse, l'Allemagne et l'Autriche.",
+      "de": "Der Bodensee gehört zur Schweiz, zu Deutschland und zu Österreich.",
+      "it": "Il lago di Costanza è condiviso tra Svizzera, Germania e Austria."
+    },
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "trap-rhine",
+    "kind": "place",
+    "language": null,
+    "cantons": [],
+    "tier": 2,
+    "title": {
+      "en": "Rhine",
+      "fr": "Rhin",
+      "de": "Rhein",
+      "it": "Reno"
+    },
+    "claim": {
+      "en": "The Rhine begins in the Swiss Alps and flows south to the Mediterranean Sea.",
+      "fr": "Le Rhin naît dans les Alpes suisses et coule vers le sud jusqu'à la mer Méditerranée.",
+      "de": "Der Rhein entspringt in den Schweizer Alpen und fliesst nach Süden ins Mittelmeer.",
+      "it": "Il Reno nasce nelle Alpi svizzere e scorre verso sud fino al mar Mediterraneo."
+    },
+    "truth": {
+      "en": "The Rhine begins in the Swiss Alps and flows north to the North Sea.",
+      "fr": "Le Rhin naît dans les Alpes suisses et coule vers le nord jusqu'à la mer du Nord.",
+      "de": "Der Rhein entspringt in den Schweizer Alpen und fliesst nach Norden in die Nordsee.",
+      "it": "Il Reno nasce nelle Alpi svizzere e scorre verso nord fino al Mare del Nord."
+    },
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "trap-gotthard",
+    "kind": "place",
+    "language": null,
+    "cantons": [],
+    "tier": 1,
+    "title": {
+      "en": "Gotthard Base Tunnel",
+      "fr": "Tunnel de base du Gothard",
+      "de": "Gotthard-Basistunnel",
+      "it": "Galleria di base del San Gottardo"
+    },
+    "claim": {
+      "en": "The Gotthard Base Tunnel is a road tunnel, mostly used by lorries.",
+      "fr": "Le tunnel de base du Gothard est un tunnel routier, surtout utilisé par les camions.",
+      "de": "Der Gotthard-Basistunnel ist ein Strassentunnel, den vor allem Lastwagen benutzen.",
+      "it": "La galleria di base del San Gottardo è un tunnel stradale, usato soprattutto dai camion."
+    },
+    "truth": {
+      "en": "The Gotthard Base Tunnel is a railway tunnel, 57 km long, the longest in the world.",
+      "fr": "Le tunnel de base du Gothard est un tunnel ferroviaire de 57 km, le plus long du monde.",
+      "de": "Der Gotthard-Basistunnel ist ein Eisenbahntunnel von 57 km Länge, der längste der Welt.",
+      "it": "La galleria di base del San Gottardo è un tunnel ferroviario lungo 57 km, il più lungo del mondo."
+    },
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "trap-gruyere",
+    "kind": "place",
+    "language": null,
+    "cantons": [],
+    "tier": 1,
+    "title": {
+      "en": "Gruyère",
+      "fr": "Gruyère",
+      "de": "Greyerzer",
+      "it": "Gruviera"
+    },
+    "claim": {
+      "en": "Gruyère cheese comes from the canton of Ticino.",
+      "fr": "Le fromage Gruyère vient du canton du Tessin.",
+      "de": "Der Greyerzer Käse stammt aus dem Kanton Tessin.",
+      "it": "Il formaggio Gruviera viene dal Cantone Ticino."
+    },
+    "truth": {
+      "en": "Gruyère cheese is named after the town of Gruyères in the canton of Fribourg.",
+      "fr": "Le gruyère porte le nom de la ville de Gruyères, dans le canton de Fribourg.",
+      "de": "Der Greyerzer ist nach dem Städtchen Greyerz im Kanton Freiburg benannt.",
+      "it": "Il Gruviera prende il nome dalla cittadina di Gruyères, nel Cantone Friburgo."
+    },
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "trap-languages",
+    "kind": "place",
+    "language": null,
+    "cantons": [],
+    "tier": 0,
+    "title": {
+      "en": "Languages",
+      "fr": "Langues",
+      "de": "Sprachen",
+      "it": "Lingue"
+    },
+    "claim": {
+      "en": "Switzerland's four national languages are German, French, Italian and English.",
+      "fr": "Les quatre langues nationales de la Suisse sont l'allemand, le français, l'italien et l'anglais.",
+      "de": "Die vier Landessprachen der Schweiz sind Deutsch, Französisch, Italienisch und Englisch.",
+      "it": "Le quattro lingue nazionali della Svizzera sono tedesco, francese, italiano e inglese."
+    },
+    "truth": {
+      "en": "Switzerland's four national languages are German, French, Italian and Romansh.",
+      "fr": "Les quatre langues nationales de la Suisse sont l'allemand, le français, l'italien et le romanche.",
+      "de": "Die vier Landessprachen der Schweiz sind Deutsch, Französisch, Italienisch und Rätoromanisch.",
+      "it": "Le quattro lingue nazionali della Svizzera sono tedesco, francese, italiano e romancio."
+    },
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "trap-currency",
+    "kind": "place",
+    "language": null,
+    "cantons": [],
+    "tier": 0,
+    "title": {
+      "en": "Money",
+      "fr": "Monnaie",
+      "de": "Währung",
+      "it": "Moneta"
+    },
+    "claim": {
+      "en": "Switzerland uses the euro, like its neighbours.",
+      "fr": "La Suisse utilise l'euro, comme ses voisins.",
+      "de": "Die Schweiz verwendet den Euro, wie ihre Nachbarn.",
+      "it": "La Svizzera usa l'euro, come i suoi vicini."
+    },
+    "truth": {
+      "en": "Switzerland uses the Swiss franc.",
+      "fr": "La Suisse utilise le franc suisse.",
+      "de": "Die Schweiz verwendet den Schweizer Franken.",
+      "it": "La Svizzera usa il franco svizzero."
+    },
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "trap-lausanne",
+    "kind": "place",
+    "language": null,
+    "cantons": [],
+    "tier": 1,
+    "title": {
+      "en": "Vaud",
+      "fr": "Vaud",
+      "de": "Waadt",
+      "it": "Vaud"
+    },
+    "claim": {
+      "en": "Geneva is the capital of the canton of Vaud.",
+      "fr": "Genève est la capitale du canton de Vaud.",
+      "de": "Genf ist die Hauptstadt des Kantons Waadt.",
+      "it": "Ginevra è il capoluogo del Cantone Vaud."
+    },
+    "truth": {
+      "en": "Lausanne is the capital of the canton of Vaud.",
+      "fr": "Lausanne est la capitale du canton de Vaud.",
+      "de": "Lausanne ist die Hauptstadt des Kantons Waadt.",
+      "it": "Losanna è il capoluogo del Cantone Vaud."
+    },
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  }
+]

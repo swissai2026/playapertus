@@ -1,3 +1,10 @@
+const ordinal = (n: number) => {
+	const rest = n % 100;
+	const suffix = rest >= 11 && rest <= 13 ? "th" : (({ 1: "st", 2: "nd", 3: "rd" } as Record<number, string>)[n % 10] ?? "th");
+	return `${n}${suffix}`;
+};
+const pts = (n: number) => (n === 1 ? "1 point" : `${n} points`);
+
 export const en = {
 	app: {
 		name: "Apertus Party",
@@ -25,8 +32,10 @@ export const en = {
 		scheme: "Light or dark",
 		schemes: { system: "System", light: "Light", dark: "Dark" },
 		language: "Language",
-		sound: "Sound",
+		sound: "Sound effects",
 		music: "Music",
+		soundVolume: "Effects volume",
+		musicVolume: "Music volume",
 	},
 	daily: {
 		title: "Daily challenge",
@@ -47,6 +56,7 @@ export const en = {
 		wrongHelp: "That one fooled you. It happens to the best of us.",
 		tag: { apertus: "Written by Apertus", human: "Written by a player", real: "The real meaning", fake: "Made up by a player" },
 		yours: "Your pick",
+		answerBy: (model: string) => `Answer by ${model}`,
 		answered: (n: number) => `${n} ${n === 1 ? "player" : "players"} answered today`,
 		week: "Last 7 days",
 		weekDay: { right: "found it", wrong: "fooled", none: "not played" },
@@ -181,6 +191,19 @@ export const en = {
 					reveal: "Follow the sentence through every language.",
 				},
 			},
+			tour: {
+				rules: [
+					"Apertus explains a Swiss word or saying. Read it.",
+					"Tap Sounds right, Not quite or No idea.",
+					"Some cards are traps we wrote, false on purpose. Spot them, and catch Apertus when it slips.",
+				],
+				score:
+					"+150 for spotting a trap or a slip by Apertus. +100 for agreeing with a right explanation. +20 for No idea: safe, but it scores least.",
+				hints: {
+					verdict: "Does it sound right? A card can be a trap. No idea is safe, but it scores least.",
+					reveal: "See the real answer, its source and how the room voted. Tap Not right? if the answer itself is wrong.",
+				},
+			},
 		},
 	},
 	example: {
@@ -213,6 +236,11 @@ export const en = {
 			saying: "Slow but sure, like the train through the Gotthard.",
 			result: "Calm and certain, like a tunnel train.",
 		},
+		tour: {
+			alt: "Example round: Apertus explains a Swiss word. Two players say Not quite and one says Sounds right. The reveal shows it was a trap, and the players who spotted it score points.",
+			claim: "A small soft cheese from central Switzerland.",
+			truth: "It means kitchen cupboard.",
+		},
 	},
 	party: {
 		level: "Level",
@@ -222,6 +250,10 @@ export const en = {
 			mixed: "An easy start, a hard finish.",
 			expert: "Rare words. Best with someone who really knows them.",
 		},
+		model: "Model",
+		modelVersion: "Version",
+		modelSize: "Size",
+		modelHelp: "v1.5 is newer. 70B is bigger and slower; 8B is faster.",
 		code: "Party code",
 		joinAt: "Join at",
 		scan: "Scan to join",
@@ -232,7 +264,9 @@ export const en = {
 		pickGame: "Pick a game",
 		start: "Start",
 		needPlayers: (n: number) => `Needs at least ${n} players`,
+		maxPlayers: (n: number) => `Up to ${n} players`,
 		needCanton: "Needs a player who set a canton",
+		needLogprobs: "Needs a model that shows its word probabilities",
 		minutes: (n: number) => `~${n} min`,
 		rounds: (n: number) => `${n} rounds`,
 		round: (n: number, total: number) => `Round ${n} of ${total}`,
@@ -275,6 +309,36 @@ export const en = {
 		everyoneIn: (n: number, total: number) => `${n}/${total} done`,
 		react: "React",
 		contributed: "This round was added to the Atlas.",
+		board: {
+			title: "Scores",
+			ordinal,
+			points: pts,
+			lead: (name: string) => `${name} takes the lead!`,
+			pass: (name: string, other: string) => `${name} passed ${other}!`,
+			jump: (name: string, from: number, to: number) => `${name} jumps from ${ordinal(from)} to ${ordinal(to)}!`,
+			streakCall: (name: string, n: number) => `${name} is on a ${n}-round streak`,
+			best: (name: string, gain: number) => `${name} gained the most: +${gain}`,
+			streak: (n: number) => `${n} rounds in a row`,
+			youAre: (place: number) => `You are ${ordinal(place)}`,
+			up: (n: number) => (n === 1 ? "Up 1 place" : `Up ${n} places`),
+			down: (n: number) => (n === 1 ? "Down 1 place" : `Down ${n} places`),
+			same: "Same place",
+			behind: (n: number, name: string) => `${pts(n)} behind ${name}`,
+			ahead: (n: number, name: string) => `${pts(n)} ahead of ${name}`,
+			leadBy: (n: number, name: string) => `You lead ${name} by ${pts(n)}`,
+			announce: (place: number, was: number, score: number) =>
+				`You are ${ordinal(place)} with ${pts(score)}${place === was ? "" : place < was ? `, up from ${ordinal(was)}` : `, down from ${ordinal(was)}`}.`,
+			gained: (n: number) => `gain: ${pts(n)}`,
+		},
+		finale: {
+			place: "Your place",
+			best: "Best round",
+			round: (n: number) => `round ${n}`,
+			caught: "Caught Apertus",
+			fooled: "Fooled Apertus",
+			tied: "tied",
+			finished: (place: number, score: number) => `You finished ${ordinal(place)} with ${pts(score)}.`,
+		},
 	},
 	games: {
 		impostor: {
@@ -282,7 +346,7 @@ export const en = {
 			writePlaceholder: "Type it the way you really would…",
 			voterRound: "You're a judge this round. Get ready to spot the bot!",
 			voteTitle: "Which one is Apertus?",
-			voteHelp: "One of these was written by the AI pretending to be a local.",
+			voteHelp: "One of these was written by the AI, posing as one of you.",
 			yours: "yours",
 			caught: "Caught!",
 			escaped: "Apertus got away with it",
@@ -355,6 +419,23 @@ export const en = {
 			saying: "Swiss saying",
 			by: (name: string) => `by ${name}`,
 		},
+		tour: {
+			title: "Does it sound right?",
+			help: "Apertus explained it. Is that right? Some cards are traps.",
+			deciding: "Everyone is deciding on their phone…",
+			verdicts: { ok: "Sounds right", wrong: "Not quite", unsure: "No idea" },
+			verdictHelp: { ok: "I think this is correct", wrong: "Something is off, or it is a trap", unsure: "Safe, but scores least" },
+			trap: "A trap we set",
+			trapHelp: "We wrote this one. It is false on purpose, and Apertus did not say it.",
+			check: { match: "Apertus got it right", partly: "Apertus was close", wrong: "Apertus got it wrong" },
+			truth: "What is true",
+			reference: "The real meaning",
+			example: "Example",
+			source: "Source",
+			room: "How the room voted",
+			local: "Could know this",
+			localHelp: "Marked players speak this language or live where it is used.",
+		},
 	},
 	atlas: {
 		title: "The Atlas",
@@ -396,7 +477,7 @@ export const en = {
 			border: "Language border between cantons (by main official language)",
 			misses: "Most common mix-ups",
 		},
-		lensesTitle: "Five ways to test it",
+		lensesTitle: "Six ways to test it",
 		lensesHelp: "Each game looks at Apertus from another angle. Here is how it does in each, and where it slipped.",
 		lens: {
 			impostor: "passed as human",
@@ -404,6 +485,7 @@ export const en = {
 			wherefrom: "found the right region",
 			cliche: "shared the players' cliché",
 			telephone: "kept the meaning",
+			tour: "judged right by the room",
 		} as Record<string, string>,
 		kmOff: (km: number) => `${Math.round(km)} km off on average`,
 		noSlip: "Not a single slip yet.",
@@ -574,6 +656,8 @@ export const en = {
 		players: "Players said",
 		predicted: "Apertus saw this coming",
 		gaveAway: "What gave it away",
+		said: "Apertus said",
+		trap: "A trap we set",
 	},
 	me: {
 		title: "You",

@@ -142,6 +142,7 @@ function reveal(state: State, ctx: Ctx): State {
 	const top = (round.apertus ?? []).slice(0, APERTUS_TOP);
 	const predicted = Object.values(round.answers).filter((a) => top.some((c) => sameWord(c.word, a))).length;
 	ctx.awardApertus(predicted * APERTUS_POINTS);
+	for (const [id, answer] of Object.entries(round.answers)) if (!top.some((c) => sameWord(c.word, answer))) ctx.versus(id, "fooled");
 	for (const [id, n] of Object.entries(round.points)) if (n) ctx.award(id, n);
 	if (round.apertus && Object.keys(round.answers).length) record(state, round.apertus, predicted, ctx);
 	state.phase = "reveal";

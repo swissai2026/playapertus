@@ -97,7 +97,7 @@ export async function playGame(browser: Browser, game: GameId, options: Options)
 			([s, c, l]) =>
 				localStorage.setItem(
 					"apertus-party",
-					JSON.stringify({ style: s, scheme: c, locale: l, name: "Ana", canton: "VD", onboarded: true, sound: false }),
+					JSON.stringify({ style: s, scheme: c, locale: l, name: "Ana", canton: "VD", onboarded: true, sound: false, musicOn: false }),
 				),
 			[style, scheme, locale],
 		);
@@ -113,7 +113,7 @@ export async function playGame(browser: Browser, game: GameId, options: Options)
 			contexts.push(tv);
 			screen = await tv.newPage();
 			await tv.addInitScript(
-				([s, c]) => localStorage.setItem("apertus-party", JSON.stringify({ style: s, scheme: c, sound: false })),
+				([s, c]) => localStorage.setItem("apertus-party", JSON.stringify({ style: s, scheme: c, sound: false, musicOn: false })),
 				[style, scheme],
 			);
 			await screen.goto(`${base}/p/${code}?screen=1`);

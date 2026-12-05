@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import traditions from "../data/seed/traditions.json";
-import { CLICHES, EXPRESSIONS, PROVERBS, SITUATIONS, type Sourced } from "../src/server/content";
+import { CLICHES, EXPRESSIONS, PROVERBS, SITUATIONS, type Sourced, TRAPS } from "../src/server/content";
 import { CANTONS } from "../src/shared/cantons";
 import { LOCALES } from "../src/shared/locale";
 
@@ -11,6 +11,7 @@ const FILES: Record<string, Entry[]> = {
 	expressions: EXPRESSIONS,
 	cliches: CLICHES,
 	proverbs: PROVERBS,
+	traps: TRAPS,
 	traditions,
 };
 const CODES = new Set<string>(CANTONS.map((c) => c.code));
@@ -95,7 +96,41 @@ describe("seed coverage", () => {
 	});
 
 	it("no entry uses an em dash", () => {
-		const all = JSON.stringify([SITUATIONS, EXPRESSIONS, CLICHES, PROVERBS, traditions]);
+		const all = JSON.stringify([SITUATIONS, EXPRESSIONS, CLICHES, PROVERBS, TRAPS, traditions]);
 		expect(all).not.toContain("\u2014");
+	});
+});
+
+describe("trap claims for Sounds Right?", () => {
+	const missing = (text: Record<string, string>) => LOCALES.filter((l) => !text[l]?.trim());
+
+	it("has about forty, each with a title, a false claim and the truth in every language", () => {
+		expect(TRAPS.length).toBeGreaterThanOrEqual(40);
+		const gaps = TRAPS.filter((t) => missing(t.title).length || missing(t.claim).length || missing(t.truth).length).map((t) => t.id);
+		expect(gaps).toEqual([]);
+	});
+
+	it("never claims what it corrects, and stays short enough for a card", () => {
+		const same = TRAPS.filter((t) => LOCALES.some((l) => t.claim[l] === t.truth[l])).map((t) => t.id);
+		expect(same).toEqual([]);
+		const long = TRAPS.filter((t) => LOCALES.some((l) => t.claim[l].length > 220 || t.truth[l].length > 260)).map((t) => t.id);
+		expect(long).toEqual([]);
+	});
+
+	it("is original, with a kind, a tier and a known language", () => {
+		expect(TRAPS.filter((t) => t.source !== "original").map((t) => t.id)).toEqual([]);
+		expect(TRAPS.filter((t) => !["word", "saying", "custom", "place"].includes(t.kind)).map((t) => t.id)).toEqual([]);
+		expect(TRAPS.filter((t) => ![0, 1, 2].includes(t.tier)).map((t) => t.id)).toEqual([]);
+		expect(TRAPS.filter((t) => t.language !== null && !["gsw", "de", "fr", "it", "rm"].includes(t.language)).map((t) => t.id)).toEqual([]);
+	});
+
+	it("covers every kind and every tier, so any room has cards it can judge", () => {
+		for (const kind of ["word", "saying", "custom", "place"]) expect(TRAPS.some((t) => t.kind === kind)).toBe(true);
+		for (const tier of [0, 1, 2]) expect(TRAPS.some((t) => t.tier === tier)).toBe(true);
+	});
+
+	it("does not copy the traditions list", () => {
+		const blurbs = new Set(traditions.map((t) => t.blurb_en));
+		expect(TRAPS.filter((t) => blurbs.has(t.truth.en) || blurbs.has(t.claim.en)).map((t) => t.id)).toEqual([]);
 	});
 });

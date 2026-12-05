@@ -5,6 +5,7 @@ import { BluffExample } from "./examples/bluff";
 import { ClicheExample } from "./examples/cliche";
 import { ImpostorExample } from "./examples/impostor";
 import { TelephoneExample } from "./examples/telephone";
+import { TourExample } from "./examples/tour";
 import { WherefromExample } from "./examples/wherefrom";
 
 const SCENES: Record<GameId, ReactNode> = {
@@ -13,6 +14,7 @@ const SCENES: Record<GameId, ReactNode> = {
 	wherefrom: <WherefromExample />,
 	cliche: <ClicheExample />,
 	telephone: <TelephoneExample />,
+	tour: <TourExample />,
 };
 
 /**

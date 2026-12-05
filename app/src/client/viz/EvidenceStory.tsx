@@ -71,6 +71,16 @@ export function StoryBody({ story }: { story: EvidenceStory }) {
 				</div>
 			);
 		}
+		case "tour":
+			return (
+				<div className="space-y-2">
+					<p className="display text-2xl">{story.prompt}</p>
+					<Line label={story.detail.trap ? t.story.trap : t.story.said} tone={story.detail.trap ? undefined : toneOf(story)}>
+						{story.modelOutput}
+					</Line>
+					<Line label={t.story.really}>{story.detail.reference}</Line>
+				</div>
+			);
 		case "telephone": {
 			const { route } = story.detail;
 			return (

@@ -1,5 +1,6 @@
 import type { CantonCode } from "./cantons";
 import type { GameId } from "./games";
+import type { CardKind, Check } from "./games/tour";
 import type { RoundLevel } from "./levels";
 import type { LocalizedText } from "./locale";
 
@@ -145,5 +146,20 @@ export interface EvidenceDetails {
 		chain: string[];
 		proverb: string | null;
 		options: number;
+	};
+	tour: {
+		/** The seed entry shown: an expression, or a trap. */
+		item: string;
+		/** A trap is a false claim the game wrote. Atlas totals leave traps out. */
+		trap: boolean;
+		card: CardKind;
+		/** The correct meaning or fact, in the room's language. */
+		reference: string;
+		locale: string;
+		verdicts: { ok: number; wrong: number; unsure: number };
+		/** Verdicts from players who could know the card; 0 when none could. */
+		inScope: number;
+		/** Apertus's own check of its explanation against the reference; null for a trap or a failed check. */
+		auto: Check | null;
 	};
 }

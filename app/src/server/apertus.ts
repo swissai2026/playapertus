@@ -151,9 +151,9 @@ export function backoffMs(attempt: number, random: () => number = Math.random): 
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
-export function createApertus(env: Env, onCall: (record: CallRecord) => void = () => {}): Apertus {
-	if (typeof __FAKE_APERTUS__ === "boolean" && __FAKE_APERTUS__) return createFakeApertus(onCall);
-	const model = env.APERTUS_MODEL;
+/** A client for `model`, or for the deployment's default model. */
+export function createApertus(env: Env, onCall: (record: CallRecord) => void = () => {}, model: string = env.APERTUS_MODEL): Apertus {
+	if (typeof __FAKE_APERTUS__ === "boolean" && __FAKE_APERTUS__) return createFakeApertus(onCall, model);
 
 	async function request(path: string, body: Record<string, unknown>, options: ChatOptions): Promise<Omit<ChatResult, "latencyMs">> {
 		let res: Response;

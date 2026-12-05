@@ -20,8 +20,13 @@ export interface Settings {
 	style: StyleId;
 	/** Light or dark palette, independent of the style. */
 	scheme: Scheme;
+	/** Sound effects. */
 	sound: boolean;
-	music: boolean;
+	/** Music: on, off, or null to follow the device's role (on for the big screen and the host, off on other phones). */
+	musicOn: boolean | null;
+	/** Volumes from 0 to 1. */
+	soundVolume: number;
+	musicVolume: number;
 	/** The player has gone through the first-time profile sheet. */
 	onboarded: boolean;
 	/** Games finished on this device; their first-round hints stay hidden. */
@@ -38,6 +43,10 @@ function browserLocale(): Locale {
 	return "en";
 }
 
+function volume(value: unknown, fallback: number): number {
+	return typeof value === "number" && Number.isFinite(value) ? Math.min(1, Math.max(0, value)) : fallback;
+}
+
 function load(): Settings {
 	const defaults: Settings = {
 		name: "",
@@ -48,13 +57,21 @@ function load(): Settings {
 		style: "fete",
 		scheme: "system",
 		sound: true,
-		music: false,
+		musicOn: null,
+		soundVolume: 0.8,
+		musicVolume: 0.6,
 		onboarded: false,
 		known: [],
 	};
 	try {
 		const stored = JSON.parse(localStorage.getItem(KEY) ?? "{}") as Partial<Settings>;
 		const merged = { ...defaults, ...stored };
+		// Older versions stored a plain `music` switch.
+		delete (merged as { music?: unknown }).music;
+		if (typeof merged.sound !== "boolean") merged.sound = defaults.sound;
+		if (typeof merged.musicOn !== "boolean") merged.musicOn = null;
+		merged.soundVolume = volume(merged.soundVolume, defaults.soundVolume);
+		merged.musicVolume = volume(merged.musicVolume, defaults.musicVolume);
 		if (!isStyleId(merged.style)) merged.style = defaults.style;
 		if (!isLocale(merged.locale)) merged.locale = defaults.locale;
 		if (!SCHEMES.includes(merged.scheme)) merged.scheme = defaults.scheme;
@@ -73,6 +90,24 @@ function persist() {
 	localStorage.setItem(KEY, JSON.stringify(current));
 }
 persist();
+
+/** What the music does when the player has not chosen: set by the party page from the device's role. */
+let autoMusic = false;
+
+export function setAutoMusic(on: boolean) {
+	if (on === autoMusic) return;
+	autoMusic = on;
+	for (const l of listeners) l();
+}
+
+export function musicEnabled(s: Settings): boolean {
+	return s.musicOn ?? autoMusic;
+}
+
+/** Whether music plays now, counting the automatic default. */
+export function useMusicOn(): boolean {
+	return useSyncExternalStore(subscribe, () => musicEnabled(current));
+}
 
 export function getSettings(): Settings {
 	return current;

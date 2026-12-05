@@ -140,7 +140,11 @@ function reveal(state: State, ctx: Ctx): State {
 	const results = Object.entries(round.guesses).map(([id, guess]) => [id, scored(round.canton, guess)] as const);
 	for (const [id, r] of results) round.points[id] = r.points;
 	const apertus = round.apertus ? scored(round.canton, round.apertus.canton) : null;
-	if (apertus) ctx.awardApertus(apertus.points);
+	if (apertus) {
+		ctx.awardApertus(apertus.points);
+		for (const [id, r] of results) if (r.points > apertus.points) ctx.versus(id, "caught");
+		if (apertus.km > 0) ctx.versus(round.subject, "fooled");
+	}
 	// The subject scores for being recognisable: half the average guess. Rewards writing like home, not hiding it.
 	const all = [...results.map(([, r]) => r.points), ...(apertus ? [apertus.points] : [])];
 	if (all.length) round.points[round.subject] = Math.round(all.reduce((a, b) => a + b, 0) / all.length / 2);

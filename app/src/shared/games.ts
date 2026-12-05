@@ -1,6 +1,6 @@
 import type { LocalizedText } from "./locale";
 
-export const GAME_IDS = ["impostor", "bluff", "wherefrom", "cliche", "telephone"] as const;
+export const GAME_IDS = ["impostor", "bluff", "wherefrom", "cliche", "telephone", "tour"] as const;
 export type GameId = (typeof GAME_IDS)[number];
 
 export interface GameMeta {
@@ -8,6 +8,8 @@ export interface GameMeta {
 	name: LocalizedText;
 	tagline: LocalizedText;
 	minPlayers: number;
+	/** Most players the game plays well with; absent when there is no limit. */
+	maxPlayers?: number;
 	/** Rounds in one game. */
 	rounds: number;
 	/** Rough length, for the game picker. */
@@ -89,6 +91,20 @@ export const GAMES: Record<GameId, GameMeta> = {
 		minPlayers: 2,
 		/** At most; one round per sentence that arrives. */
 		rounds: 4,
+		minutes: 7,
+	},
+	tour: {
+		id: "tour",
+		name: { en: "Sounds Right?", fr: "Ça sonne juste ?", de: "Stimmt das?", it: "Suona giusto?" },
+		tagline: {
+			en: "Apertus explains something Swiss. Does it sound right? Some cards are traps.",
+			fr: "Apertus explique un truc bien suisse. Ça sonne juste ? Certaines cartes sont des pièges.",
+			de: "Apertus erklärt etwas typisch Schweizerisches. Stimmt das? Manche Karten sind Fallen.",
+			it: "Apertus spiega qualcosa di svizzero. Suona giusto? Alcune carte sono trappole.",
+		},
+		minPlayers: 2,
+		maxPlayers: 12,
+		rounds: 6,
 		minutes: 7,
 	},
 };

@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import type { DailyOption, DailyResult, DailyState, WeekDay } from "../../shared/daily";
 import { msUntilNextDay, weekGrid } from "../../shared/daily";
 import { pick } from "../../shared/locale";
+import { modelLabel } from "../../shared/models";
 import { OptionKey, VoteOptions } from "../games/kit";
 import { useCantonName, useLocale, useT } from "../i18n";
 import { api } from "../lib/api";
@@ -285,6 +286,7 @@ function ResultRow({ option, state, result }: { option: DailyOption; state: Dail
 				) : (
 					<Chip>{impostor ? t.daily.tag.human : t.daily.tag.fake}</Chip>
 				)}
+				{real && impostor && <Chip>{t.daily.answerBy(modelLabel(result.model))}</Chip>}
 				{mine && <Chip tone="pop">{t.daily.yours}</Chip>}
 			</div>
 			<div className="mt-3 flex items-center gap-3">

@@ -51,7 +51,8 @@ export async function realRounds(d1: D1Database): Promise<number> {
 
 export async function atlas(d1: D1Database, scope: Scope): Promise<AtlasData> {
 	const src = sources(scope);
-	const evidence = `(SELECT * FROM evidence WHERE source IN ${src}) AS evidence`;
+	// A trap is a claim the game wrote, so it says nothing about what Apertus gets wrong.
+	const evidence = `(SELECT * FROM evidence WHERE source IN ${src} AND COALESCE(json_extract(detail, '$.trap'), 0) = 0) AS evidence`;
 	const players = `(SELECT * FROM players WHERE source IN ${src}) AS players`;
 	const [
 		totals,

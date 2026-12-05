@@ -1,340 +1,179 @@
 /**
  * All sound is synthesized with Web Audio: no files, no licences, and each
- * site style gets its own instrument. Cues are short melodic gestures.
+ * site style gets its own instrument.
+ *
+ * Two independent switches: effects (`play`) and music (`setMood`). Music
+ * ducks under every effect that matters.
+ *
+ * Effects, by name (`sound.play(name)`; `sound.play(name, shift)` raises the pitch by `shift` semitones):
+ * - UI: tap, pop, join, leave, submit, error, whoosh, type
+ * - Timers: tick, urgent (the last five seconds; silent while the music has its own clock), timeup (the deadline passed)
+ * - Phases: phase (a new phase begins), reveal (answers are shown; the music plays its own stinger instead when it runs)
+ * - Answers: locked (an answer is in), correct, wrong, point (a score counts up)
+ * - Scoreboard: overtake (someone passes someone), streak (a run of right answers; raise `shift` as the run grows)
+ * - Podium: podium3, podium2, podium1 (each step rises), winner (the fanfare)
+ * - Games: caught, escaped (the trick worked or failed), win, lose
+ *
+ * Music moods (`sound.setMood(mood, countdown?)`): lobby, question, tension, reveal, scoreboard, podium.
+ * Tension needs the time left, which the engine ties to the audio clock: see `Countdown`.
  */
-import type { StyleSpec } from "../styles/styles";
-import { type Mood, Music } from "./music";
 
-export type Cue =
-	| "tap"
-	| "join"
-	| "leave"
-	| "submit"
-	| "tick"
-	| "urgent"
-	| "phase"
-	| "reveal"
-	| "caught"
-	| "escaped"
-	| "point"
-	| "win"
-	| "lose"
-	| "error"
-	| "pop"
-	| "whoosh"
-	| "type";
+import { type Cue, cueInfo, type Pack, renderCue } from "./cues";
+import { Music } from "./music";
+import type { Mood } from "./schedule";
 
-type Pack = StyleSpec["sound"];
+export type { Cue, Mood };
 
-interface Voice {
-	wave: OscillatorType;
-	attack: number;
-	release: number;
-	/** Pitch bend at the start, in semitones. */
-	bend: number;
-	/** Low-pass cutoff in Hz, or 0 for none. */
-	filter: number;
-	/** Add a detuned twin for width. */
-	detune: number;
-	/** Partials as [ratio, gain] for bell-like tones. */
-	partials: [number, number][];
-	gain: number;
+/** The time left in a timed phase, as the room view gives it (already corrected by the clock skew). */
+export interface Countdown {
+	msLeft: number;
+	/** Length of the tense stretch at the end, in ms. */
+	windowMs: number;
 }
 
-const VOICES: Record<Pack, Voice> = {
-	toy: { wave: "triangle", attack: 0.005, release: 0.18, bend: -5, filter: 0, detune: 0, partials: [[2, 0.15]], gain: 0.5 },
-	click: { wave: "sine", attack: 0.002, release: 0.07, bend: 0, filter: 0, detune: 0, partials: [], gain: 0.45 },
-	synth: { wave: "sawtooth", attack: 0.01, release: 0.25, bend: 0, filter: 2400, detune: 9, partials: [], gain: 0.22 },
-	bleep: { wave: "square", attack: 0.001, release: 0.06, bend: 0, filter: 3200, detune: 0, partials: [], gain: 0.16 },
-	bell: {
-		wave: "sine",
-		attack: 0.004,
-		release: 0.9,
-		bend: 0,
-		filter: 0,
-		detune: 0,
-		partials: [
-			[2.76, 0.25],
-			[5.4, 0.08],
-		],
-		gain: 0.4,
-	},
-	press: { wave: "square", attack: 0.001, release: 0.09, bend: -3, filter: 1900, detune: 0, partials: [], gain: 0.17 },
-	wood: {
-		wave: "triangle",
-		attack: 0.002,
-		release: 0.2,
-		bend: 0,
-		filter: 2600,
-		detune: 0,
-		partials: [
-			[3.9, 0.35],
-			[9.2, 0.1],
-		],
-		gain: 0.5,
-	},
-	rave: { wave: "sawtooth", attack: 0.004, release: 0.16, bend: 5, filter: 3800, detune: 14, partials: [], gain: 0.2 },
-	chime: {
-		wave: "sine",
-		attack: 0.003,
-		release: 0.7,
-		bend: 0,
-		filter: 0,
-		detune: 0,
-		partials: [
-			[2, 0.35],
-			[3, 0.2],
-			[4.2, 0.08],
-		],
-		gain: 0.36,
-	},
-	zine: { wave: "triangle", attack: 0.003, release: 0.14, bend: 3, filter: 2400, detune: 18, partials: [[2, 0.1]], gain: 0.4 },
-};
+export interface SoundConfig {
+	effects: boolean;
+	music: boolean;
+	/** 0 to 1. */
+	effectsVolume: number;
+	musicVolume: number;
+}
 
-/** Each cue as notes: [semitones from the pack's root, start (beats), length (beats)]. */
-const CUES: Record<Cue, [number, number, number][]> = {
-	tap: [[12, 0, 0.25]],
-	pop: [[19, 0, 0.2]],
-	join: [
-		[7, 0, 0.3],
-		[12, 0.18, 0.4],
-	],
-	leave: [
-		[12, 0, 0.3],
-		[5, 0.18, 0.4],
-	],
-	submit: [
-		[0, 0, 0.2],
-		[7, 0.12, 0.2],
-		[12, 0.24, 0.5],
-	],
-	tick: [[24, 0, 0.1]],
-	urgent: [
-		[24, 0, 0.1],
-		[24, 0.15, 0.1],
-	],
-	phase: [
-		[0, 0, 0.3],
-		[4, 0.1, 0.3],
-		[7, 0.2, 0.3],
-		[12, 0.3, 0.6],
-	],
-	reveal: [
-		[-5, 0, 0.3],
-		[0, 0.25, 0.3],
-		[3, 0.5, 0.3],
-		[7, 0.75, 0.9],
-	],
-	caught: [
-		[0, 0, 0.2],
-		[4, 0.12, 0.2],
-		[7, 0.24, 0.2],
-		[12, 0.36, 0.2],
-		[16, 0.48, 0.2],
-		[19, 0.6, 0.9],
-	],
-	escaped: [
-		[7, 0, 0.35],
-		[6, 0.3, 0.35],
-		[5, 0.6, 0.35],
-		[1, 0.9, 1.2],
-	],
-	point: [
-		[12, 0, 0.15],
-		[19, 0.08, 0.35],
-	],
-	win: [
-		[0, 0, 0.3],
-		[4, 0.2, 0.3],
-		[7, 0.4, 0.3],
-		[12, 0.6, 0.3],
-		[7, 0.8, 0.2],
-		[12, 1, 1.4],
-	],
-	lose: [
-		[0, 0, 0.4],
-		[-2, 0.35, 0.4],
-		[-5, 0.7, 1],
-	],
-	error: [
-		[1, 0, 0.15],
-		[0, 0.1, 0.3],
-	],
-	whoosh: [],
-	type: [[31, 0, 0.05]],
-};
+export interface Mixer {
+	effects: GainNode;
+	music: GainNode;
+	duck: GainNode;
+}
 
-const ROOT: Record<Pack, number> = {
-	toy: 523.25,
-	click: 880,
-	synth: 220,
-	bleep: 440,
-	bell: 659.25,
-	press: 330,
-	wood: 392,
-	rave: 277.18,
-	chime: 587.33,
-	zine: 349.23,
-};
-const BEAT: Record<Pack, number> = {
-	toy: 0.42,
-	click: 0.3,
-	synth: 0.36,
-	bleep: 0.3,
-	bell: 0.5,
-	press: 0.28,
-	wood: 0.4,
-	rave: 0.3,
-	chime: 0.45,
-	zine: 0.36,
-};
-
-/** Packs whose taps and ticks come with a short burst of noise: a stamp on newsprint, a card on a printing drum. */
-const SCRATCH: Partial<Record<Pack, number>> = { click: 0.4, press: 0.55, zine: 0.3 };
-
+/** Level of the music bus at full volume, under the effects. */
 const MUSIC_LEVEL = 0.2;
+
+/** Perceived loudness follows the square of the slider, so its lower half is useful. */
+export const volumeGain = (v: number) => Math.min(1, Math.max(0, v)) ** 2;
+
+/** Effects and music meet in a master chain that tames the highs and keeps the sum from clipping. */
+export function buildMixer(ctx: BaseAudioContext, destination: AudioNode): Mixer {
+	const master = ctx.createGain();
+	master.gain.value = 0.8;
+	const shelf = ctx.createBiquadFilter();
+	shelf.type = "highshelf";
+	shelf.frequency.value = 5000;
+	shelf.gain.value = -3;
+	const limiter = ctx.createDynamicsCompressor();
+	limiter.threshold.value = -8;
+	limiter.knee.value = 6;
+	limiter.ratio.value = 14;
+	limiter.attack.value = 0.003;
+	limiter.release.value = 0.25;
+	master.connect(shelf).connect(limiter).connect(destination);
+	const effects = ctx.createGain();
+	effects.connect(master);
+	const music = ctx.createGain();
+	const duck = ctx.createGain();
+	music.connect(duck).connect(master);
+	return { effects, music, duck };
+}
 
 class SoundEngine {
 	private ctx: AudioContext | null = null;
-	private master: GainNode | null = null;
-	private sfx: GainNode | null = null;
-	private musicBus: GainNode | null = null;
+	private mixer: Mixer | null = null;
 	private pack: Pack = "toy";
-	private enabled = true;
+	private config: SoundConfig = { effects: true, music: false, effectsVolume: 1, musicVolume: 1 };
 	private music: Music | null = null;
-	private musicWanted = false;
-	private mood: Mood = "calm";
+	private mood: Mood = "lobby";
+	/** When the countdown ends, in `performance.now()` ms. */
+	private countdown: { endsAt: number; windowMs: number } | null = null;
+	private duckedUntil = 0;
 
-	/** Must be called from a user gesture once, to unlock audio on mobile. Muted, no audio context is created at all. */
+	/** Must be called from a user gesture once, to unlock audio on mobile. With everything off, no audio context is created at all. */
 	unlock() {
-		if (!this.enabled) return;
+		if (!this.config.effects && !this.config.music) return;
 		if (this.ctx) {
 			if (this.ctx.state === "suspended") void this.ctx.resume();
 			return;
 		}
 		const ctx = new AudioContext();
 		this.ctx = ctx;
-		this.master = ctx.createGain();
-		this.master.gain.value = 0.8;
-		const comp = ctx.createDynamicsCompressor();
-		this.master.connect(comp).connect(ctx.destination);
-		this.sfx = ctx.createGain();
-		this.sfx.connect(this.master);
-		this.musicBus = ctx.createGain();
-		this.musicBus.gain.value = MUSIC_LEVEL;
-		this.musicBus.connect(this.master);
-		if (this.musicWanted) this.startMusic();
+		this.mixer = buildMixer(ctx, ctx.destination);
+		this.mixer.duck.gain.value = 1;
+		this.applyVolumes();
+		if (this.config.music) this.startMusic();
 	}
 
-	/** Sound is the master switch: music plays only while sound is on. */
-	configure(pack: Pack, enabled: boolean, music: boolean) {
+	configure(pack: Pack, config: SoundConfig) {
 		const packChanged = pack !== this.pack;
 		this.pack = pack;
-		this.enabled = enabled;
-		// A muted context is paused, so it costs no battery; the next gesture resumes it.
-		if (this.ctx && !enabled) void this.ctx.suspend();
+		this.config = config;
+		const active = config.effects || config.music;
+		// A silent context is paused, so it costs no battery; the next gesture resumes it.
+		if (this.ctx && !active) void this.ctx.suspend();
 		else if (this.ctx?.state === "suspended") void this.ctx.resume();
-		this.musicWanted = enabled && music;
-		if (!this.musicWanted) this.stopMusic();
+		this.applyVolumes();
+		if (!config.music) this.stopMusic();
 		else if (packChanged) {
 			this.stopMusic();
 			this.startMusic();
 		} else if (!this.music) this.startMusic();
 	}
 
-	/** Calm between games, the full groove during a round. */
-	setMood(mood: Mood) {
-		if (mood === this.mood) return;
+	/**
+	 * Change what the music plays. The change waits for the next beat or bar.
+	 * Tension takes the time left in the phase, so its clock ends on the deadline.
+	 */
+	setMood(mood: Mood, countdown?: Countdown) {
+		const changed = mood !== this.mood;
 		this.mood = mood;
-		this.music?.setMood(mood);
+		this.countdown = countdown ? { endsAt: performance.now() + countdown.msLeft, windowMs: countdown.windowMs } : null;
+		this.music?.setMood(mood, this.audioCountdown());
+		// With the music silent, a reveal still gets its stinger.
+		if (changed && mood === "reveal" && !this.music) this.play("reveal");
 	}
 
-	play(cue: Cue) {
-		if (!this.enabled || !this.ctx || !this.sfx) return;
-		if (cue !== "type" && cue !== "tick") this.duck();
-		if (cue === "whoosh") return this.noise(0.35, 0.25);
-		const scratch = SCRATCH[this.pack];
-		if (scratch && (cue === "tap" || cue === "tick")) this.noise(0.02, scratch);
-		const beat = BEAT[this.pack];
-		const t0 = this.ctx.currentTime + 0.01;
-		for (const [semi, start, length] of CUES[cue]) {
-			this.note(ROOT[this.pack] * 2 ** (semi / 12), t0 + start * beat, length * beat, VOICES[this.pack], this.sfx);
-		}
+	/** Play an effect now. */
+	play(cue: Cue, shift = 0) {
+		const { ctx, mixer } = this;
+		if (!this.config.effects || !ctx || !mixer) return;
+		// In tension the music ticks the clock itself.
+		if ((cue === "tick" || cue === "urgent") && this.music && this.mood === "tension") return;
+		const { length, duck } = cueInfo(this.pack, cue);
+		if (duck < 1) this.duck(duck, length);
+		renderCue(ctx, mixer.effects, this.pack, cue, ctx.currentTime + 0.01, shift);
 	}
 
-	private note(freq: number, at: number, length: number, voice: Voice, bus: AudioNode, level = 1) {
-		const ctx = this.ctx;
-		if (!ctx) return;
-		const env = ctx.createGain();
-		const peak = voice.gain * level;
-		env.gain.setValueAtTime(0, at);
-		env.gain.linearRampToValueAtTime(peak, at + voice.attack);
-		env.gain.exponentialRampToValueAtTime(0.0001, at + Math.max(length, voice.attack) + voice.release);
-		let out: AudioNode = env;
-		if (voice.filter) {
-			const lp = ctx.createBiquadFilter();
-			lp.type = "lowpass";
-			lp.frequency.value = voice.filter;
-			env.connect(lp);
-			out = lp;
-		}
-		out.connect(bus);
-		const stopAt = at + length + voice.release + 0.05;
-		const oscillators: [number, number, OscillatorType][] = [
-			[1, 1, voice.wave],
-			...voice.partials.map(([r, g]) => [r, g, "sine"] as [number, number, OscillatorType]),
-		];
-		for (const [ratio, gain, wave] of oscillators) {
-			const twins = voice.detune && ratio === 1 ? [-voice.detune, voice.detune] : [0];
-			for (const cents of twins) {
-				const osc = ctx.createOscillator();
-				osc.type = wave;
-				osc.detune.value = cents;
-				const f = freq * ratio;
-				if (voice.bend) {
-					osc.frequency.setValueAtTime(f * 2 ** (voice.bend / 12), at);
-					osc.frequency.exponentialRampToValueAtTime(f, at + 0.05);
-				} else osc.frequency.setValueAtTime(f, at);
-				const g = ctx.createGain();
-				g.gain.value = gain / twins.length;
-				osc.connect(g).connect(env);
-				osc.start(at);
-				osc.stop(stopAt);
-			}
-		}
+	private audioCountdown() {
+		const { ctx, countdown } = this;
+		if (!ctx || !countdown) return null;
+		return { endsAt: ctx.currentTime + (countdown.endsAt - performance.now()) / 1000, window: countdown.windowMs / 1000 };
 	}
 
-	private noise(length: number, gain: number) {
-		const ctx = this.ctx;
-		if (!ctx || !this.sfx) return;
-		const buffer = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * length), ctx.sampleRate);
-		const data = buffer.getChannelData(0);
-		for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / data.length) ** 2;
-		const src = ctx.createBufferSource();
-		src.buffer = buffer;
-		const bp = ctx.createBiquadFilter();
-		bp.type = "bandpass";
-		bp.frequency.setValueAtTime(800, ctx.currentTime);
-		bp.frequency.exponentialRampToValueAtTime(4000, ctx.currentTime + length);
-		const g = ctx.createGain();
-		g.gain.value = gain;
-		src.connect(bp).connect(g).connect(this.sfx);
-		src.start();
+	private applyVolumes() {
+		const { ctx, mixer } = this;
+		if (!ctx || !mixer) return;
+		const now = ctx.currentTime;
+		mixer.effects.gain.setTargetAtTime(volumeGain(this.config.effectsVolume), now, 0.05);
+		mixer.music.gain.setTargetAtTime(MUSIC_LEVEL * volumeGain(this.config.musicVolume), now, 0.05);
 	}
 
-	/** Music steps back while a cue plays, so cues stay clear over it. */
-	private duck() {
-		const gain = this.musicBus?.gain;
-		if (!gain || !this.ctx) return;
-		const now = this.ctx.currentTime;
+	/** Music steps back to `depth` while a cue plays, then returns; a longer duck is never cut short. */
+	private duck(depth: number, length: number) {
+		const { ctx, mixer } = this;
+		if (!ctx || !mixer) return;
+		const now = ctx.currentTime;
+		const until = now + Math.max(0.4, length * 0.8);
+		const gain = mixer.duck.gain;
+		if (until < this.duckedUntil) return;
+		this.duckedUntil = until;
 		gain.cancelScheduledValues(now);
-		gain.setTargetAtTime(MUSIC_LEVEL * 0.4, now, 0.02);
-		gain.setTargetAtTime(MUSIC_LEVEL, now + 0.4, 0.3);
+		gain.setTargetAtTime(depth, now, 0.02);
+		gain.setTargetAtTime(1, until, 0.3);
 	}
 
 	private startMusic() {
-		if (!this.ctx || !this.musicBus || this.music) return;
-		this.music = new Music(this.ctx, this.musicBus, this.pack, this.mood);
+		const { ctx, mixer } = this;
+		if (!ctx || !mixer || this.music) return;
+		this.music = new Music(ctx, mixer.music, this.pack, this.mood);
+		const countdown = this.audioCountdown();
+		if (countdown) this.music.setMood(this.mood, countdown);
 	}
 
 	private stopMusic() {

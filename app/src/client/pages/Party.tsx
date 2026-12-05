@@ -4,6 +4,7 @@ import { memo, useEffect, useRef, useState } from "react";
 import { GAME_IDS, GAMES, type GameId } from "../../shared/games";
 import { LEVELS, type Level } from "../../shared/levels";
 import { pick } from "../../shared/locale";
+import { knownModel, MODEL_SIZES, MODEL_VERSIONS, type ModelSize, type ModelVersion, modelOf, parseModel } from "../../shared/models";
 import type { PlayerView, RoomView } from "../../shared/protocol";
 import { isRoomCode, startProblem } from "../../shared/protocol";
 import { encodeResult } from "../../shared/result";
@@ -11,12 +12,13 @@ import { Art, GameArt } from "../art/scenes";
 import { GAME_VIEWS } from "../games";
 import { ExampleRound } from "../games/ExampleRound";
 import { Intro } from "../games/Intro";
-import { DOCK_CLEARANCE, PhaseHint, ReactionDock, ReactionLayer, ScreenContext } from "../games/kit";
+import { DOCK_CLEARANCE, ModelTag, PhaseHint, ReactionDock, ReactionLayer, ScreenContext } from "../games/kit";
 import { LocaleScope, useLocale, useT } from "../i18n";
 import { useMedia } from "../lib/media";
 import { type PartyHandle, useParty } from "../lib/party";
-import { getSettings, updateSettings } from "../lib/settings";
+import { getSettings, setAutoMusic, updateSettings } from "../lib/settings";
 import { sound } from "../sound/engine";
+import { type Moment, moodFor, nextMoodChange, tensionWindow, timeLeft } from "../sound/schedule";
 import { useBorrowedLook, useStyle } from "../styles/StyleProvider";
 import { Avatar, AvatarHues } from "../ui/Avatar";
 import { GROUND } from "../ui/Backdrop";
@@ -161,23 +163,67 @@ function stageKey(room: RoomView): string {
 	return `${s.game}-${s.round}-${s.phase}`;
 }
 
-/** Every new game phase gets a sound cue, reveals their own; the music grooves while a round is running. */
-function usePhaseSound(room: RoomView) {
-	const phase = room.stage.kind === "game" ? stageKey(room) : null;
-	const reveal = room.stage.kind === "game" && room.stage.phase === "reveal";
+/**
+ * The room drives the sound: a cue for each new phase, the music mood for each
+ * moment (tension on the last seconds of a timed phase, ending on the real
+ * deadline), and the time's-up cue. The big screen and the host play music by
+ * default; other phones stay quiet.
+ */
+function usePhaseSound(room: RoomView, skew: number, musicByDefault: boolean) {
 	useEffect(() => {
-		if (phase) sound.play(reveal ? "reveal" : "phase");
-	}, [phase, reveal]);
-	const playing = phase !== null && !reveal;
+		setAutoMusic(musicByDefault);
+		return () => setAutoMusic(false);
+	}, [musicByDefault]);
+	useEffect(() => () => sound.setMood("lobby"), []);
+
+	const stage = room.stage;
+	const game = stage.kind === "game" ? stage : null;
+	const key = stageKey(room);
+	const phase = game?.phase ?? null;
+	const duration = game?.duration ?? null;
+	const deadline = game?.deadline ?? null;
+
 	useEffect(() => {
-		sound.setMood(playing ? "play" : "calm");
-		return () => sound.setMood("calm");
-	}, [playing]);
+		if (phase && phase !== "reveal") sound.play("phase");
+	}, [key]);
+
+	const entered = useRef({ key, at: Date.now() });
+	const kind = stage.kind;
+	// biome-ignore lint/correctness/useExhaustiveDependencies: `key` marks the moment the phase begins
+	useEffect(() => {
+		if (entered.current.key !== key) entered.current = { key, at: Date.now() };
+		const moment: Moment =
+			kind === "game" && phase !== null
+				? { kind: "game", phase, duration }
+				: kind === "podium"
+					? { kind: "podium" }
+					: kind === "intro"
+						? { kind: "intro" }
+						: { kind: "lobby" };
+		let timer = 0;
+		const update = () => {
+			const left = timeLeft(moment.kind === "game" ? deadline : null, Date.now(), skew);
+			const since = Date.now() - entered.current.at;
+			const mood = moodFor(moment, left, since);
+			sound.setMood(mood, mood === "tension" && left !== null ? { msLeft: left, windowMs: tensionWindow(duration) } : undefined);
+			const wait = nextMoodChange(moment, left, since);
+			if (wait !== null) timer = window.setTimeout(update, wait + 20);
+		};
+		update();
+		return () => window.clearTimeout(timer);
+	}, [key, kind, phase, duration, deadline, skew]);
+
+	useEffect(() => {
+		const left = timeLeft(phase && phase !== "reveal" ? deadline : null, Date.now(), skew);
+		if (left === null || left <= 0) return;
+		const timer = window.setTimeout(() => sound.play("timeup"), left);
+		return () => window.clearTimeout(timer);
+	}, [phase, deadline, skew]);
 }
 
 function StageContent({ room, party, me, screen }: { room: RoomView; party: PartyHandle; me: PlayerView | null; screen: boolean }) {
 	const stage = room.stage;
-	usePhaseSound(room);
+	usePhaseSound(room, party.skew, screen || me?.host === true);
 	if (stage.kind === "lobby") return screen ? <ScreenLobby room={room} /> : <Lobby room={room} party={party} me={me} />;
 	if (stage.kind === "podium") return <Podium room={room} party={party} me={me} screen={screen} />;
 	if (stage.kind === "intro") return <Intro room={room} stage={stage} party={party} me={me} screen={screen} />;
@@ -276,8 +322,10 @@ function ScreenLayout({ room, party }: { room: RoomView; party: PartyHandle }) {
 				<aside className="flex min-h-0 flex-col gap-6">
 					{/* Between games the main area already shows everyone; the side is the way in, as large as it can be. */}
 					<InviteCard room={room} qr={!playing} big className={cx(!playing && "flex-1")} />
-					{playing && <Roster room={room} big className="min-h-0" />}
-					{room.stage.kind === "game" && <RoundCard game={room.stage.game} round={room.stage.round} rounds={room.stage.rounds} />}
+					{playing && <Roster room={room} big className="min-h-0 flex-1" />}
+					{room.stage.kind === "game" && (
+						<RoundCard game={room.stage.game} round={room.stage.round} rounds={room.stage.rounds} model={room.model} />
+					)}
 				</aside>
 			</div>
 		</ScreenContext>
@@ -285,18 +333,21 @@ function ScreenLayout({ room, party }: { room: RoomView; party: PartyHandle }) {
 }
 
 /** Where the game stands: its name, the round and one dot per round. Fills the rail beneath the roster. */
-function RoundCard({ game, round, rounds }: { game: GameId; round: number; rounds: number }) {
+function RoundCard({ game, round, rounds, model }: { game: GameId; round: number; rounds: number; model: string }) {
 	const t = useT();
 	const locale = useLocale();
 	return (
-		<Card className="flex min-h-0 flex-1 flex-col items-center justify-center gap-4 p-5 text-center" title="ROUND">
-			<div className="label">{pick(GAMES[game].name, locale)}</div>
-			<div className="display text-balance text-4xl">{t.party.round(round, rounds)}</div>
-			<div className="flex gap-2" aria-hidden>
-				{Array.from({ length: rounds }, (_, i) => (
-					// biome-ignore lint/suspicious/noArrayIndexKey: one dot per round, in order
-					<span key={i} className={cx("size-4 rounded-pill", i < round ? "bg-accent" : "bg-raised")} />
-				))}
+		<Card className="flex shrink-0 flex-col items-center p-5 text-center" title="ROUND">
+			<div className="flex flex-col items-center gap-3">
+				<div className="label">{pick(GAMES[game].name, locale)}</div>
+				<div className="display text-balance text-4xl">{t.party.round(round, rounds)}</div>
+				<div className="flex gap-2" aria-hidden>
+					{Array.from({ length: rounds }, (_, i) => (
+						// biome-ignore lint/suspicious/noArrayIndexKey: one dot per round, in order
+						<span key={i} className={cx("size-4 rounded-pill", i < round ? "bg-accent" : "bg-raised")} />
+					))}
+				</div>
+				<ModelTag model={model} />
 			</div>
 		</Card>
 	);
@@ -414,11 +465,15 @@ function Lobby({ room, party, me }: { room: RoomView; party: PartyHandle; me: Pl
 	const locale = useLocale();
 	const [picked, setChosen] = useState<GameId | null>(null);
 	const [level, setLevel] = useState<Level>(room.level);
+	const start = parseModel(knownModel(room.model));
+	const [version, setVersion] = useState<ModelVersion>(start?.version ?? "v1.5");
+	const [size, setSize] = useState<ModelSize>(start?.size ?? "70B");
 	const host = room.players.find((p) => p.host);
 	const present = room.players.filter((p) => p.connected);
 	const online = present.length;
 	// Until the host picks, suggest the first game the table can play right now.
-	const chosen = picked ?? GAME_IDS.find((id) => !startProblem(id, present)) ?? GAME_IDS[0];
+	const model = modelOf(version, size);
+	const chosen = picked ?? GAME_IDS.find((id) => !startProblem(id, present, model)) ?? GAME_IDS[0];
 	const [copied, setCopied] = useState(false);
 
 	return (
@@ -472,7 +527,7 @@ function Lobby({ room, party, me }: { room: RoomView; party: PartyHandle; me: Pl
 					<p className="text-muted">{t.party.youAreHost}</p>
 					<div className="grid gap-2">
 						{GAME_IDS.map((id) => {
-							const problem = startProblem(id, present);
+							const problem = startProblem(id, present, model);
 							const enough = problem === null;
 							return (
 								<button
@@ -497,7 +552,11 @@ function Lobby({ room, party, me }: { room: RoomView; party: PartyHandle; me: Pl
 												? pick(GAMES[id].tagline, locale)
 												: problem === "needs-canton"
 													? t.party.needCanton
-													: t.party.needPlayers(GAMES[id].minPlayers)}
+													: problem === "needs-logprobs"
+														? t.party.needLogprobs
+														: problem === "too-many-players"
+															? t.party.maxPlayers(GAMES[id].maxPlayers ?? 0)
+															: t.party.needPlayers(GAMES[id].minPlayers)}
 										</span>
 									</span>
 									<span className="label">{t.party.minutes(GAMES[id].minutes)}</span>
@@ -515,13 +574,31 @@ function Lobby({ room, party, me }: { room: RoomView; party: PartyHandle; me: Pl
 						/>
 						<p className="mt-2 text-muted text-sm">{t.party.levelHelp[level]}</p>
 					</div>
+					<div>
+						<Label className="mb-2">{t.party.model}</Label>
+						<div className="flex flex-wrap gap-x-4 gap-y-2">
+							<Segmented
+								label={t.party.modelVersion}
+								value={version}
+								onChange={setVersion}
+								options={MODEL_VERSIONS.map((value) => ({ value, label: value }))}
+							/>
+							<Segmented
+								label={t.party.modelSize}
+								value={size}
+								onChange={setSize}
+								options={MODEL_SIZES.map((value) => ({ value, label: value }))}
+							/>
+						</div>
+						<p className="mt-2 text-muted text-sm">{t.party.modelHelp}</p>
+					</div>
 					<ExampleRound key={chosen} game={chosen} />
 					<Button
 						size="xl"
 						className="sticky bottom-3 w-full backdrop-blur-md"
 						cue="phase"
-						disabled={startProblem(chosen, present) !== null}
-						onClick={() => party.send({ t: "start", game: chosen, level })}
+						disabled={startProblem(chosen, present, model) !== null}
+						onClick={() => party.send({ t: "start", game: chosen, level, model })}
 					>
 						{t.party.start} {pick(GAMES[chosen].name, locale)}
 					</Button>
@@ -628,6 +705,7 @@ function Podium({ room, party, me, screen }: { room: RoomView; party: PartyHandl
 		<div className="space-y-6">
 			<div className="text-center">
 				<div className="label">{stage.kind === "podium" && pick(GAMES[stage.game].name, locale)}</div>
+				<ModelTag model={room.model} className="mt-2" />
 				{screen && (
 					<div className="my-6 flex justify-center gap-8">
 						{(apertusWins ? [{ id: "apertus", name: t.party.apertus, bot: true }] : winners.map((w) => ({ ...w, bot: false }))).map(
@@ -683,7 +761,11 @@ function Podium({ room, party, me, screen }: { room: RoomView; party: PartyHandl
 			{me && !screen && stage.kind === "podium" && <ShareResult game={stage.game} rows={rows} me={me} />}
 			{me?.host && stage.kind === "podium" && (
 				<div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-					<Button size="lg" cue="phase" onClick={() => party.send({ t: "start", game: stage.game, level: room.level })}>
+					<Button
+						size="lg"
+						cue="phase"
+						onClick={() => party.send({ t: "start", game: stage.game, level: room.level, model: knownModel(room.model) })}
+					>
 						{t.party.playAgain}
 					</Button>
 					<Button size="lg" variant="plain" onClick={() => party.send({ t: "lobby" })}>

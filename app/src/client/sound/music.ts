@@ -1,12 +1,25 @@
 /**
  * Background music, synthesized live: one short composition per site style,
- * in layers (pad, arpeggio, bass, drums) that fade in and out with the mood.
- * Lobby and podium stay calm; a running round brings in the groove.
+ * in layers (pad, lead, bass, drums) that a mood mixes differently.
+ *
+ * - lobby: a lighter, slower take on the loop.
+ * - question: the full groove.
+ * - tension: the groove with its beats stretched so a whole number of them
+ *   ends exactly on the deadline, tempo rising, hats denser, and a clock tick
+ *   that goes from every beat to every sixteenth.
+ * - reveal: the drums stop and the tonic chord is held, under a stinger.
+ * - scoreboard: a quicker, brighter bed.
+ * - podium: a drumroll, then a fanfare, then the full groove.
+ *
+ * A new mood waits for the next beat (reveal, tension) or the next bar (the
+ * rest) so the music never cuts in mid-phrase.
  */
 import type { StyleSpec } from "../styles/styles";
+import { beatToDeadline, type Mood, nextBoundary, tensionTempo, tickEvery } from "./schedule";
+
+export type { Mood };
 
 type Pack = StyleSpec["sound"];
-export type Mood = "calm" | "play";
 
 /**
  * A loop of four chords, one bar each, played twice; the second time ends on a fill.
@@ -235,59 +248,143 @@ const SONGS: Record<Pack, Song> = {
 	},
 };
 
+/** Loudness of each pack's whole song, so no style stands out. Set from offline measurements. */
+export const MUSIC_TRIM: Record<Pack, number> = {
+	toy: 1,
+	click: 1,
+	synth: 1,
+	bleep: 1,
+	bell: 1,
+	press: 1,
+	wood: 1,
+	rave: 1,
+	chime: 1,
+	zine: 1,
+};
+
 /** The last bar of each loop, where hats run every sixteenth and the snare rolls in. */
 const FILL = { snare: "....x.......x.xx", hat: "xxxxxxxxxxxxxxxx" };
 
-/** How loud each layer is per mood. */
-const MIX: Record<Mood, Record<"pad" | "lead" | "bass" | "drums", number>> = {
-	calm: { pad: 1, lead: 0.55, bass: 0.35, drums: 0 },
-	play: { pad: 0.8, lead: 1, bass: 1, drums: 1 },
+type Layer = "pad" | "lead" | "bass" | "drums";
+
+interface Arrangement {
+	/** Loudness of each layer. */
+	mix: Record<Layer, number>;
+	/** Tempo factor; tension sets its own. */
+	tempo: number;
+	/** The lead plays this many semitones higher. */
+	lift: number;
+	/** Seconds the layers take to settle into the mix. */
+	fade: number;
+	/** Bar steps the move waits for: a beat or a bar. */
+	grid: number;
+	/** Start the loop again from its first bar. */
+	restart: boolean;
+}
+
+const BEAT_STEPS = 4;
+const BAR_STEPS = 16;
+
+const ARRANGEMENTS: Record<Mood, Arrangement> = {
+	lobby: { mix: { pad: 1, lead: 0.65, bass: 0.55, drums: 0.45 }, tempo: 0.94, lift: 0, fade: 0.25, grid: BAR_STEPS, restart: true },
+	question: { mix: { pad: 0.7, lead: 1, bass: 1, drums: 1 }, tempo: 1, lift: 0, fade: 0.2, grid: BAR_STEPS, restart: true },
+	tension: { mix: { pad: 0.6, lead: 1.1, bass: 1.1, drums: 1 }, tempo: 1.1, lift: 0, fade: 0.2, grid: BEAT_STEPS, restart: false },
+	reveal: { mix: { pad: 1.2, lead: 0, bass: 0, drums: 0 }, tempo: 0.9, lift: 0, fade: 0.04, grid: BEAT_STEPS, restart: false },
+	scoreboard: { mix: { pad: 0.5, lead: 0.95, bass: 1, drums: 0.85 }, tempo: 1.08, lift: 12, fade: 0.2, grid: BAR_STEPS, restart: true },
+	podium: { mix: { pad: 1, lead: 1, bass: 1, drums: 1 }, tempo: 1.04, lift: 0, fade: 0.1, grid: BAR_STEPS, restart: true },
 };
 
-const BARS = 8;
+/** The drumroll before the fanfare, and the fanfare itself, in sixteenth steps. */
+export const ROLL_STEPS = 32;
+export const FANFARE_STEPS = 32;
+/** Fanfare notes: [semitones above the root, start step, length in steps]. The last bar rings the tonic chord. */
+const FANFARE: [number, number, number][] = [
+	[0, 0, 2],
+	[0, 2, 2],
+	[0, 4, 2],
+	[7, 6, 6],
+	[5, 12, 2],
+	[7, 14, 2],
+	[12, 16, 16],
+];
+
+/** When a countdown runs: the audio-clock time it ends and how long the tense stretch is, both in seconds. */
+export interface Countdown {
+	endsAt: number;
+	window: number;
+}
+
 const STEPS = 16;
+const BARS = 8;
 const LOOKAHEAD = 0.3;
+const LAYERS: Layer[] = ["pad", "lead", "bass", "drums"];
 
 export class Music {
-	private timer: number;
+	private timer: number | null = null;
 	private step = 0;
 	private next: number;
+	private sixteenth: number;
 	private song: Song;
-	private layers: Record<keyof (typeof MIX)["calm"], GainNode>;
+	private layers: Record<Layer | "fx", GainNode>;
+	private out: GainNode;
 	private noise: AudioBuffer;
+	private mood: Mood;
+	private pending: { mood: Mood; countdown: Countdown | null; dueStep: number } | null = null;
+	private countdown: Countdown | null = null;
+	/** The step the current mood began on. */
+	private since = 0;
+	/** The current mood was just entered, and its first step has not played yet. */
+	private entering = false;
 
 	constructor(
-		private ctx: AudioContext,
+		private ctx: BaseAudioContext,
 		bus: AudioNode,
 		pack: Pack,
 		mood: Mood,
+		options: { timer?: boolean; start?: number } = {},
 	) {
 		this.song = SONGS[pack];
-		const layer = (name: keyof (typeof MIX)["calm"]) => {
+		this.out = ctx.createGain();
+		this.out.gain.value = MUSIC_TRIM[pack];
+		// Soft highs: no layer needs air above this, and hours of hats would tire the ear.
+		const soften = ctx.createBiquadFilter();
+		soften.type = "lowpass";
+		soften.frequency.value = 9000;
+		this.out.connect(soften).connect(bus);
+		const layer = () => {
 			const g = ctx.createGain();
-			g.gain.value = MIX[mood][name];
-			g.connect(bus);
+			g.gain.value = 0;
+			g.connect(this.out);
 			return g;
 		};
-		this.layers = { pad: layer("pad"), lead: layer("lead"), bass: layer("bass"), drums: layer("drums") };
+		this.layers = { pad: layer(), lead: layer(), bass: layer(), drums: layer(), fx: layer() };
+		this.layers.fx.gain.value = 1;
 		this.noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
 		const data = this.noise.getChannelData(0);
 		for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
-		this.next = ctx.currentTime + 0.1;
-		this.timer = window.setInterval(() => this.schedule(), 100);
+		this.next = options.start ?? ctx.currentTime + 0.1;
+		this.mood = mood;
+		this.sixteenth = this.baseSixteenth(ARRANGEMENTS[mood].tempo);
+		this.enter(mood, null, true);
+		if (options.timer !== false) this.timer = window.setInterval(() => this.schedule(), 100);
 	}
 
-	/** Fade layers to the mix of a mood over about a bar. */
-	setMood(mood: Mood) {
-		const now = this.ctx.currentTime;
-		for (const [name, gain] of Object.entries(this.layers) as [keyof (typeof MIX)["calm"], GainNode][]) {
-			gain.gain.cancelScheduledValues(now);
-			gain.gain.setTargetAtTime(MIX[mood][name], now, 0.6);
+	/**
+	 * Ask for a mood. It starts on the next beat or bar. A countdown tells
+	 * tension where the deadline is; asking for the current mood again only
+	 * refreshes it.
+	 */
+	setMood(mood: Mood, countdown: Countdown | null = null) {
+		if (mood === this.mood) {
+			this.pending = null;
+			if (countdown) this.countdown = countdown;
+			return;
 		}
+		this.pending = { mood, countdown, dueStep: nextBoundary(this.step, ARRANGEMENTS[mood].grid) };
 	}
 
 	stop() {
-		window.clearInterval(this.timer);
+		if (this.timer !== null) window.clearInterval(this.timer);
 		const now = this.ctx.currentTime;
 		for (const gain of Object.values(this.layers)) {
 			gain.gain.cancelScheduledValues(now);
@@ -296,43 +393,98 @@ export class Music {
 		}
 	}
 
-	private schedule() {
+	/** Schedule every step that starts before `horizon` (context seconds). */
+	schedule(horizon = this.ctx.currentTime + LOOKAHEAD) {
 		const s = this.song;
-		const sixteenth = 60 / s.bpm / 4;
-		while (this.next < this.ctx.currentTime + LOOKAHEAD) {
-			const bar = Math.floor(this.step / STEPS) % BARS;
+		while (this.next < horizon) {
+			const pending = this.pending;
+			if (pending && this.step >= pending.dueStep) {
+				this.pending = null;
+				this.enter(pending.mood, pending.countdown, false);
+			}
+			const arr = ARRANGEMENTS[this.mood];
 			const pos = this.step % STEPS;
-			const chord = s.chords[bar % s.chords.length] as number[];
-			const fill = bar === BARS - 1;
+			const k = this.step - this.since;
+			const left = this.countdown ? this.countdown.endsAt - this.next : null;
+			if (this.mood === "tension" && this.countdown && pos % BEAT_STEPS === 0) {
+				const nominal = 60 / (s.bpm * tensionTempo(left ?? 0, this.countdown.window));
+				this.sixteenth = beatToDeadline(left ?? 0, nominal) / BEAT_STEPS;
+			}
+			const sixteenth = this.sixteenth;
 			const at = this.next + (pos % 2 === 1 ? s.swing * sixteenth : 0);
 			const hz = (semi: number) => s.root * 2 ** (semi / 12);
+			const podium = this.mood === "podium";
+			const roll = podium && k < ROLL_STEPS;
+			const fanfare = podium && k >= ROLL_STEPS && k < ROLL_STEPS + FANFARE_STEPS;
+			const hold = this.mood === "reveal" || roll || fanfare;
+			const bar = Math.floor(this.step / STEPS) % BARS;
+			const chord = (hold ? s.chords[0] : s.chords[bar % s.chords.length]) as number[];
 
-			if (pos === 0) {
-				for (const semi of chord)
-					this.tone(hz(semi - 12), at, sixteenth * STEPS, s.pad.wave, 0.4, 0.8, s.pad.filter, s.pad.gain, this.layers.pad);
+			if (pos === 0 || this.entering) {
+				const swell = roll && k === 0 ? sixteenth * ROLL_STEPS : sixteenth * STEPS;
+				const attack = roll && k === 0 ? 1.4 : 0.4;
+				for (const semi of chord) this.tone(hz(semi - 12), at, swell, s.pad.wave, attack, 0.8, s.pad.filter, s.pad.gain, this.layers.pad);
 			}
-			const a = s.arp[pos] ?? ".";
-			if (a !== ".") {
-				const up = a >= "a";
-				const index = up ? a.charCodeAt(0) - 97 : Number(a);
-				const semi = (chord[index % chord.length] as number) + (up ? 12 : 0);
-				this.tone(hz(semi), at, sixteenth, s.lead.wave, s.lead.attack, s.lead.release, s.lead.filter, s.lead.gain, this.layers.lead);
-			}
-			const b = s.bass[pos] ?? ".";
-			if (b !== ".") {
-				const base = (chord[0] as number) - 24;
-				const semi = base + (b === "5" ? 7 : b === "o" ? 12 : 0);
-				this.tone(hz(semi), at, sixteenth * 1.8, s.bassWave, 0.005, 0.12, 600, 0.35, this.layers.bass);
-			}
-			if ((s.kick[pos] ?? ".") === "x") this.kick(at);
-			const snare = fill && s.snare.includes("x") ? FILL.snare : s.snare;
-			if ((snare[pos] ?? ".") === "x") this.snare(at);
-			const hat = fill && s.hat.includes("x") ? FILL.hat : s.hat;
-			const h = hat[pos] ?? ".";
-			if (h !== ".") this.hat(at, h === "o");
+			if (roll) this.drumroll(k, at, sixteenth, chord);
+			else if (fanfare) this.fanfare(k - ROLL_STEPS, at, sixteenth, chord);
+			if (this.entering && this.mood === "reveal") this.stinger(at, sixteenth, chord);
 
+			if (!roll && !fanfare) {
+				const a = s.arp[pos] ?? ".";
+				if (a !== ".") {
+					const up = a >= "a";
+					const index = up ? a.charCodeAt(0) - 97 : Number(a);
+					const semi = (chord[index % chord.length] as number) + (up ? 12 : 0) + arr.lift;
+					this.tone(hz(semi), at, sixteenth, s.lead.wave, s.lead.attack, s.lead.release, s.lead.filter, s.lead.gain, this.layers.lead);
+				}
+			}
+			if (!roll) {
+				const b = s.bass[pos] ?? ".";
+				if (b !== ".") {
+					const base = (chord[0] as number) - 24;
+					const semi = base + (b === "5" ? 7 : b === "o" ? 12 : 0);
+					this.tone(hz(semi), at, sixteenth * 1.8, s.bassWave, 0.005, 0.12, 600, 0.35, this.layers.bass);
+				}
+				const fill = bar === BARS - 1;
+				if ((s.kick[pos] ?? ".") === "x") this.kick(at, this.layers.drums, 0.55);
+				const snare = fill && s.snare.includes("x") ? FILL.snare : s.snare;
+				if ((snare[pos] ?? ".") === "x") this.snare(at, 0.3);
+				const dense = this.mood === "tension" && left !== null && left <= 5 && s.hat.includes("x");
+				const hat = dense || (fill && s.hat.includes("x")) ? FILL.hat : s.hat;
+				const h = hat[pos] ?? ".";
+				if (h !== ".") this.hat(at, h === "o");
+			}
+			if (this.mood === "tension" && left !== null && left > 0.02 && pos % tickEvery(left) === 0) {
+				this.tick(at, pos % BEAT_STEPS === 0, hz(chord[0] as number));
+			}
+
+			this.entering = false;
 			this.step += 1;
 			this.next += sixteenth;
+		}
+	}
+
+	private baseSixteenth(tempo: number) {
+		return 60 / (this.song.bpm * tempo) / 4;
+	}
+
+	/** Begin a mood on the step about to play: set the mix, the tempo and, for some moods, restart the loop. */
+	private enter(mood: Mood, countdown: Countdown | null, first: boolean) {
+		const arr = ARRANGEMENTS[mood];
+		const at = this.next;
+		this.mood = mood;
+		this.countdown = countdown;
+		if (arr.restart) this.step = 0;
+		this.since = this.step;
+		this.entering = true;
+		this.sixteenth = this.baseSixteenth(arr.tempo);
+		for (const name of LAYERS) {
+			const gain = this.layers[name].gain;
+			if (first) gain.setValueAtTime(arr.mix[name], at);
+			else {
+				gain.cancelScheduledValues(at);
+				gain.setTargetAtTime(arr.mix[name], at, arr.fade);
+			}
 		}
 	}
 
@@ -369,20 +521,75 @@ export class Music {
 		osc.stop(at + length + release + 0.05);
 	}
 
-	private kick(at: number) {
+	/** A short pitched click on the clock: higher and louder on the beat. */
+	private tick(at: number, accent: boolean, root: number) {
+		const l = this.song.lead;
+		this.tone(
+			root * (accent ? 8 : 4),
+			at,
+			0.02,
+			l.wave === "sawtooth" ? "square" : l.wave,
+			0.001,
+			0.05,
+			4500,
+			accent ? 0.16 : 0.08,
+			this.layers.fx,
+		);
+	}
+
+	/** Lead voice note on the effects layer, an octave above the chords. */
+	private bright(semi: number, at: number, length: number, level: number) {
+		const l = this.song.lead;
+		this.tone(this.song.root * 2 ** ((semi + 12) / 12), at, length, l.wave, l.attack, l.release, l.filter, l.gain * level, this.layers.fx);
+	}
+
+	/** A rising flourish that lands on the held chord, with a drum hit and a soft cymbal. */
+	private stinger(at: number, sixteenth: number, chord: number[]) {
+		const tones = [...chord].sort((x, y) => x - y);
+		for (const [i, semi] of tones.entries()) this.bright(semi, at + (i * sixteenth) / 2, sixteenth * 2, 1);
+		const land = at + (tones.length * sixteenth) / 2;
+		for (const semi of tones) this.bright(semi + 12, land, sixteenth * 6, 1.2);
+		this.kick(at, this.layers.fx, 0.6);
+		this.burst(land, 0.8, "highpass", 5000, 0.12, this.layers.fx);
+	}
+
+	/** Thirty-two steps of drumroll, getting louder: snare where the song has one, a mallet tremolo on the root where it does not. */
+	private drumroll(k: number, at: number, sixteenth: number, chord: number[]) {
+		const level = 0.15 + 0.85 * (k / ROLL_STEPS);
+		const dense = k >= ROLL_STEPS / 2 || k % 2 === 0;
+		if (k % BEAT_STEPS === 0) this.kick(at, this.layers.fx, 0.2 + 0.3 * level);
+		if (!dense) return;
+		if (this.song.snare.includes("x")) this.snare(at, 0.05 + 0.3 * level, this.layers.fx);
+		else this.bright(chord[0] as number, at, sixteenth, 0.2 + 0.8 * level);
+	}
+
+	/** The fanfare: a crash, a kick, and the call in the lead voice over the tonic chord. */
+	private fanfare(k: number, at: number, sixteenth: number, chord: number[]) {
+		if (k === 0) {
+			this.kick(at, this.layers.fx, 0.7);
+			this.burst(at, 1.4, "highpass", 5500, 0.2, this.layers.fx);
+		}
+		for (const [semi, start, length] of FANFARE) {
+			if (start !== k) continue;
+			this.bright(semi, at, length * sixteenth, 1.3);
+			if (start === 16) for (const c of chord) this.bright(c, at, length * sixteenth, 0.9);
+		}
+	}
+
+	private kick(at: number, out: AudioNode, gain: number) {
 		const ctx = this.ctx;
 		const osc = ctx.createOscillator();
 		const env = ctx.createGain();
 		osc.frequency.setValueAtTime(130, at);
 		osc.frequency.exponentialRampToValueAtTime(42, at + 0.12);
-		env.gain.setValueAtTime(0.55, at);
+		env.gain.setValueAtTime(gain, at);
 		env.gain.exponentialRampToValueAtTime(0.0001, at + 0.25);
-		osc.connect(env).connect(this.layers.drums);
+		osc.connect(env).connect(out);
 		osc.start(at);
 		osc.stop(at + 0.3);
 	}
 
-	private burst(at: number, length: number, type: BiquadFilterType, freq: number, gain: number) {
+	private burst(at: number, length: number, type: BiquadFilterType, freq: number, gain: number, out: AudioNode = this.layers.drums) {
 		const ctx = this.ctx;
 		const src = ctx.createBufferSource();
 		src.buffer = this.noise;
@@ -392,16 +599,16 @@ export class Music {
 		const env = ctx.createGain();
 		env.gain.setValueAtTime(gain, at);
 		env.gain.exponentialRampToValueAtTime(0.0001, at + length);
-		src.connect(filter).connect(env).connect(this.layers.drums);
+		src.connect(filter).connect(env).connect(out);
 		src.start(at, Math.random() * 0.5);
 		src.stop(at + length + 0.02);
 	}
 
-	private snare(at: number) {
-		this.burst(at, 0.16, "bandpass", 1800, 0.35);
+	private snare(at: number, gain: number, out: AudioNode = this.layers.drums) {
+		this.burst(at, 0.16, "bandpass", 1800, gain, out);
 	}
 
 	private hat(at: number, open: boolean) {
-		this.burst(at, open ? 0.22 : 0.04, "highpass", 7000, open ? 0.12 : 0.1);
+		this.burst(at, open ? 0.22 : 0.04, "highpass", 6500, open ? 0.1 : 0.08);
 	}
 }

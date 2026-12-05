@@ -37,6 +37,8 @@ export function botMove(game: GameId, view: View, me: string, random: () => numb
 			const options = open(view.options);
 			return options.length && view.mine === null ? { type: "vote", option: pick(options).key } : null;
 		}
+		case "verdict":
+			return view.mine === null ? { type: "verdict", verdict: pick(["ok", "wrong", "unsure"]) } : null;
 		default:
 			return null;
 	}

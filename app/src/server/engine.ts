@@ -7,6 +7,9 @@ import type { Level } from "../shared/levels";
 import type { Locale } from "../shared/locale";
 import type { Apertus } from "./apertus";
 
+/** How a player stood against Apertus in a round; the end card counts them. */
+export type Versus = "caught" | "fooled";
+
 /** A human player as a game sees it. */
 export interface GamePlayer {
 	id: string;
@@ -47,6 +50,8 @@ export interface GameContext<S> {
 	award(playerId: string, points: number): void;
 	/** Points for Apertus as a player, shown on the podium. */
 	awardApertus(points: number): void;
+	/** A player caught Apertus out (found it, or was right where it was wrong), or fooled it (it was wrong because of them). */
+	versus(playerId: string, outcome: Versus): void;
 	/** Record evidence now; returns its id so a later analysis can amend it. */
 	emit(evidence: EvidenceDraft): string;
 	amend(evidenceId: string, patch: EvidencePatch): void;

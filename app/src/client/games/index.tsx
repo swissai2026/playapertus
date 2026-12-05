@@ -5,6 +5,7 @@ import { Cliche } from "./Cliche";
 import { Impostor } from "./Impostor";
 import type { GameViewProps } from "./kit";
 import { Telephone } from "./Telephone";
+import { Tour } from "./Tour";
 import { Wherefrom } from "./Wherefrom";
 
 // biome-ignore lint/suspicious/noExplicitAny: each game narrows its own view type
@@ -16,4 +17,5 @@ export const GAME_VIEWS: Record<GameId, View> = {
 	wherefrom: Wherefrom,
 	cliche: Cliche,
 	telephone: Telephone,
+	tour: Tour,
 };

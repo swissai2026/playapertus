@@ -12,6 +12,7 @@ import PartySocket from "partysocket";
 import type { CantonCode } from "../src/shared/cantons";
 import type { GameId } from "../src/shared/games";
 import { defaultLanguages } from "../src/shared/languages";
+import { DEFAULT_MODEL } from "../src/shared/models";
 import type { ClientMessage, RoomView, ServerMessage } from "../src/shared/protocol";
 import { parseArgs } from "./args";
 import { BOT_CANTONS, botMove } from "./autoplay";
@@ -104,7 +105,10 @@ async function main() {
 		const s = room.stage;
 		if (s.kind === "lobby" && me?.host && room.players.filter((p) => p.connected).length >= count && !bot.acted.has("start")) {
 			bot.acted.add("start");
-			setTimeout(() => bot.ws.send(JSON.stringify({ t: "start", game, level: "mixed" } satisfies ClientMessage)), 500 * pace);
+			setTimeout(
+				() => bot.ws.send(JSON.stringify({ t: "start", game, level: "mixed", model: DEFAULT_MODEL } satisfies ClientMessage)),
+				500 * pace,
+			);
 			return;
 		}
 		if (s.kind === "intro" && me && !s.ready.includes(me.id) && !bot.acted.has("ready")) {

@@ -2,7 +2,16 @@ import { GAMES, type GameId } from "../shared/games";
 import { DEFAULT_LEVEL, type Level } from "../shared/levels";
 import type { Apertus } from "./apertus";
 import { scaled } from "./clock";
-import { type AnyGameServer, type EvidenceDraft, type EvidencePatch, type GameContext, type GamePlayer, mulberry32 } from "./engine";
+import { BOARD_MS, BOARD_PHASE, type Board, type PlayerCard } from "../shared/protocol";
+import {
+	type AnyGameServer,
+	type EvidenceDraft,
+	type EvidencePatch,
+	type GameContext,
+	type GamePlayer,
+	mulberry32,
+	type Versus,
+} from "./engine";
 
 /**
  * Every input that can change a game. Replaying the same events gives the
@@ -30,6 +39,12 @@ interface PendingJob {
 	fail: (state: unknown, error: unknown, ctx: GameContext<unknown>) => unknown;
 }
 
+/** What one round added to the scores. */
+interface RoundResult {
+	gains: Record<string, number>;
+	apertus: number;
+}
+
 /** Runs one game from its events. Pure apart from the effects it is given. */
 export class GameRunner {
 	state: unknown = null;
@@ -39,7 +54,14 @@ export class GameRunner {
 	/** Length of the current timed phase, so clients can draw progress. */
 	phaseMs: number | null = null;
 	readonly log: GameEvent[] = [];
+	/** One entry per round that reached the scoreboard. */
+	readonly results: RoundResult[] = [];
 
+	private tally: Record<string, Record<Versus, number>> = {};
+	/** Scores as the last scoreboard showed them; a reveal holds the new points back until the next one. */
+	private banked: Record<string, number> = {};
+	private bankedApertus = 0;
+	private scoring = false;
 	private players: GamePlayer[] = [];
 	private level: Level = DEFAULT_LEVEL;
 	private rngState = 0;
@@ -85,7 +107,36 @@ export class GameRunner {
 	}
 
 	get phase(): string {
-		return this.game.phase(this.state);
+		return this.scoring ? BOARD_PHASE : this.game.phase(this.state);
+	}
+
+	/** The scores players see: a round's points arrive with its scoreboard, not at its reveal. */
+	get standing(): Record<string, number> {
+		return this.phase === "reveal" ? this.banked : this.scores;
+	}
+
+	/** Rounds in a row, up to the last scoreboard, in which the player scored. */
+	streak(id: string): number {
+		let n = 0;
+		for (let i = this.results.length - 1; i >= 0 && (this.results[i]?.gains[id] ?? 0) > 0; i--) n += 1;
+		return n;
+	}
+
+	/** What the scoreboard on screen shows; null at any other time. */
+	board(): Board | null {
+		const last = this.results.at(-1);
+		if (!this.scoring || !last) return null;
+		return { gains: last.gains, apertus: { score: this.apertusScore, gain: last.apertus } };
+	}
+
+	/** The end card of a player: their best round and how they did against Apertus. */
+	card(id: string): PlayerCard {
+		let best = 0;
+		let bestRound = 0;
+		this.results.forEach((r, i) => {
+			if ((r.gains[id] ?? 0) > best) [best, bestRound] = [r.gains[id] as number, i + 1];
+		});
+		return { best, bestRound, caught: this.tally[id]?.caught ?? 0, fooled: this.tally[id]?.fooled ?? 0 };
 	}
 
 	view(viewer: string | null, now: number): unknown {
@@ -135,6 +186,8 @@ export class GameRunner {
 				this.state = this.game.act(this.state, event.player, event.action, ctx);
 				break;
 			case "timeout":
+				if (!this.scoring && this.game.phase(this.state) === "reveal" && this.openBoard(event.at)) break;
+				this.scoring = false;
 				this.state = this.game.timeout(this.state, ctx);
 				break;
 			case "settle": {
@@ -144,6 +197,24 @@ export class GameRunner {
 				break;
 			}
 		}
+	}
+
+	/** After a reveal: bank the round's points and show the scoreboard. False when the round scored nothing. */
+	private openBoard(at: number): boolean {
+		const gains: Record<string, number> = {};
+		for (const [id, score] of Object.entries(this.scores)) {
+			const gain = score - (this.banked[id] ?? 0);
+			if (gain) gains[id] = gain;
+		}
+		const apertus = this.apertusScore - this.bankedApertus;
+		this.results.push({ gains, apertus });
+		this.banked = { ...this.scores };
+		this.bankedApertus = this.apertusScore;
+		if (Object.keys(gains).length === 0 && apertus === 0) return false;
+		this.scoring = true;
+		this.phaseMs = scaled(BOARD_MS);
+		this.deadline = at + this.phaseMs;
+		return true;
 	}
 
 	/** A seeded PRNG whose position survives replay (it only advances through game calls). */
@@ -157,10 +228,14 @@ export class GameRunner {
 	}
 
 	private context(now: number): GameContext<unknown> {
+		const runner = this;
 		return {
 			now,
 			apertus: this.apertus,
-			level: this.level,
+			// Read when asked: the start event sets the level after its context was made.
+			get level() {
+				return runner.level;
+			},
 			players: () => this.players.filter((p) => p.connected),
 			player: (id) => this.players.find((p) => p.id === id),
 			random: () => this.random(),
@@ -174,6 +249,10 @@ export class GameRunner {
 			},
 			awardApertus: (points) => {
 				this.apertusScore += points;
+			},
+			versus: (id, outcome) => {
+				const own = (this.tally[id] ??= { caught: 0, fooled: 0 });
+				own[outcome] += 1;
 			},
 			emit: (draft) => {
 				this.emitted += 1;

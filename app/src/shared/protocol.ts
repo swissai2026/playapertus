@@ -5,6 +5,7 @@ import type { Spoken } from "./languages";
 import type { Level } from "./levels";
 import type { Locale } from "./locale";
 import type { Look } from "./look";
+import { hasLogprobs, type ModelId } from "./models";
 
 /** Profile a player chooses on their device. Sent on every connect. */
 export interface Profile {
@@ -22,7 +23,7 @@ export type Reaction = (typeof REACTIONS)[number];
 
 export type ClientMessage =
 	| { t: "profile"; profile: Profile }
-	| { t: "start"; game: GameId; level: Level }
+	| { t: "start"; game: GameId; level: Level; model: ModelId }
 	| { t: "act"; action: unknown }
 	/** Skip what is on screen; `at` is its `skipToken`, so a skip that arrives late does nothing. */
 	| { t: "skip"; at: string }
@@ -44,6 +45,8 @@ export interface PlayerView {
 	connected: boolean;
 	host: boolean;
 	score: number;
+	/** Rounds in a row, up to the last scoreboard, in which this player scored. */
+	streak: number;
 }
 
 export interface Standing {
@@ -57,6 +60,25 @@ export interface FlagView {
 	evidence: string;
 	count: number;
 	mine: { reason: FlagReason | null; note: string } | null;
+}
+
+/** The scoreboard between two rounds, shown for this long at full speed (and scaled with the game timers). */
+export const BOARD_MS = 5500;
+/** Phase name of the scoreboard. */
+export const BOARD_PHASE = "scores";
+
+/** What the last round changed: points per player, and where Apertus stands. */
+export interface Board {
+	gains: Record<string, number>;
+	apertus: { score: number; gain: number };
+}
+
+/** A player's end card. */
+export interface PlayerCard {
+	best: number;
+	bestRound: number;
+	caught: number;
+	fooled: number;
 }
 
 export type StageView =
@@ -77,8 +99,10 @@ export type StageView =
 			view: unknown;
 			/** Set on a reveal that recorded evidence. */
 			flag: FlagView | null;
+			/** Set while the scoreboard is up. */
+			board: Board | null;
 	  }
-	| { kind: "podium"; game: GameId; standings: Standing[]; apertusScore: number };
+	| { kind: "podium"; game: GameId; standings: Standing[]; apertusScore: number; cards: Record<string, PlayerCard> };
 
 export interface RoomView {
 	code: string;
@@ -88,7 +112,7 @@ export interface RoomView {
 	stage: StageView;
 	/** Server time, so clients can correct clock skew for timers. */
 	now: number;
-	/** The Apertus model playing in this party, shown for transparency. */
+	/** The Apertus model of this party: what the host picked, shown for transparency. */
 	model: string;
 	/** The language most players use; the big screen shows the party in it. */
 	locale: Locale;
@@ -103,16 +127,29 @@ export type ServerMessage =
 	| { t: "react"; from: string; reaction: Reaction }
 	| { t: "error"; code: ErrorCode };
 
-export type ErrorCode = "not-host" | "not-enough-players" | "needs-canton" | "bad-action" | "kicked";
+export type ErrorCode =
+	| "not-host"
+	| "not-enough-players"
+	| "too-many-players"
+	| "needs-canton"
+	| "needs-logprobs"
+	| "bad-action"
+	| "kicked";
 
 /** Names the rules screen or the phase of a game round, for `skip`. */
 export const INTRO_TOKEN = "intro";
 export const skipToken = (round: number, phase: string) => `${round}:${phase}`;
 
 /** Why a game cannot start with these (connected) players, if it cannot. */
-export function startProblem(game: GameId, present: { canton: CantonCode | null }[]): "not-enough-players" | "needs-canton" | null {
+export function startProblem(
+	game: GameId,
+	present: { canton: CantonCode | null }[],
+	model?: string,
+): "not-enough-players" | "too-many-players" | "needs-canton" | "needs-logprobs" | null {
 	if (present.length < GAMES[game].minPlayers) return "not-enough-players";
+	if (present.length > (GAMES[game].maxPlayers ?? Number.POSITIVE_INFINITY)) return "too-many-players";
 	if (game === "wherefrom" && present.every((p) => p.canton === null)) return "needs-canton";
+	if (game === "cliche" && model !== undefined && !hasLogprobs(model)) return "needs-logprobs";
 	return null;
 }
 

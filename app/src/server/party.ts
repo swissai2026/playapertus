@@ -9,6 +9,7 @@ import {
 	type ClientMessage,
 	type ErrorCode,
 	INTRO_TOKEN,
+	type PlayerCard,
 	type PlayerView,
 	type Profile,
 	type RoomView,
@@ -40,7 +41,7 @@ type Stage =
 	| { kind: "intro"; game: GameId; deadline: number; ready: string[] }
 	/** The running game lives in memory as a GameRunner, rebuilt from its log. */
 	| { kind: "game"; game: GameId; id: string; startedAt: number }
-	| { kind: "podium"; game: GameId; standings: Standing[]; apertus: number };
+	| { kind: "podium"; game: GameId; standings: Standing[]; apertus: number; cards: Record<string, PlayerCard> };
 
 interface RoomState {
 	createdAt: number;
@@ -49,6 +50,8 @@ interface RoomState {
 	stage: Stage;
 	/** What the host picked for the last game; "play again" keeps it. */
 	level?: Level;
+	/** The Apertus model of the last game; persisted so a restart replays the game against the same model. */
+	model?: string;
 	/** The host's look, for the big screen. */
 	look?: Look;
 	/** "Not right?" flags on the reveal now on screen. */
@@ -83,11 +86,8 @@ export class Party extends Server<Env> {
 	private writes: Promise<unknown> = Promise.resolve();
 
 	override onStart() {
-		this.apertus = createApertus(this.env, (call) => {
-			const game = "game" in this.room.stage ? this.room.stage.game : null;
-			this.ctx.waitUntil(recordCall(this.env.DB, call, { party: this.name, game }).catch(console.error));
-		});
 		this.room = this.ctx.storage.kv.get<RoomState>(ROOM_KEY) ?? EMPTY();
+		this.apertus = this.apertusFor(this.room.model);
 		const stage = this.room.stage;
 		if (stage.kind === "game") {
 			const log = [...this.ctx.storage.kv.list<GameEvent>({ prefix: LOG_PREFIX })].map(([, event]) => event);
@@ -101,6 +101,18 @@ export class Party extends Server<Env> {
 			);
 			this.runner.resumePending();
 		}
+	}
+
+	/** A client for `model`, or for the deployment's default model; records every call. */
+	private apertusFor(model: string | undefined): Apertus {
+		return createApertus(
+			this.env,
+			(call) => {
+				const game = "game" in this.room.stage ? this.room.stage.game : null;
+				this.ctx.waitUntil(recordCall(this.env.DB, call, { party: this.name, game }).catch(console.error));
+			},
+			model,
+		);
 	}
 
 	override async onConnect(connection: Connection<ConnState>, { request }: ConnectionContext) {
@@ -204,6 +216,8 @@ export class Party extends Server<Env> {
 		switch (msg.t) {
 			case "start":
 				this.room.level = msg.level;
+				this.room.model = msg.model;
+				this.apertus = this.apertusFor(msg.model);
 				return this.introduce(msg.game);
 			case "skip": {
 				const stage = this.room.stage;
@@ -299,7 +313,7 @@ export class Party extends Server<Env> {
 
 	/** Show the rules first, unless the room just played this game. */
 	private async introduce(game: GameId): Promise<ErrorCode | null> {
-		const problem = startProblem(game, this.activePlayers());
+		const problem = startProblem(game, this.activePlayers(), this.apertus.model);
 		if (problem) return problem;
 		const stage = this.room.stage;
 		if (stage.kind === "podium" && stage.game === game) return this.startGame(game);
@@ -312,7 +326,7 @@ export class Party extends Server<Env> {
 	}
 
 	private async startGame(game: GameId, closing?: Connection): Promise<ErrorCode | null> {
-		const problem = startProblem(game, this.activePlayers(closing));
+		const problem = startProblem(game, this.activePlayers(closing), this.apertus.model);
 		if (problem) return problem;
 		this.endGame();
 		const stage = { kind: "game" as const, game, id: crypto.randomUUID(), startedAt: Date.now() };
@@ -397,6 +411,7 @@ export class Party extends Server<Env> {
 			standings: Object.values(this.room.players)
 				.map((p) => ({ id: p.id, name: p.name, score: runner.scores[p.id] ?? 0 }))
 				.sort((a, b) => b.score - a.score),
+			cards: Object.fromEntries(Object.keys(this.room.players).map((id) => [id, runner.card(id)])),
 		};
 		this.endGame();
 		delete this.room.emptySince;
@@ -481,7 +496,8 @@ export class Party extends Server<Env> {
 	private view(viewer: Viewer): RoomView {
 		const connected = this.connectedIds();
 		const host = this.hostId();
-		const scores = this.runner?.scores;
+		const runner = this.runner;
+		const scores = runner?.standing;
 		const players: PlayerView[] = Object.values(this.room.players)
 			.sort((a, b) => a.joinedAt - b.joinedAt)
 			.map((p) => ({
@@ -491,6 +507,7 @@ export class Party extends Server<Env> {
 				connected: connected.has(p.id),
 				host: p.id === host,
 				score: scores ? (scores[p.id] ?? 0) : p.total,
+				streak: runner?.streak(p.id) ?? 0,
 			}));
 		return {
 			code: this.name,
@@ -510,7 +527,7 @@ export class Party extends Server<Env> {
 		if (stage.kind === "lobby") return stage;
 		if (stage.kind === "intro") return { ...stage, duration: INTRO_MS };
 		if (stage.kind === "podium") {
-			return { kind: "podium", game: stage.game, standings: stage.standings, apertusScore: stage.apertus };
+			return { kind: "podium", game: stage.game, standings: stage.standings, apertusScore: stage.apertus, cards: stage.cards ?? {} };
 		}
 		const runner = this.runner;
 		if (!runner) return { kind: "lobby" };
@@ -524,6 +541,7 @@ export class Party extends Server<Env> {
 			duration: runner.phaseMs,
 			view: runner.view(viewer, Date.now()),
 			flag: runner.phase === "reveal" ? flagView(this.room.flag, viewer) : null,
+			board: runner.board(),
 		};
 	}
 }

@@ -34,6 +34,8 @@ export interface DailyResult {
 	total: number;
 	best: number;
 	week: WeekDay[];
+	/** The Apertus model that wrote the round's text, from the evidence row. */
+	model: string;
 	/** Apertus' own line about the round, when it wrote one. */
 	comment: LocalizedText | null;
 }

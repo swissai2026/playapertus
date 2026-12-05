@@ -1,5 +1,8 @@
 import type { Messages } from "./en";
 
+const ordinal = (n: number) => (n === 1 ? "1re" : `${n}e`);
+const pts = (n: number) => (n <= 1 ? `${n} point` : `${n} points`);
+
 export const fr: Messages = {
 	app: {
 		name: "Apertus Party",
@@ -27,8 +30,10 @@ export const fr: Messages = {
 		scheme: "Clair ou sombre",
 		schemes: { system: "Système", light: "Clair", dark: "Sombre" },
 		language: "Langue",
-		sound: "Son",
+		sound: "Effets sonores",
 		music: "Musique",
+		soundVolume: "Volume des effets",
+		musicVolume: "Volume de la musique",
 	},
 	daily: {
 		title: "Défi du jour",
@@ -50,6 +55,7 @@ export const fr: Messages = {
 		wrongHelp: "Celui-là t'a eu. Ça arrive aux meilleurs.",
 		tag: { apertus: "Écrit par Apertus", human: "Écrit par un joueur", real: "Le vrai sens", fake: "Inventé par un joueur" },
 		yours: "Ton choix",
+		answerBy: (model: string) => `Réponse de ${model}`,
 		answered: (n: number) => `${n} ${n === 1 ? "joueur a répondu" : "joueurs ont répondu"} aujourd'hui`,
 		week: "7 derniers jours",
 		weekDay: { right: "trouvé", wrong: "piégé", none: "pas joué" },
@@ -184,6 +190,19 @@ export const fr: Messages = {
 					reveal: "Suis la phrase à travers chaque langue.",
 				},
 			},
+			tour: {
+				rules: [
+					"Apertus explique un mot ou une expression suisse. Lis-la.",
+					"Appuie sur Ça sonne juste, Pas tout à fait ou Aucune idée.",
+					"Certaines cartes sont des pièges que nous avons écrits, faux exprès. Repère-les, et prends Apertus en défaut.",
+				],
+				score:
+					"+150 pour repérer un piège ou une erreur d'Apertus. +100 pour approuver une explication juste. +20 pour Aucune idée : sans risque, mais ça rapporte le moins.",
+				hints: {
+					verdict: "Ça sonne juste ? Une carte peut être un piège. Aucune idée ne risque rien, mais rapporte le moins.",
+					reveal: "Découvre la vraie réponse, sa source et le vote de la salle. Appuie sur Pas juste ? si la réponse elle-même est fausse.",
+				},
+			},
 		},
 	},
 	example: {
@@ -216,6 +235,11 @@ export const fr: Messages = {
 			saying: "Lentement mais sûrement, comme le train du Gothard.",
 			result: "Calme et sûr, comme un train de tunnel.",
 		},
+		tour: {
+			alt: "Exemple de manche : Apertus explique un mot suisse. Deux joueurs disent Pas tout à fait et un dit Ça sonne juste. Le dévoilement montre que c'était un piège, et ceux qui l'ont repéré marquent des points.",
+			claim: "Un petit fromage à pâte molle de Suisse centrale.",
+			truth: "Ça veut dire placard de cuisine.",
+		},
 	},
 	party: {
 		level: "Niveau",
@@ -225,6 +249,10 @@ export const fr: Messages = {
 			mixed: "Un début facile, une fin difficile.",
 			expert: "Des mots rares. Idéal avec quelqu'un qui les connaît vraiment.",
 		},
+		model: "Modèle",
+		modelVersion: "Version",
+		modelSize: "Taille",
+		modelHelp: "v1.5 est plus récent. 70B est plus gros et plus lent ; 8B est plus rapide.",
 		code: "Code de la partie",
 		joinAt: "Rejoins sur",
 		scan: "Scanne pour rejoindre",
@@ -235,7 +263,9 @@ export const fr: Messages = {
 		pickGame: "Choisis un jeu",
 		start: "Lancer",
 		needPlayers: (n: number) => `Il faut au moins ${n} joueurs`,
+		maxPlayers: (n: number) => `Jusqu'à ${n} joueurs`,
 		needCanton: "Il faut un joueur avec un canton",
+		needLogprobs: "Il faut un modèle qui montre les probabilités de ses mots",
 		minutes: (n: number) => `~${n} min`,
 		rounds: (n: number) => (n <= 1 ? `${n} manche` : `${n} manches`),
 		round: (n: number, total: number) => `Manche ${n} sur ${total}`,
@@ -278,6 +308,36 @@ export const fr: Messages = {
 		everyoneIn: (n: number, total: number) => `${n}/${total} prêts`,
 		react: "Réagir",
 		contributed: "Cette manche a été ajoutée à l'Atlas.",
+		board: {
+			title: "Scores",
+			ordinal,
+			points: pts,
+			lead: (name: string) => `${name} prend la tête !`,
+			pass: (name: string, other: string) => `${name} dépasse ${other} !`,
+			jump: (name: string, from: number, to: number) => `${name} passe de la ${ordinal(from)} à la ${ordinal(to)} place !`,
+			streakCall: (name: string, n: number) => `${name} est sur une série de ${n} manches`,
+			best: (name: string, gain: number) => `${name} a pris le plus de points : +${gain}`,
+			streak: (n: number) => `${n} manches de suite`,
+			youAre: (place: number) => `Tu es à la ${ordinal(place)} place`,
+			up: (n: number) => (n === 1 ? "Gagne 1 place" : `Gagne ${n} places`),
+			down: (n: number) => (n === 1 ? "Perd 1 place" : `Perd ${n} places`),
+			same: "Même place",
+			behind: (n: number, name: string) => `${pts(n)} derrière ${name}`,
+			ahead: (n: number, name: string) => `${pts(n)} d'avance sur ${name}`,
+			leadBy: (n: number, name: string) => `Tu devances ${name} de ${pts(n)}`,
+			announce: (place: number, was: number, score: number) =>
+				`Tu es à la ${ordinal(place)} place avec ${pts(score)}${place === was ? "" : ` (avant : ${ordinal(was)})`}.`,
+			gained: (n: number) => `gain : ${pts(n)}`,
+		},
+		finale: {
+			place: "Ta place",
+			best: "Ta meilleure manche",
+			round: (n: number) => `manche ${n}`,
+			caught: "Apertus démasqué",
+			fooled: "Apertus piégé",
+			tied: "ex æquo",
+			finished: (place: number, score: number) => `Tu termines à la ${ordinal(place)} place avec ${pts(score)}.`,
+		},
 	},
 	games: {
 		impostor: {
@@ -285,7 +345,7 @@ export const fr: Messages = {
 			writePlaceholder: "Écris comme tu le ferais vraiment…",
 			voterRound: "Tu es juge cette manche. Prépare-toi à repérer le robot !",
 			voteTitle: "Lequel vient d'Apertus ?",
-			voteHelp: "L'un de ces messages a été écrit par l'IA qui se fait passer pour quelqu'un du coin.",
+			voteHelp: "L'un de ces messages a été écrit par l'IA, qui se fait passer pour l'un·e d'entre vous.",
 			yours: "le tien",
 			caught: "Démasquée !",
 			escaped: "Apertus s'en est tirée",
@@ -358,6 +418,27 @@ export const fr: Messages = {
 			saying: "Dicton suisse",
 			by: (name: string) => `de ${name}`,
 		},
+		tour: {
+			title: "Ça sonne juste ?",
+			help: "Apertus l'a expliqué. Est-ce juste ? Certaines cartes sont des pièges.",
+			deciding: "Tout le monde décide sur son téléphone…",
+			verdicts: { ok: "Ça sonne juste", wrong: "Pas tout à fait", unsure: "Aucune idée" },
+			verdictHelp: {
+				ok: "Je pense que c'est correct",
+				wrong: "Quelque chose cloche, ou c'est un piège",
+				unsure: "Sans risque, mais rapporte le moins",
+			},
+			trap: "Un piège de notre part",
+			trapHelp: "Celle-ci, c'est nous qui l'avons écrite. Elle est fausse exprès, et Apertus ne l'a pas dite.",
+			check: { match: "Apertus a juste", partly: "Apertus était proche", wrong: "Apertus s'est trompé" },
+			truth: "Ce qui est vrai",
+			reference: "Le vrai sens",
+			example: "Exemple",
+			source: "Source",
+			room: "Le vote de la salle",
+			local: "Pouvait le savoir",
+			localHelp: "Les joueurs marqués parlent cette langue ou vivent là où on l'utilise.",
+		},
 	},
 	atlas: {
 		title: "L'Atlas",
@@ -399,7 +480,7 @@ export const fr: Messages = {
 			border: "Frontière linguistique entre cantons (selon la langue officielle principale)",
 			misses: "Confusions les plus fréquentes",
 		},
-		lensesTitle: "Cinq façons de la tester",
+		lensesTitle: "Six façons de la tester",
 		lensesHelp: "Chaque jeu regarde Apertus sous un autre angle. Voici comment elle s'en sort dans chacun, et où elle a trébuché.",
 		lens: {
 			impostor: "passée pour humaine",
@@ -407,6 +488,7 @@ export const fr: Messages = {
 			wherefrom: "a trouvé la bonne région",
 			cliche: "partage le cliché des joueurs",
 			telephone: "a gardé le sens",
+			tour: "jugée juste par la salle",
 		} as Record<string, string>,
 		kmOff: (km: number) => `${Math.round(km)} km d'écart en moyenne`,
 		noSlip: "Pas encore la moindre erreur.",
@@ -583,6 +665,8 @@ export const fr: Messages = {
 		players: "Les joueurs ont dit",
 		predicted: "Apertus l'avait prévu",
 		gaveAway: "Ce qui l'a trahi",
+		said: "Apertus a dit",
+		trap: "Un piège de notre part",
 	},
 	me: {
 		title: "Toi",

@@ -283,6 +283,23 @@ const SCENES: Record<Scene, (k: Kit) => ReactNode> = {
 			</>
 		);
 	},
+	tour: (k) => (
+		<>
+			{bot(k, 70, 150, 0.8)}
+			{k.path("M112 118l-10 20l30 -20z", "raised")}
+			{k.rect(112, 16, 256, 106, "raised")}
+			{k.rect(112, 16, 256, 28, "sun")}
+			{k.text(240, 38, "Zmorge", 20)}
+			{k.line("M132 68h216M132 86h170M132 104h110", { faint: true })}
+			{k.disc(180, 160, 20, "good")}
+			{k.line("M171 160l7 7l13 -14")}
+			{k.disc(250, 160, 20, "accent")}
+			{k.line("M241 151l18 18M259 151l-18 18")}
+			{k.disc(320, 160, 20, "raised")}
+			{k.text(320, 170, "?", 26)}
+			{flag(k, 372, 160, 0.7)}
+		</>
+	),
 	home: (k) => (
 		<>
 			{k.disc(322, 44, 17, "sun")}

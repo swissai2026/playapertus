@@ -150,7 +150,12 @@ function reveal(state: State, ctx: Ctx): State {
 		else for (const author of writersOf(round, option)) add(author, FOOL_POINTS);
 	}
 	if (round.apertus === truth) ctx.awardApertus(APERTUS_RIGHT_POINTS);
-	else if (round.apertus) for (const author of writersOf(round, round.apertus)) add(author, FOOL_APERTUS_POINTS);
+	else if (round.apertus) {
+		for (const author of writersOf(round, round.apertus)) {
+			add(author, FOOL_APERTUS_POINTS);
+			ctx.versus(author, "fooled");
+		}
+	}
 	for (const [id, n] of Object.entries(points)) ctx.award(id, n);
 	record(state, truth, ctx);
 	state.phase = "reveal";

@@ -158,6 +158,7 @@ function reveal(state: State, ctx: Ctx): State {
 	const votes = Object.entries(round.votes);
 	const finders = votes.filter(([, option]) => option === botKey).map(([id]) => id);
 	const fooled = votes.length - finders.length;
+	for (const id of finders) ctx.versus(id, "caught");
 	const suspected = new Set(votes.flatMap(([, option]) => writersOf(round, option)));
 	for (const id of finders) round.points[id] = FIND_POINTS;
 	if (votes.length > 0) {

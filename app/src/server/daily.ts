@@ -120,6 +120,7 @@ async function resultOf(
 			day,
 		).best,
 		week: weekOf(new Map(history.map((h) => [h.day, h.correct])), day),
+		model: row.evidence.model,
 		comment: row.puzzle.kind === "impostor" ? comment : null,
 	};
 }

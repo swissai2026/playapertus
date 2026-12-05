@@ -1,6 +1,6 @@
 import { CANTONS, type CantonCode } from "../../shared/cantons";
 import type { RoundLevel } from "../../shared/levels";
-import type { Cliche, Expression, Situation, Tier } from "../content";
+import type { Cliche, Expression, Situation, Tier, Trap } from "../content";
 import type { GamePlayer } from "../engine";
 import { sample, shuffle } from "../engine";
 import { type Place, placeOf } from "./common";
@@ -15,6 +15,13 @@ export function canKnow(player: Who, expression: Pick<Expression, "language" | "
 	if (expression.tier === 0) return true;
 	if (!player.languages.includes(expression.language)) return false;
 	return expression.tier < 3 || (player.canton !== null && expression.cantons.includes(player.canton));
+}
+
+/** Could this player tell that the claim is false? Tier 0 is obvious to anyone, tier 1 to anyone who knows Switzerland or speaks its language, tier 2 to someone who lives here. */
+export function canTell(player: Who, trap: Pick<Trap, "language" | "tier">): boolean {
+	if (trap.tier === 0) return true;
+	if (trap.language) return player.languages.includes(trap.language);
+	return trap.tier === 1 || player.canton !== null;
 }
 
 /** The tiers a round of each level draws from. */
@@ -47,6 +54,26 @@ export function fairExpressions(pool: Expression[], players: Who[], levels: Roun
 			firstOf(
 				level === "easy" ? inBand.filter((e) => e.tier === 0 || known(e) * 5 >= players.length * 2) : [],
 				inBand,
+				free(fair).sort((a, b) => gap(a) - gap(b)),
+				free(shuffled).sort((a, b) => gap(a) - gap(b)),
+			),
+		);
+	}
+	return chosen;
+}
+
+/** Traps for a game, one per round level, each one that someone in the room can tell is false. */
+export function trapsFor(pool: Trap[], players: Who[], levels: RoundLevel[], random: () => number): Trap[] {
+	const shuffled = shuffle(pool, random);
+	const fair = shuffled.filter((t) => players.some((p) => canTell(p, t)));
+	const chosen: Trap[] = [];
+	for (const level of levels) {
+		const band = TIERS[level];
+		const free = (list: Trap[]) => list.filter((t) => !chosen.includes(t));
+		const gap = (t: Trap) => Math.min(...band.map((b) => Math.abs(b - t.tier)));
+		chosen.push(
+			firstOf(
+				free(fair).filter((t) => band.includes(t.tier)),
 				free(fair).sort((a, b) => gap(a) - gap(b)),
 				free(shuffled).sort((a, b) => gap(a) - gap(b)),
 			),

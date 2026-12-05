@@ -18,6 +18,7 @@ const RULE_ICONS: Record<GameId, [IconName, IconName, IconName]> = {
 	wherefrom: ["pen", "map", "star"],
 	cliche: ["word", "pen", "bot"],
 	telephone: ["pen", "swap", "eye"],
+	tour: ["bot", "check", "flag"],
 };
 
 /** Name, three rules and what scores. The same shape for every game. */

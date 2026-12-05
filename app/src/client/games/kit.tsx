@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { createContext, type ReactNode, type RefObject, useContext, useEffect, useRef, useState } from "react";
 import { FLAG_NOTE_MAX, FLAG_REASONS, type FlagReason } from "../../shared/evidence";
 import type { GameId } from "../../shared/games";
+import { modelLabel } from "../../shared/models";
 import type { PlayerView, Reaction, RoomView, StageView } from "../../shared/protocol";
 import { REACTIONS, skipToken } from "../../shared/protocol";
 import { useT } from "../i18n";
@@ -284,6 +285,11 @@ export function PointsBadge({ points, delay = 0.6 }: { points: number; delay?: n
 	);
 }
 
+/** Which Apertus model spoke: a small chip, readable on any style. */
+export function ModelTag({ model, className }: { model: string; className?: string }) {
+	return <Chip className={cx("font-medium text-ink text-xs normal-case tracking-normal", className)}>{modelLabel(model)}</Chip>;
+}
+
 /** Apertus as a character, with a speech bubble. */
 export function ApertusSays({
 	children,
@@ -308,7 +314,7 @@ export function ApertusSays({
 			>
 				<div className="label mb-1 flex items-baseline gap-2 text-bot">
 					{t.party.apertus}
-					{model && <span className="font-mono text-muted text-xs normal-case tracking-normal">{model}</span>}
+					{model && <ModelTag model={model} />}
 				</div>
 				{thinking ? <span className="text-muted">{t.party.apertusThinking}</span> : children}
 			</motion.div>
@@ -358,7 +364,7 @@ export function AnswerForm({
 		const value = text.trim();
 		if (!value) return;
 		onSend(value);
-		sound.play("submit");
+		sound.play("locked");
 	};
 	return (
 		<form

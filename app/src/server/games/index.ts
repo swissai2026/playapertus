@@ -4,6 +4,7 @@ import { bluff } from "./bluff";
 import { cliche } from "./cliche";
 import { impostor } from "./impostor";
 import { telephone } from "./telephone";
+import { tour } from "./tour";
 import { wherefrom } from "./wherefrom";
 
 export const GAME_SERVERS: Record<GameId, AnyGameServer> = {
@@ -12,4 +13,5 @@ export const GAME_SERVERS: Record<GameId, AnyGameServer> = {
 	wherefrom,
 	cliche,
 	telephone,
+	tour,
 };

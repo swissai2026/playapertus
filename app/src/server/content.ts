@@ -2,7 +2,9 @@ import cliches from "../../data/seed/cliches.json";
 import expressions from "../../data/seed/expressions.json";
 import proverbs from "../../data/seed/proverbs.json";
 import situations from "../../data/seed/situations.json";
+import traps from "../../data/seed/traps.json";
 import type { CantonCode } from "../shared/cantons";
+import type { CardKind } from "../shared/games/tour";
 import type { LocalizedText } from "../shared/locale";
 
 /** Where a seed entry comes from: a URL or "original", its licence, and whether a person has checked it. */
@@ -50,10 +52,28 @@ export interface Proverb extends Sourced {
 	meaning_en: string;
 }
 
+/**
+ * A claim about something Swiss that is false on purpose and harmless. Sounds Right? mixes these in
+ * among Apertus's explanations. The tier says who can tell: 0 anyone, 1 anyone who knows Switzerland
+ * (or speaks the language, if there is one), 2 someone who lives here.
+ */
+export interface Trap extends Sourced {
+	id: string;
+	kind: CardKind;
+	language: string | null;
+	cantons: CantonCode[];
+	tier: 0 | 1 | 2;
+	title: LocalizedText;
+	claim: LocalizedText;
+	/** What is true instead, shown at the reveal. */
+	truth: LocalizedText;
+}
+
 export const SITUATIONS = situations as Situation[];
 export const EXPRESSIONS = expressions as Expression[];
 export const CLICHES = cliches as Cliche[];
 export const PROVERBS = proverbs as Proverb[];
+export const TRAPS = traps as Trap[];
 
 /** Sources of the seed content, for attribution in the dataset; data/DATASETS.md has the full catalogue. */
 export const SEED_SOURCES = [
@@ -85,6 +105,6 @@ export const SEED_SOURCES = [
 		name: "Apertus Party",
 		url: null,
 		licence: "CC BY-SA 4.0",
-		use: "Situations and Cliché sentences written for the games",
+		use: "Situations, Cliché sentences and Sounds Right? trap claims written for the games",
 	},
 ];

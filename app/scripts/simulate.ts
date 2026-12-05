@@ -232,6 +232,8 @@ interface Hidden {
 		keys: Record<string, string>;
 		place: { canton: CantonCode; language: string };
 		word: { cantons?: CantonCode[] };
+		item: { cantons?: CantonCode[]; claim?: unknown };
+		auto: string | null | undefined;
 		canton: CantonCode;
 		apertus: { word: string; probability: number }[] | null | undefined;
 	};
@@ -265,6 +267,15 @@ function move(game: GameId, view: View, state: Hidden, p: SimPlayer): unknown {
 				return { type: "vote", option: judge(p, options, truth, state.round.word.cantons?.[0] ?? null) };
 			}
 			return options.length ? { type: "vote", option: pick(options) } : null;
+		}
+		case "verdict": {
+			if (view.mine !== null) return null;
+			// A trap, or an explanation Apertus's own check found wrong, is the one to turn down.
+			const flawed = state.round.item.claim !== undefined || state.round.auto === "wrong";
+			const right = flawed ? "wrong" : "ok";
+			if (chance(0.15)) return { type: "verdict", verdict: "unsure" };
+			const verdict = chance(skillFor(p, state.round.item.cantons?.[0] ?? null)) ? right : flawed ? "ok" : "wrong";
+			return { type: "verdict", verdict };
 		}
 		case "match": {
 			const options = keys(view.options);

@@ -3,7 +3,7 @@ import { motion } from "motion/react";
 import { type ReactNode, useEffect, useState } from "react";
 import { LOCALES } from "../../shared/locale";
 import { LOCALE_NAMES, useT } from "../i18n";
-import { SCHEMES, updateSettings, useSettings } from "../lib/settings";
+import { SCHEMES, updateSettings, useMusicOn, useSettings } from "../lib/settings";
 import { sound } from "../sound/engine";
 import { useStyle } from "../styles/StyleProvider";
 import { STYLE_IDS, type StyleId } from "../styles/styles";
@@ -228,6 +228,7 @@ function SettingsIcon() {
 export function SettingsSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
 	const t = useT();
 	const settings = useSettings();
+	const musicOn = useMusicOn();
 	return (
 		<Sheet open={open} onClose={onClose} title={t.nav.settings}>
 			<div className="space-y-6">
@@ -269,20 +270,31 @@ export function SettingsSheet({ open, onClose }: { open: boolean; onClose: () =>
 						help={t.profile.shareHelp}
 					/>
 				</section>
-				<section className="flex flex-wrap gap-2">
-					<Toggle
-						on={settings.sound}
-						icon={settings.sound ? "sound" : "mute"}
-						label={t.nav.sound}
-						onChange={(sound) => updateSettings({ sound })}
-					/>
-					<Toggle
-						on={settings.music && settings.sound}
-						disabled={!settings.sound}
-						icon="music"
-						label={t.nav.music}
-						onChange={(music) => updateSettings({ music })}
-					/>
+				<section className="space-y-3">
+					<div className="flex items-center gap-3">
+						<Toggle
+							on={settings.sound}
+							icon={settings.sound ? "sound" : "mute"}
+							label={t.nav.sound}
+							onChange={(sound) => updateSettings({ sound })}
+						/>
+						<Volume
+							label={t.nav.soundVolume}
+							value={settings.soundVolume}
+							disabled={!settings.sound}
+							onChange={(soundVolume) => updateSettings({ soundVolume })}
+							onCommit={() => sound.play("pop")}
+						/>
+					</div>
+					<div className="flex items-center gap-3">
+						<Toggle on={musicOn} icon="music" label={t.nav.music} onChange={(on) => updateSettings({ musicOn: on })} />
+						<Volume
+							label={t.nav.musicVolume}
+							value={settings.musicVolume}
+							disabled={!musicOn}
+							onChange={(musicVolume) => updateSettings({ musicVolume })}
+						/>
+					</div>
 				</section>
 				<div className="sticky -bottom-6 z-10 -mx-6 -mb-6 bg-surface px-6 pt-3 pb-6">
 					<Button size="lg" className="w-full" cue={null} onClick={onClose}>
@@ -291,6 +303,36 @@ export function SettingsSheet({ open, onClose }: { open: boolean; onClose: () =>
 				</div>
 			</div>
 		</Sheet>
+	);
+}
+
+function Volume({
+	label,
+	value,
+	disabled,
+	onChange,
+	onCommit,
+}: {
+	label: string;
+	value: number;
+	disabled: boolean;
+	onChange: (value: number) => void;
+	onCommit?: () => void;
+}) {
+	return (
+		<input
+			type="range"
+			min={0}
+			max={1}
+			step={0.05}
+			value={value}
+			disabled={disabled}
+			aria-label={label}
+			className="min-h-11 min-w-0 flex-1 cursor-pointer accent-accent disabled:cursor-not-allowed disabled:opacity-40"
+			onChange={(e) => onChange(Number(e.target.value))}
+			onPointerUp={onCommit}
+			onKeyUp={onCommit}
+		/>
 	);
 }
 

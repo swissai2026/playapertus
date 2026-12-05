@@ -39,6 +39,12 @@ export function GameIcon({ game, className }: { game: GameId; className?: string
 					<path d="M14 48 V36 M26 48 V22 M38 48 V30 M50 48 V16" />
 				</g>
 			)}
+			{game === "tour" && (
+				<g {...common}>
+					<rect x="14" y="14" width="36" height="36" rx="7" fill="var(--s-raised)" />
+					<path d="M22 33l7 7 13-14" />
+				</g>
+			)}
 			{game === "telephone" && (
 				<g {...common}>
 					<path d="M12 22 q10 -10 20 0 t20 0" />
@@ -58,6 +64,7 @@ export const GAME_TONE = {
 	wherefrom: "pop",
 	cliche: "good",
 	telephone: "bot",
+	tour: "pop",
 } as const satisfies Record<GameId, string>;
 
 const BG: Record<GameId, string> = {
@@ -66,4 +73,5 @@ const BG: Record<GameId, string> = {
 	wherefrom: `var(--s-${GAME_TONE.wherefrom})`,
 	cliche: `var(--s-${GAME_TONE.cliche})`,
 	telephone: `var(--s-${GAME_TONE.telephone})`,
+	tour: `var(--s-${GAME_TONE.tour})`,
 };

@@ -8,19 +8,21 @@ const REPLIES: Record<string, string> = {
 	"wherefrom.guess": '{"canton": "ZH", "clues": "Züritüütsch spelling"}',
 	"telephone.detect": "gsw",
 	"telephone.translate": "Ich bin im Zug, bestell mir ein Bier",
+	"tour.explain": '{"explanation": "People use this word every day around here. Locals know it well and say it without thinking."}',
+	"tour.judge": '{"verdict": "match"}',
 };
 
-const MODEL = "fake-apertus";
+const FAKE_MODEL = "fake-apertus";
 const USAGE = { promptTokens: 12, completionTokens: 6, reasoningTokens: 0, cachedTokens: 0 };
 
-function result(text: string, tokens: ChatResult["tokens"] = []): ChatResult {
-	return { text, model: MODEL, usage: USAGE, latencyMs: 1, tokens };
+function result(model: string, text: string, tokens: ChatResult["tokens"] = []): ChatResult {
+	return { text, model, usage: USAGE, latencyMs: 1, tokens };
 }
 
 /** What a raw continuation returns: ranked alternatives for the cliche ranking, a short ending otherwise. */
-function continuation(purpose: string): ChatResult {
+function continuation(model: string, purpose: string): ChatResult {
 	if (purpose === "cliche.rank") {
-		return result(" slow", [
+		return result(model, " slow", [
 			{
 				token: " slow",
 				probability: 0.5,
@@ -32,20 +34,20 @@ function continuation(purpose: string): ChatResult {
 			},
 		]);
 	}
-	return result("ctual.", [
+	return result(model, "ctual.", [
 		{ token: "ctual", probability: 0.9, top: [] },
 		{ token: ".", probability: 0.9, top: [] },
 	]);
 }
 
 /** An instant stand-in for Apertus that answers from canned text and records each call like the real client. */
-export function createFakeApertus(onCall: (record: CallRecord) => void = () => {}): Apertus {
+export function createFakeApertus(onCall: (record: CallRecord) => void = () => {}, model = FAKE_MODEL): Apertus {
 	const answer = (options: ChatOptions, reply: ChatResult): ChatResult => {
 		onCall({
 			...reply.usage,
 			id: crypto.randomUUID(),
 			at: Date.now(),
-			model: MODEL,
+			model,
 			purpose: options.purpose,
 			latencyMs: reply.latencyMs,
 			attempts: 1,
@@ -56,8 +58,8 @@ export function createFakeApertus(onCall: (record: CallRecord) => void = () => {
 		return reply;
 	};
 	return {
-		model: MODEL,
-		chat: async (_messages, options) => answer(options, result(REPLIES[options.purpose] ?? "ok")),
-		complete: async (_prompt, options) => answer(options, continuation(options.purpose)),
+		model,
+		chat: async (_messages, options) => answer(options, result(model, REPLIES[options.purpose] ?? "ok")),
+		complete: async (_prompt, options) => answer(options, continuation(model, options.purpose)),
 	};
 }
