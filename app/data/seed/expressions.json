@@ -23,6 +23,7 @@
     "source": "https://fr.wiktionary.org/wiki/poutzer",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -49,6 +50,7 @@
     "source": "https://fr.wiktionary.org/wiki/panosse",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -75,6 +77,7 @@
     "source": "https://fr.wiktionary.org/wiki/agender",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -101,6 +104,7 @@
     "source": "https://fr.wiktionary.org/wiki/bonne-main",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -127,6 +131,7 @@
     "source": "https://fr.wiktionary.org/wiki/natel",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -153,6 +158,7 @@
     "source": "https://fr.wiktionary.org/wiki/cheni",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -179,6 +185,7 @@
     "source": "https://fr.wiktionary.org/wiki/royer",
     "licence": "CC BY-SA 4.0",
     "confidence": "medium",
+    "tier": 2,
     "reviewed": false
   },
   {
@@ -205,6 +212,7 @@
     "source": "https://fr.wiktionary.org/wiki/ruper",
     "licence": "CC BY-SA 4.0",
     "confidence": "medium",
+    "tier": 2,
     "reviewed": false
   },
   {
@@ -231,6 +239,7 @@
     "source": "https://fr.wiktionary.org/wiki/encoubler",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -257,6 +266,7 @@
     "source": "https://fr.wiktionary.org/wiki/galetas",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -283,6 +293,7 @@
     "source": "https://fr.wiktionary.org/wiki/tablar",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -309,6 +320,7 @@
     "source": "https://fr.wiktionary.org/wiki/gouille",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -335,6 +347,7 @@
     "source": "https://fr.wiktionary.org/wiki/pive",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -361,6 +374,7 @@
     "source": "https://fr.wiktionary.org/wiki/cornet",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -387,6 +401,7 @@
     "source": "https://fr.wiktionary.org/wiki/lolette",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -413,6 +428,7 @@
     "source": "https://en.wiktionary.org/wiki/d%C3%AEner#French",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -439,6 +455,7 @@
     "source": "https://fr.wiktionary.org/wiki/d%C3%A9%C3%A7u_en_bien",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -465,6 +482,7 @@
     "source": "https://fr.wiktionary.org/wiki/avoir_meilleur_temps_de",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -490,6 +508,7 @@
     "source": "https://fr.wiktionary.org/wiki/envoyer_aux_pives",
     "licence": "CC BY-SA 4.0",
     "confidence": "medium",
+    "tier": 2,
     "reviewed": false
   },
   {
@@ -515,6 +534,7 @@
     "source": "https://fr.wiktionary.org/wiki/piquer_la_mouche",
     "licence": "CC BY-SA 4.0",
     "confidence": "medium",
+    "tier": 2,
     "reviewed": false
   },
   {
@@ -541,6 +561,7 @@
     "source": "https://fr.wiktionary.org/wiki/tenir_les_pouces",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -566,6 +587,7 @@
     "source": "https://fr.wiktionary.org/wiki/peindre_le_diable_sur_la_muraille",
     "licence": "CC BY-SA 4.0",
     "confidence": "medium",
+    "tier": 2,
     "reviewed": false
   },
   {
@@ -592,6 +614,7 @@
     "source": "https://fr.wiktionary.org/wiki/sans_autre",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -618,6 +641,7 @@
     "source": "https://fr.wiktionary.org/wiki/tout_de_bon",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -644,6 +668,7 @@
     "source": "https://fr.wiktionary.org/wiki/ou_bien",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -670,6 +695,7 @@
     "source": "https://fr.wiktionary.org/wiki/comme_que_comme",
     "licence": "CC BY-SA 4.0",
     "confidence": "medium",
+    "tier": 2,
     "reviewed": false
   },
   {
@@ -695,6 +721,7 @@
     "source": "https://fr.wiktionary.org/wiki/co%C3%BBter_le_lard_du_chat",
     "licence": "CC BY-SA 4.0",
     "confidence": "medium",
+    "tier": 2,
     "reviewed": false
   },
   {
@@ -721,6 +748,7 @@
     "source": "https://fr.wiktionary.org/wiki/gentiment",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -747,6 +775,7 @@
     "source": "https://fr.wiktionary.org/wiki/r%C3%A9jouir",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -773,6 +802,7 @@
     "source": "https://fr.wiktionary.org/wiki/vigousse",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 2,
     "reviewed": false
   },
   {
@@ -799,6 +829,7 @@
     "source": "https://fr.wiktionary.org/wiki/crouille",
     "licence": "CC BY-SA 4.0",
     "confidence": "medium",
+    "tier": 2,
     "reviewed": false
   },
   {
@@ -824,6 +855,7 @@
     "source": "https://fr.wiktionary.org/wiki/cuite_f%C3%A9d%C3%A9rale",
     "licence": "CC BY-SA 4.0",
     "confidence": "medium",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -850,6 +882,7 @@
     "source": "https://fr.wiktionary.org/wiki/tchaff",
     "licence": "CC BY-SA 4.0",
     "confidence": "medium",
+    "tier": 2,
     "reviewed": false
   },
   {
@@ -876,6 +909,7 @@
     "source": "https://fr.wiktionary.org/wiki/septante",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 0,
     "reviewed": false
   },
   {
@@ -899,6 +933,7 @@
     "source": "https://fr.wiktionary.org/wiki/huitante",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 0,
     "reviewed": false
   },
   {
@@ -924,6 +959,7 @@
     "source": "https://fr.wiktionary.org/wiki/nonante",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 0,
     "reviewed": false
   },
   {
@@ -946,6 +982,7 @@
     "source": "https://fr.wiktionary.org/wiki/taill%C3%A9_aux_greubons",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -971,6 +1008,7 @@
     "source": "https://fr.wiktionary.org/wiki/carac",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -992,6 +1030,7 @@
     "source": "https://fr.wiktionary.org/wiki/papet",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -1014,6 +1053,7 @@
     "source": "https://fr.wiktionary.org/wiki/abbaye",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -1034,6 +1074,7 @@
     "source": "https://fr.wiktionary.org/wiki/rebibe",
     "licence": "CC BY-SA 4.0",
     "confidence": "medium",
+    "tier": 3,
     "reviewed": false
   },
   {
@@ -1054,6 +1095,7 @@
     "source": "https://fr.wiktionary.org/wiki/%C3%AAtre_%C3%A0_Chancy",
     "licence": "CC BY-SA 4.0",
     "confidence": "medium",
+    "tier": 2,
     "reviewed": false
   },
   {
@@ -1074,6 +1116,7 @@
     "source": "https://fr.wiktionary.org/wiki/b%C3%A9guer",
     "licence": "CC BY-SA 4.0",
     "confidence": "medium",
+    "tier": 3,
     "reviewed": false
   },
   {
@@ -1094,6 +1137,7 @@
     "source": "https://fr.wiktionary.org/wiki/acagner",
     "licence": "CC BY-SA 4.0",
     "confidence": "medium",
+    "tier": 3,
     "reviewed": false
   },
   {
@@ -1114,6 +1158,7 @@
     "source": "https://fr.wiktionary.org/wiki/%C3%A9charavo%C3%BBter",
     "licence": "CC BY-SA 4.0",
     "confidence": "medium",
+    "tier": 3,
     "reviewed": false
   },
   {
@@ -1134,6 +1179,7 @@
     "source": "https://fr.wiktionary.org/wiki/longeole",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -1155,6 +1201,7 @@
     "source": "https://fr.wiktionary.org/wiki/cuchaule",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -1175,6 +1222,7 @@
     "source": "https://fr.wiktionary.org/wiki/moiti%C3%A9-moiti%C3%A9",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -1195,6 +1243,7 @@
     "source": "https://fr.wiktionary.org/wiki/griot",
     "licence": "CC BY-SA 4.0",
     "confidence": "medium",
+    "tier": 2,
     "reviewed": false
   },
   {
@@ -1215,6 +1264,7 @@
     "source": "https://fr.wiktionary.org/wiki/armailli",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 2,
     "reviewed": false
   },
   {
@@ -1235,6 +1285,7 @@
     "source": "https://fr.wiktionary.org/wiki/bredzon",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 2,
     "reviewed": false
   },
   {
@@ -1256,6 +1307,7 @@
     "source": "https://fr.wiktionary.org/wiki/bisse",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -1276,6 +1328,7 @@
     "source": "https://fr.wiktionary.org/wiki/raccard",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 2,
     "reviewed": false
   },
   {
@@ -1296,6 +1349,7 @@
     "source": "https://fr.wiktionary.org/wiki/mayen",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 2,
     "reviewed": false
   },
   {
@@ -1316,6 +1370,7 @@
     "source": "https://fr.wiktionary.org/wiki/brisol%C3%A9e",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -1339,6 +1394,7 @@
     "source": "https://fr.wiktionary.org/wiki/chotte",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 2,
     "reviewed": false
   },
   {
@@ -1360,6 +1416,7 @@
     "source": "https://fr.wiktionary.org/wiki/torr%C3%A9e",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 2,
     "reviewed": false
   },
   {
@@ -1380,6 +1437,7 @@
     "source": "https://fr.wiktionary.org/wiki/La_Tchaux",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 2,
     "reviewed": false
   },
   {
@@ -1400,6 +1458,7 @@
     "source": "https://fr.wiktionary.org/wiki/Neuch",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 2,
     "reviewed": false
   },
   {
@@ -1420,6 +1479,7 @@
     "source": "https://fr.wiktionary.org/wiki/totch%C3%A9",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 2,
     "reviewed": false
   },
   {
@@ -1440,6 +1500,7 @@
     "source": "https://fr.wiktionary.org/wiki/porette",
     "licence": "CC BY-SA 4.0",
     "confidence": "medium",
+    "tier": 2,
     "reviewed": false
   },
   {
@@ -1460,6 +1521,7 @@
     "source": "https://fr.wiktionary.org/wiki/derbon",
     "licence": "CC BY-SA 4.0",
     "confidence": "medium",
+    "tier": 3,
     "reviewed": false
   },
   {
@@ -1480,6 +1542,7 @@
     "source": "https://fr.wiktionary.org/wiki/coquillard",
     "licence": "CC BY-SA 4.0",
     "confidence": "medium",
+    "tier": 2,
     "reviewed": false
   },
   {
@@ -1500,6 +1563,7 @@
     "source": "https://fr.wiktionary.org/wiki/chneuquer",
     "licence": "CC BY-SA 4.0",
     "confidence": "medium",
+    "tier": 3,
     "reviewed": false
   },
   {
@@ -1520,6 +1584,7 @@
     "source": "https://fr.wiktionary.org/wiki/grouler",
     "licence": "CC BY-SA 4.0",
     "confidence": "medium",
+    "tier": 2,
     "reviewed": false
   },
   {
@@ -1540,6 +1605,7 @@
     "source": "https://fr.wiktionary.org/wiki/%C3%A7a_bide",
     "licence": "CC BY-SA 4.0",
     "confidence": "medium",
+    "tier": 2,
     "reviewed": false
   },
   {
@@ -1560,6 +1626,7 @@
     "source": "https://fr.wiktionary.org/wiki/cafignons",
     "licence": "CC BY-SA 4.0",
     "confidence": "medium",
+    "tier": 2,
     "reviewed": false
   },
   {
@@ -1580,6 +1647,7 @@
     "source": "https://fr.wiktionary.org/wiki/p%C3%A8tche",
     "licence": "CC BY-SA 4.0",
     "confidence": "medium",
+    "tier": 2,
     "reviewed": false
   },
   {
@@ -1605,6 +1673,7 @@
     "source": "https://en.wiktionary.org/wiki/Chuchich%C3%A4schtli#Alemannic_German",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -1628,6 +1697,7 @@
     "source": "https://en.wiktionary.org/wiki/Frucht#Alemannic_German",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 2,
     "reviewed": false
   },
   {
@@ -1651,6 +1721,7 @@
     "source": "https://en.wiktionary.org/wiki/Gluggsi#Alemannic_German",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 2,
     "reviewed": false
   },
   {
@@ -1674,6 +1745,7 @@
     "source": "https://en.wiktionary.org/wiki/Hitzgi#Alemannic_German",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 2,
     "reviewed": false
   },
   {
@@ -1698,6 +1770,7 @@
     "source": "https://en.wiktionary.org/wiki/Chindsgi#Alemannic_German",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -1722,6 +1795,7 @@
     "source": "https://en.wiktionary.org/wiki/Brocki#Alemannic_German",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -1742,6 +1816,7 @@
     "source": "https://en.wiktionary.org/wiki/Schn%C3%A4gg#Alemannic_German",
     "licence": "CC BY-SA 4.0",
     "confidence": "medium",
+    "tier": 2,
     "reviewed": false
   },
   {
@@ -1762,6 +1837,7 @@
     "source": "https://en.wiktionary.org/wiki/B%C3%BCtschgi#Alemannic_German",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 2,
     "reviewed": false
   },
   {
@@ -1782,6 +1858,7 @@
     "source": "https://en.wiktionary.org/wiki/Dr%C3%A4mmli#Alemannic_German",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -1802,6 +1879,7 @@
     "source": "https://en.wiktionary.org/wiki/Mugged%C3%A4tscher#Alemannic_German",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 2,
     "reviewed": false
   },
   {
@@ -1822,6 +1900,7 @@
     "source": "https://en.wiktionary.org/wiki/Baareblyy#Alemannic_German",
     "licence": "CC BY-SA 4.0",
     "confidence": "medium",
+    "tier": 3,
     "reviewed": false
   },
   {
@@ -1842,6 +1921,7 @@
     "source": "https://en.wiktionary.org/wiki/sali#Alemannic_German",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -1862,6 +1942,7 @@
     "source": "https://en.wiktionary.org/wiki/Gh%C3%BCder#Alemannic_German",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -1882,6 +1963,7 @@
     "source": "https://en.wiktionary.org/wiki/G%C3%A4ud#Alemannic_German",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -1902,6 +1984,7 @@
     "source": "https://en.wiktionary.org/wiki/hinech#Alemannic_German",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -1922,6 +2005,7 @@
     "source": "https://en.wiktionary.org/wiki/tschou#Alemannic_German",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -1948,6 +2032,7 @@
     "source": "https://en.wiktionary.org/wiki/gr%C3%BCezi#Alemannic_German",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -1972,6 +2057,7 @@
     "source": "https://en.wiktionary.org/wiki/hoi#Alemannic_German",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -1996,6 +2082,7 @@
     "source": "https://en.wiktionary.org/wiki/en_Guete#Alemannic_German",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -2018,6 +2105,7 @@
     "source": "https://en.wiktionary.org/wiki/r%C3%BC%C3%BCdig#Alemannic_German",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -2038,6 +2126,7 @@
     "source": "https://en.wiktionary.org/wiki/Gumel#Alemannic_German",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 2,
     "reviewed": false
   },
   {
@@ -2060,6 +2149,7 @@
     "source": "https://en.wiktionary.org/wiki/B%C3%B6lle#Alemannic_German",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 2,
     "reviewed": false
   },
   {
@@ -2086,6 +2176,7 @@
     "source": "https://en.wiktionary.org/wiki/Tschoope#Alemannic_German",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -2106,6 +2197,7 @@
     "source": "https://en.wiktionary.org/wiki/de_Lombatzi_mache#Alemannic_German",
     "licence": "CC BY-SA 4.0",
     "confidence": "medium",
+    "tier": 3,
     "reviewed": false
   },
   {
@@ -2126,6 +2218,7 @@
     "source": "https://en.wiktionary.org/wiki/Choli#Alemannic_German",
     "licence": "CC BY-SA 4.0",
     "confidence": "medium",
+    "tier": 3,
     "reviewed": false
   },
   {
@@ -2150,6 +2243,7 @@
     "source": "https://en.wiktionary.org/wiki/Gschwellti#Alemannic_German",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 2,
     "reviewed": false
   },
   {
@@ -2173,6 +2267,7 @@
     "source": "https://en.wiktionary.org/wiki/Ch%C3%A4%C3%A4sch%C3%BCechli#Alemannic_German",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -2196,6 +2291,7 @@
     "source": "https://en.wiktionary.org/wiki/Aaschnitt#Alemannic_German",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 2,
     "reviewed": false
   },
   {
@@ -2219,6 +2315,7 @@
     "source": "https://en.wiktionary.org/wiki/Ch%C3%A4tschgummi#Alemannic_German",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -2243,6 +2340,7 @@
     "source": "https://en.wiktionary.org/wiki/B%C3%BCsi#Alemannic_German",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -2266,6 +2364,7 @@
     "source": "https://en.wiktionary.org/wiki/Ch%C3%BCmmispalter#Alemannic_German",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 2,
     "reviewed": false
   },
   {
@@ -2289,6 +2388,7 @@
     "source": "https://en.wiktionary.org/wiki/L%C3%B6li#Alemannic_German",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -2312,6 +2412,7 @@
     "source": "https://en.wiktionary.org/wiki/Chuuderw%C3%A4ltsch#Alemannic_German",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 3,
     "reviewed": false
   },
   {
@@ -2337,6 +2438,7 @@
     "source": "https://en.wiktionary.org/wiki/twinte#Alemannic_German",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 3,
     "reviewed": false
   },
   {
@@ -2360,6 +2462,7 @@
     "source": "https://en.wiktionary.org/wiki/poschte#Alemannic_German",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -2384,6 +2487,7 @@
     "source": "https://en.wiktionary.org/wiki/Migi#Alemannic_German",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -2407,6 +2511,7 @@
     "source": "https://en.wiktionary.org/wiki/Nomi#Alemannic_German",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -2431,6 +2536,7 @@
     "source": "https://en.wiktionary.org/wiki/moorn#Alemannic_German",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -2454,6 +2560,7 @@
     "source": "https://en.wiktionary.org/wiki/gheie#Alemannic_German",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -2477,6 +2584,7 @@
     "source": "https://en.wiktionary.org/wiki/briegge#Alemannic_German",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 2,
     "reviewed": false
   },
   {
@@ -2500,6 +2608,7 @@
     "source": "https://en.wiktionary.org/wiki/g%C3%A4ll#Alemannic_German",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -2523,6 +2632,7 @@
     "source": "https://en.wiktionary.org/wiki/Fiiraabig#Alemannic_German",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -2549,6 +2659,7 @@
     "source": "https://de.wiktionary.org/wiki/z%C3%BCgeln",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -2574,6 +2685,7 @@
     "source": "https://de.wiktionary.org/wiki/Estrich",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -2599,6 +2711,7 @@
     "source": "https://de.wiktionary.org/wiki/Pendenz",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -2624,6 +2737,7 @@
     "source": "https://de.wiktionary.org/wiki/Traktandum",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -2649,6 +2763,7 @@
     "source": "https://de.wiktionary.org/wiki/ringh%C3%B6rig",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 2,
     "reviewed": false
   },
   {
@@ -2675,6 +2790,7 @@
     "source": "https://de.wiktionary.org/wiki/Stutz",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -2700,6 +2816,7 @@
     "source": "https://de.wiktionary.org/wiki/Schwingbesen",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -2726,6 +2843,7 @@
     "source": "https://de.wiktionary.org/wiki/zw%C3%A4g",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -2751,6 +2869,7 @@
     "source": "https://de.wiktionary.org/wiki/urchig",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -2775,6 +2894,7 @@
     "source": "https://de.wiktionary.org/wiki/Ufzgi",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -2800,6 +2920,7 @@
     "source": "https://de.wiktionary.org/wiki/Sommervogel",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -2825,6 +2946,7 @@
     "source": "https://de.wiktionary.org/wiki/T%C3%B6ggelikasten",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -2850,6 +2972,7 @@
     "source": "https://de.wiktionary.org/wiki/W%C3%A4he",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -2875,6 +2998,7 @@
     "source": "https://de.wiktionary.org/wiki/Hans_was_Heiri",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 2,
     "reviewed": false
   },
   {
@@ -2900,6 +3024,7 @@
     "source": "https://de.wiktionary.org/wiki/vom_Schiff_aus",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 2,
     "reviewed": false
   },
   {
@@ -2925,6 +3050,7 @@
     "source": "https://de.wiktionary.org/wiki/Siebensiech",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 2,
     "reviewed": false
   },
   {
@@ -2950,6 +3076,7 @@
     "source": "https://de.wiktionary.org/wiki/rappenspalterisch",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 2,
     "reviewed": false
   },
   {
@@ -2975,6 +3102,7 @@
     "source": "https://de.wiktionary.org/wiki/Putschauto",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -3000,6 +3128,7 @@
     "source": "https://de.wiktionary.org/wiki/B%C3%BCnzli",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -3025,6 +3154,7 @@
     "source": "https://de.wiktionary.org/wiki/Narrenbein",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 2,
     "reviewed": false
   },
   {
@@ -3050,6 +3180,7 @@
     "source": "https://de.wiktionary.org/wiki/s%C3%BCnnelen",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 2,
     "reviewed": false
   },
   {
@@ -3075,6 +3206,7 @@
     "source": "https://de.wiktionary.org/wiki/werweissen",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 2,
     "reviewed": false
   },
   {
@@ -3100,6 +3232,7 @@
     "source": "https://de.wiktionary.org/wiki/Hahnenwasser",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 0,
     "reviewed": false
   },
   {
@@ -3125,6 +3258,7 @@
     "source": "https://de.wiktionary.org/wiki/schletzen",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 2,
     "reviewed": false
   },
   {
@@ -3149,6 +3283,7 @@
     "source": "https://de.wiktionary.org/wiki/Nidle",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 2,
     "reviewed": false
   },
   {
@@ -3174,6 +3309,7 @@
     "source": "https://de.wiktionary.org/wiki/Peterli",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -3199,6 +3335,7 @@
     "source": "https://de.wiktionary.org/wiki/Trottinett",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 0,
     "reviewed": false
   },
   {
@@ -3224,6 +3361,7 @@
     "source": "https://de.wiktionary.org/wiki/Schn%C3%BCrlischrift",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -3249,6 +3387,7 @@
     "source": "https://de.wiktionary.org/wiki/judihui",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 2,
     "reviewed": false
   },
   {
@@ -3274,6 +3413,7 @@
     "source": "https://de.wiktionary.org/wiki/C%C3%BCpli",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -3296,6 +3436,7 @@
     "source": "https://en.wiktionary.org/wiki/azione#Italian",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -3318,6 +3459,7 @@
     "source": "https://it.wikipedia.org/wiki/Lingua_italiana_in_Svizzera",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -3340,6 +3482,7 @@
     "source": "https://it.wikipedia.org/wiki/Lingua_italiana_in_Svizzera",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -3362,6 +3505,7 @@
     "source": "https://it.wikipedia.org/wiki/Lingua_italiana_in_Svizzera",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -3384,6 +3528,7 @@
     "source": "https://it.wikipedia.org/wiki/Lingua_italiana_in_Svizzera",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -3405,6 +3550,7 @@
     "source": "https://it.wikipedia.org/wiki/Lingua_italiana_in_Svizzera",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -3426,6 +3572,7 @@
     "source": "https://it.wikipedia.org/wiki/Lingua_italiana_in_Svizzera",
     "licence": "CC BY-SA 4.0",
     "confidence": "medium",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -3447,6 +3594,7 @@
     "source": "https://it.wikipedia.org/wiki/Lingua_italiana_in_Svizzera",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -3468,6 +3616,7 @@
     "source": "https://it.wikipedia.org/wiki/Lingua_italiana_in_Svizzera",
     "licence": "CC BY-SA 4.0",
     "confidence": "medium",
+    "tier": 2,
     "reviewed": false
   },
   {
@@ -3489,6 +3638,7 @@
     "source": "https://it.wikipedia.org/wiki/Lingua_italiana_in_Svizzera",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -3510,6 +3660,7 @@
     "source": "https://en.wiktionary.org/wiki/mappetta#Italian",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -3531,6 +3682,7 @@
     "source": "https://en.wiktionary.org/wiki/buralista#Italian",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -3552,6 +3704,7 @@
     "source": "https://en.wiktionary.org/wiki/autopostale#Italian",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -3573,6 +3726,7 @@
     "source": "https://en.wiktionary.org/wiki/bucalettere#Italian",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -3594,6 +3748,7 @@
     "source": "https://en.wiktionary.org/wiki/chifer#Italian",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -3615,6 +3770,7 @@
     "source": "https://en.wiktionary.org/wiki/lunghino#Italian",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -3636,6 +3792,7 @@
     "source": "https://en.wiktionary.org/wiki/fotbalino#Italian",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -3657,6 +3814,7 @@
     "source": "https://en.wiktionary.org/wiki/riale#Italian",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 2,
     "reviewed": false
   },
   {
@@ -3678,6 +3836,7 @@
     "source": "https://en.wiktionary.org/wiki/balosso#Italian",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 2,
     "reviewed": false
   },
   {
@@ -3699,6 +3858,7 @@
     "source": "https://en.wiktionary.org/wiki/barba#Italian",
     "licence": "CC BY-SA 4.0",
     "confidence": "medium",
+    "tier": 2,
     "reviewed": false
   },
   {
@@ -3721,6 +3881,7 @@
     "source": "https://en.wiktionary.org/wiki/neh#Italian",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -3742,6 +3903,7 @@
     "source": "https://en.wiktionary.org/wiki/evidente#Italian",
     "licence": "CC BY-SA 4.0",
     "confidence": "medium",
+    "tier": 2,
     "reviewed": false
   },
   {
@@ -3763,6 +3925,7 @@
     "source": "https://it.wikipedia.org/wiki/Lingua_italiana_in_Svizzera",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 0,
     "reviewed": false
   },
   {
@@ -3784,6 +3947,7 @@
     "source": "https://en.wiktionary.org/wiki/disco_su_ghiaccio#Italian",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 0,
     "reviewed": false
   },
   {
@@ -3805,6 +3969,7 @@
     "source": "https://it.wikipedia.org/wiki/Lingua_italiana_in_Svizzera",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 0,
     "reviewed": false
   },
   {
@@ -3826,6 +3991,7 @@
     "source": "https://en.wiktionary.org/wiki/allegra#Romansh",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -3846,6 +4012,7 @@
     "source": "https://en.wiktionary.org/wiki/miez_miur_e_miez_utschi#Romansh",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 3,
     "reviewed": false
   },
   {
@@ -3866,6 +4033,7 @@
     "source": "https://en.wiktionary.org/wiki/utsch%C3%A8_mezm%C3%BCr#Romansh",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 3,
     "reviewed": false
   },
   {
@@ -3886,6 +4054,7 @@
     "source": "https://en.wiktionary.org/wiki/p%C3%BCerch_spinus#Romansh",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 2,
     "reviewed": false
   },
   {
@@ -3906,6 +4075,7 @@
     "source": "https://en.wiktionary.org/wiki/pursch%C3%A8_da_spargn#Romansh",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 2,
     "reviewed": false
   },
   {
@@ -3926,6 +4096,7 @@
     "source": "https://en.wiktionary.org/wiki/risch_melna#Romansh",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 2,
     "reviewed": false
   },
   {
@@ -3946,6 +4117,7 @@
     "source": "https://en.wiktionary.org/wiki/stagiun_morta#Romansh",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 2,
     "reviewed": false
   },
   {
@@ -3966,6 +4138,7 @@
     "source": "https://de.wiktionary.org/wiki/far_chastels_en_l%E2%80%99aria",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -3986,6 +4159,7 @@
     "source": "https://de.wiktionary.org/wiki/leger_las_levitas_a_qualch%C3%BCn",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 3,
     "reviewed": false
   },
   {
@@ -4006,6 +4180,7 @@
     "source": "https://en.wiktionary.org/wiki/savair_gr%C3%A0#Romansh",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 2,
     "reviewed": false
   },
   {
@@ -4026,6 +4201,7 @@
     "source": "https://de.wiktionary.org/wiki/Turitg",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 0,
     "reviewed": false
   },
   {
@@ -4046,6 +4222,7 @@
     "source": "https://de.wiktionary.org/wiki/Lai_dals_Quatter_Chantuns",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 0,
     "reviewed": false
   },
   {
@@ -4066,6 +4243,7 @@
     "source": "https://de.wiktionary.org/wiki/Glaruna",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 0,
     "reviewed": false
   },
   {
@@ -4086,6 +4264,7 @@
     "source": "https://de.wiktionary.org/wiki/gervosa",
     "licence": "CC BY-SA 4.0",
     "confidence": "medium",
+    "tier": 3,
     "reviewed": false
   },
   {
@@ -4106,6 +4285,7 @@
     "source": "https://de.wiktionary.org/wiki/murdieu",
     "licence": "CC BY-SA 4.0",
     "confidence": "medium",
+    "tier": 3,
     "reviewed": false
   },
   {
@@ -4126,6 +4306,7 @@
     "source": "https://en.wiktionary.org/wiki/tgaun#Romansh",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -4146,6 +4327,7 @@
     "source": "https://de.wiktionary.org/wiki/nona",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -4166,6 +4348,7 @@
     "source": "https://de.wiktionary.org/wiki/tat",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -4186,6 +4369,7 @@
     "source": "https://de.wiktionary.org/wiki/pignol_da_Nadal",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -4206,6 +4390,7 @@
     "source": "https://en.wiktionary.org/wiki/gea_bagn#Romansh",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 2,
     "reviewed": false
   },
   {
@@ -4232,6 +4417,7 @@
     "source": "https://fr.wiktionary.org/wiki/bou%C3%A8be",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 2,
     "reviewed": false
   },
   {
@@ -4258,6 +4444,7 @@
     "source": "https://fr.wiktionary.org/wiki/fourre",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -4284,6 +4471,7 @@
     "source": "https://fr.wiktionary.org/wiki/souper",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 0,
     "reviewed": false
   },
   {
@@ -4310,6 +4498,7 @@
     "source": "https://fr.wiktionary.org/wiki/chiclette",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 0,
     "reviewed": false
   },
   {
@@ -4336,6 +4525,7 @@
     "source": "https://fr.wiktionary.org/wiki/cocoler",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -4358,6 +4548,7 @@
     "source": "https://fr.wiktionary.org/wiki/parchet",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 2,
     "reviewed": false
   },
   {
@@ -4384,6 +4575,7 @@
     "source": "https://fr.wiktionary.org/wiki/pateter",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 2,
     "reviewed": false
   },
   {
@@ -4410,6 +4602,7 @@
     "source": "https://fr.wiktionary.org/wiki/piorner",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 2,
     "reviewed": false
   },
   {
@@ -4436,6 +4629,7 @@
     "source": "https://fr.wiktionary.org/wiki/pougner",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 2,
     "reviewed": false
   },
   {
@@ -4462,6 +4656,7 @@
     "source": "https://fr.wiktionary.org/wiki/ronner",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 2,
     "reviewed": false
   },
   {
@@ -4488,6 +4683,7 @@
     "source": "https://fr.wiktionary.org/wiki/traluire",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 3,
     "reviewed": false
   },
   {
@@ -4514,6 +4710,7 @@
     "source": "https://fr.wiktionary.org/wiki/trax",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 0,
     "reviewed": false
   },
   {
@@ -4540,6 +4737,7 @@
     "source": "https://fr.wiktionary.org/wiki/vader",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 2,
     "reviewed": false
   },
   {
@@ -4566,6 +4764,7 @@
     "source": "https://fr.wiktionary.org/wiki/raisinet",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -4592,6 +4791,7 @@
     "source": "https://fr.wiktionary.org/wiki/spagouze",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 0,
     "reviewed": false
   },
   {
@@ -4618,6 +4818,7 @@
     "source": "https://fr.wiktionary.org/wiki/gusignon",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 3,
     "reviewed": false
   },
   {
@@ -4639,6 +4840,7 @@
     "source": "https://fr.wiktionary.org/wiki/trivougner",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 3,
     "reviewed": false
   },
   {
@@ -4665,6 +4867,7 @@
     "source": "https://fr.wiktionary.org/wiki/potringuer",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 3,
     "reviewed": false
   },
   {
@@ -4691,6 +4894,7 @@
     "source": "https://fr.wiktionary.org/wiki/brinner",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 3,
     "reviewed": false
   },
   {
@@ -4717,6 +4921,7 @@
     "source": "https://fr.wiktionary.org/wiki/clopet",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 2,
     "reviewed": false
   },
   {
@@ -4743,6 +4948,7 @@
     "source": "https://fr.wiktionary.org/wiki/gadrouiller",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 3,
     "reviewed": false
   },
   {
@@ -4769,6 +4975,7 @@
     "source": "https://fr.wiktionary.org/wiki/quinquerne",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 3,
     "reviewed": false
   },
   {
@@ -4795,6 +5002,7 @@
     "source": "https://fr.wiktionary.org/wiki/rabaclou",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 3,
     "reviewed": false
   },
   {
@@ -4821,6 +5029,7 @@
     "source": "https://fr.wiktionary.org/wiki/crach%C3%A9e",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 2,
     "reviewed": false
   },
   {
@@ -4847,6 +5056,7 @@
     "source": "https://fr.wiktionary.org/wiki/capite",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 3,
     "reviewed": false
   },
   {
@@ -4867,6 +5077,7 @@
     "source": "https://fr.wiktionary.org/wiki/cramiat",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 3,
     "reviewed": false
   },
   {
@@ -4893,6 +5104,7 @@
     "source": "https://fr.wiktionary.org/wiki/verr%C3%A9e",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -4919,6 +5131,7 @@
     "source": "https://fr.wiktionary.org/wiki/wienerli",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 0,
     "reviewed": false
   },
   {
@@ -4945,6 +5158,7 @@
     "source": "https://fr.wiktionary.org/wiki/matu",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 0,
     "reviewed": false
   },
   {
@@ -4970,6 +5184,7 @@
     "source": "https://fr.wiktionary.org/wiki/tint%C3%A9bin",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 3,
     "reviewed": false
   },
   {
@@ -4990,6 +5205,7 @@
     "source": "https://fr.wiktionary.org/wiki/acafal%C3%A9",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 3,
     "reviewed": false
   },
   {
@@ -5012,6 +5228,7 @@
     "source": "https://fr.wiktionary.org/wiki/brante",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 3,
     "reviewed": false
   },
   {
@@ -5038,6 +5255,7 @@
     "source": "https://fr.wiktionary.org/wiki/bricelet",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -5061,6 +5279,7 @@
     "source": "https://en.wiktionary.org/wiki/N%C3%BCsslisalat#German",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -5084,6 +5303,7 @@
     "source": "https://en.wiktionary.org/wiki/Kehrichtsack#German",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 0,
     "reviewed": false
   },
   {
@@ -5107,6 +5327,7 @@
     "source": "https://en.wiktionary.org/wiki/T%C3%BCrfalle#German",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -5130,6 +5351,7 @@
     "source": "https://en.wiktionary.org/wiki/Badi#German",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -5153,6 +5375,7 @@
     "source": "https://en.wiktionary.org/wiki/Milchkasten#German",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -5176,6 +5399,7 @@
     "source": "https://en.wiktionary.org/wiki/Schleckzeug#German",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -5199,6 +5423,7 @@
     "source": "https://en.wiktionary.org/wiki/Meitschi#German",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -5222,6 +5447,7 @@
     "source": "https://en.wiktionary.org/wiki/jassen#German",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -5245,6 +5471,7 @@
     "source": "https://en.wiktionary.org/wiki/Pneu#German",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 0,
     "reviewed": false
   },
   {
@@ -5268,6 +5495,7 @@
     "source": "https://en.wiktionary.org/wiki/Passerelle#German",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 0,
     "reviewed": false
   },
   {
@@ -5291,6 +5519,7 @@
     "source": "https://en.wiktionary.org/wiki/Velo#German",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 0,
     "reviewed": false
   },
   {
@@ -5314,6 +5543,7 @@
     "source": "https://en.wiktionary.org/wiki/Glace#German",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 0,
     "reviewed": false
   },
   {
@@ -5337,6 +5567,7 @@
     "source": "https://en.wiktionary.org/wiki/R%C3%BCebli#German",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 0,
     "reviewed": false
   },
   {
@@ -5360,6 +5591,7 @@
     "source": "https://en.wiktionary.org/wiki/Billett#German",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 0,
     "reviewed": false
   },
   {
@@ -5383,6 +5615,7 @@
     "source": "https://en.wiktionary.org/wiki/Trottoir#German",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 0,
     "reviewed": false
   },
   {
@@ -5406,6 +5639,7 @@
     "source": "https://en.wiktionary.org/wiki/Lavabo#German",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 0,
     "reviewed": false
   },
   {
@@ -5429,6 +5663,7 @@
     "source": "https://en.wiktionary.org/wiki/Zn%C3%BCni#German",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -5452,6 +5687,7 @@
     "source": "https://en.wiktionary.org/wiki/Zvieri#German",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -5475,6 +5711,7 @@
     "source": "https://en.wiktionary.org/wiki/Abwart#German",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -5498,6 +5735,7 @@
     "source": "https://en.wiktionary.org/wiki/T%C3%B6ff#German",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -5521,6 +5759,7 @@
     "source": "https://en.wiktionary.org/wiki/G%C3%B6tti#German",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 0,
     "reviewed": false
   },
   {
@@ -5544,6 +5783,7 @@
     "source": "https://en.wiktionary.org/wiki/verzeigen#German",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -5567,6 +5807,7 @@
     "source": "https://en.wiktionary.org/wiki/parkieren#German",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 0,
     "reviewed": false
   },
   {
@@ -5590,6 +5831,7 @@
     "source": "https://en.wiktionary.org/wiki/Gipfeli#German",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 0,
     "reviewed": false
   },
   {
@@ -5612,6 +5854,7 @@
     "source": "https://en.wiktionary.org/wiki/Gof#Alemannic German",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 2,
     "reviewed": false
   },
   {
@@ -5632,6 +5875,7 @@
     "source": "https://en.wiktionary.org/wiki/Tuub#Alemannic German",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 3,
     "reviewed": false
   },
   {
@@ -5652,6 +5896,7 @@
     "source": "https://en.wiktionary.org/wiki/Z%C3%A4ltli#Alemannic German",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 3,
     "reviewed": false
   },
   {
@@ -5674,6 +5919,7 @@
     "source": "https://en.wiktionary.org/wiki/g%C3%BCxle#Alemannic German",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -5694,6 +5940,7 @@
     "source": "https://en.wiktionary.org/wiki/liire#Alemannic German",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 3,
     "reviewed": false
   },
   {
@@ -5716,6 +5963,7 @@
     "source": "https://en.wiktionary.org/wiki/chnuuschte#Alemannic German",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 3,
     "reviewed": false
   },
   {
@@ -5736,6 +5984,7 @@
     "source": "https://en.wiktionary.org/wiki/P%C3%A4risou#Alemannic German",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 3,
     "reviewed": false
   },
   {
@@ -5758,6 +6007,7 @@
     "source": "https://en.wiktionary.org/wiki/R%C3%A4geschirm#Alemannic German",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 0,
     "reviewed": false
   },
   {
@@ -5780,6 +6030,7 @@
     "source": "https://en.wiktionary.org/wiki/Chatzesprung#Alemannic German",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 2,
     "reviewed": false
   },
   {
@@ -5800,6 +6051,7 @@
     "source": "https://en.wiktionary.org/wiki/H%C3%A4ppere#Alemannic German",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 3,
     "reviewed": false
   },
   {
@@ -5820,6 +6072,7 @@
     "source": "https://en.wiktionary.org/wiki/H%C3%A4pp%C3%B6ri#Alemannic German",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 3,
     "reviewed": false
   },
   {
@@ -5842,6 +6095,7 @@
     "source": "https://en.wiktionary.org/wiki/balossata#Italian",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 3,
     "reviewed": false
   },
   {
@@ -5863,6 +6117,7 @@
     "source": "https://en.wiktionary.org/wiki/bilux#Italian",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 3,
     "reviewed": false
   },
   {
@@ -5885,6 +6140,7 @@
     "source": "https://en.wiktionary.org/wiki/carta_cucina#Italian",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 0,
     "reviewed": false
   },
   {
@@ -5907,6 +6163,7 @@
     "source": "https://en.wiktionary.org/wiki/confittura#Italian",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 0,
     "reviewed": false
   },
   {
@@ -5929,6 +6186,7 @@
     "source": "https://en.wiktionary.org/wiki/discatore#Italian",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 3,
     "reviewed": false
   },
   {
@@ -5950,6 +6208,7 @@
     "source": "https://en.wiktionary.org/wiki/favonio#Italian",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 0,
     "reviewed": false
   },
   {
@@ -5971,6 +6230,7 @@
     "source": "https://en.wiktionary.org/wiki/laborantina#Italian",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 0,
     "reviewed": false
   },
   {
@@ -5993,6 +6253,7 @@
     "source": "https://en.wiktionary.org/wiki/ordinatore#Italian",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 0,
     "reviewed": false
   },
   {
@@ -6015,6 +6276,7 @@
     "source": "https://en.wiktionary.org/wiki/parchetto#Italian",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 0,
     "reviewed": false
   },
   {
@@ -6036,6 +6298,7 @@
     "source": "https://en.wiktionary.org/wiki/permesso_di_dimora#Italian",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 0,
     "reviewed": false
   },
   {
@@ -6057,6 +6320,7 @@
     "source": "https://en.wiktionary.org/wiki/praticello#Italian",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 0,
     "reviewed": false
   },
   {
@@ -6079,6 +6343,7 @@
     "source": "https://en.wiktionary.org/wiki/riservare#Italian",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 0,
     "reviewed": false
   },
   {
@@ -6100,6 +6365,7 @@
     "source": "https://en.wiktionary.org/wiki/Romandia#Italian",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 0,
     "reviewed": false
   },
   {
@@ -6122,6 +6388,7 @@
     "source": "https://en.wiktionary.org/wiki/Sagex#Italian",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -6144,6 +6411,7 @@
     "source": "https://en.wiktionary.org/wiki/vignetta#Italian",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 0,
     "reviewed": false
   },
   {
@@ -6166,6 +6434,7 @@
     "source": "https://en.wiktionary.org/wiki/Caotina#Italian",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -6187,6 +6456,7 @@
     "source": "https://en.wiktionary.org/wiki/servisol#Italian",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 3,
     "reviewed": false
   },
   {
@@ -6208,6 +6478,7 @@
     "source": "https://en.wiktionary.org/wiki/segno_di_valore#Italian",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -6229,6 +6500,7 @@
     "source": "https://en.wiktionary.org/wiki/sibla#Italian",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 3,
     "reviewed": false
   },
   {
@@ -6250,6 +6522,7 @@
     "source": "https://it.wikipedia.org/wiki/Boccalino",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -6270,6 +6543,7 @@
     "source": "https://it.wikipedia.org/wiki/Zincarlin",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 3,
     "reviewed": false
   },
   {
@@ -6290,6 +6564,7 @@
     "source": "https://en.wiktionary.org/wiki/cudesch#Romansh",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -6310,6 +6585,7 @@
     "source": "https://en.wiktionary.org/wiki/paun#Romansh",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 0,
     "reviewed": false
   },
   {
@@ -6330,6 +6606,7 @@
     "source": "https://en.wiktionary.org/wiki/chaschiel#Romansh",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 0,
     "reviewed": false
   },
   {
@@ -6350,6 +6627,7 @@
     "source": "https://en.wiktionary.org/wiki/muntogna#Romansh",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 0,
     "reviewed": false
   },
   {
@@ -6370,6 +6648,7 @@
     "source": "https://en.wiktionary.org/wiki/naiv#Romansh",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 0,
     "reviewed": false
   },
   {
@@ -6390,6 +6669,7 @@
     "source": "https://en.wiktionary.org/wiki/luf#Romansh",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 0,
     "reviewed": false
   },
   {
@@ -6410,6 +6690,7 @@
     "source": "https://en.wiktionary.org/wiki/uors#Romansh",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 0,
     "reviewed": false
   },
   {
@@ -6430,6 +6711,7 @@
     "source": "https://en.wiktionary.org/wiki/tschierv#Romansh",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 0,
     "reviewed": false
   },
   {
@@ -6450,6 +6732,7 @@
     "source": "https://en.wiktionary.org/wiki/chamutsch#Romansh",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 0,
     "reviewed": false
   },
   {
@@ -6470,6 +6753,7 @@
     "source": "https://en.wiktionary.org/wiki/gat#Romansh",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 0,
     "reviewed": false
   },
   {
@@ -6490,6 +6774,7 @@
     "source": "https://en.wiktionary.org/wiki/vatga#Romansh",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 0,
     "reviewed": false
   },
   {
@@ -6510,6 +6795,7 @@
     "source": "https://en.wiktionary.org/wiki/nosch#Romansh",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 3,
     "reviewed": false
   },
   {
@@ -6530,6 +6816,7 @@
     "source": "https://en.wiktionary.org/wiki/uffant#Romansh",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -6550,6 +6837,7 @@
     "source": "https://en.wiktionary.org/wiki/affon#Romansh",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 3,
     "reviewed": false
   },
   {
@@ -6570,6 +6858,7 @@
     "source": "https://en.wiktionary.org/wiki/tschiel#Romansh",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 0,
     "reviewed": false
   },
   {
@@ -6590,6 +6879,7 @@
     "source": "https://en.wiktionary.org/wiki/f%C3%B6#Romansh",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 1,
     "reviewed": false
   },
   {
@@ -6610,6 +6900,7 @@
     "source": "https://en.wiktionary.org/wiki/god#Romansh",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 0,
     "reviewed": false
   },
   {
@@ -6630,6 +6921,7 @@
     "source": "https://en.wiktionary.org/wiki/vischnanca#Romansh",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 2,
     "reviewed": false
   },
   {
@@ -6650,6 +6942,7 @@
     "source": "https://en.wiktionary.org/wiki/bella#Romansh",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 3,
     "reviewed": false
   },
   {
@@ -6670,6 +6963,7 @@
     "source": "https://en.wiktionary.org/wiki/glina#Romansh",
     "licence": "CC BY-SA 4.0",
     "confidence": "high",
+    "tier": 0,
     "reviewed": false
   }
 ]

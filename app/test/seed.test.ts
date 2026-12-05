@@ -77,6 +77,23 @@ describe("seed coverage", () => {
 		expect(bad).toEqual([]);
 	});
 
+	it("every expression has a tier and every cliché says whether an outsider can answer it", () => {
+		expect(EXPRESSIONS.filter((e) => ![0, 1, 2, 3].includes(e.tier)).map((e) => e.id)).toEqual([]);
+		expect(CLICHES.filter((c) => typeof c.outsider !== "boolean").map((c) => c.id)).toEqual([]);
+	});
+
+	it("tiers spread over every language, and Romansh items are never tier 3 unless from Graubünden", () => {
+		const tiers = new Set(EXPRESSIONS.map((e) => `${e.language}${e.tier}`));
+		for (const language of ["fr", "gsw", "de", "it", "rm"]) {
+			expect(tiers.has(`${language}1`)).toBe(true);
+		}
+		expect(EXPRESSIONS.filter((e) => e.language === "rm" && e.tier === 3 && !e.cantons.includes("GR")).map((e) => e.id)).toEqual([]);
+	});
+
+	it("enough cliché items work for outsiders", () => {
+		expect(CLICHES.filter((c) => c.outsider).length).toBeGreaterThanOrEqual(CLICHES.length / 3);
+	});
+
 	it("no entry uses an em dash", () => {
 		const all = JSON.stringify([SITUATIONS, EXPRESSIONS, CLICHES, PROVERBS, traditions]);
 		expect(all).not.toContain("\u2014");

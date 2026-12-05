@@ -18,6 +18,9 @@ export interface Situation extends Sourced {
 	topic: string;
 }
 
+/** How widely an expression is known where it is used: 0 anyone can guess it, 1 most locals know it, 2 some do, 3 few do. */
+export type Tier = 0 | 1 | 2 | 3;
+
 export interface Expression extends Sourced {
 	id: string;
 	term: string;
@@ -28,6 +31,7 @@ export interface Expression extends Sourced {
 	example?: string;
 	category: string;
 	confidence: "high" | "medium";
+	tier: Tier;
 }
 
 export interface Cliche extends Sourced {
@@ -35,6 +39,8 @@ export interface Cliche extends Sourced {
 	canton: CantonCode | null;
 	prompt: LocalizedText;
 	topic: string;
+	/** Anyone can answer it, without knowing the canton. */
+	outsider: boolean;
 }
 
 export interface Proverb extends Sourced {

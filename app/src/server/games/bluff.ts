@@ -6,8 +6,9 @@ import type { Locale } from "../../shared/locale";
 import { majorityLocale } from "../../shared/locale";
 import { parseJsonObject } from "../apertus";
 import { EXPRESSIONS, type Expression } from "../content";
-import { type GameContext, type GameServer, shuffle } from "../engine";
+import type { GameContext, GameServer } from "../engine";
 import { admitWriters, allDone, humanAnswers, labelAnswers, ownOption, pickWriters, SECOND, sameText, votersOf, writersOf } from "./common";
+import { fairExpressions } from "./coverage";
 
 /** What a player may send, checked before the game sees it. */
 export const bluffActions = z.discriminatedUnion("type", [
@@ -237,7 +238,7 @@ export const bluff: GameServer<State, BluffAction> = {
 			phase: "write",
 			index: 0,
 			locale: majorityLocale(ctx.players()),
-			words: shuffle(PLAYABLE, ctx.random).slice(0, GAMES.bluff.rounds),
+			words: fairExpressions(PLAYABLE, ctx.players(), GAMES.bluff.rounds, ctx.random),
 		} as State;
 		return startRound(state, ctx);
 	},

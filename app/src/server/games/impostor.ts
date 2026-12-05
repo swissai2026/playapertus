@@ -14,12 +14,12 @@ import {
 	languageName,
 	ownOption,
 	type Place,
-	pickWriters,
 	placesFor,
 	SECOND,
 	votersOf,
 	writersOf,
 } from "./common";
+import { MIN_WRITERS, placeFit, writersFor } from "./coverage";
 
 /** What a player may send, checked before the game sees it. */
 export const impostorActions = z.discriminatedUnion("type", [
@@ -70,7 +70,7 @@ function newRound(state: Pick<State, "places" | "situations">, index: number, ct
 	return {
 		place,
 		situation,
-		writers: pickWriters(ctx.players(), index),
+		writers: writersFor(ctx.players(), place, index),
 		answers: {},
 		bot: null,
 		botFailed: false,
@@ -292,7 +292,8 @@ export const impostor: GameServer<State, ImpostorAction> = {
 
 	roster(state, ctx) {
 		if (state.phase === "write") {
-			admitWriters(state.round.writers, ctx);
+			const { writers, place } = state.round;
+			admitWriters(writers, ctx, (p) => placeFit(p, place) < 2 || writers.length < MIN_WRITERS);
 			return maybeStartVote(state, ctx);
 		}
 		if (state.phase === "vote" && allVoted(state, ctx)) return reveal(state, ctx);

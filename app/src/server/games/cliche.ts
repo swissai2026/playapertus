@@ -6,8 +6,9 @@ import type { Locale } from "../../shared/locale";
 import { majorityLocale } from "../../shared/locale";
 import type { Apertus } from "../apertus";
 import { CLICHES, type Cliche } from "../content";
-import { type GameContext, type GameServer, shuffle } from "../engine";
+import type { GameContext, GameServer } from "../engine";
 import { allDone, humanAnswers, SECOND } from "./common";
+import { orderCliches } from "./coverage";
 import { type Candidate, candidates, groupAnswers, sameWord } from "./words";
 
 /** What a player may send, checked before the game sees it. */
@@ -201,11 +202,12 @@ export const cliche: GameServer<State, ClicheAction> = {
 
 	start(ctx) {
 		const players = ctx.players();
-		const home = new Set(players.map((p) => p.canton));
-		// Clichés about the players' own cantons first: they are the experts, and it is funnier.
-		const locale = majorityLocale(players);
-		const ranked = shuffle(CLICHES, ctx.random).sort((a, b) => Number(home.has(b.canton)) - Number(home.has(a.canton)));
-		const state = { phase: "write", index: 0, locale, cliches: ranked.slice(0, GAMES.cliche.rounds) } as State;
+		const state = {
+			phase: "write",
+			index: 0,
+			locale: majorityLocale(players),
+			cliches: orderCliches(CLICHES, players, ctx.random).slice(0, GAMES.cliche.rounds),
+		} as State;
 		return startRound(state, ctx);
 	},
 

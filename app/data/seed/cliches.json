@@ -9,6 +9,7 @@
       "it": "A Berna, la gente è famosa per essere ___."
     },
     "topic": "character",
+    "outsider": true,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -23,6 +24,7 @@
       "it": "Degli zurighesi si dice spesso che sono ___."
     },
     "topic": "character",
+    "outsider": true,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -37,6 +39,7 @@
       "it": "Il sabato a Zurigo tutti vanno ___."
     },
     "topic": "habits",
+    "outsider": false,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -51,6 +54,7 @@
       "it": "Per tre giorni all'anno Basilea è completamente invasa da ___."
     },
     "topic": "habits",
+    "outsider": true,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -65,6 +69,7 @@
       "it": "Il dolce da riportare assolutamente da Basilea è ___."
     },
     "topic": "food",
+    "outsider": true,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -79,6 +84,7 @@
       "it": "Ginevra è conosciuta soprattutto per i suoi ___."
     },
     "topic": "character",
+    "outsider": true,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -93,6 +99,7 @@
       "it": "Ogni dicembre i ginevrini festeggiano l'Escalade rompendo una ___."
     },
     "topic": "habits",
+    "outsider": false,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -107,6 +114,7 @@
       "it": "Nel Canton Vaud, quando qualcuno risponde «peut-être», in realtà intende ___."
     },
     "topic": "character",
+    "outsider": false,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -121,6 +129,7 @@
       "it": "Il piatto che ogni nonna vodese prepara con porri e salsiccia è ___."
     },
     "topic": "food",
+    "outsider": false,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -135,6 +144,7 @@
       "it": "In una domenica di sole, i losannesi vanno ___."
     },
     "topic": "habits",
+    "outsider": false,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -149,6 +159,7 @@
       "it": "I vallesani sono fieri soprattutto del loro ___."
     },
     "topic": "character",
+    "outsider": false,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -163,6 +174,7 @@
       "it": "In Vallese l'unica bevanda accettabile con la raclette è ___."
     },
     "topic": "food",
+    "outsider": false,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -177,6 +189,7 @@
       "it": "In Vallese le mucche d'Hérens non servono solo per il latte, loro ___."
     },
     "topic": "habits",
+    "outsider": false,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -191,6 +204,7 @@
       "it": "A Friburgo la gente passa dal francese al tedesco nel mezzo ___."
     },
     "topic": "language",
+    "outsider": false,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -205,6 +219,7 @@
       "it": "La Bénichon friburghese non sarebbe completa senza ___."
     },
     "topic": "food",
+    "outsider": false,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -219,6 +234,7 @@
       "it": "I neocastellani sostengono di parlare il ___ più puro."
     },
     "topic": "character",
+    "outsider": false,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -233,6 +249,7 @@
       "it": "Nelle montagne neocastellane la gente è famosa per fabbricare ___."
     },
     "topic": "habits",
+    "outsider": false,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -247,6 +264,7 @@
       "it": "I giurassiani sono noti per essere ___."
     },
     "topic": "character",
+    "outsider": false,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -261,6 +279,7 @@
       "it": "Il formaggio che tutti associano al Giura è ___."
     },
     "topic": "food",
+    "outsider": false,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -275,6 +294,7 @@
       "it": "I ticinesi vengono spesso descritti come ___."
     },
     "topic": "character",
+    "outsider": true,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -289,6 +309,7 @@
       "it": "In una sera d'estate in Ticino si mangia in un ___."
     },
     "topic": "food",
+    "outsider": true,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -303,6 +324,7 @@
       "it": "Gli svizzero-tedeschi vanno in Ticino soprattutto per ___."
     },
     "topic": "weather",
+    "outsider": true,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -317,6 +339,7 @@
       "it": "Nei Grigioni la lingua che si sente in un villaggio dipende da ___."
     },
     "topic": "language",
+    "outsider": false,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -331,6 +354,7 @@
       "it": "Il piatto grigionese avvolto nelle foglie di bietola si chiama ___."
     },
     "topic": "food",
+    "outsider": false,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -345,6 +369,7 @@
       "it": "A Lucerna tutta la città impazzisce durante ___."
     },
     "topic": "habits",
+    "outsider": true,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -359,6 +384,7 @@
       "it": "Il vol-au-vent lucernese con vitello e funghi si chiama ___."
     },
     "topic": "food",
+    "outsider": false,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -373,6 +399,7 @@
       "it": "Gli appenzellesi sono famosi per il loro ___."
     },
     "topic": "character",
+    "outsider": true,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -387,6 +414,7 @@
       "it": "La ricetta della salamoia del formaggio di Appenzello è ___."
     },
     "topic": "food",
+    "outsider": false,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -401,6 +429,7 @@
       "it": "A San Gallo la salsiccia arrosto si mangia senza ___."
     },
     "topic": "food",
+    "outsider": false,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -415,6 +444,7 @@
       "it": "Uri è il cantone che tutti attraversano ma dove nessuno ___."
     },
     "topic": "places",
+    "outsider": true,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -429,6 +459,7 @@
       "it": "Zugo è conosciuta soprattutto per i suoi ___."
     },
     "topic": "character",
+    "outsider": true,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -443,6 +474,7 @@
       "it": "La famosa torta di Zugo è imbevuta di ___."
     },
     "topic": "food",
+    "outsider": false,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -457,6 +489,7 @@
       "it": "Svitto ha dato alla Svizzera il suo ___."
     },
     "topic": "places",
+    "outsider": true,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -471,6 +504,7 @@
       "it": "Una volta all'anno a Glarona i cittadini votano alzando ___."
     },
     "topic": "habits",
+    "outsider": false,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -485,6 +519,7 @@
       "it": "I turisti vengono a Sciaffusa soprattutto per vedere ___."
     },
     "topic": "places",
+    "outsider": true,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -499,6 +534,7 @@
       "it": "La Turgovia è così piena di meli che la chiamano ___."
     },
     "topic": "food",
+    "outsider": false,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -513,6 +549,7 @@
       "it": "L'Argovia viene chiamata scherzosamente il cantone dei ___."
     },
     "topic": "character",
+    "outsider": false,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -527,6 +564,7 @@
       "it": "A Soletta tutto va a gruppi di ___."
     },
     "topic": "habits",
+    "outsider": false,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -541,6 +579,7 @@
       "it": "Gli abitanti di Basilea Campagna si irritano quando li si confonde con ___."
     },
     "topic": "character",
+    "outsider": false,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -555,6 +594,7 @@
       "it": "Obvaldo e Nidvaldo si distinguono meglio grazie a ___."
     },
     "topic": "places",
+    "outsider": false,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -569,6 +609,7 @@
       "it": "Da Nidvaldo, la montagna che tutti salgono la domenica è ___."
     },
     "topic": "places",
+    "outsider": false,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -583,6 +624,7 @@
       "it": "Quando soffia il favonio, gli svizzeri gli danno la colpa di ___."
     },
     "topic": "weather",
+    "outsider": true,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -597,6 +639,7 @@
       "it": "A novembre l'Altopiano svizzero è coperto da ___."
     },
     "topic": "weather",
+    "outsider": true,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -611,6 +654,7 @@
       "it": "La regola su cui ogni condominio svizzero è d'accordo è ___."
     },
     "topic": "habits",
+    "outsider": true,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -625,6 +669,7 @@
       "it": "La domenica in Svizzera non bisogna mai ___."
     },
     "topic": "habits",
+    "outsider": true,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -639,6 +684,7 @@
       "it": "Il Röstigraben separa chi dice «merci» da chi dice ___."
     },
     "topic": "language",
+    "outsider": true,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -653,6 +699,7 @@
       "it": "Quando gli svizzero-tedeschi parlano francese, aggiungono sempre ___."
     },
     "topic": "language",
+    "outsider": true,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -667,6 +714,7 @@
       "it": "Una vera fondue svizzera si fa con ___."
     },
     "topic": "food",
+    "outsider": true,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -681,6 +729,7 @@
       "it": "Se perdi il pane nella fondue, devi ___."
     },
     "topic": "food",
+    "outsider": true,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -695,6 +744,7 @@
       "it": "La cosa migliore da mangiare alle 10 del mattino in Svizzera è ___."
     },
     "topic": "food",
+    "outsider": true,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -709,6 +759,7 @@
       "it": "Gli svizzeri sono sempre in anticipo di ___ minuti."
     },
     "topic": "character",
+    "outsider": true,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -723,6 +774,7 @@
       "it": "Il posto più sopravvalutato della Svizzera è ___."
     },
     "topic": "places",
+    "outsider": true,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -737,6 +789,7 @@
       "it": "Chiedi la strada a un bernese e comincerà con ___."
     },
     "topic": "habits",
+    "outsider": true,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -751,6 +804,7 @@
       "it": "Al mercato delle cipolle di Berna non si scappa da ___."
     },
     "topic": "habits",
+    "outsider": false,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -765,6 +819,7 @@
       "it": "Appenzello è così piccolo che lì tutti conoscono ___."
     },
     "topic": "character",
+    "outsider": false,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -779,6 +834,7 @@
       "it": "Se ad Appenzello senti uno jodel, viene di sicuro da ___."
     },
     "topic": "habits",
+    "outsider": false,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -793,6 +849,7 @@
       "it": "Alla fiera OLMA di San Gallo si va soprattutto per ___."
     },
     "topic": "places",
+    "outsider": false,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -807,6 +864,7 @@
       "it": "Nel tunnel del San Gottardo, in macchina, tutti sono occupati a ___."
     },
     "topic": "habits",
+    "outsider": true,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -821,6 +879,7 @@
       "it": "Il Rigi, sopra il Lago dei Quattro Cantoni, è famoso per ___."
     },
     "topic": "places",
+    "outsider": true,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -835,6 +894,7 @@
       "it": "Il formaggio verde e forte di Glarona sa di ___."
     },
     "topic": "food",
+    "outsider": false,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -849,6 +909,7 @@
       "it": "Sciaffusa è così a nord che lì ci si sente più vicini a ___."
     },
     "topic": "places",
+    "outsider": false,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -863,6 +924,7 @@
       "it": "Si va in vacanza sul Lago di Costanza, in Turgovia, per ___."
     },
     "topic": "places",
+    "outsider": true,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -877,6 +939,7 @@
       "it": "In autostrada in Argovia si resta quasi sempre bloccati in ___."
     },
     "topic": "habits",
+    "outsider": true,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -891,6 +954,7 @@
       "it": "Soletta è così affascinante che i visitatori dimenticano ___."
     },
     "topic": "places",
+    "outsider": false,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -905,6 +969,7 @@
       "it": "A Basilea Campagna dicono che la città di Basilea è bella, purché lì non si debba ___."
     },
     "topic": "habits",
+    "outsider": false,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -919,6 +984,7 @@
       "it": "Al Chienbäse di Liestal i pompieri sono probabilmente ___."
     },
     "topic": "habits",
+    "outsider": false,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -933,6 +999,7 @@
       "it": "Per vedere tutto Obvaldo in un giorno ti servirà ___."
     },
     "topic": "places",
+    "outsider": false,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -947,6 +1014,7 @@
       "it": "Il minuscolo Nidvaldo ha comunque il suo ___."
     },
     "topic": "character",
+    "outsider": false,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -961,6 +1029,7 @@
       "it": "A Zurigo la testa del Böögg che esplode predice quanto sarà ___ l'estate."
     },
     "topic": "habits",
+    "outsider": false,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -975,6 +1044,7 @@
       "it": "Al carnevale di Bellinzona, vicino a una guggen, ti serve ___."
     },
     "topic": "habits",
+    "outsider": false,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -989,6 +1059,7 @@
       "it": "Alla festa di San Martino in Ajoie la dieta si comincia ___."
     },
     "topic": "food",
+    "outsider": false,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -1003,6 +1074,7 @@
       "it": "La Festa dei Vignaioli si tiene solo quattro volte per secolo: la maggior parte delle persone la vede ___ volte nella vita."
     },
     "topic": "habits",
+    "outsider": false,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -1017,6 +1089,7 @@
       "it": "Il primo marzo i bambini romanci cercano di scacciare l'inverno con ___."
     },
     "topic": "habits",
+    "outsider": false,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -1031,6 +1104,7 @@
       "it": "Il treno ha due minuti di ritardo: la prima cosa che dice uno svizzero è ___."
     },
     "topic": "habits",
+    "outsider": true,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -1045,6 +1119,7 @@
       "it": "Gli svizzeri parlano di tutto, tranne di ___."
     },
     "topic": "character",
+    "outsider": true,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -1059,6 +1134,7 @@
       "it": "Quando uno svizzero dice «dovremmo bere un caffè uno di questi giorni», in realtà vuol dire ___."
     },
     "topic": "habits",
+    "outsider": true,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -1073,6 +1149,7 @@
       "it": "Su ogni tavolo da aperitivo svizzero c'è una ciotola di ___."
     },
     "topic": "food",
+    "outsider": true,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -1087,6 +1164,7 @@
       "it": "Sul sentiero di montagna ci si saluta dicendo ___."
     },
     "topic": "habits",
+    "outsider": true,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -1101,6 +1179,7 @@
       "it": "Su un sentiero svizzero una cosa è certa: ___."
     },
     "topic": "places",
+    "outsider": true,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -1115,6 +1194,7 @@
       "it": "La carta che c'è nel portafoglio di ogni svizzero è ___."
     },
     "topic": "habits",
+    "outsider": true,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -1129,6 +1209,7 @@
       "it": "Il 1° agosto si accende ___."
     },
     "topic": "habits",
+    "outsider": true,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -1143,6 +1224,7 @@
       "it": "La domenica mattina in un villaggio svizzero si sente ___."
     },
     "topic": "places",
+    "outsider": true,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -1157,6 +1239,7 @@
       "it": "Gli svizzeri diventano all'improvviso molto rumorosi quando ___."
     },
     "topic": "character",
+    "outsider": true,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -1171,6 +1254,7 @@
       "it": "I turisti pensano che tutti gli svizzeri facciano lo jodel, ma in realtà per lo più ___."
     },
     "topic": "language",
+    "outsider": true,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
@@ -1185,6 +1269,7 @@
       "it": "In Svizzera si aspetta al semaforo rosso anche quando ___."
     },
     "topic": "habits",
+    "outsider": true,
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false

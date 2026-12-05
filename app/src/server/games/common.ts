@@ -64,10 +64,10 @@ export function pickWriters(players: GamePlayer[], round: number, max = MAX_WRIT
 	return Array.from({ length: max }, (_, i) => ids[(start + i) % ids.length] as string);
 }
 
-/** Let players who connected after the round started write too, while there is room. */
-export function admitWriters(writers: string[], ctx: GameContext<unknown>) {
+/** Let players who connected after the round started write too, while there is room and they fit. */
+export function admitWriters(writers: string[], ctx: GameContext<unknown>, fits: (player: GamePlayer) => boolean = () => true) {
 	for (const p of ctx.players()) {
-		if (writers.length < MAX_WRITERS && !writers.includes(p.id)) writers.push(p.id);
+		if (writers.length < MAX_WRITERS && !writers.includes(p.id) && fits(p)) writers.push(p.id);
 	}
 }
 
