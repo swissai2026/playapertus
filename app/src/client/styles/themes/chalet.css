@@ -125,7 +125,7 @@ html[data-scheme="dark"][data-style="chalet"] {
 	font-family: var(--s-font-hand);
 	font-size: 1.2em;
 	color: var(--s-sun);
-	-webkit-text-stroke: 0.05em currentColor;
+	-webkit-text-stroke: 0.035em currentColor;
 	paint-order: stroke fill;
 	transform: rotate(-6deg);
 }
