@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { type ReactNode, useEffect, useState } from "react";
 import type { TourAction, TourCard, TourView, Verdict } from "../../shared/games/tour";
 import { VERDICTS } from "../../shared/games/tour";
@@ -38,11 +38,26 @@ export function Tour(props: GameViewProps<TourView>) {
 }
 
 /** What the room judges: a title, and the words Apertus used. A trap looks exactly like a real card. */
-function CardView({ card, text, screen, children }: { card: TourCard; text?: string; screen: boolean; children?: ReactNode }) {
+function CardView({
+	card,
+	text,
+	screen,
+	compact = false,
+	children,
+}: {
+	card: TourCard;
+	text?: string;
+	screen: boolean;
+	compact?: boolean;
+	children?: ReactNode;
+}) {
+	// A long compound word gets a smaller size on the big screen rather than breaking mid-word.
+	const long = Math.max(...card.title.split(/\s+/).map((w) => w.length)) > 11;
+	const big = compact ? (long ? "text-4xl" : "text-5xl") : long ? "text-7xl" : "text-8xl";
 	return (
 		<Card tiltKey={card.title} className={cx("space-y-3 p-5", screen && "space-y-5 p-10")} title="CARD">
-			<p className={cx("display break-words text-4xl leading-none sm:text-5xl", screen && "text-7xl")}>{card.title}</p>
-			{text && <p className={cx("text-balance text-xl leading-snug", screen && "text-4xl")}>{text}</p>}
+			<p className={cx("display break-words leading-none", screen ? big : "text-4xl sm:text-5xl")}>{card.title}</p>
+			{text && <p className={cx("text-balance leading-snug", screen ? (compact ? "text-3xl" : "text-5xl") : "text-xl")}>{text}</p>}
 			{children}
 		</Card>
 	);
@@ -59,13 +74,15 @@ function Verdicts({ view, room, stage, party, screen, me }: GameViewProps<Extrac
 	const spec = useStyle();
 	if (screen) {
 		return (
-			<div className="grid grid-cols-[minmax(0,3fr)_minmax(0,2fr)] items-center gap-10">
+			<div className="space-y-10">
 				<CardView card={view.card} text={view.text} screen />
-				<div className="space-y-8">
-					<h2 className="text-balance text-7xl">{t.games.tour.title}</h2>
-					<p className="flex items-center gap-3 text-3xl text-muted">
-						<TypingDots /> {t.games.tour.deciding}
-					</p>
+				<div className="flex flex-wrap items-center justify-between gap-x-10 gap-y-6">
+					<div className="space-y-3">
+						<h2 className="text-balance text-5xl">{t.games.tour.title}</h2>
+						<p className="flex items-center gap-3 text-3xl text-muted">
+							<TypingDots /> {t.games.tour.deciding}
+						</p>
+					</div>
 					<Progress room={room} done={view.done} />
 				</div>
 			</div>
@@ -118,23 +135,35 @@ function Verdicts({ view, room, stage, party, screen, me }: GameViewProps<Extrac
 /** Expressions are Swiss usage: French reads "Swiss French", German "Swiss High German". */
 const SWISS: Record<string, string> = { fr: "fr-CH", de: "de-CH", it: "it-CH" };
 
+function sourceHost(url: string): string {
+	try {
+		return new URL(url).hostname.replace(/^www\./, "");
+	} catch {
+		return url;
+	}
+}
+
 function Reveal({ view, room, stage, party, screen, me }: GameViewProps<Extract<TourView, { phase: "reveal" }>>) {
 	const t = useT();
 	const locale = useLocale();
 	const spec = useStyle();
 	const cantonName = useCantonName();
+	const reduced = useReducedMotion();
 	const [shown, setShown] = useState(false);
 	useEffect(() => {
 		setShown(false);
-		const timer = window.setTimeout(() => {
-			setShown(true);
-			if (view.check === "wrong") {
-				sound.play("caught");
-				celebrate(screen ? "big" : "small");
-			} else if (view.check === "match") sound.play("escaped");
-		}, 1200);
+		const timer = window.setTimeout(
+			() => {
+				setShown(true);
+				if (view.check === "wrong") {
+					sound.play("caught");
+					celebrate(screen ? "big" : "small");
+				} else if (view.check === "match") sound.play("escaped");
+			},
+			reduced ? 0 : 1200,
+		);
 		return () => window.clearTimeout(timer);
-	}, [view.check, screen]);
+	}, [view.check, screen, reduced]);
 	const myPoints = me ? (view.points[me.id] ?? 0) : 0;
 	const language = view.language ? languageLabel(SWISS[view.language] ?? view.language, locale) : null;
 	const places = view.cantons
@@ -145,27 +174,32 @@ function Reveal({ view, room, stage, party, screen, me }: GameViewProps<Extract<
 
 	const answer = (
 		<motion.div
+			className="min-w-0"
 			initial={{ opacity: 0, y: spec.motion.distance }}
 			animate={shown ? { opacity: 1, y: 0 } : { opacity: 0, y: spec.motion.distance }}
 			transition={spec.motion.enter}
 		>
-			<Card tiltKey={view.card.title} className={cx("space-y-3 bg-good p-5 text-on-good", screen && "space-y-5 p-8")}>
+			<Card tiltKey={view.card.title} className={cx("bg-good text-on-good", screen ? "space-y-5 p-8" : "space-y-3 p-5")}>
 				<div className="label text-on-good">{view.trap ? t.games.tour.truth : t.games.tour.reference}</div>
-				<p className={cx("text-balance text-xl leading-snug", screen && "text-4xl")}>{pick(view.reference, locale)}</p>
+				<p className={cx("text-balance leading-snug", screen ? "text-4xl" : "text-xl")}>{pick(view.reference, locale)}</p>
 				{view.example && (
-					<p className={cx("border-white/40 border-t pt-3 italic", screen && "text-3xl")}>
-						<span className="label text-on-good not-italic">{t.games.tour.example}</span> {view.example}
-					</p>
+					<div className="space-y-1 border-white/40 border-t pt-3">
+						<div className="label text-on-good">{t.games.tour.example}</div>
+						<p className={cx("text-balance italic", screen && "text-2xl leading-snug")}>{view.example}</p>
+					</div>
 				)}
 				{(language || places || view.source) && (
-					<p className={cx("flex flex-wrap items-center gap-x-3 gap-y-1 text-sm", screen && "text-2xl")}>
+					<p className={cx("flex flex-wrap items-center gap-x-3 gap-y-1", screen ? "text-2xl" : "text-sm")}>
 						{language && <span lang={view.language ?? undefined}>{language}</span>}
 						{places && <span>{places}</span>}
-						{view.source && !screen && (
-							<a className="underline" href={view.source} target="_blank" rel="noreferrer">
-								{t.games.tour.source}
-							</a>
-						)}
+						{view.source &&
+							(screen ? (
+								<span>{sourceHost(view.source)}</span>
+							) : (
+								<a className="underline" href={view.source} target="_blank" rel="noreferrer">
+									{t.games.tour.source}
+								</a>
+							))}
 					</p>
 				)}
 			</Card>
@@ -173,57 +207,59 @@ function Reveal({ view, room, stage, party, screen, me }: GameViewProps<Extract<
 	);
 
 	const bars = (
-		<Card className={cx("space-y-3 p-4", screen && "space-y-5 p-8")}>
+		<Card className={cx("space-y-3 p-4", screen && "space-y-4 p-6")}>
 			<div className="label">{t.games.tour.room}</div>
-			{VERDICTS.map((verdict) => {
-				const ids = view.verdicts[verdict];
-				const total = VERDICTS.reduce((n, v) => n + view.verdicts[v].length, 0);
-				return (
-					<div key={verdict} className="space-y-1.5">
-						<div className={cx("flex items-center gap-2 font-bold", screen && "text-3xl")}>
-							<span className={cx("grid size-7 place-items-center rounded-pill", VERDICT_LOOK[verdict].disc, screen && "size-12")}>
-								<Icon name={VERDICT_LOOK[verdict].icon} className={cx("size-4", screen && "size-7")} strokeWidth={3} />
-							</span>
-							{t.games.tour.verdicts[verdict]}
-							<span className="ml-auto tabular-nums">{ids.length}</span>
-						</div>
-						<div className={cx("h-3 overflow-hidden rounded-pill bg-raised", screen && "h-5")}>
-							<motion.div
-								className={cx("h-full rounded-pill", verdict === "ok" ? "bg-good" : verdict === "wrong" ? "bg-bad" : "bg-muted")}
-								initial={{ width: 0 }}
-								animate={{ width: total ? `${(ids.length / total) * 100}%` : 0 }}
-								transition={spec.motion.enter}
-							/>
-						</div>
-						{ids.length > 0 && (
-							<div className="flex flex-wrap gap-2">
-								{ids.map((id) => {
-									const player = playerById(room, id);
-									const local = view.inScope.includes(id);
-									return (
-										<span
-											key={id}
-											className={cx(
-												"flex items-center gap-1.5 rounded-pill py-0.5 pr-2.5 pl-0.5 text-sm",
-												screen && "text-2xl",
-												local && "bg-raised",
-											)}
-										>
-											<Avatar id={id} name={player?.name ?? "?"} size={screen ? 40 : 24} />
-											{player?.name}
-											{local && (
-												<Icon name="pin" className={cx("size-3.5 text-accent-ink", screen && "size-6")} aria-label={t.games.tour.local} />
-											)}
-										</span>
-									);
-								})}
+			<div className={cx("space-y-3", screen && "grid grid-cols-3 items-start gap-8 space-y-0")}>
+				{VERDICTS.map((verdict) => {
+					const ids = view.verdicts[verdict];
+					const total = VERDICTS.reduce((n, v) => n + view.verdicts[v].length, 0);
+					return (
+						<div key={verdict} className="space-y-1.5">
+							<div className={cx("flex items-center gap-2 font-bold", screen && "text-2xl")}>
+								<span className={cx("grid size-7 place-items-center rounded-pill", VERDICT_LOOK[verdict].disc, screen && "size-12")}>
+									<Icon name={VERDICT_LOOK[verdict].icon} className={cx("size-4", screen && "size-7")} strokeWidth={3} />
+								</span>
+								{t.games.tour.verdicts[verdict]}
+								<span className="ml-auto tabular-nums">{ids.length}</span>
 							</div>
-						)}
-					</div>
-				);
-			})}
+							<div className={cx("h-3 overflow-hidden rounded-pill bg-raised", screen && "h-5")}>
+								<motion.div
+									className={cx("h-full rounded-pill", verdict === "ok" ? "bg-good" : verdict === "wrong" ? "bg-bad" : "bg-muted")}
+									initial={{ width: 0 }}
+									animate={{ width: total ? `${(ids.length / total) * 100}%` : 0 }}
+									transition={spec.motion.enter}
+								/>
+							</div>
+							{ids.length > 0 && (
+								<div className="flex flex-wrap gap-2">
+									{ids.map((id) => {
+										const player = playerById(room, id);
+										const local = view.inScope.includes(id);
+										return (
+											<span
+												key={id}
+												className={cx(
+													"flex items-center gap-1.5 rounded-pill py-0.5 pr-2.5 pl-0.5",
+													screen ? "text-2xl" : "text-sm",
+													local && "bg-raised",
+												)}
+											>
+												<Avatar id={id} name={player?.name ?? "?"} size={screen ? 40 : 24} />
+												{player?.name}
+												{local && (
+													<Icon name="pin" className={cx("size-3.5 text-accent-ink", screen && "size-6")} aria-label={t.games.tour.local} />
+												)}
+											</span>
+										);
+									})}
+								</div>
+							)}
+						</div>
+					);
+				})}
+			</div>
 			{view.inScope.length > 0 && (
-				<p className={cx("flex items-center gap-1.5 text-muted text-sm", screen && "text-2xl")}>
+				<p className={cx("flex items-center gap-1.5 text-muted", screen ? "text-2xl" : "text-sm")}>
 					<Icon name="pin" className={cx("size-3.5", screen && "size-6")} /> {t.games.tour.localHelp}
 				</p>
 			)}
@@ -233,26 +269,26 @@ function Reveal({ view, room, stage, party, screen, me }: GameViewProps<Extract<
 	const headlineTone = view.trap ? "text-bad" : view.check === "wrong" ? "text-good" : "text-bot";
 	if (screen) {
 		return (
-			<div className="grid grid-cols-2 items-start gap-10">
-				<div className="space-y-6">
-					{headline && (
-						<motion.h2
-							className={cx("text-balance text-7xl", headlineTone)}
-							initial={{ scale: 0.7, opacity: 0 }}
-							animate={shown ? { scale: 1, opacity: 1 } : { scale: 0.7, opacity: 0 }}
-							transition={spec.motion.enter}
-						>
-							{headline}
-						</motion.h2>
-					)}
-					<CardView card={view.card} text={view.text} screen />
-					{view.trap && <p className="text-balance font-bold text-3xl">{t.games.tour.trapHelp}</p>}
-					<FlagBar stage={stage} party={party} me={me} screen />
-				</div>
-				<div className="space-y-6">
+			<div className="space-y-6">
+				<div className="grid grid-cols-2 items-start gap-10">
+					<div className="space-y-5">
+						{headline && (
+							<motion.h2
+								className={cx("text-balance text-7xl", headlineTone)}
+								initial={{ scale: 0.7, opacity: 0 }}
+								animate={shown ? { scale: 1, opacity: 1 } : { scale: 0.7, opacity: 0 }}
+								transition={spec.motion.enter}
+							>
+								{headline}
+							</motion.h2>
+						)}
+						<CardView card={view.card} text={view.text} screen compact />
+						{view.trap && <p className="text-balance font-bold text-3xl">{t.games.tour.trapHelp}</p>}
+					</div>
 					{answer}
-					{bars}
 				</div>
+				{bars}
+				<FlagBar stage={stage} party={party} me={me} screen />
 			</div>
 		);
 	}
@@ -269,7 +305,7 @@ function Reveal({ view, room, stage, party, screen, me }: GameViewProps<Extract<
 			</CardView>
 			{view.trap && (
 				<motion.p
-					className={cx("text-balance font-bold text-lg", screen && "text-3xl")}
+					className={cx("text-balance font-bold", screen ? "text-3xl" : "text-lg")}
 					initial={{ opacity: 0 }}
 					animate={{ opacity: shown ? 1 : 0 }}
 				>

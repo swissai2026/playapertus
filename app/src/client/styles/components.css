@@ -108,6 +108,7 @@
 		border-radius: var(--s-radius-pill);
 		border: var(--s-chip-border, var(--s-control-border));
 		background: var(--s-raised);
+		color: var(--s-ink);
 		font-size: 0.85em;
 		font-weight: 600;
 		/* One line when it fits; a label wider than its box wraps rather than spilling out. */

@@ -55,7 +55,7 @@ function Situation({ view, screen }: { view: Pick<ImpostorView, "place" | "promp
 					<span className="label">{cantonName(view.place.canton)}</span>
 				)}
 			</div>
-			<p className={cx("display text-2xl leading-tight sm:text-3xl", screen && "text-5xl")}>“{pick(view.prompt, locale)}”</p>
+			<p className={cx("display leading-tight", screen ? "text-5xl" : "text-2xl sm:text-3xl")}>“{pick(view.prompt, locale)}”</p>
 			<p className="mt-3 text-muted">{t.games.impostor.placeLine(view.place.town)}</p>
 		</Card>
 	);

@@ -32,7 +32,7 @@ export function HowToPlay({ game, screen = false, aside }: { game: GameId; scree
 			<GameIcon game={game} className={cx("size-16 shrink-0", screen && "size-24")} />
 			<div className="min-w-0 flex-1">
 				<div className="label">{t.howTo.title}</div>
-				<h2 className={cx("text-balance text-3xl sm:text-4xl", screen && "text-5xl")}>{pick(GAMES[game].name, locale)}</h2>
+				<h2 className={cx("text-balance", screen ? "text-5xl" : "text-3xl sm:text-4xl")}>{pick(GAMES[game].name, locale)}</h2>
 			</div>
 			{aside}
 		</div>
@@ -50,7 +50,7 @@ export function HowToPlay({ game, screen = false, aside }: { game: GameId; scree
 					<span className={cx("grid size-12 shrink-0 place-items-center rounded-pill bg-accent text-on-accent", screen && "size-16")}>
 						<Icon name={RULE_ICONS[game][i] as IconName} className={screen ? "size-8" : "size-6"} />
 					</span>
-					<p className={cx("text-lg leading-snug", screen && "text-2xl")}>{rule}</p>
+					<p className={cx("leading-snug", screen ? "text-2xl" : "text-lg")}>{rule}</p>
 				</motion.li>
 			))}
 		</ol>

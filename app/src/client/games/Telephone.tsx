@@ -99,7 +99,7 @@ function Travel({ view, room, screen }: GameViewProps<Extract<TelephoneView, { p
 					</motion.span>
 				))}
 			</div>
-			<p className={cx("text-center text-xl", screen && "text-4xl")} role="status">
+			<p className={cx("text-center", screen ? "text-4xl" : "text-xl")} role="status">
 				{t.games.telephone.travelling(view.arrived, view.total)}
 			</p>
 			<div className="mx-auto h-3 max-w-md overflow-hidden rounded-pill bg-raised">
@@ -123,7 +123,7 @@ function Result({ text, route, screen }: { text: string; route: string[]; screen
 				<span className="label block">{t.games.telephone.result}</span>
 				<Route route={route} active={route.length - 1} />
 			</div>
-			<p className={cx("display text-2xl leading-snug sm:text-3xl", screen && "text-5xl")}>“{text}”</p>
+			<p className={cx("display leading-snug", screen ? "text-5xl" : "text-2xl sm:text-3xl")}>“{text}”</p>
 		</Card>
 	);
 }
@@ -207,7 +207,7 @@ function RevealPhase({ view, room, stage, party, screen, me }: GameViewProps<Ext
 								)}
 								{last && <span className="label">{t.games.telephone.result}</span>}
 							</div>
-							<p className={cx("text-lg", screen && "text-3xl")} lang={view.route[i] === "other" ? undefined : view.route[i]}>
+							<p className={screen ? "text-3xl" : "text-lg"} lang={view.route[i] === "other" ? undefined : view.route[i]}>
 								{text}
 							</p>
 						</motion.li>

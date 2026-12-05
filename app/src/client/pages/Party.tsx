@@ -361,10 +361,10 @@ function RoundCard({ game, round, rounds, model }: { game: GameId; round: number
 function InviteCard({ room, qr, big = false, className }: { room: RoomView; qr: boolean; big?: boolean; className?: string }) {
 	const t = useT();
 	return (
-		<Card className={cx("text-center", big ? "flex flex-col justify-center p-5" : "p-4", className)} title="LINK">
+		<Card className={cx("text-center", big && qr ? "flex flex-col justify-center p-5" : "p-4", className)} title="LINK">
 			<div className="label">{t.party.joinAt}</div>
-			<div className={cx("font-mono", big && "text-xl")}>{window.location.host}</div>
-			<div className={cx("display my-2 tracking-[0.2em]", big ? "text-6xl" : "text-4xl")}>{room.code}</div>
+			<div className={cx("font-mono", big && qr && "text-xl")}>{window.location.host}</div>
+			<div className={cx("display tracking-[0.2em]", big && qr ? "my-2 text-6xl" : "my-1 text-4xl")}>{room.code}</div>
 			{qr && <QrCode value={joinUrl(room.code)} className={cx("mx-auto", big ? "w-full max-w-72" : "w-36")} />}
 		</Card>
 	);
@@ -373,18 +373,28 @@ function InviteCard({ room, qr, big = false, className }: { room: RoomView; qr: 
 /** Everyone in the party, best score first. */
 function Roster({ room, big = false, className }: { room: RoomView; big?: boolean; className?: string }) {
 	const t = useT();
+	// Past four players the big screen uses tighter rows without cantons, so the roster keeps a readable size.
+	const dense = big && room.players.length > 4;
+	const rows = (
+		<AnimatePresence>
+			{[...room.players]
+				.sort((a, b) => b.score - a.score)
+				.map((p) => (
+					<RosterRow key={p.id} id={p.id} name={p.name} connected={p.connected} canton={p.canton} score={p.score} big={big} dense={dense} />
+				))}
+		</AnimatePresence>
+	);
 	return (
 		<Card className={cx(big ? "flex flex-col p-5" : "p-4", className)} title="ROSTER">
 			<div className="label mb-3">{t.party.players}</div>
-			<ul className={big ? "min-h-0 space-y-4 overflow-hidden" : "space-y-2"}>
-				<AnimatePresence>
-					{[...room.players]
-						.sort((a, b) => b.score - a.score)
-						.map((p) => (
-							<RosterRow key={p.id} id={p.id} name={p.name} connected={p.connected} canton={p.canton} score={p.score} big={big} />
-						))}
-				</AnimatePresence>
-			</ul>
+			{big ? (
+				// Everyone stays on the big screen: a long roster shrinks to fit the card instead of losing its last rows.
+				<FitHeight grow={false} className="min-h-0 flex-1">
+					<ul className={dense ? "space-y-2" : "space-y-4"}>{rows}</ul>
+				</FitHeight>
+			) : (
+				<ul className="space-y-2">{rows}</ul>
+			)}
 		</Card>
 	);
 }
@@ -397,6 +407,7 @@ const RosterRow = memo(function RosterRow({
 	canton,
 	score,
 	big,
+	dense,
 }: {
 	id: string;
 	name: string;
@@ -404,21 +415,22 @@ const RosterRow = memo(function RosterRow({
 	canton: string | null;
 	score: number;
 	big: boolean;
+	dense: boolean;
 }) {
 	const spec = useStyle();
 	return (
 		<motion.li
 			layout
-			className="flex items-center gap-3"
+			className={cx("flex min-w-0 items-center", dense ? "gap-2" : "gap-3")}
 			initial={{ opacity: 0, x: 30 }}
 			animate={{ opacity: 1, x: 0 }}
 			exit={{ opacity: 0 }}
 			transition={spec.motion.enter}
 		>
-			<Avatar id={id} name={name} size={big ? 52 : 32} dim={!connected} />
-			<span className={cx("flex-1 truncate font-bold", big && "text-2xl", !connected && "text-muted")}>{name}</span>
-			{canton && <span className={cx("font-mono text-muted", big ? "text-base" : "text-sm")}>{canton}</span>}
-			<span className={cx("display tabular-nums", big ? "text-3xl" : "text-lg")}>
+			<Avatar id={id} name={name} size={dense ? 36 : big ? 52 : 32} dim={!connected} />
+			<span className={cx("flex-1 truncate font-bold", big && (dense ? "text-xl" : "text-2xl"), !connected && "text-muted")}>{name}</span>
+			{canton && !dense && <span className={cx("font-mono text-muted", big ? "text-base" : "text-sm")}>{canton}</span>}
+			<span className={cx("display tabular-nums", dense ? "text-2xl" : big ? "text-3xl" : "text-lg")}>
 				<CountUp value={score} />
 			</span>
 		</motion.li>

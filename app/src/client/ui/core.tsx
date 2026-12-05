@@ -97,10 +97,6 @@ export function ScrollX({ label, className, children }: { label: string; classNa
 	);
 }
 
-/**
- * Shrinks its content to the height it is given, never grows it: a big screen
- * shows everything at once instead of hiding the end below the fold.
- */
 /** Most a TV view grows its content to fill the screen; past this, text gets cartoonish. */
 const MAX_FIT = 1.6;
 
@@ -108,8 +104,9 @@ const MAX_FIT = 1.6;
  * Scales its content so it fills the box height: down when it overflows, up (to MAX_FIT) when it leaves room.
  * To scale up it lays the content out on a narrower width, so the scaled result still spans the box exactly.
  * The clip keeps a margin around the box, so glows and shadows of the content fade out instead of ending in a hard edge.
+ * With `grow` off it only ever shrinks: a list that fits stays at its own size.
  */
-export function FitHeight({ className, children }: { className?: string; children: ReactNode }) {
+export function FitHeight({ className, children, grow = true }: { className?: string; children: ReactNode; grow?: boolean }) {
 	const outer = useRef<HTMLDivElement>(null);
 	const inner = useRef<HTMLDivElement>(null);
 	useLayoutEffect(() => {
@@ -128,7 +125,7 @@ export function FitHeight({ className, children }: { className?: string; childre
 			let scale = 1;
 			const natural = heightAt(1);
 			if (natural > height) scale = height / natural;
-			else {
+			else if (grow) {
 				let lo = 1;
 				let hi = MAX_FIT;
 				for (let i = 0; i < 6; i++) {
@@ -150,7 +147,7 @@ export function FitHeight({ className, children }: { className?: string; childre
 		observer.observe(content);
 		measure();
 		return () => observer.disconnect();
-	}, []);
+	}, [grow]);
 	return (
 		<div ref={outer} className={cx("overflow-clip [overflow-clip-margin:2.5rem]", className)}>
 			<div ref={inner}>{children}</div>

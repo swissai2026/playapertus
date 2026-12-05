@@ -36,7 +36,7 @@ function Sentence({ view, screen, fill }: { view: ClicheView; screen: boolean; f
 					<Icon name="pin" className="size-4" /> {cantonName(code)}
 				</Chip>
 			)}
-			<p lang={view.lang} className={cx("display text-2xl leading-snug sm:text-3xl", screen && "text-5xl")}>
+			<p lang={view.lang} className={cx("display leading-snug", screen ? "text-5xl" : "text-2xl sm:text-3xl")}>
 				{before}
 				<span className="inline-block min-w-[4ch] border-current border-b-4 px-1 text-center align-baseline">
 					{fill ? (
@@ -116,7 +116,7 @@ function RevealPhase({ view, room, stage, party, screen, me }: GameViewProps<Ext
 								aria-hidden
 							/>
 							<div className="relative flex items-center gap-3">
-								<span className={cx("flex-1 font-bold text-lg", screen && "text-2xl")}>{c.word}</span>
+								<span className={cx("flex-1 font-bold", screen ? "text-2xl" : "text-lg")}>{c.word}</span>
 								<AvatarStack size={screen ? 40 : 24} room={room} ids={c.players} />
 								<span className="w-14 text-right font-mono text-sm tabular-nums screen:w-24 screen:text-2xl">
 									{f.probability(c.probability)}
@@ -131,7 +131,7 @@ function RevealPhase({ view, room, stage, party, screen, me }: GameViewProps<Ext
 						const mine = me !== null && g.players.includes(me.id);
 						return (
 							<div key={g.text} className={cx("card flex items-center gap-3 px-4 py-3 screen:px-6 screen:py-5", mine && "ring-4 ring-pop")}>
-								<span className={cx("flex-1 text-lg", screen && "text-2xl")}>{g.text}</span>
+								<span className={cx("flex-1", screen ? "text-2xl" : "text-lg")}>{g.text}</span>
 								<AvatarStack size={screen ? 40 : 24} room={room} ids={g.players} />
 								<span className="text-muted text-sm screen:text-xl">
 									{g.players.length > 1 ? t.games.cliche.sameAs(g.players.length - 1) : t.games.cliche.unique}

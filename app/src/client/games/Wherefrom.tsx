@@ -39,7 +39,7 @@ function Prompt({ prompt, screen }: { prompt: LocalizedText; screen: boolean }) 
 	const locale = useLocale();
 	return (
 		<Card tiltKey={prompt.en} className={cx("p-5", screen && "p-8")}>
-			<p className={cx("display text-2xl leading-tight sm:text-3xl", screen && "text-5xl")}>“{pick(prompt, locale)}”</p>
+			<p className={cx("display leading-tight", screen ? "text-5xl" : "text-2xl sm:text-3xl")}>“{pick(prompt, locale)}”</p>
 		</Card>
 	);
 }
@@ -61,7 +61,7 @@ function Said({
 		<div className="flex items-end gap-3">
 			<Avatar id={subject} name={player?.name ?? "?"} size={screen ? 72 : 48} />
 			<motion.p
-				className={cx("card rounded-bl-none px-4 py-3 text-xl", screen && "px-6 py-4 text-4xl")}
+				className={cx("card rounded-bl-none px-4 py-3", screen ? "px-6 py-4 text-4xl" : "text-xl")}
 				initial={{ opacity: 0, scale: 0.8, x: -10 }}
 				animate={{ opacity: 1, scale: 1, x: 0 }}
 				lang="und"

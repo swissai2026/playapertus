@@ -73,7 +73,7 @@ function WordCard({ word, screen, compact = false }: { word: BluffWord; screen: 
 	return (
 		<Card tiltKey={word.term} className={cx("p-5 text-center", screen && "p-10")} title="WORD">
 			<Chip tone="accent">{label}</Chip>
-			<p className={cx("display mt-3 break-words text-5xl leading-none sm:text-6xl", screen && "text-8xl")} lang={word.language}>
+			<p className={cx("display mt-3 break-words leading-none", screen ? "text-8xl" : "text-5xl sm:text-6xl")} lang={word.language}>
 				{word.term}
 			</p>
 			<p className="mt-4 text-muted text-sm">

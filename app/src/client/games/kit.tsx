@@ -287,7 +287,7 @@ export function PointsBadge({ points, delay = 0.6 }: { points: number; delay?: n
 
 /** Which Apertus model spoke: a small chip, readable on any style. */
 export function ModelTag({ model, className }: { model: string; className?: string }) {
-	return <Chip className={cx("font-medium text-ink text-xs normal-case tracking-normal", className)}>{modelLabel(model)}</Chip>;
+	return <Chip className={cx("font-medium text-xs normal-case tracking-normal", className)}>{modelLabel(model)}</Chip>;
 }
 
 /** Apertus as a character, with a speech bubble. */
@@ -448,7 +448,7 @@ export function VoteOptions({
 						)}
 					>
 						<OptionKey letter={o.key} active={chosen} />
-						<span className={cx("min-w-0 flex-1 break-words pt-1.5 text-lg", screen && "text-3xl")}>
+						<span className={cx("min-w-0 flex-1 break-words pt-1.5", screen ? "text-3xl" : "text-lg")}>
 							{isOwn && <Chip className="mb-1.5 flex w-fit">{t.games.impostor.yours}</Chip>}
 							{o.text}
 						</span>
