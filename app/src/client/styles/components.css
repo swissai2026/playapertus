@@ -80,6 +80,10 @@
 		outline: none;
 		transition: box-shadow var(--s-fast, 120ms) ease;
 	}
+	/* Many lines in a pill would read as a balloon: a text area rounds like a card at most. */
+	textarea.field {
+		border-radius: min(var(--s-radius-control), var(--s-radius-card));
+	}
 	.field::placeholder {
 		color: var(--s-muted);
 	}
