@@ -315,14 +315,15 @@ export const fr: Messages = {
 		bfsSource: "Population : Office fédéral de la statistique (OFS), STATPOP 2025. Frontières : swisstopo.",
 	},
 	leaders: {
-		title: "Chasseurs de bots",
-		help: (min: number) => `Qui démasque Apertus le plus souvent. Noms réservés avec au moins ${min} votes.`,
+		title: "Les plus perspicaces",
+		help: (min: number) =>
+			`Qui répond juste le plus souvent, tous jeux confondus. Vrais joueurs avec un nom réservé et au moins ${min} votes.`,
 		week: "Cette semaine",
 		all: "Depuis le début",
 		empty: "Personne n'a encore assez de votes. Et si c'était toi ?",
 		votes: (n: number) => (n <= 1 ? `${n} vote` : `${n} votes`),
 		cantonsTitle: "Cantons cette semaine",
-		cantonsHelp: "Part des votes qui ont démasqué Apertus, selon le canton des joueurs.",
+		cantonsHelp: "Part de bonnes réponses cette semaine, selon le canton des joueurs.",
 		you: (rate: string, votes: number) => `Toi : ${rate} sur ${votes} ${votes <= 1 ? "vote" : "votes"}`,
 		claimToAppear: "Réserve ton nom pour apparaître ici.",
 		moreVotes: (n: number) => (n <= 1 ? "Encore 1 vote pour apparaître ici." : `Encore ${n} votes pour apparaître ici.`),

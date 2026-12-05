@@ -331,24 +331,25 @@ const JUDGED = "c.correct IS NOT NULL";
 const MIN_VOTES = 20;
 const WEEK_MS = 7 * 24 * 3600 * 1000;
 
-async function hunters(d1: D1Database, since: number, scope: Scope): Promise<Hunter[]> {
+/** Named people only, and only real ones: a ranking of simulated players would mislead. */
+async function hunters(d1: D1Database, since: number): Promise<Hunter[]> {
 	return all<Hunter>(
 		d1,
 		`SELECT p.handle, p.canton, COUNT(*) AS votes, AVG(c.correct) AS rate
 		 FROM contributions c JOIN players p ON p.id = c.player_id
-		 WHERE ${JUDGED} AND p.handle IS NOT NULL AND p.credit = 1 AND p.source IN ${sources(scope)} AND c.created_at >= ?
+		 WHERE ${JUDGED} AND p.handle IS NOT NULL AND p.credit = 1 AND p.source = 'play' AND c.created_at >= ?
 		 GROUP BY p.id HAVING votes >= ? ORDER BY rate DESC, votes DESC LIMIT 20`,
 		since,
 		MIN_VOTES,
 	);
 }
 
-/** Bot hunters (claimed, credited names only) and cantons, each ranked by one clean rate. */
+/** The sharpest players (claimed, credited names only) and cantons, each ranked by their share of right answers. */
 export async function leaderboard(d1: D1Database, viewer: string | null, scope: Scope): Promise<Leaderboard> {
 	const weekAgo = Date.now() - WEEK_MS;
 	const [week, allTime, cantons, you] = await Promise.all([
-		hunters(d1, weekAgo, scope),
-		hunters(d1, 0, scope),
+		hunters(d1, weekAgo),
+		hunters(d1, 0),
 		all<Leaderboard["cantons"][number]>(
 			d1,
 			`SELECT p.canton, COUNT(*) AS votes, AVG(c.correct) AS rate

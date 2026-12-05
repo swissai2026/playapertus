@@ -8,7 +8,7 @@ import { usePlayerId } from "../lib/identity";
 import { cx, DOT, Segmented } from "../ui/core";
 import { Bars, ChartCard } from "./charts";
 
-/** Bot hunters and cantons, each ranked by one rate that does not depend on who else was in the room. */
+/** The sharpest players and cantons, each ranked by one rate that does not depend on who else was in the room. */
 export function Leaderboard({ scope }: { scope: Scope }) {
 	const t = useT();
 	const player = usePlayerId();
