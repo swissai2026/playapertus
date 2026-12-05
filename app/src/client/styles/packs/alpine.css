@@ -1,5 +1,0 @@
-/* Loaded on its own: only a visitor of this style downloads its tokens, chrome and font faces. */
-@import "@fontsource-variable/fraunces/wght.css";
-@import "@fontsource-variable/instrument-sans/wght.css";
-@import "@fontsource-variable/jetbrains-mono/wght.css";
-@import "../themes/alpine.css" layer(components);

@@ -1,16 +1,17 @@
 /**
  * Screenshots of pages in every site style, for visual review.
  *
- *   bun scripts/shots.ts [--styles fete,neon] [--schemes light,dark] [--pages /,/atlas] [--out /tmp/shots] [--phone] [--host http://localhost:5173]
+ *   bun scripts/shots.ts [--styles fete,retro] [--schemes light,dark] [--pages /,/atlas] [--out /tmp/shots] [--phone] [--host http://localhost:5173]
  */
 import { chromium } from "playwright";
+import { STYLE_IDS } from "../src/shared/look";
 import { parseArgs } from "./args";
 import { startTestServer } from "./test-server";
 
 const args = parseArgs();
 
 const base = args.get("host") ?? (await startTestServer({ copyDevData: true })).base;
-const styles = (args.get("styles") ?? "fete,swiss,neon,retro,alpine").split(",");
+const styles = (args.get("styles") ?? STYLE_IDS.join(",")).split(",");
 const schemes = (args.get("schemes") ?? "light").split(",");
 const pages = (args.get("pages") ?? "/").split(",");
 const out = args.get("out") ?? "/tmp/shots";

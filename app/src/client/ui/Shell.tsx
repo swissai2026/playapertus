@@ -32,11 +32,9 @@ export function Shell({ children, bare = false }: { children: ReactNode; bare?: 
 		);
 	}
 	return (
-		<div className={cx("shell flex min-h-dvh flex-col", spec.nav === "rail" && "lg:flex-row", spec.shell === "terminal" && "p-2 sm:p-4")}>
+		<div className={cx("shell flex min-h-dvh flex-col", spec.shell === "terminal" && "p-2 sm:p-4")}>
 			<Backdrop />
-			{spec.nav === "rail" && <Rail />}
 			<div className={cx("flex min-w-0 flex-1 flex-col", spec.shell === "terminal" && "border-2 border-double border-ink")}>
-				<Topline />
 				<Header />
 				<main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-16">{children}</main>
 				{spec.nav === "dock" && (
@@ -61,42 +59,13 @@ function Wordmark() {
 				{t.app.name}
 			</span>
 		);
-	if (spec.shell === "cabinet") return <span className="display text-2xl text-accent-ink">PLAY★APERTUS</span>;
-	if (spec.shell === "scatter" || spec.shell === "float")
+	if (spec.shell === "scatter")
 		return (
-			<motion.span className="display text-2xl" whileHover={{ rotate: spec.motion.tilt ? -3 : 0 }}>
+			<motion.span className="display text-2xl" whileHover={{ rotate: -3 }}>
 				{t.app.name}
 			</motion.span>
 		);
 	return <span className="wordmark display text-2xl">{t.app.name}</span>;
-}
-
-/** The line above the header: the edition line of a newspaper, or a banner that scrolls past. */
-function Topline() {
-	const spec = useStyle();
-	const t = useT();
-	const locale = useSettings((s) => s.locale);
-	if (spec.topline === "none") return null;
-	if (spec.topline === "dateline") {
-		const now = new Date();
-		const day = Math.floor((now.getTime() - new Date(now.getFullYear(), 0, 0).getTime()) / 86400000);
-		return (
-			<div className="topline" aria-hidden>
-				<span>No. {day}</span>
-				<span>{now.toLocaleDateString(locale, { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</span>
-				<span>CHF 2.50</span>
-			</div>
-		);
-	}
-	const banner = Array.from({ length: 8 }, () => `${t.app.name.toUpperCase()} ★`).join(" ");
-	return (
-		<div className="topline" aria-hidden>
-			<div className="topline-track">
-				<span>{banner}</span>
-				<span>{banner}</span>
-			</div>
-		</div>
-	);
 }
 
 const NAV_ICONS: Record<(typeof NAV)[number]["key"], IconName> = { play: "star", daily: "fire", atlas: "map", me: "bot" };
@@ -124,14 +93,9 @@ function NavLinks() {
 			>
 				{spec.shell === "grid" && <span className="mr-1 font-mono text-muted text-xs">0{i + 1}</span>}
 				{spec.shell === "terminal" && (active ? "▸ " : "  ")}
-				{spec.nav !== "inline" && (
-					<span className="nav-mark" aria-hidden>
-						<span className="nav-num">{i + 1}</span>
-						<Icon name={NAV_ICONS[n.key]} className="nav-icon size-5" />
-					</span>
-				)}
-				<span className="nav-label">{t.nav[n.key]}</span>
-				{spec.nav === "inline" && active && spec.shell !== "terminal" && spec.shell !== "grid" && (
+				{spec.nav === "dock" && <Icon name={NAV_ICONS[n.key]} />}
+				<span>{t.nav[n.key]}</span>
+				{spec.shell === "scatter" && active && (
 					<motion.span
 						layoutId="nav-underline"
 						className="absolute inset-x-2 -bottom-0.5 h-1 rounded-pill bg-accent"
@@ -143,15 +107,6 @@ function NavLinks() {
 	});
 }
 
-/** A column down the left edge on wide screens. */
-function Rail() {
-	return (
-		<nav className="site-rail sticky top-0 hidden h-dvh shrink-0 lg:flex">
-			<NavLinks />
-		</nav>
-	);
-}
-
 function Header() {
 	const t = useT();
 	const spec = useStyle();
@@ -161,17 +116,15 @@ function Header() {
 		<header
 			className={cx(
 				"site-header sticky top-0 z-40 mb-6",
-				spec.shell === "float" && "px-3 pt-3",
 				spec.shell === "scatter" && "px-3 pt-3",
 				spec.shell === "grid" && "border-ink border-b-2 bg-bg",
 				spec.shell === "terminal" && "border-ink border-b-2 bg-bg",
-				spec.shell === "cabinet" && "border-line border-b bg-bg/70 backdrop-blur",
 			)}
 		>
 			<div
 				className={cx(
 					"site-bar mx-auto flex max-w-6xl flex-wrap items-center gap-x-2 px-4 py-2",
-					(spec.shell === "float" || spec.shell === "scatter") && "card px-4",
+					spec.shell === "scatter" && "card px-4",
 					spec.shell === "grid" && "py-4",
 				)}
 			>
@@ -200,16 +153,6 @@ function Header() {
 					</nav>
 				)}
 			</div>
-			{spec.nav === "strip" && (
-				<nav className="site-strip mx-auto grid max-w-6xl grid-cols-4">
-					<NavLinks />
-				</nav>
-			)}
-			{spec.nav === "rail" && (
-				<nav className="site-nav mx-auto flex max-w-6xl justify-center gap-1 px-4 pb-2 lg:hidden">
-					<NavLinks />
-				</nav>
-			)}
 			<SettingsSheet open={settingsOpen} onClose={() => setSettingsOpen(false)} />
 		</header>
 	);
@@ -374,7 +317,7 @@ export function StylePicker({ value, onChange }: { value: StyleId; onChange: (s:
 		};
 	}, []);
 	return (
-		<div className={cx("grid grid-cols-2 gap-3 sm:grid-cols-3", !ready && "invisible")}>
+		<div className={cx("grid grid-cols-2 gap-3", !ready && "invisible")}>
 			{STYLE_IDS.map((id) => (
 				<button
 					key={id}

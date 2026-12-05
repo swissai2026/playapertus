@@ -1,8 +1,0 @@
-/* Loaded on its own: only a visitor of this style downloads its tokens, chrome and font faces. */
-@import "@fontsource-variable/bricolage-grotesque/wght.css";
-@import "@fontsource-variable/dm-sans/wght.css";
-@import "@fontsource/caveat-brush/latin-400.css";
-@import "@fontsource/caveat-brush/latin-ext-400.css";
-@import "@fontsource-variable/jetbrains-mono/wght.css";
-@import "../themes/riso.css" layer(components);
-@import "../chrome/riso.css";

@@ -44,105 +44,53 @@ interface Voice {
 	bend: number;
 	/** Low-pass cutoff in Hz, or 0 for none. */
 	filter: number;
-	/** Add a detuned twin for width. */
-	detune: number;
 	/** Partials as [ratio, gain] for bell-like tones. */
 	partials: [number, number][];
 	gain: number;
 }
 
 const VOICES: Record<Pack, Voice> = {
-	toy: { wave: "triangle", attack: 0.005, release: 0.18, bend: -5, filter: 0, detune: 0, partials: [[2, 0.15]], gain: 0.5 },
-	click: { wave: "sine", attack: 0.002, release: 0.07, bend: 0, filter: 0, detune: 0, partials: [], gain: 0.45 },
-	synth: { wave: "sawtooth", attack: 0.01, release: 0.25, bend: 0, filter: 2400, detune: 9, partials: [], gain: 0.22 },
-	bleep: { wave: "square", attack: 0.001, release: 0.06, bend: 0, filter: 3200, detune: 0, partials: [], gain: 0.16 },
-	bell: {
-		wave: "sine",
-		attack: 0.004,
-		release: 0.9,
-		bend: 0,
-		filter: 0,
-		detune: 0,
-		partials: [
-			[2.76, 0.25],
-			[5.4, 0.08],
-		],
-		gain: 0.4,
-	},
-	press: { wave: "square", attack: 0.001, release: 0.09, bend: -3, filter: 1900, detune: 0, partials: [], gain: 0.17 },
+	toy: { wave: "triangle", attack: 0.005, release: 0.18, bend: -5, filter: 0, partials: [[2, 0.15]], gain: 0.5 },
+	click: { wave: "sine", attack: 0.002, release: 0.07, bend: 0, filter: 0, partials: [], gain: 0.45 },
+	bleep: { wave: "square", attack: 0.001, release: 0.06, bend: 0, filter: 3200, partials: [], gain: 0.16 },
 	wood: {
 		wave: "triangle",
 		attack: 0.002,
 		release: 0.2,
 		bend: 0,
 		filter: 2600,
-		detune: 0,
 		partials: [
 			[3.9, 0.35],
 			[9.2, 0.1],
 		],
 		gain: 0.5,
 	},
-	rave: { wave: "sawtooth", attack: 0.004, release: 0.16, bend: 5, filter: 3800, detune: 14, partials: [], gain: 0.2 },
-	chime: {
-		wave: "sine",
-		attack: 0.003,
-		release: 0.7,
-		bend: 0,
-		filter: 0,
-		detune: 0,
-		partials: [
-			[2, 0.35],
-			[3, 0.2],
-			[4.2, 0.08],
-		],
-		gain: 0.36,
-	},
-	zine: { wave: "triangle", attack: 0.003, release: 0.14, bend: 3, filter: 2400, detune: 18, partials: [[2, 0.1]], gain: 0.4 },
 };
 
 const ROOT: Record<Pack, number> = {
 	toy: 523.25,
 	click: 880,
-	synth: 220,
 	bleep: 440,
-	bell: 659.25,
-	press: 330,
 	wood: 392,
-	rave: 277.18,
-	chime: 587.33,
-	zine: 349.23,
 };
 
 const BEAT: Record<Pack, number> = {
 	toy: 0.42,
 	click: 0.3,
-	synth: 0.36,
 	bleep: 0.3,
-	bell: 0.5,
-	press: 0.28,
 	wood: 0.4,
-	rave: 0.3,
-	chime: 0.45,
-	zine: 0.36,
 };
 
 /** Per-pack loudness of the whole effects bus, so no style stands out. Set from offline measurements. */
 export const SFX_TRIM: Record<Pack, number> = {
 	toy: 0.88,
 	click: 0.92,
-	synth: 2.4,
 	bleep: 1.7,
-	bell: 0.49,
-	press: 2.09,
 	wood: 0.91,
-	rave: 2.59,
-	chime: 0.6,
-	zine: 1.07,
 };
 
-/** Packs whose taps and ticks come with a short burst of noise: a stamp on newsprint, a card on a printing drum. */
-const SCRATCH: Partial<Record<Pack, number>> = { click: 0.4, press: 0.55, zine: 0.3 };
+/** Packs whose taps and ticks come with a short burst of noise, like a key snapping down. */
+const SCRATCH: Partial<Record<Pack, number>> = { click: 0.4 };
 
 /** A note: [semitones from the pack's root, start (beats), length (beats), level (default 1)]. */
 type Note = [number, number, number, number?];
@@ -454,22 +402,18 @@ function note(ctx: BaseAudioContext, out: AudioNode, freq: number, at: number, l
 		...voice.partials.map(([r, g]) => [r, g, "sine"] as [number, number, OscillatorType]),
 	];
 	for (const [ratio, gain, wave] of oscillators) {
-		const twins = voice.detune && ratio === 1 ? [-voice.detune, voice.detune] : [0];
-		for (const cents of twins) {
-			const osc = ctx.createOscillator();
-			osc.type = wave;
-			osc.detune.value = cents;
-			const f = freq * ratio;
-			if (voice.bend) {
-				osc.frequency.setValueAtTime(f * 2 ** (voice.bend / 12), at);
-				osc.frequency.exponentialRampToValueAtTime(f, at + 0.05);
-			} else osc.frequency.setValueAtTime(f, at);
-			const g = ctx.createGain();
-			g.gain.value = gain / twins.length;
-			osc.connect(g).connect(env);
-			osc.start(at);
-			osc.stop(stopAt);
-		}
+		const osc = ctx.createOscillator();
+		osc.type = wave;
+		const f = freq * ratio;
+		if (voice.bend) {
+			osc.frequency.setValueAtTime(f * 2 ** (voice.bend / 12), at);
+			osc.frequency.exponentialRampToValueAtTime(f, at + 0.05);
+		} else osc.frequency.setValueAtTime(f, at);
+		const g = ctx.createGain();
+		g.gain.value = gain;
+		osc.connect(g).connect(env);
+		osc.start(at);
+		osc.stop(stopAt);
 	}
 }
 

@@ -12,14 +12,8 @@ const LOCALE_CHUNKS = ["de", "fr", "it"];
 const FIRST_PAINT_FONTS: Record<string, string[]> = {
 	fete: ["bagel-fat-one-latin-400-normal-", "nunito-latin-wght-normal-"],
 	swiss: ["inter-tight-latin-wght-normal-", "instrument-sans-latin-wght-normal-"],
-	neon: ["chakra-petch-latin-400-normal-"],
 	retro: ["vt323-latin-400-normal-", "space-mono-latin-400-normal-"],
-	alpine: ["fraunces-latin-wght-normal-", "instrument-sans-latin-wght-normal-"],
-	kiosk: ["anton-latin-400-normal-", "archivo-latin-wght-normal-"],
 	chalet: ["young-serif-latin-400-normal-", "lora-latin-wght-normal-"],
-	rave: ["unbounded-latin-wght-normal-", "rubik-latin-wght-normal-"],
-	post: ["overpass-latin-wght-normal-", "overpass-mono-latin-wght-normal-"],
-	riso: ["bricolage-grotesque-latin-wght-normal-", "dm-sans-latin-wght-normal-"],
 };
 
 /**

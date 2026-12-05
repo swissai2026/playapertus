@@ -168,7 +168,7 @@ Colour scheme is a second, independent choice next to the style: Light, Dark
 or System (default, follows `prefers-color-scheme` and updates live).
 
 - Every style has a designed light and dark palette (not an automatic
-  invert). Styles keep their identity in both: Neon light is still neon,
+  invert). Styles keep their identity in both: Terminal 79 light is still a terminal,
   Fête dark is still a party.
 - Tokens resolve from `[data-style][data-scheme]`, so components never know
   the scheme. Set `color-scheme` so native controls, scrollbars and form

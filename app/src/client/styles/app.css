@@ -66,14 +66,8 @@
 /* Per-style variants, for the few places a component must differ. */
 @custom-variant fete (&:where([data-style="fete"], [data-style="fete"] *));
 @custom-variant swiss (&:where([data-style="swiss"], [data-style="swiss"] *));
-@custom-variant neon (&:where([data-style="neon"], [data-style="neon"] *));
 @custom-variant retro (&:where([data-style="retro"], [data-style="retro"] *));
-@custom-variant alpine (&:where([data-style="alpine"], [data-style="alpine"] *));
-@custom-variant kiosk (&:where([data-style="kiosk"], [data-style="kiosk"] *));
 @custom-variant chalet (&:where([data-style="chalet"], [data-style="chalet"] *));
-@custom-variant rave (&:where([data-style="rave"], [data-style="rave"] *));
-@custom-variant post (&:where([data-style="post"], [data-style="post"] *));
-@custom-variant riso (&:where([data-style="riso"], [data-style="riso"] *));
 @custom-variant screen (&:where([data-view="screen"], [data-view="screen"] *));
 /* Phones on their side: height is the scarce dimension, not width. */
 @custom-variant short (@media (max-height: 30rem));

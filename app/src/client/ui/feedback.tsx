@@ -91,49 +91,8 @@ export function QrCode({ value, className }: { value: string; className?: string
 	);
 }
 
-/** Number that counts up when it changes: digits roll, or flip like a departure board. */
+/** Number that rolls up to its new value when it changes. */
 export const CountUp = memo(function CountUp({ value, className }: { value: number; className?: string }) {
-	return useStyle().counter === "flip" ? (
-		<FlipCount value={value} className={className} />
-	) : (
-		<RollCount value={value} className={className} />
-	);
-});
-
-/** Each digit is a split-flap cell; those that change flip through the numbers in between. */
-function FlipCount({ value, className }: { value: number; className?: string }) {
-	const [shown, setShown] = useState(value);
-	const from = useRef(value);
-	useEffect(() => {
-		const start = from.current;
-		from.current = value;
-		if (start === value) return;
-		const steps = Math.min(8, Math.abs(value - start));
-		let i = 0;
-		const timer = window.setInterval(() => {
-			i += 1;
-			setShown(i >= steps ? value : Math.round(start + ((value - start) * i) / steps));
-			if (i >= steps) window.clearInterval(timer);
-		}, 90);
-		return () => window.clearInterval(timer);
-	}, [value]);
-	const text = shown.toLocaleString("de-CH");
-	return (
-		<span className={cx("tabular-nums", className)}>
-			<span className="sr-only">{value.toLocaleString("de-CH")}</span>
-			<span aria-hidden>
-				{[...text].map((ch, i) => (
-					// biome-ignore lint/suspicious/noArrayIndexKey: a cell flips when its position shows a new character
-					<span key={`${i}-${ch}`} className="flap">
-						{ch}
-					</span>
-				))}
-			</span>
-		</span>
-	);
-}
-
-function RollCount({ value, className }: { value: number; className?: string }) {
 	const mv = useMotionValue(value);
 	const rounded = useTransform(mv, (v) => Math.round(v).toLocaleString("de-CH"));
 	useEffect(() => {
@@ -141,7 +100,7 @@ function RollCount({ value, className }: { value: number; className?: string }) 
 		return () => controls.stop();
 	}, [mv, value]);
 	return <motion.span className={cx("tabular-nums", className)}>{rounded}</motion.span>;
-}
+});
 
 /** Text that types itself out in typewriter styles, fades in elsewhere. */
 export function Reveal({ text, className, speed = 28 }: { text: string; className?: string; speed?: number }) {

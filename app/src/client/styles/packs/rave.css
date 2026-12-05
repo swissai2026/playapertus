@@ -1,6 +1,0 @@
-/* Loaded on its own: only a visitor of this style downloads its tokens, chrome and font faces. */
-@import "@fontsource-variable/unbounded/wght.css";
-@import "@fontsource-variable/rubik/wght.css";
-@import "@fontsource-variable/jetbrains-mono/wght.css";
-@import "../themes/rave.css" layer(components);
-@import "../chrome/rave.css";

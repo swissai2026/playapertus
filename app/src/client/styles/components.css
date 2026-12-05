@@ -9,7 +9,6 @@
 		border: var(--s-card-border);
 		border-radius: var(--s-radius-card);
 		box-shadow: var(--s-shadow-card);
-		backdrop-filter: var(--s-card-backdrop, none);
 		position: relative;
 	}
 

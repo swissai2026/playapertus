@@ -1,5 +1,5 @@
 /** The site styles, in picker order. */
-export const STYLE_IDS = ["fete", "swiss", "neon", "retro", "alpine", "kiosk", "chalet", "rave", "post", "riso"] as const;
+export const STYLE_IDS = ["fete", "swiss", "retro", "chalet"] as const;
 export type StyleId = (typeof STYLE_IDS)[number];
 
 export const SCHEMES = ["system", "light", "dark"] as const;

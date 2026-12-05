@@ -2,9 +2,9 @@
 /**
  * Load speed of the production build on a slow phone: Slow 4G (1.6 Mbit/s, 150 ms) and a 4x slower CPU.
  * Reports what each page downloads on a first visit (bytes on the wire, with brotli as the CDN sends it)
- * and LCP, FCP, CLS and TBT, in several site styles. Needs a build first.
+ * and LCP, FCP, CLS and TBT, in every site style. Needs a build first.
  *
- *   npx vite build && bun scripts/perf.ts [--styles fete,neon,riso] [--pages /,party,tv,/atlas,/daily] [--runs 3] [--port 5193]
+ *   npx vite build && bun scripts/perf.ts [--styles fete,retro] [--pages /,party,tv,/atlas,/daily] [--runs 3] [--port 5193]
  *
  * --dist names another build output to measure, e.g. a copy of an earlier build.
  * "party" is /p/CODE and "tv" is /p/CODE?screen=1, for a room the script creates.
@@ -14,10 +14,11 @@ import { spawn } from "node:child_process";
 import { brotliCompressSync } from "node:zlib";
 import { chromium, type Page } from "playwright";
 import { en } from "../src/client/i18n/en";
+import { STYLE_IDS } from "../src/shared/look";
 import { parseArgs } from "./args";
 
 const args = parseArgs();
-const styles = (args.get("styles") ?? "fete,neon,riso").split(",");
+const styles = (args.get("styles") ?? STYLE_IDS.join(",")).split(",");
 const pages = (args.get("pages") ?? "/,party,tv,/atlas,/daily").split(",");
 const runs = Number(args.get("runs") ?? 3);
 const port = Number(args.get("port") ?? 5193);
