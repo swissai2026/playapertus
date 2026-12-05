@@ -28,7 +28,9 @@ export function Leaderboard({ scope }: { scope: Scope }) {
 function Hunters({ board }: { board: Board }) {
 	const t = useT();
 	const f = useFormat();
-	const [period, setPeriod] = useState<"week" | "all">("week");
+	const [picked, setPeriod] = useState<"week" | "all" | null>(null);
+	// Open on this week, unless nobody qualifies yet and all time has someone to show.
+	const period = picked ?? (board.week.length === 0 && board.all.length > 0 ? "all" : "week");
 	const rows = board[period];
 	return (
 		<ChartCard title={t.leaders.title} help={t.leaders.help(board.minVotes)}>
