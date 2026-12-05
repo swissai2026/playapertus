@@ -101,7 +101,9 @@
 		background: var(--s-raised);
 		font-size: 0.85em;
 		font-weight: 600;
-		white-space: nowrap;
+		/* One line when it fits; a label wider than its box wraps rather than spilling out. */
+		max-width: 100%;
+		text-wrap: balance;
 	}
 
 	.label {
