@@ -49,15 +49,17 @@ function Doodles({ quiet }: { quiet: boolean }) {
 function NeonFloor() {
 	return (
 		<div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden>
-			<div className="absolute inset-x-0 top-0 h-1/2 bg-[radial-gradient(ellipse_at_50%_100%,color-mix(in_srgb,var(--s-accent)_35%,transparent),transparent_60%)] [mask:linear-gradient(to_bottom,#000_70%,transparent)]" />
-			<div className="absolute top-[42%] left-1/2 size-[38vmin] -translate-x-1/2 rounded-full bg-[linear-gradient(180deg,#fff35c,#ff2bd6_70%)] opacity-70 [mask:repeating-linear-gradient(180deg,#000_0_10px,transparent_10px_14px)]" />
-			<div className="absolute inset-x-[-50%] bottom-0 h-[55%] origin-bottom [transform:perspective(400px)_rotateX(62deg)]">
+			{/* The sun sets into the horizon, low on the screen so text rarely crosses it. The tilted grid's far edge lands about 9% up. */}
+			<div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_45%_at_50%_91%,color-mix(in_srgb,var(--s-accent)_35%,transparent),transparent)]" />
+			<div className="absolute inset-x-0 top-0 bottom-[9%] overflow-hidden">
+				<div className="absolute bottom-0 left-1/2 size-[38vmin] -translate-x-1/2 translate-y-[45%] rounded-full bg-[linear-gradient(180deg,#fff35c,#ff2bd6_70%)] opacity-70 [mask:repeating-linear-gradient(180deg,#000_0_10px,transparent_10px_14px)]" />
+			</div>
+			<div className="absolute inset-x-[-50%] bottom-0 h-[30%] origin-bottom [mask-image:linear-gradient(to_top,#000_35%,transparent)] [transform:perspective(400px)_rotateX(62deg)]">
 				<motion.div
 					className="absolute inset-0 bg-[linear-gradient(var(--grid)_2px,transparent_2px),linear-gradient(90deg,var(--grid)_2px,transparent_2px)] [--grid:color-mix(in_srgb,var(--s-pop)_55%,transparent)] bg-[size:60px_60px]"
 					animate={{ backgroundPositionY: ["0px", "60px"] }}
 					transition={{ duration: 1.6, repeat: Number.POSITIVE_INFINITY, ease: "linear" }}
 				/>
-				<div className="absolute inset-0 bg-[linear-gradient(to_top,transparent,var(--s-bg)_85%)]" />
 			</div>
 		</div>
 	);
