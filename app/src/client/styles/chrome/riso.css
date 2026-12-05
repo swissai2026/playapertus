@@ -9,9 +9,7 @@
 	padding-block: 1rem 0.5rem;
 }
 [data-style="riso"] .wordmark {
-	display: inline-flex;
-	align-items: center;
-	gap: 0.35em;
+	display: inline-block;
 	padding: 0.1em 0.45em 0.15em;
 	background: var(--s-sun);
 	color: var(--s-on-sun);

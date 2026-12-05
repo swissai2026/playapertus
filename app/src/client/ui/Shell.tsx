@@ -11,7 +11,7 @@ import { STYLE_IDS, type StyleId } from "../styles/styles";
 import { Backdrop } from "./Backdrop";
 import { Button, cx, DOT, Segmented, Toggle as Switch } from "./core";
 import { Sheet } from "./feedback";
-import { ApertusMark, Icon, type IconName, SwissFlag } from "./icons";
+import { Icon, type IconName, SwissFlag } from "./icons";
 
 const NAV = [
 	{ to: "/", key: "play" },
@@ -54,34 +54,21 @@ function Wordmark() {
 	const spec = useStyle();
 	const t = useT();
 	if (spec.shell === "terminal") return <span className="display text-2xl">&gt; PLAY_APERTUS</span>;
-	const mark = <ApertusMark className="h-[0.8em] shrink-0" />;
 	if (spec.shell === "grid")
 		return (
-			<span className="display flex items-center gap-2 font-black text-2xl">
-				<ApertusMark className="h-[0.8em] shrink-0 text-accent" />
+			<span className="display flex items-baseline gap-1 font-black text-2xl">
+				<span className="inline-block size-4 bg-accent" />
 				{t.app.name}
 			</span>
 		);
-	if (spec.shell === "cabinet")
-		return (
-			<span className="display flex items-center gap-2 text-2xl text-accent-ink">
-				{mark}
-				PLAY★APERTUS
-			</span>
-		);
+	if (spec.shell === "cabinet") return <span className="display text-2xl text-accent-ink">PLAY★APERTUS</span>;
 	if (spec.shell === "scatter" || spec.shell === "float")
 		return (
-			<motion.span className="display flex items-center gap-2 text-2xl" whileHover={{ rotate: spec.motion.tilt ? -3 : 0 }}>
-				{mark}
+			<motion.span className="display text-2xl" whileHover={{ rotate: spec.motion.tilt ? -3 : 0 }}>
 				{t.app.name}
 			</motion.span>
 		);
-	return (
-		<span className="wordmark display flex items-center gap-2 text-2xl">
-			{mark}
-			<span>{t.app.name}</span>
-		</span>
-	);
+	return <span className="wordmark display text-2xl">{t.app.name}</span>;
 }
 
 /** The line above the header: the edition line of a newspaper, or a banner that scrolls past. */
