@@ -189,20 +189,7 @@ function Steps({ rows, beat, me, screen }: { rows: Final[]; beat: Beat; me: Play
 				const shown = beat >= 4 - place;
 				return (
 					<li key={place} className={cx("flex min-w-0 flex-col items-center", STEP_ORDER[place])}>
-						<div className={cx("flex min-h-28 w-full flex-wrap items-end justify-center gap-1", screen && "min-h-52 gap-3")}>
-							{step.rows.map((r, i) => (
-								<OnStep
-									key={r.id}
-									row={r}
-									place={place}
-									shown={shown}
-									index={i}
-									crowd={step.rows.length}
-									mine={r.id === me?.id}
-									screen={screen}
-								/>
-							))}
-						</div>
+						<OnStep rows={step.rows} place={place} shown={shown} me={me} screen={screen} />
 						<div
 							className={cx(
 								"mt-2 grid w-full place-items-center rounded-t-card border-2 border-line border-b-0",
@@ -223,61 +210,81 @@ function Steps({ rows, beat, me, screen }: { rows: Final[]; beat: Beat; me: Play
 	);
 }
 
-/** One player on a step: hidden until the step is revealed, then dropped in with their score. */
+/**
+ * Who stands on a step: hidden until the step is revealed, then dropped in. A tie shares one score,
+ * so it shows once under the names.
+ */
 function OnStep({
-	row: r,
+	rows,
 	place,
 	shown,
-	index,
-	crowd,
-	mine,
+	me,
 	screen,
 }: {
-	row: Final;
+	rows: Final[];
 	place: 1 | 2 | 3;
 	shown: boolean;
-	index: number;
-	crowd: number;
-	mine: boolean;
+	me: PlayerView | null;
 	screen: boolean;
 }) {
 	const t = useT();
 	const spec = useStyle();
 	const big = place === 1 ? (screen ? 132 : 64) : screen ? 100 : 52;
-	const size = crowd > 2 ? Math.round(big * 0.6) : crowd > 1 ? Math.round(big * 0.8) : big;
+	const size = rows.length > 2 ? Math.round(big * 0.6) : rows.length > 1 ? Math.round(big * 0.8) : big;
+	const drop = { opacity: 0, y: -40, scale: 0.6, rotate: spec.motion.tilt ? -12 : 0 };
 	return (
-		<motion.div
-			className={cx("flex min-w-0 flex-col items-center text-center", crowd > 1 ? "max-w-[45%]" : "max-w-full")}
-			initial={false}
-			animate={shown ? { opacity: 1, y: 0, scale: 1, rotate: 0 } : { opacity: 0, y: -40, scale: 0.6, rotate: spec.motion.tilt ? -12 : 0 }}
-			transition={{ ...spec.motion.snap, delay: shown ? index * 0.12 : 0 }}
-			aria-hidden={!shown}
-		>
-			<span className="relative">
-				<Avatar id={r.id} name={r.name} size={size} bot={r.bot} />
-				{place === 1 && !r.bot && (
-					<span
-						className={cx(
-							"absolute -top-2 -right-2 grid size-7 place-items-center rounded-pill bg-sun text-on-sun shadow-glow",
-							screen && "-top-3 -right-3 size-14",
-						)}
+		<div className={cx("flex min-h-28 w-full min-w-0 flex-col items-center justify-end text-center", screen && "min-h-52")}>
+			<div className={cx("flex items-end justify-center gap-1", screen && "gap-3")}>
+				{rows.map((r, i) => (
+					<motion.span
+						key={r.id}
+						className="relative"
+						aria-hidden
+						initial={false}
+						animate={shown ? { opacity: 1, y: 0, scale: 1, rotate: 0 } : drop}
+						transition={{ ...spec.motion.snap, delay: shown ? i * 0.12 : 0 }}
 					>
-						<Icon name="medal" className={screen ? "size-8" : "size-4"} />
+						<Avatar id={r.id} name={r.name} size={size} bot={r.bot} />
+						{place === 1 && !r.bot && (
+							<span
+								className={cx(
+									"absolute -top-2 -right-2 grid size-7 place-items-center rounded-pill bg-sun text-on-sun shadow-glow",
+									screen && "-top-3 -right-3 size-14",
+								)}
+							>
+								<Icon name="medal" className={screen ? "size-8" : "size-4"} />
+							</span>
+						)}
+					</motion.span>
+				))}
+			</div>
+			{rows[0] && (
+				<motion.div
+					className="flex w-full min-w-0 flex-col items-center"
+					initial={false}
+					animate={{ opacity: shown ? 1 : 0 }}
+					transition={{ duration: 0.3, delay: shown ? rows.length * 0.12 : 0 }}
+					aria-hidden={!shown}
+				>
+					{rows.map((r) => (
+						<span
+							key={r.id}
+							className={cx(
+								"mt-1 line-clamp-2 w-full text-balance font-bold leading-tight [overflow-wrap:anywhere]",
+								screen ? "text-3xl" : "text-sm",
+								r.id === me?.id && "underline decoration-2 underline-offset-4",
+							)}
+						>
+							{r.name}
+						</span>
+					))}
+					{rows.some((r) => r.id === me?.id) && <Chip className="mt-0.5">{t.party.you}</Chip>}
+					<span className={cx("display whitespace-nowrap", screen ? "text-4xl" : "text-lg")}>
+						{shown ? <CountUp value={rows[0].score} /> : 0}
 					</span>
-				)}
-			</span>
-			<span
-				className={cx(
-					"mt-1 line-clamp-2 w-full text-balance font-bold leading-tight [overflow-wrap:anywhere]",
-					screen ? "text-3xl" : "text-sm",
-					mine && "underline decoration-2 underline-offset-4",
-				)}
-			>
-				{r.name}
-			</span>
-			{mine && <Chip className="mt-0.5">{t.party.you}</Chip>}
-			<span className={cx("display whitespace-nowrap", screen ? "text-4xl" : "text-lg")}>{shown ? <CountUp value={r.score} /> : 0}</span>
-		</motion.div>
+				</motion.div>
+			)}
+		</div>
 	);
 }
 
