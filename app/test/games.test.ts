@@ -119,3 +119,39 @@ describe("every game", () => {
 		expect(runner.finished).toBe(true);
 	});
 });
+
+describe("bluff", () => {
+	it("merges bluffs that read the same into one option for all their writers", async () => {
+		const jobs: number[] = [];
+		const runner = new GameRunner("bluff-same", "bluff", GAME_SERVERS.bluff, working, {
+			record: () => {},
+			run: (job) => jobs.push(job),
+			emit: () => {},
+			amend: () => {},
+		});
+		runner.start(players, 0, 42);
+		runner.act("p0", { type: "write", text: "A small cheese" }, 1);
+		runner.act("p1", { type: "write", text: "a small  cheese!" }, 1);
+		runner.act("p2", { type: "write", text: "A cow bell" }, 1);
+		runner.act("p3", { type: "write", text: "A mountain hut" }, 1);
+		type Vote = { phase: string; options: { key: string; text: string }[]; own: string | null };
+		const view = (id: string) => runner.view(id, 2) as Vote;
+		expect(view("p2").phase).toBe("vote");
+		expect(view("p2").options).toHaveLength(4);
+		const cheese = view("p0").own as string;
+		expect(view("p1").own).toBe(cheese);
+
+		runner.act("p1", { type: "vote", option: cheese }, 3);
+		expect(runner.view("p1", 3)).toMatchObject({ mine: null });
+		runner.act("p1", { type: "vote", option: view("p2").own as string }, 3);
+		runner.act("p2", { type: "vote", option: cheese }, 3);
+		runner.act("p3", { type: "vote", option: cheese }, 3);
+		runner.act("p0", { type: "vote", option: view("p2").own as string }, 3);
+		for (const job of jobs) runner.settle(job, false, "Apertus is down", 4);
+		const reveal = runner.view(null, 4) as { phase: string; options: { key: string; authors: string[] }[]; points: Record<string, number> };
+		expect(reveal.phase).toBe("reveal");
+		expect(reveal.options.find((o) => o.key === cheese)?.authors).toEqual(["p0", "p1"]);
+		expect(reveal.points.p0).toBe(reveal.points.p1);
+		expect(reveal.points.p0).toBeGreaterThanOrEqual(100);
+	});
+});

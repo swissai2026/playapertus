@@ -45,8 +45,8 @@ export type BluffView =
 	| {
 			phase: "reveal";
 			word: BluffWord;
-			/** `author` is a player id or TRUTH. */
-			options: (BluffOption & { author: string; voters: string[] })[];
+			/** Players who wrote the bluff; empty for the real meaning, whose key is `truth`. */
+			options: (BluffOption & { authors: string[]; voters: string[] })[];
 			truth: string;
 			/** Option key Apertus picked, null when it could not answer. */
 			apertus: string | null;

@@ -1,6 +1,6 @@
 import { motion } from "motion/react";
 import { useEffect, useState } from "react";
-import { type BluffAction, type BluffView, type BluffWord, TRUTH } from "../../shared/games/bluff";
+import type { BluffAction, BluffView, BluffWord } from "../../shared/games/bluff";
 import { pick } from "../../shared/locale";
 import { languageLabel, useCantonName, useLocale, useT } from "../i18n";
 import { sound } from "../sound/engine";
@@ -151,7 +151,7 @@ function RevealPhase({ view, room, screen, me }: GameViewProps<Extract<BluffView
 	}, [apertusRight, screen]);
 	const myPoints = me ? (view.points[me.id] ?? 0) : 0;
 	// Once revealed, the real meaning leads; the bluffs follow in voting order.
-	const options = shown ? [...view.options].sort((a, b) => Number(b.author === TRUTH) - Number(a.author === TRUTH)) : view.options;
+	const options = shown ? [...view.options].sort((a, b) => Number(b.key === view.truth) - Number(a.key === view.truth)) : view.options;
 
 	return (
 		<div className="space-y-5">
@@ -177,8 +177,8 @@ function RevealPhase({ view, room, screen, me }: GameViewProps<Extract<BluffView
 			)}
 			<div className={optionGrid(options.length, screen)}>
 				{options.map((o, i) => {
-					const truth = o.author === TRUTH;
-					const author = truth ? null : playerById(room, o.author);
+					const truth = o.key === view.truth;
+					const authors = o.authors.flatMap((id) => playerById(room, id) ?? []);
 					return (
 						<motion.div
 							key={o.key}
@@ -206,11 +206,11 @@ function RevealPhase({ view, room, screen, me }: GameViewProps<Extract<BluffView
 											<Icon name="check" className="size-4" /> {t.games.bluff.truth}
 										</Chip>
 									) : (
-										author && (
-											<span className="flex items-center gap-1.5 text-sm">
+										authors.map((author) => (
+											<span key={author.id} className="flex items-center gap-1.5 text-sm">
 												<Avatar id={author.id} name={author.name} size={24} /> {author.name}
 											</span>
-										)
+										))
 									))}
 								{shown && !truth && view.apertus === o.key && (
 									<Chip tone="bot">

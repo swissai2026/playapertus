@@ -71,11 +71,31 @@ function truthText(state: State): string {
 	return meaning.replace(/\s*\([^)]*\)/g, "").trim() || meaning;
 }
 
+/** Bluffs that read the same share one option: a text shown twice would give itself away as a bluff. */
+function sameAs(text: string): string {
+	return normalizeWord(text).replace(/\s+/g, " ") || text.trim().toLowerCase();
+}
+
+/** Writers behind an option, in the order they wrote; empty for the real meaning. */
+function authorsOf(round: Round, key: string): string[] {
+	const first = round.keys[key];
+	if (!first || first === TRUTH) return [];
+	const text = sameAs(round.answers[first] ?? "");
+	return Object.keys(round.answers).filter((id) => sameAs(round.answers[id] ?? "") === text);
+}
+
 function maybeStartVote(state: State, ctx: Ctx, force = false): State {
 	const round = state.round;
 	if (state.phase !== "write") return state;
 	if (!force && !allDone(round.writers, round.answers, ctx)) return state;
-	const authors = [...Object.keys(round.answers), TRUTH];
+	const texts = new Set<string>();
+	const firsts = Object.keys(round.answers).filter((id) => {
+		const text = sameAs(round.answers[id] ?? "");
+		if (texts.has(text)) return false;
+		texts.add(text);
+		return true;
+	});
+	const authors = [...firsts, TRUTH];
 	if (authors.length < 2) return nextRound(state, ctx);
 	Object.assign(round, labelOptions(authors, ctx.random));
 	state.phase = "vote";
@@ -137,13 +157,11 @@ function reveal(state: State, ctx: Ctx): State {
 		points[id] = (points[id] ?? 0) + n;
 	};
 	for (const [voter, option] of Object.entries(round.votes)) {
-		const author = round.keys[option] as string;
-		if (author === TRUTH) add(voter, TRUTH_POINTS);
-		else add(author, FOOL_POINTS);
+		if (option === truth) add(voter, TRUTH_POINTS);
+		else for (const author of authorsOf(round, option)) add(author, FOOL_POINTS);
 	}
-	const apertusAuthor = round.apertus ? round.keys[round.apertus] : undefined;
-	if (apertusAuthor === TRUTH) ctx.awardApertus(APERTUS_RIGHT_POINTS);
-	else if (apertusAuthor) add(apertusAuthor, FOOL_APERTUS_POINTS);
+	if (round.apertus === truth) ctx.awardApertus(APERTUS_RIGHT_POINTS);
+	else if (round.apertus) for (const author of authorsOf(round, round.apertus)) add(author, FOOL_APERTUS_POINTS);
 	for (const [id, n] of Object.entries(points)) ctx.award(id, n);
 	record(state, truth, ctx);
 	state.phase = "reveal";
@@ -199,7 +217,7 @@ function record(state: State, truth: string, ctx: Ctx) {
 			})),
 		],
 		answers: humanAnswers(round.answers, (id) => {
-			const key = round.order.find((k) => round.keys[k] === id);
+			const key = ownOption(round, id);
 			return key ? votersOf(round.votes, key).length : 0;
 		}),
 	});
@@ -213,6 +231,10 @@ function nextRound(state: State, ctx: Ctx): State {
 		return state;
 	}
 	return startRound(state, ctx);
+}
+
+function ownOption(round: Round, playerId: string): string | null {
+	return round.order.find((k) => authorsOf(round, k).includes(playerId)) ?? null;
 }
 
 function truthKey(round: Round): string {
@@ -248,8 +270,7 @@ export const bluff: GameServer<State, BluffAction> = {
 			return maybeStartVote(state, ctx);
 		}
 		if (action.type === "vote" && state.phase === "vote") {
-			const author = round.keys[action.option];
-			if (!author || author === playerId) return state;
+			if (!round.keys[action.option] || authorsOf(round, action.option).includes(playerId)) return state;
 			round.votes[playerId] = action.option;
 			if (allVoted(state, ctx)) return endVote(state, ctx);
 		}
@@ -304,7 +325,7 @@ export const bluff: GameServer<State, BluffAction> = {
 					phase: "vote",
 					word,
 					options: round.order.map((key) => ({ key, text: textOf(state, key) })),
-					own: viewer ? (round.order.find((k) => round.keys[k] === viewer) ?? null) : null,
+					own: viewer ? ownOption(round, viewer) : null,
 					mine: viewer ? (round.votes[viewer] ?? null) : null,
 					done: Object.keys(round.votes),
 				};
@@ -317,7 +338,7 @@ export const bluff: GameServer<State, BluffAction> = {
 					options: round.order.map((key) => ({
 						key,
 						text: textOf(state, key),
-						author: round.keys[key] as string,
+						authors: authorsOf(round, key),
 						voters: votersOf(round.votes, key),
 					})),
 					truth: truthKey(round),
