@@ -8,9 +8,9 @@ import {
 	verifyRegistrationResponse,
 } from "@simplewebauthn/server";
 import { isoBase64URL } from "@simplewebauthn/server/helpers";
-import { and, eq, lt, ne } from "drizzle-orm";
-import { type HandleProblem, handleProblem, normalizeHandle } from "../shared/handle";
-import { challenges, passkeys, players } from "./db/schema";
+import { and, eq, gt, lt, ne } from "drizzle-orm";
+import { HANDLE_HOLD_MS, type HandleProblem, handleProblem, normalizeHandle } from "../shared/handle";
+import { challenges, passkeys, players, retiredHandles } from "./db/schema";
 import { db } from "./db/store";
 
 /**
@@ -27,20 +27,45 @@ function relyingParty(request: Request) {
 
 export type ClaimResult = { ok: true; handle: string } | { ok: false; problem: HandleProblem | "taken" | "unknown-player" };
 
-/** Claim or change the player's handle, and whether to credit it publicly. */
+/** Claim or change the player's handle, and whether to credit it publicly. A replaced handle is held for its owner. */
 export async function claimHandle(d1: D1Database, player: string, raw: string, credit: boolean): Promise<ClaimResult> {
 	const handle = normalizeHandle(raw);
 	const problem = handleProblem(handle);
 	if (problem) return { ok: false, problem };
 	const d = db(d1);
-	const taken = await d
-		.select({ id: players.id })
-		.from(players)
-		.where(and(eq(players.handle, handle), ne(players.id, player)))
-		.get();
-	if (taken) return { ok: false, problem: "taken" };
-	const updated = await d.update(players).set({ handle, credit }).where(eq(players.id, player)).returning({ id: players.id });
-	return updated.length ? { ok: true, handle } : { ok: false, problem: "unknown-player" };
+	const now = Date.now();
+	const [owner, held, current] = await Promise.all([
+		d
+			.select({ id: players.id })
+			.from(players)
+			.where(and(eq(players.handle, handle), ne(players.id, player)))
+			.get(),
+		d
+			.select({ id: retiredHandles.playerId })
+			.from(retiredHandles)
+			.where(
+				and(eq(retiredHandles.handle, handle), ne(retiredHandles.playerId, player), gt(retiredHandles.retiredAt, now - HANDLE_HOLD_MS)),
+			)
+			.get(),
+		d.select({ handle: players.handle }).from(players).where(eq(players.id, player)).get(),
+	]);
+	if (!current) return { ok: false, problem: "unknown-player" };
+	if (owner || held) return { ok: false, problem: "taken" };
+	const retire =
+		current.handle && current.handle !== handle
+			? [
+					d
+						.insert(retiredHandles)
+						.values({ handle: current.handle, playerId: player, retiredAt: now })
+						.onConflictDoUpdate({ target: retiredHandles.handle, set: { playerId: player, retiredAt: now } }),
+				]
+			: [];
+	await d.batch([
+		d.update(players).set({ handle, credit }).where(eq(players.id, player)),
+		d.delete(retiredHandles).where(eq(retiredHandles.handle, handle)),
+		...retire,
+	]);
+	return { ok: true, handle };
 }
 
 async function saveChallenge(d1: D1Database, challenge: string, player: string | null): Promise<string> {

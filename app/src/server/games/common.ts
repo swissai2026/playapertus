@@ -64,6 +64,13 @@ export function pickWriters(players: GamePlayer[], round: number, max = MAX_WRIT
 	return Array.from({ length: max }, (_, i) => ids[(start + i) % ids.length] as string);
 }
 
+/** Let players who connected after the round started write too, while there is room. */
+export function admitWriters(writers: string[], ctx: GameContext<unknown>) {
+	for (const p of ctx.players()) {
+		if (writers.length < MAX_WRITERS && !writers.includes(p.id)) writers.push(p.id);
+	}
+}
+
 /** Every connected player among `ids` has submitted. False when nobody is left to wait for. */
 export function allDone(ids: string[], done: Record<string, unknown>, ctx: GameContext<unknown>): boolean {
 	const here = ids.filter((id) => ctx.player(id)?.connected);

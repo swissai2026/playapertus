@@ -5,14 +5,15 @@ import { useState } from "react";
 import { GAME_IDS, GAMES } from "../../shared/games";
 import { pick } from "../../shared/locale";
 import { isRoomCode, ROOM_ALPHABET, ROOM_CODE_LENGTH } from "../../shared/protocol";
-import { GameIcon } from "../games/icons";
+import { Art, GameArt } from "../art/scenes";
 import { useLocale, useT } from "../i18n";
 import { api } from "../lib/api";
 import { getSettings } from "../lib/settings";
 import { sound } from "../sound/engine";
 import { useStyle } from "../styles/StyleProvider";
-import { Button, Card, cx } from "../ui/core";
+import { Button, Card, Chip, cx } from "../ui/core";
 import { CountUp } from "../ui/feedback";
+import { Icon } from "../ui/icons";
 import { ProfileSheet } from "../ui/ProfileSheet";
 import { Shell } from "../ui/Shell";
 
@@ -25,6 +26,7 @@ export function HomePage() {
 	const [creating, setCreating] = useState(false);
 	const [pending, setPending] = useState<string | null>(null);
 	const live = useQuery({ queryKey: ["rounds"], queryFn: api.rounds });
+	const daily = useQuery({ queryKey: ["daily"], queryFn: api.daily, retry: false });
 
 	const go = (room: string) => {
 		if (!getSettings().onboarded) {
@@ -75,6 +77,7 @@ export function HomePage() {
 							<CountUp value={live.data.rounds} /> {t.home.live}
 						</Link>
 					)}
+					<Art scene="home" className="mt-6 hidden h-44 w-full max-w-md sm:block lg:h-56" />
 				</div>
 
 				<Card tiltKey="join" className="space-y-4 p-6" title="START">
@@ -114,12 +117,31 @@ export function HomePage() {
 				</Card>
 			</section>
 
+			{daily.data && (
+				<Card tiltKey="daily" className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-3 p-5" title="DAILY">
+					<div className="min-w-0 flex-1 basis-56">
+						<h2 className="flex flex-wrap items-center gap-x-3 gap-y-1 text-2xl">
+							{t.daily.title}
+							{daily.data.streak > 0 && (
+								<Chip tone="accent" className="text-base">
+									<Icon name="fire" className="size-4" /> {t.daily.streak(daily.data.streak)}
+								</Chip>
+							)}
+						</h2>
+						<p className="mt-1 text-muted">{daily.data.result ? t.daily.homeDone : t.daily.homeHelp}</p>
+					</div>
+					<Link to="/daily" className={cx("btn", daily.data.result ? "btn-plain" : "btn-pop", "text-lg max-sm:w-full")}>
+						{daily.data.result ? t.daily.homeDoneCta : t.daily.homeCta} →
+					</Link>
+				</Card>
+			)}
+
 			<section className="mt-14">
 				<h2 className="mb-4 text-3xl">{t.home.games}</h2>
 				<div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
 					{GAME_IDS.map((id, i) => (
-						<Card key={id} tiltKey={id} delay={0.05 * i} className="flex gap-4 p-5" whileHover={{ y: -4 }}>
-							<GameIcon game={id} className="size-14 shrink-0" />
+						<Card key={id} tiltKey={id} delay={0.05 * i} className="flex flex-col gap-3 p-5" whileHover={{ y: -4 }}>
+							<GameArt game={id} className="h-32 w-full" />
 							<div>
 								<h3 className="text-xl">{pick(GAMES[id].name, locale)}</h3>
 								<p className="mt-1 text-muted text-sm">{pick(GAMES[id].tagline, locale)}</p>

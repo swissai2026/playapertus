@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import type { EvidenceStory } from "../../shared/api";
 import { APERTUS_WON, type Outcome } from "../../shared/evidence";
@@ -139,6 +140,35 @@ export function StoryCard({ story, delay = 0 }: { story: EvidenceStory; delay?: 
 				)}
 			</div>
 			<StoryBody story={story} />
+			{story.foundBy && <FoundBy {...story.foundBy} />}
 		</Card>
+	);
+}
+
+/** "Found by @leo, @mia and 3 others": credited names link to their pages, everyone else is counted. */
+function FoundBy({ handles, others }: { handles: string[]; others: number }) {
+	const t = useT();
+	const shown = handles.slice(0, 3);
+	const rest = others + handles.length - shown.length;
+	return (
+		<p className="mt-3 flex flex-wrap items-center gap-x-1.5 border-line border-t pt-3 text-muted text-sm">
+			<Icon name="eye" className="size-4" />
+			<span>{t.story.foundByLabel}</span>
+			{shown.length === 0 ? (
+				<span>{t.story.foundPlayers(rest)}</span>
+			) : (
+				<>
+					{shown.map((handle, i) => (
+						<span key={handle}>
+							<Link to="/u/$handle" params={{ handle }} className="font-semibold text-ink underline-offset-2 hover:underline">
+								@{handle}
+							</Link>
+							{i < shown.length - 1 && ","}
+						</span>
+					))}
+					{rest > 0 && <span>{t.story.andOthers(rest)}</span>}
+				</>
+			)}
+		</p>
 	);
 }

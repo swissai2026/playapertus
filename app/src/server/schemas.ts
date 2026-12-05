@@ -16,7 +16,7 @@ export const clientMessageSchema = z.discriminatedUnion("t", [
 	z.object({ t: z.literal("profile"), profile: profileSchema }),
 	z.object({ t: z.literal("start"), game: z.enum(GAME_IDS) }),
 	z.object({ t: z.literal("act"), action: z.unknown() }),
-	z.object({ t: z.literal("skip") }),
+	z.object({ t: z.literal("skip"), at: z.string() }),
 	z.object({ t: z.literal("ready") }),
 	z.object({ t: z.literal("lobby") }),
 	z.object({ t: z.literal("react"), reaction: z.enum(REACTIONS) }),

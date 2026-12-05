@@ -4,9 +4,11 @@ import { useEffect, useRef, useState } from "react";
 import { GAME_IDS, GAMES, type GameId } from "../../shared/games";
 import { pick } from "../../shared/locale";
 import type { PlayerView, RoomView } from "../../shared/protocol";
+import { startProblem } from "../../shared/protocol";
+import { Art, GameArt } from "../art/scenes";
 import { GAME_VIEWS } from "../games";
+import { ExampleRound } from "../games/ExampleRound";
 import { Intro } from "../games/Intro";
-import { GameIcon } from "../games/icons";
 import { PhaseHint, ReactionBar, ReactionLayer } from "../games/kit";
 import { LocaleScope, useLocale, useT } from "../i18n";
 import { type PartyHandle, useParty } from "../lib/party";
@@ -294,9 +296,10 @@ function Lobby({ room, party, me }: { room: RoomView; party: PartyHandle; me: Pl
 	const locale = useLocale();
 	const [picked, setChosen] = useState<GameId | null>(null);
 	const host = room.players.find((p) => p.host);
-	const online = room.players.filter((p) => p.connected).length;
+	const present = room.players.filter((p) => p.connected);
+	const online = present.length;
 	// Until the host picks, suggest the first game the table can play right now.
-	const chosen = picked ?? GAME_IDS.find((id) => online >= GAMES[id].minPlayers) ?? GAME_IDS[0];
+	const chosen = picked ?? GAME_IDS.find((id) => !startProblem(id, present)) ?? GAME_IDS[0];
 	const [copied, setCopied] = useState(false);
 
 	return (
@@ -343,7 +346,8 @@ function Lobby({ room, party, me }: { room: RoomView; party: PartyHandle; me: Pl
 					<p className="text-muted">{t.party.youAreHost}</p>
 					<div className="grid gap-2">
 						{GAME_IDS.map((id) => {
-							const enough = online >= GAMES[id].minPlayers;
+							const problem = startProblem(id, present);
+							const enough = problem === null;
 							return (
 								<button
 									key={id}
@@ -355,11 +359,15 @@ function Lobby({ room, party, me }: { room: RoomView; party: PartyHandle; me: Pl
 									}}
 									className={cx("card flex items-center gap-3 p-3 text-left", chosen === id && "ring-4 ring-accent")}
 								>
-									<GameIcon game={id} className={cx("size-12 shrink-0 transition", !enough && "opacity-40 grayscale")} />
+									<GameArt game={id} className={cx("h-14 w-[4.5rem] shrink-0 transition", !enough && "opacity-40 grayscale")} />
 									<span className="flex-1">
 										<span className="block font-bold text-lg">{pick(GAMES[id].name, locale)}</span>
 										<span className="block text-muted text-sm">
-											{enough ? pick(GAMES[id].tagline, locale) : t.party.needPlayers(GAMES[id].minPlayers)}
+											{problem === null
+												? pick(GAMES[id].tagline, locale)
+												: problem === "needs-canton"
+													? t.party.needCanton
+													: t.party.needPlayers(GAMES[id].minPlayers)}
 										</span>
 									</span>
 									<span className="label">{t.party.minutes(GAMES[id].minutes)}</span>
@@ -367,11 +375,12 @@ function Lobby({ room, party, me }: { room: RoomView; party: PartyHandle; me: Pl
 							);
 						})}
 					</div>
+					<ExampleRound key={chosen} game={chosen} />
 					<Button
 						size="xl"
 						className="sticky bottom-3 w-full backdrop-blur-md"
 						cue="phase"
-						disabled={online < GAMES[chosen].minPlayers}
+						disabled={startProblem(chosen, present) !== null}
 						onClick={() => party.send({ t: "start", game: chosen })}
 					>
 						{t.party.start} {pick(GAMES[chosen].name, locale)}
@@ -379,6 +388,7 @@ function Lobby({ room, party, me }: { room: RoomView; party: PartyHandle; me: Pl
 				</section>
 			) : (
 				<Card className="p-5 text-center">
+					<Art scene="waiting" className="mx-auto mb-2 h-32 w-full" />
 					<p className="text-lg">{host ? t.party.hostPicks(host.name) : t.party.waiting}</p>
 				</Card>
 			)}
@@ -395,7 +405,10 @@ function ScreenLobby({ room }: { room: RoomView }) {
 				<p className="mt-4 max-w-3xl text-2xl">{t.app.tagline}</p>
 			</div>
 			{room.players.length === 0 ? (
-				<p className="display animate-float text-4xl text-muted">{t.party.waiting}</p>
+				<div className="flex items-center gap-8">
+					<Art scene="waiting" className="h-56 w-72 shrink-0" />
+					<p className="display animate-float text-4xl text-muted">{t.party.waiting}</p>
+				</div>
 			) : (
 				<PlayerGrid room={room} me={null} big />
 			)}

@@ -6,6 +6,7 @@
  * Bots join a party, the first one hosts and starts the game, everyone
  * answers and votes, and with --flaky one bot drops and reconnects mid-game.
  * Pass --code to fill an existing party (e.g. one open in a browser).
+ * Pass --fast to shrink the human-like pauses before each move (test runs).
  */
 import PartySocket from "partysocket";
 import type { CantonCode } from "../src/shared/cantons";
@@ -21,6 +22,8 @@ const count = Number(args.get("players") ?? 3);
 const game = (args.get("game") ?? "impostor") as GameId;
 const flaky = args.has("flaky");
 const join = args.get("code");
+/** Human-like pauses, shrunk with --fast. */
+const pace = args.has("fast") ? 0.1 : 1;
 const timeoutMs = Number(args.get("timeout") ?? 600_000);
 
 const NAMES = ["Heidi", "Luca", "Noémie", "Ueli", "Chiara", "Mattia", "Léa", "Reto", "Giulia", "Jonas"];
@@ -100,12 +103,12 @@ async function main() {
 		const s = room.stage;
 		if (s.kind === "lobby" && me?.host && room.players.filter((p) => p.connected).length >= count && !bot.acted.has("start")) {
 			bot.acted.add("start");
-			setTimeout(() => bot.ws.send(JSON.stringify({ t: "start", game } satisfies ClientMessage)), 500);
+			setTimeout(() => bot.ws.send(JSON.stringify({ t: "start", game } satisfies ClientMessage)), 500 * pace);
 			return;
 		}
 		if (s.kind === "intro" && me && !s.ready.includes(me.id) && !bot.acted.has("ready")) {
 			bot.acted.add("ready");
-			setTimeout(() => bot.ws.send(JSON.stringify({ t: "ready" } satisfies ClientMessage)), 500 + Math.random() * 2000);
+			setTimeout(() => bot.ws.send(JSON.stringify({ t: "ready" } satisfies ClientMessage)), (500 + Math.random() * 2000) * pace);
 			return;
 		}
 		if (s.kind !== "game" || !me) return;
@@ -115,12 +118,12 @@ async function main() {
 		const action = botMove(game, view, me.id, Math.random);
 		if (!action) return;
 		bot.acted.add(key);
-		setTimeout(() => bot.ws.send(JSON.stringify({ t: "act", action } satisfies ClientMessage)), 300 + Math.random() * 1500);
+		setTimeout(() => bot.ws.send(JSON.stringify({ t: "act", action } satisfies ClientMessage)), (300 + Math.random() * 1500) * pace);
 	};
 
 	for (let i = 0; i < count; i++) {
 		bots.push(connect(NAMES[i % NAMES.length] as string, BOT_CANTONS[i % BOT_CANTONS.length] as CantonCode, await sessionCookie()));
-		await new Promise((r) => setTimeout(r, 150));
+		await new Promise((r) => setTimeout(r, 150 * pace));
 	}
 
 	if (flaky && bots.length > 1) {

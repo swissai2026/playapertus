@@ -1,4 +1,5 @@
 import type { PlayerView, RoomView, StageView } from "../../shared/protocol";
+import { INTRO_TOKEN } from "../../shared/protocol";
 import { useT } from "../i18n";
 import type { PartyHandle } from "../lib/party";
 import { Button } from "../ui/core";
@@ -33,7 +34,7 @@ export function Intro({
 						{ready ? t.howTo.waitingReady : t.howTo.ready}
 					</Button>
 					{me.host && (
-						<Button variant="ghost" className="w-full" onClick={() => party.send({ t: "skip" })}>
+						<Button variant="ghost" className="w-full" onClick={() => party.send({ t: "skip", at: INTRO_TOKEN })}>
 							{t.howTo.startNow} <Icon name="skip" className="size-4" />
 						</Button>
 					)}

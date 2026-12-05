@@ -40,6 +40,8 @@ interface Round {
 	guesses: Record<string, CantonCode>;
 	/** Undefined while Apertus thinks, null if it failed. */
 	apertus: { canton: CantonCode; clues: string } | null | undefined;
+	/** Guessing is over and only Apertus is awaited; whoever joins now cannot hold the reveal. */
+	closed: boolean;
 	points: Record<string, number>;
 }
 
@@ -65,6 +67,7 @@ function startRound(state: State, ctx: Ctx): State {
 		answer: null,
 		guesses: {},
 		apertus: undefined,
+		closed: false,
 		points: {},
 	};
 	state.phase = "write";
@@ -118,10 +121,11 @@ Reply with JSON only: {"canton": "<two-letter canton code, one of ${CANTON_CODES
 function maybeReveal(state: State, ctx: Ctx, force = false): State {
 	if (state.phase !== "guess") return state;
 	const ids = guessers(state, ctx);
-	const humansDone = force || ids.length === 0 || allDone(ids, state.round.guesses, ctx);
+	const humansDone = force || state.round.closed || ids.length === 0 || allDone(ids, state.round.guesses, ctx);
 	if (!humansDone) return state;
 	if (state.round.apertus === undefined) {
 		// Players are done; hold the reveal for Apertus without a visible timer.
+		state.round.closed = true;
 		ctx.deadline(null);
 		return state;
 	}
@@ -171,8 +175,10 @@ function record(state: State, apertus: WherefromGuess, results: (readonly [strin
 	});
 }
 
+/** The next round whose subject is here to write; rounds of players who left are skipped. */
 function nextRound(state: State, ctx: Ctx): State {
-	state.index += 1;
+	do state.index += 1;
+	while (state.index < state.subjects.length && !ctx.player((state.subjects[state.index] as State["subjects"][number]).id)?.connected);
 	if (state.index >= state.subjects.length) {
 		state.phase = "done";
 		ctx.deadline(null);

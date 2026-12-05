@@ -63,9 +63,7 @@ export interface GameServer<S, A> {
 	act(state: S, playerId: string, action: A, ctx: GameContext<S>): S;
 	/** The phase deadline passed, or the host skipped. */
 	timeout(state: S, ctx: GameContext<S>): S;
-	/** A player joined mid-game; most games simply let them vote. */
-	join?(state: S, playerId: string, ctx: GameContext<S>): S;
-	/** Someone connected or dropped; a phase may now be complete. */
+	/** Someone connected, joined or dropped; a phase may now be complete. */
 	roster?(state: S, ctx: GameContext<S>): S;
 	round(state: S): number;
 	/** Rounds in this game, when it depends on the players (defaults to the game's metadata). */

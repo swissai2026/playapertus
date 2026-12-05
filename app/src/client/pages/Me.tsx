@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { MeData } from "../../shared/api";
 import { GAMES } from "../../shared/games";
 import { pick } from "../../shared/locale";
+import { Art } from "../art/scenes";
 import { GameIcon } from "../games/icons";
 import { useCantonName, useFormat, useLocale, useT } from "../i18n";
 import { api } from "../lib/api";
@@ -48,6 +49,7 @@ function Empty() {
 	const t = useT();
 	return (
 		<Card className="mx-auto max-w-xl space-y-4 p-8 text-center">
+			<Art scene="idle" className="mx-auto h-36 w-full" />
 			<h1 className="text-4xl">{t.me.empty}</h1>
 			<p className="text-muted">{t.me.emptyHelp}</p>
 			<Link to="/" className="btn btn-primary text-lg">

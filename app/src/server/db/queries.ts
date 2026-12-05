@@ -1,5 +1,6 @@
 import type {
 	AtlasData,
+	EvidenceCard,
 	EvidencePage,
 	EvidenceQuery,
 	EvidenceStory,
@@ -11,6 +12,7 @@ import type {
 	PublicProfile,
 	Scope,
 } from "../../shared/api";
+import { HANDLE_HOLD_MS } from "../../shared/handle";
 import { SEED_SOURCES } from "../content";
 
 async function all<T>(d1: D1Database, query: string, ...params: unknown[]): Promise<T[]> {
@@ -20,6 +22,10 @@ async function all<T>(d1: D1Database, query: string, ...params: unknown[]): Prom
 		.all<T>();
 	return results;
 }
+
+/** Reports from this many people hide a name from public pages until someone reviews it. */
+const REPORTS_TO_HIDE = 3;
+const UNREPORTED = `p.handle NOT IN (SELECT handle FROM reports GROUP BY handle HAVING COUNT(*) >= ${REPORTS_TO_HIDE})`;
 
 const STORY = `id, game, canton, language, topic, prompt, model_output AS modelOutput, outcome, reason, score, reactions,
 	created_at AS createdAt, detail`;
@@ -134,7 +140,7 @@ export async function atlas(d1: D1Database, scope: Scope): Promise<AtlasData> {
 		byLanguage,
 		byModel,
 		timeline,
-		slips: slips.map(story),
+		slips: await withCredits(d1, slips.map(story)),
 		nailed: nailed.map(story),
 		contributors,
 		cantonTopic,
@@ -240,12 +246,28 @@ export async function dataset(d1: D1Database) {
 
 /** Everything stored about one player, for export. */
 export async function exportPlayer(d1: D1Database, playerId: string) {
-	const [profile, contributions, answers] = await Promise.all([
+	const [profile, contributions, answers, daily, sessions, passkeys, retiredHandles, reports] = await Promise.all([
 		all(d1, "SELECT * FROM players WHERE id = ?", playerId),
 		all(d1, "SELECT * FROM contributions WHERE player_id = ?", playerId),
 		all(d1, "SELECT * FROM answers WHERE player_id = ?", playerId),
+		all(d1, "SELECT * FROM daily_answers WHERE player_id = ?", playerId),
+		// Session secrets stay out: only when each browser signed in and was last seen.
+		all(d1, "SELECT created_at, last_seen FROM sessions WHERE player_id = ?", playerId),
+		all(d1, "SELECT id, transports, created_at FROM passkeys WHERE player_id = ?", playerId),
+		all(d1, "SELECT handle, retired_at FROM retired_handles WHERE player_id = ?", playerId),
+		all(d1, "SELECT handle, created_at FROM reports WHERE reporter_id = ?", playerId),
 	]);
-	return { exportedAt: Date.now(), profile: profile[0] ?? null, contributions, answers };
+	return {
+		exportedAt: Date.now(),
+		profile: profile[0] ?? null,
+		contributions,
+		answers,
+		daily,
+		sessions,
+		passkeys,
+		retiredHandles,
+		reports,
+	};
 }
 
 /** Remove a player and everything linked to them. Evidence rows stay: they hold no personal data. */
@@ -253,6 +275,10 @@ export async function deletePlayer(d1: D1Database, playerId: string) {
 	await d1.batch([
 		d1.prepare("DELETE FROM answers WHERE player_id = ?").bind(playerId),
 		d1.prepare("DELETE FROM contributions WHERE player_id = ?").bind(playerId),
+		d1.prepare("DELETE FROM daily_answers WHERE player_id = ?").bind(playerId),
+		d1.prepare("DELETE FROM retired_handles WHERE player_id = ?").bind(playerId),
+		d1.prepare("DELETE FROM reports WHERE reporter_id = ?").bind(playerId),
+		d1.prepare("DELETE FROM passkeys WHERE player_id = ?").bind(playerId),
 		d1.prepare("DELETE FROM players WHERE id = ?").bind(playerId),
 	]);
 }
@@ -343,7 +369,7 @@ async function hunters(d1: D1Database, since: number): Promise<Hunter[]> {
 		d1,
 		`SELECT p.handle, p.canton, COUNT(*) AS votes, AVG(c.correct) AS rate
 		 FROM contributions c JOIN players p ON p.id = c.player_id
-		 WHERE ${JUDGED} AND p.handle IS NOT NULL AND p.credit = 1 AND p.source = 'play' AND c.created_at >= ?
+		 WHERE ${JUDGED} AND p.handle IS NOT NULL AND p.credit = 1 AND p.source = 'play' AND ${UNREPORTED} AND c.created_at >= ?
 		 GROUP BY p.id HAVING votes >= ? ORDER BY rate DESC, votes DESC LIMIT 20`,
 		since,
 		MIN_VOTES,
@@ -391,9 +417,13 @@ export async function publicProfile(d1: D1Database, handle: string): Promise<Pub
 		.prepare(
 			`SELECT p.id, p.handle, p.canton,
 			   COALESCE((SELECT MIN(e.created_at) FROM contributions c JOIN evidence e ON e.id = c.evidence_id WHERE c.player_id = p.id), p.created_at) AS since
-			 FROM players p WHERE p.handle = ? AND p.credit = 1`,
+			 FROM players p
+			 WHERE p.id = COALESCE(
+			   (SELECT id FROM players WHERE handle = ?1),
+			   (SELECT player_id FROM retired_handles WHERE handle = ?1 AND retired_at > ?2)
+			 ) AND p.credit = 1 AND ${UNREPORTED}`,
 		)
-		.bind(handle.toLowerCase())
+		.bind(handle.toLowerCase(), Date.now() - HANDLE_HOLD_MS)
 		.first<{ id: string; handle: string; canton: PublicProfile["canton"]; since: number }>();
 	if (!player) return null;
 	const [totals, byGame, recent] = await Promise.all([
@@ -427,4 +457,35 @@ export async function publicProfile(d1: D1Database, handle: string): Promise<Pub
 		byGame,
 		recent: recent.map(story),
 	};
+}
+
+/** Record that someone finds a public name inappropriate; once per person and name. */
+export async function reportHandle(d1: D1Database, handle: string, reporter: string): Promise<void> {
+	await d1
+		.prepare("INSERT OR IGNORE INTO reports (handle, reporter_id, created_at) VALUES (?, ?, ?)")
+		.bind(handle.toLowerCase(), reporter, Date.now())
+		.run();
+}
+
+/** Who got each round right: real players' credited names, everyone else counted. */
+async function withCredits(d1: D1Database, stories: EvidenceStory[]): Promise<EvidenceStory[]> {
+	if (!stories.length) return stories;
+	const rows = await all<{ evidence: string; handle: string | null; n: number }>(
+		d1,
+		`SELECT c.evidence_id AS evidence,
+		   CASE WHEN p.credit = 1 AND p.source = 'play' AND p.handle IS NOT NULL AND ${UNREPORTED} THEN p.handle END AS handle,
+		   COUNT(*) AS n
+		 FROM contributions c JOIN players p ON p.id = c.player_id
+		 WHERE c.correct = 1 AND c.evidence_id IN (${stories.map(() => "?").join(",")})
+		 GROUP BY 1, 2`,
+		...stories.map((s) => s.id),
+	);
+	const credits = new Map<string, NonNullable<EvidenceCard["foundBy"]>>();
+	for (const row of rows) {
+		const credit = credits.get(row.evidence) ?? { handles: [], others: 0 };
+		if (row.handle) credit.handles.push(row.handle);
+		else credit.others += row.n;
+		credits.set(row.evidence, credit);
+	}
+	return stories.map((s) => ({ ...s, foundBy: credits.get(s.id) ?? null }));
 }

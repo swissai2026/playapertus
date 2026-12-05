@@ -8,12 +8,12 @@ import { cleanLine } from "../apertus";
 import { PROVERBS } from "../content";
 import { type GameContext, type GameServer, mulberry32, sample, shuffle } from "../engine";
 import {
+	admitWriters,
 	allDone,
 	humanAnswers,
 	LANGUAGE_NAMES,
 	labelOptions,
 	languageName,
-	MAX_WRITERS,
 	pickWriters,
 	SECOND,
 	sameText,
@@ -201,6 +201,7 @@ function answerKey(state: State): string {
 function startMatch(state: State, ctx: Ctx): State {
 	state.votes = {};
 	state.points = {};
+	if (matchers(state, ctx).length === 0) return next(state, ctx);
 	state.phase = "match";
 	ctx.deadline(MATCH_MS);
 	return state;
@@ -300,7 +301,12 @@ export const telephone: GameServer<State, TelephoneAction> = {
 			if (allDone(state.writers, state.written, ctx)) travel(state, ctx);
 			return state;
 		}
-		if (action.type === "match" && state.phase === "match" && playerId !== current(state).author && action.option in state.keys) {
+		if (
+			action.type === "match" &&
+			state.phase === "match" &&
+			playerId !== current(state).author &&
+			Object.hasOwn(state.keys, action.option)
+		) {
 			state.votes[playerId] = action.option;
 			return maybeReveal(state, ctx);
 		}
@@ -321,13 +327,14 @@ export const telephone: GameServer<State, TelephoneAction> = {
 		}
 	},
 
-	join(state, playerId) {
-		if (state.phase === "write" && !state.writers.includes(playerId) && state.writers.length < MAX_WRITERS) state.writers.push(playerId);
-		return state;
-	},
-
 	roster(state, ctx) {
-		if (state.phase === "write" && allDone(state.writers, state.written, ctx)) travel(state, ctx);
+		if (state.phase === "write") {
+			admitWriters(state.writers, ctx);
+			if (allDone(state.writers, state.written, ctx)) travel(state, ctx);
+		}
+		if (state.phase === "match" && matchers(state, ctx).length === 0) {
+			return Object.keys(state.votes).length === 0 ? next(state, ctx) : maybeReveal(state, ctx, true);
+		}
 		return maybeReveal(state, ctx);
 	},
 

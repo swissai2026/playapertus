@@ -6,6 +6,7 @@ import { CANTONS, type CantonCode, canton } from "../../shared/cantons";
 import { TOPICS } from "../../shared/evidence";
 import { GAMES } from "../../shared/games";
 import { pick } from "../../shared/locale";
+import { Art } from "../art/scenes";
 import { GameIcon } from "../games/icons";
 import { useCantonName, useFormat, useLocale, useT } from "../i18n";
 import { api } from "../lib/api";
@@ -69,6 +70,7 @@ function AtlasBody({ data, scope }: { data: AtlasData; scope: Scope }) {
 	if (data.totals.rounds === 0) {
 		return (
 			<Card className="p-10 text-center">
+				<Art scene="nodata" className="mx-auto mb-4 h-40 w-full" />
 				<p className="display text-3xl">{t.atlas.noData}</p>
 			</Card>
 		);

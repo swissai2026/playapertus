@@ -4,6 +4,7 @@ import type { startAuthentication, startRegistration } from "@simplewebauthn/bro
 const webauthn = () => import("@simplewebauthn/browser");
 
 import type { AtlasData, Leaderboard, MeData, PublicProfile, Scope } from "../../shared/api";
+import type { DailyState } from "../../shared/daily";
 import type { HandleProblem } from "../../shared/handle";
 import type { Profile } from "../../shared/protocol";
 
@@ -25,10 +26,15 @@ export type ClaimResult = { ok: true; handle: string } | { ok: false; problem: H
 
 export const api = {
 	createParty: () => post<{ code: string }>("/api/party"),
+	daily: () => request<DailyState>("/api/daily"),
+	answerDaily: (choice: string) => post<DailyState>("/api/daily", { choice }),
 	rounds: () => request<{ rounds: number }>("/api/rounds"),
 	atlas: (scope: Scope) => request<AtlasData>(`/api/atlas?scope=${scope}`),
 	leaderboard: (scope: Scope) => request<Leaderboard>(`/api/leaderboard?scope=${scope}`),
 	profile: (handle: string) => request<PublicProfile>(`/api/u/${handle}`),
+	async report(handle: string): Promise<void> {
+		await fetch(`/api/u/${handle}/report`, { method: "POST" });
+	},
 	me: () => request<MeData | null>("/api/me"),
 	exportMe: () => request<unknown>("/api/me/export"),
 	forgetAnswers: () => request<null>("/api/me/answers", { method: "DELETE" }),

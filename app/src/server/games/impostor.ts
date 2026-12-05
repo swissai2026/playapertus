@@ -7,11 +7,11 @@ import { cleanLine, parseJsonObject } from "../apertus";
 import { SITUATIONS, type Situation } from "../content";
 import { type GameContext, type GameServer, shuffle } from "../engine";
 import {
+	admitWriters,
 	allDone,
 	humanAnswers,
 	labelAnswers,
 	languageName,
-	MAX_WRITERS,
 	ownOption,
 	type Place,
 	pickWriters,
@@ -120,7 +120,7 @@ function startRound(state: State, ctx: Ctx): State {
 function maybeStartVote(state: State, ctx: Ctx, force = false): State {
 	const round = state.round;
 	if (state.phase !== "write" && state.phase !== "waiting") return state;
-	if (!force && !allDone(round.writers, round.answers, ctx)) return state;
+	if (!force && state.phase !== "waiting" && !allDone(round.writers, round.answers, ctx)) return state;
 	if (round.botFailed) return nextRound(state, ctx);
 	if (round.bot === null) {
 		state.phase = "waiting";
@@ -268,7 +268,7 @@ export const impostor: GameServer<State, ImpostorAction> = {
 			return maybeStartVote(state, ctx);
 		}
 		if (action.type === "vote" && state.phase === "vote") {
-			if (!round.keys[action.option] || writersOf(round, action.option).includes(playerId)) return state;
+			if (!Object.hasOwn(round.keys, action.option) || writersOf(round, action.option).includes(playerId)) return state;
 			round.votes[playerId] = action.option;
 			if (allVoted(state, ctx)) return reveal(state, ctx);
 		}
@@ -290,15 +290,11 @@ export const impostor: GameServer<State, ImpostorAction> = {
 		}
 	},
 
-	join(state, playerId) {
-		if (state.phase === "write" && !state.round.writers.includes(playerId) && state.round.writers.length < MAX_WRITERS) {
-			state.round.writers.push(playerId);
-		}
-		return state;
-	},
-
 	roster(state, ctx) {
-		if (state.phase === "write") return maybeStartVote(state, ctx);
+		if (state.phase === "write") {
+			admitWriters(state.round.writers, ctx);
+			return maybeStartVote(state, ctx);
+		}
 		if (state.phase === "vote" && allVoted(state, ctx)) return reveal(state, ctx);
 		return state;
 	},

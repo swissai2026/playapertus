@@ -2,7 +2,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { type ReactNode, useState } from "react";
 import type { GameId } from "../../shared/games";
 import type { PlayerView, Reaction, RoomView, StageView } from "../../shared/protocol";
-import { REACTIONS } from "../../shared/protocol";
+import { REACTIONS, skipToken } from "../../shared/protocol";
 import { useT } from "../i18n";
 import type { PartyHandle, ReactionEvent } from "../lib/party";
 import { getSettings, updateSettings, useSettings } from "../lib/settings";
@@ -86,7 +86,12 @@ export function RoundBar({ stage, party, title, me }: { stage: GameStage; party:
 				)}
 				<div className="label min-w-0 flex-1 truncate">{t.party.round(stage.round, stage.rounds)}</div>
 				{me?.host && (
-					<Button variant="ghost" size="sm" className="shrink-0" onClick={() => party.send({ t: "skip" })}>
+					<Button
+						variant="ghost"
+						size="sm"
+						className="shrink-0"
+						onClick={() => party.send({ t: "skip", at: skipToken(stage.round, stage.phase) })}
+					>
 						<span className="max-sm:sr-only">{t.party.skip}</span> <Icon name="skip" className="size-4" />
 					</Button>
 				)}

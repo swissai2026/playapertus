@@ -1,51 +1,13 @@
 import { describe, expect, it } from "vitest";
 import { BOT_CANTONS, botMove } from "../scripts/autoplay";
-import type { Apertus, ChatOptions } from "../src/server/apertus";
+import type { Apertus } from "../src/server/apertus";
+import { createFakeApertus } from "../src/server/apertus-fake";
 import { type GamePlayer, mulberry32 } from "../src/server/engine";
 import { GAME_SERVERS } from "../src/server/games";
 import { GameRunner } from "../src/server/runner";
 import { GAME_IDS, type GameId } from "../src/shared/games";
 
-/** Plausible model output for every call a game makes. */
-const REPLIES: Record<string, string> = {
-	"impostor.play": "bin grad no im zug, chume glii",
-	"impostor.analyse": '{"reason": "too tidy for a phone", "comment": {"en": "Caught!", "fr": "Eh!", "de": "Hoppla!", "it": "Ops!"}}',
-	"bluff.guess": '{"pick": "A"}',
-	"wherefrom.guess": '{"canton": "ZH", "clues": "Züritüütsch spelling"}',
-	"telephone.detect": "gsw",
-	"telephone.translate": "Ich bin im Zug, bestell mir ein Bier",
-};
-
-const usage = { promptTokens: 1, completionTokens: 1, reasoningTokens: 0, cachedTokens: 0 };
-const result = (text: string, tokens: { token: string; probability: number; top: { token: string; probability: number }[] }[] = []) => ({
-	text,
-	model: "fake",
-	usage,
-	latencyMs: 1,
-	tokens,
-});
-
-const working = {
-	model: "fake",
-	chat: async (_messages: unknown, options: ChatOptions) => result(REPLIES[options.purpose] ?? "ok"),
-	complete: async (_prefix: string, options: ChatOptions) =>
-		options.purpose === "cliche.rank"
-			? result(" slow", [
-					{
-						token: " slow",
-						probability: 0.5,
-						top: [
-							{ token: " slow", probability: 0.5 },
-							{ token: " pun", probability: 0.3 },
-							{ token: " the", probability: 0.1 },
-						],
-					},
-				])
-			: result("ctual.", [
-					{ token: "ctual", probability: 0.9, top: [] },
-					{ token: ".", probability: 0.9, top: [] },
-				]),
-} as unknown as Apertus;
+const working = createFakeApertus();
 
 const broken = {
 	model: "fake",

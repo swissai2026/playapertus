@@ -9,16 +9,24 @@ export interface Finding {
 	html: string;
 }
 
-/** Wait until nothing is fading: Web Animations and Motion's script-driven inline opacity alike, at most 3 s. */
-async function settle(page: Page) {
+/** Wait until nothing is fading in or out: Web Animations and Motion's script-driven inline opacity alike, at most 1.5 s. */
+export async function settle(page: Page) {
 	// No named functions in here: some bundlers wrap those in helpers the page does not have.
 	await page.evaluate(async () => {
-		const end = Date.now() + 3000;
+		const end = Date.now() + 1500;
 		let calm = 0;
 		while (calm < 2 && Date.now() < end) {
 			await new Promise((resolve) => setTimeout(resolve, 100));
 			const fading =
-				document.getAnimations().some((a) => a.playState === "running" && a.effect?.getTiming().iterations !== Number.POSITIVE_INFINITY) ||
+				// A countdown ring runs for as long as its timer; it is not a fade.
+				document
+					.getAnimations()
+					.some(
+						(a) =>
+							a.playState === "running" &&
+							a.effect?.getTiming().iterations !== Number.POSITIVE_INFINITY &&
+							!((a.effect as KeyframeEffect).target instanceof SVGElement),
+					) ||
 				[...document.querySelectorAll<HTMLElement>("[style*=opacity]")].some((el) => {
 					const o = Number.parseFloat(el.style.opacity);
 					return o > 0.01 && o < 0.99 && !el.closest("[aria-hidden=true]");

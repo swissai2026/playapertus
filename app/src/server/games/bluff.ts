@@ -7,7 +7,7 @@ import { majorityLocale } from "../../shared/locale";
 import { parseJsonObject } from "../apertus";
 import { EXPRESSIONS, type Expression } from "../content";
 import { type GameContext, type GameServer, shuffle } from "../engine";
-import { allDone, humanAnswers, labelAnswers, MAX_WRITERS, ownOption, pickWriters, SECOND, sameText, votersOf, writersOf } from "./common";
+import { admitWriters, allDone, humanAnswers, labelAnswers, ownOption, pickWriters, SECOND, sameText, votersOf, writersOf } from "./common";
 
 /** What a player may send, checked before the game sees it. */
 export const bluffActions = z.discriminatedUnion("type", [
@@ -252,7 +252,7 @@ export const bluff: GameServer<State, BluffAction> = {
 			return maybeStartVote(state, ctx);
 		}
 		if (action.type === "vote" && state.phase === "vote") {
-			if (!round.keys[action.option] || writersOf(round, action.option).includes(playerId)) return state;
+			if (!Object.hasOwn(round.keys, action.option) || writersOf(round, action.option).includes(playerId)) return state;
 			round.votes[playerId] = action.option;
 			if (allVoted(state, ctx)) return endVote(state, ctx);
 		}
@@ -272,15 +272,11 @@ export const bluff: GameServer<State, BluffAction> = {
 		}
 	},
 
-	join(state, playerId) {
-		if (state.phase === "write" && !state.round.writers.includes(playerId) && state.round.writers.length < MAX_WRITERS) {
-			state.round.writers.push(playerId);
-		}
-		return state;
-	},
-
 	roster(state, ctx) {
-		if (state.phase === "write") return maybeStartVote(state, ctx);
+		if (state.phase === "write") {
+			admitWriters(state.round.writers, ctx);
+			return maybeStartVote(state, ctx);
+		}
 		if (state.phase === "vote" && allVoted(state, ctx)) return endVote(state, ctx);
 		return state;
 	},

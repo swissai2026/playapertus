@@ -1,8 +1,20 @@
 import { type Connection, type ConnectionContext, Server, type WSMessage } from "partyserver";
 import type { Evidence } from "../shared/evidence";
-import { GAMES, type GameId } from "../shared/games";
+import type { GameId } from "../shared/games";
 import { majorityLocale } from "../shared/locale";
-import type { ClientMessage, ErrorCode, PlayerView, Profile, RoomView, ServerMessage, StageView, Standing } from "../shared/protocol";
+import {
+	type ClientMessage,
+	type ErrorCode,
+	INTRO_TOKEN,
+	type PlayerView,
+	type Profile,
+	type RoomView,
+	type ServerMessage,
+	type StageView,
+	type Standing,
+	skipToken,
+	startProblem,
+} from "../shared/protocol";
 import { type Apertus, createApertus } from "./apertus";
 import { scaled } from "./clock";
 import { amendEvidence, recordCall, recordEvidence, recordGame, upsertPlayer } from "./db/store";
@@ -31,6 +43,8 @@ interface RoomState {
 	players: Record<string, PlayerRecord>;
 	kicked: string[];
 	stage: Stage;
+	/** When the last player left during an intro or game; the room closes it if nobody returns. */
+	emptySince?: number;
 }
 
 interface ConnState {
@@ -42,6 +56,8 @@ const EMPTY = (): RoomState => ({ createdAt: Date.now(), players: {}, kicked: []
 const ROOM_KEY = "room";
 /** Longest the rules stay up; usually everyone taps "ready" sooner. */
 const INTRO_MS = scaled(30_000);
+/** How long a room with a game or intro running may stay without a single player. */
+const EMPTY_MS = scaled(30_000);
 /** Game events are stored one per key (`log:000042`) so recording one is O(1). */
 const LOG_PREFIX = "log:";
 const logKey = (n: number) => `${LOG_PREFIX}${String(n).padStart(6, "0")}`;
@@ -88,12 +104,15 @@ export class Party extends Server<Env> {
 		connection.setState({ player });
 		if (player && this.runner && this.room.players[player]) await this.step((r) => r.roster(this.gamePlayers()));
 		else this.sendRoom(connection);
+		await this.watchEmpty();
 	}
 
 	override async onClose(connection: Connection<ConnState>) {
 		const player = connection.state?.player;
 		if (player && this.runner) await this.step((r) => r.roster(this.gamePlayers(connection)));
+		else if (this.room.stage.kind === "intro") await this.startIfReady(this.room.stage, connection);
 		else this.broadcastRoom();
+		await this.watchEmpty(connection);
 	}
 
 	override async onMessage(connection: Connection<ConnState>, raw: WSMessage) {
@@ -110,15 +129,23 @@ export class Party extends Server<Env> {
 
 	override async onAlarm() {
 		const stage = this.room.stage;
+		const now = Date.now();
+		if (this.room.emptySince !== undefined && now + 50 >= this.room.emptySince + EMPTY_MS) {
+			await this.toLobby();
+			return;
+		}
 		if (stage.kind === "intro") {
-			if (stage.deadline > Date.now() + 50) await this.ctx.storage.setAlarm(stage.deadline);
-			else await this.startGame(stage.game);
+			if (stage.deadline > now + 50) await this.arm();
+			else if ((await this.startGame(stage.game)) !== null) await this.toLobby();
 			return;
 		}
 		const deadline = this.runner?.deadline;
-		if (deadline === null || deadline === undefined) return;
-		if (deadline > Date.now() + 50) {
-			await this.ctx.storage.setAlarm(deadline);
+		if (deadline === null || deadline === undefined) {
+			await this.arm();
+			return;
+		}
+		if (deadline > now + 50) {
+			await this.arm();
 			return;
 		}
 		await this.step((r) => r.timeout());
@@ -137,10 +164,7 @@ export class Party extends Server<Env> {
 			this.room.players[player] = record;
 			this.ctx.waitUntil(upsertPlayer(this.env.DB, record).catch(console.error));
 			if (this.runner) {
-				await this.step((r) => {
-					r.roster(this.gamePlayers());
-					if (!existing) r.join(player);
-				});
+				await this.step((r) => r.roster(this.gamePlayers()));
 			} else await this.commit();
 			return null;
 		}
@@ -149,8 +173,7 @@ export class Party extends Server<Env> {
 			const stage = this.room.stage;
 			if (stage.kind !== "intro" || stage.ready.includes(player)) return null;
 			stage.ready.push(player);
-			const active = this.activePlayers();
-			if (active.every((p) => stage.ready.includes(p.id))) return this.startGame(stage.game);
+			if (this.allReady(stage)) return this.startGame(stage.game);
 			await this.commit();
 			return null;
 		}
@@ -169,14 +192,16 @@ export class Party extends Server<Env> {
 		switch (msg.t) {
 			case "start":
 				return this.introduce(msg.game);
-			case "skip":
-				if (this.room.stage.kind === "intro") return this.startGame(this.room.stage.game);
-				await this.step((r) => r.timeout());
+			case "skip": {
+				const stage = this.room.stage;
+				if (stage.kind === "intro" && msg.at === INTRO_TOKEN) return this.startGame(stage.game);
+				if (stage.kind === "game" && this.runner && msg.at === skipToken(this.runner.round, this.runner.phase)) {
+					await this.step((r) => r.timeout());
+				}
 				return null;
+			}
 			case "lobby":
-				this.endGame();
-				this.room.stage = { kind: "lobby" };
-				await this.commit();
+				await this.toLobby();
 				return null;
 			case "kick": {
 				if (msg.player === player) return "bad-action";
@@ -195,26 +220,72 @@ export class Party extends Server<Env> {
 		}
 	}
 
+	private async toLobby() {
+		this.endGame();
+		this.room.stage = { kind: "lobby" };
+		delete this.room.emptySince;
+		await this.arm();
+		await this.commit();
+	}
+
+	/** One alarm for the soonest of the intro or phase deadline and the empty-room limit. */
+	private async arm() {
+		const stage = this.room.stage;
+		const times: number[] = [];
+		if (stage.kind === "intro") times.push(stage.deadline);
+		const deadline = this.runner?.deadline;
+		if (stage.kind === "game" && typeof deadline === "number") times.push(deadline);
+		if ((stage.kind === "intro" || stage.kind === "game") && this.room.emptySince !== undefined)
+			times.push(this.room.emptySince + EMPTY_MS);
+		if (times.length) await this.ctx.storage.setAlarm(Math.min(...times));
+		else await this.ctx.storage.deleteAlarm();
+	}
+
+	/** Track whether a running game or intro has any player left; `closing` is a connection going away. */
+	private async watchEmpty(closing?: Connection) {
+		const kind = this.room.stage.kind;
+		if (kind !== "intro" && kind !== "game") return;
+		const here = this.connectedIds(closing).size > 0;
+		if (here === (this.room.emptySince === undefined)) return;
+		if (here) delete this.room.emptySince;
+		else this.room.emptySince = Date.now();
+		await this.arm();
+		await this.commit();
+	}
+
+	private allReady(stage: Extract<Stage, { kind: "intro" }>, closing?: Connection): boolean {
+		const active = this.activePlayers(closing);
+		return active.length > 0 && active.every((p) => stage.ready.includes(p.id));
+	}
+
+	/** Someone left while the rules were up: start if everyone still here is ready. */
+	private async startIfReady(stage: Extract<Stage, { kind: "intro" }>, closing: Connection) {
+		if (this.allReady(stage, closing) && (await this.startGame(stage.game, closing)) === null) return;
+		await this.commit();
+	}
+
 	/** Show the rules first, unless the room just played this game. */
 	private async introduce(game: GameId): Promise<ErrorCode | null> {
-		if (this.activePlayers().length < GAMES[game].minPlayers) return "not-enough-players";
+		const problem = startProblem(game, this.activePlayers());
+		if (problem) return problem;
 		const stage = this.room.stage;
 		if (stage.kind === "podium" && stage.game === game) return this.startGame(game);
 		this.endGame();
 		const deadline = Date.now() + INTRO_MS;
 		this.room.stage = { kind: "intro", game, deadline, ready: [] };
-		await this.ctx.storage.setAlarm(deadline);
+		await this.arm();
 		await this.commit();
 		return null;
 	}
 
-	private async startGame(game: GameId): Promise<ErrorCode | null> {
-		if (this.activePlayers().length < GAMES[game].minPlayers) return "not-enough-players";
+	private async startGame(game: GameId, closing?: Connection): Promise<ErrorCode | null> {
+		const problem = startProblem(game, this.activePlayers(closing));
+		if (problem) return problem;
 		this.endGame();
 		const stage = { kind: "game" as const, game, id: crypto.randomUUID(), startedAt: Date.now() };
 		this.room.stage = stage;
 		this.runner = new GameRunner(stage.id, game, GAME_SERVERS[game], this.apertus, this.effects(stage.id));
-		await this.step((r) => r.start(this.gamePlayers()));
+		await this.step((r) => r.start(this.gamePlayers(closing)));
 		return null;
 	}
 
@@ -264,11 +335,7 @@ export class Party extends Server<Env> {
 		}
 		if (runner.finished) {
 			await this.finish(runner, stage);
-		} else if (runner.deadline !== null) {
-			await this.ctx.storage.setAlarm(runner.deadline);
-		} else {
-			await this.ctx.storage.deleteAlarm();
-		}
+		} else await this.arm();
 		await this.commit();
 	}
 
@@ -297,6 +364,7 @@ export class Party extends Server<Env> {
 				.sort((a, b) => b.score - a.score),
 		};
 		this.endGame();
+		delete this.room.emptySince;
 		await this.ctx.storage.deleteAlarm();
 	}
 
@@ -332,8 +400,8 @@ export class Party extends Server<Env> {
 		return ids;
 	}
 
-	private activePlayers(): PlayerRecord[] {
-		const connected = this.connectedIds();
+	private activePlayers(closing?: Connection): PlayerRecord[] {
+		const connected = this.connectedIds(closing);
 		return Object.values(this.room.players).filter((p) => connected.has(p.id));
 	}
 

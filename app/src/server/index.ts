@@ -2,8 +2,10 @@ import type { AuthenticationResponseJSON, RegistrationResponseJSON } from "@simp
 import { routePartykitRequest } from "partyserver";
 import { z } from "zod";
 import type { Scope } from "../shared/api";
+import { dayKey } from "../shared/daily";
 import { isRoomCode, ROOM_ALPHABET, ROOM_CODE_LENGTH } from "../shared/protocol";
 import { authenticationOptions, claimHandle, registrationOptions, verifyAuthentication, verifyRegistration } from "./auth";
+import { answerDaily, dailyState } from "./daily";
 import {
 	atlas,
 	dataset,
@@ -15,6 +17,7 @@ import {
 	me,
 	publicProfile,
 	realRounds,
+	reportHandle,
 } from "./db/queries";
 import { upsertPlayer } from "./db/store";
 import { profileSchema } from "./schemas";
@@ -23,6 +26,7 @@ import { endAllSessions, endSession, existingSession, PLAYER_HEADER, session, st
 export { Party } from "./party";
 export { Pulse } from "./pulse";
 
+const dailySchema = z.object({ choice: z.string().max(4) });
 const claimSchema = z.object({ handle: z.string().max(40), credit: z.boolean(), profile: profileSchema });
 /** The browser's WebAuthn JSON is checked by the verifier itself; here only its envelope. */
 const answerSchema = z.object({ id: z.string().uuid(), response: z.object({ id: z.string() }).passthrough() });
@@ -45,6 +49,18 @@ async function api(request: Request, env: Env, path: string): Promise<Response> 
 	if (path === "/api/party" && request.method === "POST") {
 		return Response.json({ code: newRoomCode() });
 	}
+	if (path === "/api/daily" && (request.method === "GET" || request.method === "POST")) {
+		const s = await session(env.DB, request);
+		const now = Date.now();
+		const headers: HeadersInit = s.setCookie ? { "Set-Cookie": s.setCookie, "Cache-Control": "no-store" } : { "Cache-Control": "no-store" };
+		if (request.method === "GET") {
+			const state = await dailyState(env.DB, s.player, dayKey(now), now);
+			return state ? Response.json(state, { headers }) : new Response("no puzzle yet", { status: 503, headers });
+		}
+		const answer = await body(request, dailySchema);
+		const state = answer && (await answerDaily(env.DB, s.player, dayKey(now), answer.choice, now));
+		return state ? Response.json(state, { headers }) : new Response("bad request", { status: 400, headers });
+	}
 	if (path === "/api/atlas" && request.method === "GET") {
 		return Response.json(await atlas(env.DB, scopeOf(request)), { headers: { "Cache-Control": "no-store" } });
 	}
@@ -53,6 +69,12 @@ async function api(request: Request, env: Env, path: string): Promise<Response> 
 	}
 	if (path === "/api/leaderboard" && request.method === "GET") {
 		return Response.json(await leaderboard(env.DB, await existingSession(env.DB, request), scopeOf(request)));
+	}
+	const reportMatch = path.match(/^\/api\/u\/([a-z0-9_]{3,20})\/report$/);
+	if (reportMatch && request.method === "POST") {
+		const s = await session(env.DB, request);
+		await reportHandle(env.DB, reportMatch[1] as string, s.player);
+		return new Response(null, { status: 204, headers: s.setCookie ? { "Set-Cookie": s.setCookie } : {} });
 	}
 	const profileMatch = path.match(/^\/api\/u\/([a-z0-9_]{3,20})$/);
 	if (profileMatch && request.method === "GET") {

@@ -1,10 +1,12 @@
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
+import { useNavigate } from "@tanstack/react-router";
+import { useEffect } from "react";
 import { GAMES } from "../../shared/games";
 import { pick } from "../../shared/locale";
 import { GameIcon } from "../games/icons";
 import { useCantonName, useFormat, useLocale, useT } from "../i18n";
 import { api } from "../lib/api";
-import { Card, Chip, Spinner } from "../ui/core";
+import { Button, Card, Chip, Spinner } from "../ui/core";
 import { Shell } from "../ui/Shell";
 import { StatTile } from "../viz/charts";
 import { StoryCard } from "../viz/EvidenceStory";
@@ -16,6 +18,13 @@ export default function ProfilePage({ handle }: { handle: string }) {
 	const f = useFormat();
 	const locale = useLocale();
 	const profile = useQuery({ queryKey: ["profile", handle], queryFn: () => api.profile(handle), retry: false });
+	const report = useMutation({ mutationFn: () => api.report(handle) });
+	const navigate = useNavigate();
+	const current = profile.data?.handle;
+	// An old handle still leads to its owner, under the name they use now.
+	useEffect(() => {
+		if (current && current !== handle) void navigate({ to: "/u/$handle", params: { handle: current }, replace: true });
+	}, [current, handle, navigate]);
 	return (
 		<Shell>
 			{profile.isPending && (
@@ -67,6 +76,17 @@ export default function ProfilePage({ handle }: { handle: string }) {
 							</div>
 						</section>
 					)}
+					<footer className="flex justify-center pt-4">
+						{report.isSuccess ? (
+							<p className="text-muted text-sm" role="status">
+								{t.publicProfile.reported}
+							</p>
+						) : (
+							<Button variant="ghost" size="sm" disabled={report.isPending} onClick={() => report.mutate()}>
+								{t.publicProfile.report}
+							</Button>
+						)}
+					</footer>
 				</div>
 			)}
 		</Shell>

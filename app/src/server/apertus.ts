@@ -5,6 +5,11 @@
  * first user message because the 70B sometimes rejects them.
  */
 
+import { createFakeApertus } from "./apertus-fake";
+
+/** Set by Vite from the FAKE_APERTUS environment variable; absent when tests import the server directly. */
+declare const __FAKE_APERTUS__: boolean | undefined;
+
 export interface ChatMessage {
 	role: "system" | "user" | "assistant";
 	content: string;
@@ -147,6 +152,7 @@ export function backoffMs(attempt: number, random: () => number = Math.random): 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 export function createApertus(env: Env, onCall: (record: CallRecord) => void = () => {}): Apertus {
+	if (typeof __FAKE_APERTUS__ === "boolean" && __FAKE_APERTUS__) return createFakeApertus(onCall);
 	const model = env.APERTUS_MODEL;
 
 	async function request(path: string, body: Record<string, unknown>, options: ChatOptions): Promise<Omit<ChatResult, "latencyMs">> {

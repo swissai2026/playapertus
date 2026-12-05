@@ -14,6 +14,7 @@ import { Icon, type IconName } from "./icons";
 
 const NAV = [
 	{ to: "/", key: "play" },
+	{ to: "/daily", key: "daily" },
 	{ to: "/atlas", key: "atlas" },
 	{ to: "/me", key: "me" },
 ] as const;

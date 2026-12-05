@@ -2,6 +2,8 @@
  * A dev server with its own local database, so test runs never write into
  * the data people browse in development. The database starts empty, or as a
  * copy of the development data for audits that need pages full of content.
+ * Timers run TIME_SCALE (default 8) times faster and Apertus is faked unless
+ * FAKE_APERTUS=0, e.g. `FAKE_APERTUS=0 TIME_SCALE=1 bun scripts/e2e.ts`.
  */
 import { spawn, spawnSync } from "node:child_process";
 import { cpSync, existsSync, rmSync } from "node:fs";
@@ -18,8 +20,9 @@ export async function startTestServer({ port = 5174, copyDevData = false } = {})
 	if (migrate.status !== 0)
 		throw new Error(`could not prepare the test database: ${migrate.error?.message ?? migrate.stderr.trim().split("\n").at(-1)}`);
 	const server = spawn("npx", ["vite", "--port", String(port), "--strictPort", "--bypass-lock"], {
-		// Game timers run three times faster, so a test game does not wait out full reveals.
-		env: { ...process.env, STATE_DIR, TIME_SCALE: process.env.TIME_SCALE ?? "3" },
+		// Game timers run faster and Apertus answers from canned replies, so a test game waits for neither;
+		// FAKE_APERTUS=0 plays against the real model, TIME_SCALE=1 in real time.
+		env: { ...process.env, STATE_DIR, TIME_SCALE: process.env.TIME_SCALE ?? "8", FAKE_APERTUS: process.env.FAKE_APERTUS ?? "1" },
 		stdio: "ignore",
 		detached: true,
 	});

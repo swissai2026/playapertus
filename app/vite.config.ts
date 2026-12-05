@@ -13,7 +13,11 @@ export default defineConfig({
 	],
 	server: { host: true },
 	// Game timers speed up on the test server; real play always runs at 1.
-	define: { __TIME_SCALE__: JSON.stringify(Number(process.env.TIME_SCALE ?? 1)) },
+	// The test server can also answer for Apertus instantly with canned replies.
+	define: {
+		__TIME_SCALE__: JSON.stringify(Number(process.env.TIME_SCALE ?? 1)),
+		__FAKE_APERTUS__: JSON.stringify(process.env.FAKE_APERTUS === "1"),
+	},
 	// Fonts stay separate files: cached on their own and fetched only by the style that uses them.
 	build: { assetsInlineLimit: (file) => (/\.woff2?$/.test(file) ? false : undefined) },
 	// A second server (tests) keeps its own dependency cache next to its own state.

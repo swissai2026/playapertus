@@ -147,3 +147,46 @@ export const challenges = sqliteTable("challenges", {
 	playerId: text("player_id"),
 	expiresAt: integer("expires_at").notNull(),
 });
+
+/** The day's puzzle, fixed on its first request so it never changes as evidence grows. */
+export const dailyPuzzles = sqliteTable("daily_puzzles", {
+	day: text("day").primaryKey(),
+	kind: text("kind").notNull(),
+	evidenceId: text("evidence_id")
+		.notNull()
+		.references(() => evidence.id),
+	options: text("options", { mode: "json" }).$type<{ key: string; text: string }[]>().notNull(),
+	answer: text("answer").notNull(),
+	createdAt: integer("created_at").notNull(),
+});
+
+/** One answer per player per day. */
+export const dailyAnswers = sqliteTable(
+	"daily_answers",
+	{
+		day: text("day").notNull(),
+		playerId: text("player_id").notNull(),
+		choice: text("choice").notNull(),
+		correct: integer("correct", { mode: "boolean" }).notNull(),
+		createdAt: integer("created_at").notNull(),
+	},
+	(t) => [primaryKey({ columns: [t.day, t.playerId] }), index("daily_answers_player").on(t.playerId)],
+);
+
+/** Handles a player gave up, held for a while so old links never land on someone else. */
+export const retiredHandles = sqliteTable("retired_handles", {
+	handle: text("handle").primaryKey(),
+	playerId: text("player_id").notNull(),
+	retiredAt: integer("retired_at").notNull(),
+});
+
+/** "Report name" from public pages, one per reporter and handle, reviewed by hand. */
+export const reports = sqliteTable(
+	"reports",
+	{
+		handle: text("handle").notNull(),
+		reporterId: text("reporter_id").notNull(),
+		createdAt: integer("created_at").notNull(),
+	},
+	(t) => [primaryKey({ columns: [t.handle, t.reporterId] })],
+);

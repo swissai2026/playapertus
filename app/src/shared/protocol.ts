@@ -1,5 +1,5 @@
 import type { CantonCode } from "./cantons";
-import type { GameId } from "./games";
+import { GAMES, type GameId } from "./games";
 import type { Locale } from "./locale";
 
 /** Profile a player chooses on their device. Sent on every connect. */
@@ -18,7 +18,8 @@ export type ClientMessage =
 	| { t: "profile"; profile: Profile }
 	| { t: "start"; game: GameId }
 	| { t: "act"; action: unknown }
-	| { t: "skip" }
+	/** Skip what is on screen; `at` is its `skipToken`, so a skip that arrives late does nothing. */
+	| { t: "skip"; at: string }
 	/** A player has read the rules and is ready to play. */
 	| { t: "ready" }
 	| { t: "lobby" }
@@ -78,7 +79,18 @@ export type ServerMessage =
 	| { t: "react"; from: string; reaction: Reaction }
 	| { t: "error"; code: ErrorCode };
 
-export type ErrorCode = "not-host" | "not-enough-players" | "bad-action" | "kicked";
+export type ErrorCode = "not-host" | "not-enough-players" | "needs-canton" | "bad-action" | "kicked";
+
+/** Names the rules screen or the phase of a game round, for `skip`. */
+export const INTRO_TOKEN = "intro";
+export const skipToken = (round: number, phase: string) => `${round}:${phase}`;
+
+/** Why a game cannot start with these (connected) players, if it cannot. */
+export function startProblem(game: GameId, present: { canton: CantonCode | null }[]): "not-enough-players" | "needs-canton" | null {
+	if (present.length < GAMES[game].minPlayers) return "not-enough-players";
+	if (game === "wherefrom" && present.every((p) => p.canton === null)) return "needs-canton";
+	return null;
+}
 
 /** Room codes avoid letters that look alike (0/O, 1/I/L). */
 export const ROOM_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ";

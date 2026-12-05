@@ -123,7 +123,7 @@ function askApertus(state: State, ctx: Ctx) {
 function maybeReveal(state: State, ctx: Ctx, force = false): State {
 	if (state.phase !== "write" && state.phase !== "waiting") return state;
 	const ids = ctx.players().map((p) => p.id);
-	if (!force && !allDone(ids, state.round.answers, ctx)) return state;
+	if (!force && state.phase !== "waiting" && !allDone(ids, state.round.answers, ctx)) return state;
 	if (state.round.apertus === undefined) {
 		state.phase = "waiting";
 		ctx.deadline(null);

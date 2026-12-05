@@ -20,6 +20,8 @@ export interface EvidenceCard {
 	score: number;
 	reactions: number;
 	createdAt: number;
+	/** Who got the round right, on cards that show it: credited handles, the rest counted. */
+	foundBy?: { handles: string[]; others: number } | null;
 }
 
 /** An evidence card with the game specific detail needed to tell its story. */

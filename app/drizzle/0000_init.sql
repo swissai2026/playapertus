@@ -50,6 +50,26 @@ CREATE TABLE `contributions` (
 );
 --> statement-breakpoint
 CREATE INDEX `contributions_player` ON `contributions` (`player_id`);--> statement-breakpoint
+CREATE TABLE `daily_answers` (
+	`day` text NOT NULL,
+	`player_id` text NOT NULL,
+	`choice` text NOT NULL,
+	`correct` integer NOT NULL,
+	`created_at` integer NOT NULL,
+	PRIMARY KEY(`day`, `player_id`)
+);
+--> statement-breakpoint
+CREATE INDEX `daily_answers_player` ON `daily_answers` (`player_id`);--> statement-breakpoint
+CREATE TABLE `daily_puzzles` (
+	`day` text PRIMARY KEY NOT NULL,
+	`kind` text NOT NULL,
+	`evidence_id` text NOT NULL,
+	`options` text NOT NULL,
+	`answer` text NOT NULL,
+	`created_at` integer NOT NULL,
+	FOREIGN KEY (`evidence_id`) REFERENCES `evidence`(`id`) ON UPDATE no action ON DELETE no action
+);
+--> statement-breakpoint
 CREATE TABLE `evidence` (
 	`id` text PRIMARY KEY NOT NULL,
 	`game_id` text NOT NULL,
@@ -108,6 +128,19 @@ CREATE TABLE `players` (
 );
 --> statement-breakpoint
 CREATE UNIQUE INDEX `players_handle_unique` ON `players` (`handle`);--> statement-breakpoint
+CREATE TABLE `reports` (
+	`handle` text NOT NULL,
+	`reporter_id` text NOT NULL,
+	`created_at` integer NOT NULL,
+	PRIMARY KEY(`handle`, `reporter_id`)
+);
+--> statement-breakpoint
+CREATE TABLE `retired_handles` (
+	`handle` text PRIMARY KEY NOT NULL,
+	`player_id` text NOT NULL,
+	`retired_at` integer NOT NULL
+);
+--> statement-breakpoint
 CREATE TABLE `sessions` (
 	`token_hash` text PRIMARY KEY NOT NULL,
 	`player_id` text NOT NULL,

@@ -10,7 +10,6 @@ import { type AnyGameServer, type EvidenceDraft, type EvidencePatch, type GameCo
 export type GameEvent =
 	| { k: "start"; at: number; seed: number; players: GamePlayer[] }
 	| { k: "roster"; at: number; players: GamePlayer[] }
-	| { k: "join"; at: number; player: string }
 	| { k: "act"; at: number; player: string; action: unknown }
 	| { k: "timeout"; at: number }
 	| { k: "settle"; at: number; job: number; ok: boolean; value: unknown };
@@ -99,10 +98,6 @@ export class GameRunner {
 		this.apply({ k: "roster", at, players });
 	}
 
-	join(player: string, at = Date.now()) {
-		this.apply({ k: "join", at, player });
-	}
-
 	act(player: string, action: unknown, at = Date.now()) {
 		this.apply({ k: "act", at, player, action });
 	}
@@ -118,6 +113,7 @@ export class GameRunner {
 	private apply(event: GameEvent) {
 		if (event.k !== "start" && this.state === null) return;
 		if (event.k === "settle" && !this.pending.has(event.job)) return;
+		if (event.k === "act" && !this.players.some((p) => p.id === event.player)) return;
 		this.log.push(event);
 		if (!this.replaying) this.effects.record(event);
 		const ctx = this.context(event.at);
@@ -131,9 +127,6 @@ export class GameRunner {
 			case "roster":
 				this.players = event.players;
 				if (this.game.roster) this.state = this.game.roster(this.state, ctx);
-				break;
-			case "join":
-				if (this.game.join) this.state = this.game.join(this.state, event.player, ctx);
 				break;
 			case "act":
 				this.state = this.game.act(this.state, event.player, event.action, ctx);
