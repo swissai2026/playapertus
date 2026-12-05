@@ -89,15 +89,24 @@
 [data-scheme="light"][data-style="retro"] body::after {
 	background: repeating-linear-gradient(to bottom, rgb(74 44 0 / 0.06) 0 1px, transparent 1px 3px);
 }
-/* The brackets frame the label, so the button needs less padding of its own. They are decoration: empty alt text keeps them out of the accessible name. */
+/* The brackets frame the label, so the button needs less padding of its own. Drawn as borders, they span every line of a label that wraps. */
 [data-style="retro"] .btn {
 	padding-inline: 0.8em;
 }
+[data-style="retro"] .btn::before,
+[data-style="retro"] .btn::after {
+	content: "";
+	flex-shrink: 0;
+	align-self: stretch;
+	width: 0.3em;
+	margin-block: -0.15em;
+	border: 2px solid currentColor;
+}
 [data-style="retro"] .btn::before {
-	content: "[" / "";
+	border-right: none;
 }
 [data-style="retro"] .btn::after {
-	content: "]" / "";
+	border-left: none;
 }
 [data-style="retro"] .btn:not(:disabled):hover {
 	background: var(--s-ink);
