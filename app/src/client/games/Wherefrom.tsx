@@ -105,7 +105,7 @@ function Guess({ view, room, stage, party, screen, me }: GameViewProps<Extract<W
 		return (
 			<div className="space-y-4">
 				<RoundBar stage={stage} party={party} me={me} title={t.games.wherefrom.guessTitle(name)} />
-				<div className="grid grid-cols-[minmax(0,3fr)_minmax(0,2fr)] items-center gap-10">
+				<div className="grid grid-cols-2 items-center gap-10">
 					<SwissMap ariaLabel={t.games.wherefrom.guessHelp} zoomable={false} />
 					<div className="space-y-10">
 						<Said room={room} subject={view.subject} answer={view.answer} screen />

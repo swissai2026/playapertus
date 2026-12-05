@@ -157,6 +157,16 @@ function RevealPhase({ view, room, stage, party, screen, me }: GameViewProps<Ext
 		<div className="space-y-5">
 			{!screen && <RoundBar stage={stage} party={party} me={me} />}
 			<WordCard word={view.word} screen={screen} compact />
+			{screen && view.apertus !== null && (
+				<motion.h2
+					className={cx("text-balance text-center text-7xl", apertusRight ? "text-bot" : "text-good")}
+					initial={{ scale: 0.6, opacity: 0 }}
+					animate={shown ? { scale: 1, opacity: 1 } : { scale: 0.6, opacity: 0 }}
+					transition={spec.motion.enter}
+				>
+					{apertusRight ? t.games.bluff.apertusRight : t.games.bluff.apertusWrong}
+				</motion.h2>
+			)}
 			<ApertusSays model={room.model}>
 				{view.apertus === null ? (
 					<span className="text-muted">…</span>

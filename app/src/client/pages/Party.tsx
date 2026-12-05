@@ -274,10 +274,29 @@ function ScreenLayout({ room, party }: { room: RoomView; party: PartyHandle }) {
 				<aside className="flex min-h-0 flex-col gap-6">
 					{/* Between games the main area already shows everyone; the side is the way in, as large as it can be. */}
 					<InviteCard room={room} qr={!playing} big className={cx(!playing && "flex-1")} />
-					{playing && <Roster room={room} big className="min-h-0 flex-1 overflow-hidden" />}
+					{playing && <Roster room={room} big className="min-h-0" />}
+					{room.stage.kind === "game" && <RoundCard game={room.stage.game} round={room.stage.round} rounds={room.stage.rounds} />}
 				</aside>
 			</div>
 		</ScreenContext>
+	);
+}
+
+/** Where the game stands: its name, the round and one dot per round. Fills the rail beneath the roster. */
+function RoundCard({ game, round, rounds }: { game: GameId; round: number; rounds: number }) {
+	const t = useT();
+	const locale = useLocale();
+	return (
+		<Card className="flex min-h-0 flex-1 flex-col items-center justify-center gap-4 p-5 text-center retro:pt-8" title="ROUND">
+			<div className="label">{pick(GAMES[game].name, locale)}</div>
+			<div className="display text-balance text-4xl">{t.party.round(round, rounds)}</div>
+			<div className="flex gap-2" aria-hidden>
+				{Array.from({ length: rounds }, (_, i) => (
+					// biome-ignore lint/suspicious/noArrayIndexKey: one dot per round, in order
+					<span key={i} className={cx("size-4 rounded-pill", i < round ? "bg-accent" : "bg-raised")} />
+				))}
+			</div>
+		</Card>
 	);
 }
 
@@ -298,9 +317,9 @@ function InviteCard({ room, qr, big = false, className }: { room: RoomView; qr: 
 function Roster({ room, big = false, className }: { room: RoomView; big?: boolean; className?: string }) {
 	const t = useT();
 	return (
-		<Card className={cx(big ? "p-5" : "p-4", className)} title="ROSTER">
+		<Card className={cx(big ? "flex flex-col p-5 retro:pt-8" : "p-4", className)} title="ROSTER">
 			<div className="label mb-3">{t.party.players}</div>
-			<ul className={big ? "space-y-4" : "space-y-2"}>
+			<ul className={big ? "min-h-0 space-y-4 overflow-hidden" : "space-y-2"}>
 				<AnimatePresence>
 					{[...room.players]
 						.sort((a, b) => b.score - a.score)
