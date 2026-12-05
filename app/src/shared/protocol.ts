@@ -21,6 +21,8 @@ export const clientMessageSchema = z.discriminatedUnion("t", [
 	z.object({ t: z.literal("start"), game: z.enum(GAME_IDS) }),
 	z.object({ t: z.literal("act"), action: z.unknown() }),
 	z.object({ t: z.literal("skip") }),
+	/** A player has read the rules and is ready to play. */
+	z.object({ t: z.literal("ready") }),
 	z.object({ t: z.literal("lobby") }),
 	z.object({ t: z.literal("react"), reaction: z.enum(REACTIONS) }),
 	z.object({ t: z.literal("kick"), player: z.string() }),
@@ -44,6 +46,8 @@ export interface Standing {
 
 export type StageView =
 	| { kind: "lobby" }
+	/** Everyone reads the rules before the game starts. */
+	| { kind: "intro"; game: GameId; deadline: number; duration: number; ready: string[] }
 	| {
 			kind: "game";
 			game: GameId;

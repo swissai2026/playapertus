@@ -43,6 +43,56 @@ export const en = {
 		save: "Let's go",
 		edit: "Edit profile",
 	},
+	howTo: {
+		title: "How to play",
+		scoring: "Points",
+		ready: "I'm ready",
+		waitingReady: "Waiting for the others…",
+		startNow: "Start now",
+		info: "Rules",
+		games: {
+			impostor: {
+				rules: [
+					"You get a situation and a Swiss town. Text it like a local would.",
+					"Apertus secretly writes a message too, trying to blend in.",
+					"Everyone votes: which message did Apertus write?",
+				],
+				score: "+100 for finding Apertus. +50 when nobody suspects your message. Apertus scores for every player it fools.",
+			},
+			bluff: {
+				rules: [
+					"A real word from a Swiss dialect appears.",
+					"Invent a fake meaning that sounds real.",
+					"Find the real meaning among the bluffs. Apertus guesses too.",
+				],
+				score: "+100 for the real meaning. +50 for each friend who picks your bluff, +100 if Apertus falls for it.",
+			},
+			wherefrom: {
+				rules: [
+					"Answer a question the way you really talk.",
+					"Everyone guesses your canton on the map. So does Apertus.",
+					"The closer the guess, the more points.",
+				],
+				score: "Points for close guesses. Beat Apertus at hearing where people are from.",
+			},
+			cliche: {
+				rules: [
+					"A sentence about a canton has a gap.",
+					"Fill it with what you think Apertus will say.",
+					"See Apertus's top guesses, ranked by how sure it was.",
+				],
+				score: "Points for matching Apertus's top guesses.",
+			},
+			telephone: {
+				rules: [
+					"A Swiss saying starts in one language.",
+					"Apertus translates it around the country, language by language.",
+					"Spot the step where the meaning got lost.",
+				],
+				score: "Points for finding where it broke.",
+			},
+		},
+	},
 	party: {
 		code: "Party code",
 		joinAt: "Join at",

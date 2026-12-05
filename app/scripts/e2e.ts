@@ -71,7 +71,7 @@ await page
 	.waitForFunction((n) => document.querySelectorAll("li img, li svg[role=img]").length >= n + 1, bots, { timeout: 20_000 })
 	.catch(() => {});
 await page.waitForTimeout(800);
-await page.getByRole("button", { name: GAMES[game].name.en }).click();
+await page.locator("button[aria-pressed]", { hasText: GAMES[game].name.en }).click();
 await capture("lobby");
 await startButton.click();
 
@@ -79,6 +79,20 @@ const seen = new Set<string>();
 const deadline = Date.now() + 8 * 60_000;
 while (Date.now() < deadline) {
 	await page.waitForTimeout(700);
+	const current =
+		(await page
+			.locator("[data-swap]")
+			.first()
+			.getAttribute("data-swap")
+			.catch(() => null)) ?? "";
+	const ready = page.getByRole("button", { name: /i'm ready/i });
+	if (current === "intro" && !seen.has("intro") && (await ready.count())) {
+		seen.add("intro");
+		await page.waitForTimeout(1500);
+		await capture("intro");
+		await ready.click();
+		continue;
+	}
 	const textarea = page.locator("textarea");
 	if (await textarea.isVisible().catch(() => false)) {
 		const key = `write-${await page.locator(".label").first().textContent()}`;

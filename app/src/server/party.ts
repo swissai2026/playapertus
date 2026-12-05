@@ -28,6 +28,7 @@ interface PlayerRecord extends Profile {
 
 type Stage =
 	| { kind: "lobby" }
+	| { kind: "intro"; game: GameId; deadline: number; ready: string[] }
 	/** The running game lives in memory as a GameRunner, rebuilt from its log. */
 	| { kind: "game"; game: GameId; id: string; startedAt: number }
 	| { kind: "podium"; game: GameId; standings: Standing[]; apertus: number };
@@ -46,6 +47,8 @@ interface ConnState {
 const EMPTY = (): RoomState => ({ createdAt: Date.now(), players: {}, kicked: [], stage: { kind: "lobby" } });
 
 const ROOM_KEY = "room";
+/** Longest the rules stay up; usually everyone taps "ready" sooner. */
+const INTRO_MS = 30_000;
 /** Game events are stored one per key (`log:000042`) so recording one is O(1). */
 const LOG_PREFIX = "log:";
 const logKey = (n: number) => `${LOG_PREFIX}${String(n).padStart(6, "0")}`;
@@ -62,7 +65,7 @@ export class Party extends Server<Env> {
 
 	override onStart() {
 		this.apertus = createApertus(this.env, (call) => {
-			const game = this.room.stage.kind === "lobby" ? null : this.room.stage.game;
+			const game = "game" in this.room.stage ? this.room.stage.game : null;
 			this.ctx.waitUntil(recordCall(this.env.DB, call, { party: this.name, game }).catch(console.error));
 		});
 		this.room = this.ctx.storage.kv.get<RoomState>(ROOM_KEY) ?? EMPTY();
@@ -114,6 +117,12 @@ export class Party extends Server<Env> {
 	}
 
 	override async onAlarm() {
+		const stage = this.room.stage;
+		if (stage.kind === "intro") {
+			if (stage.deadline > Date.now() + 50) await this.ctx.storage.setAlarm(stage.deadline);
+			else await this.startGame(stage.game);
+			return;
+		}
 		const deadline = this.runner?.deadline;
 		if (deadline === null || deadline === undefined) return;
 		if (deadline > Date.now() + 50) {
@@ -144,6 +153,16 @@ export class Party extends Server<Env> {
 			return null;
 		}
 
+		if (msg.t === "ready") {
+			const stage = this.room.stage;
+			if (stage.kind !== "intro" || stage.ready.includes(player)) return null;
+			stage.ready.push(player);
+			const active = this.activePlayers();
+			if (active.every((p) => stage.ready.includes(p.id))) return this.startGame(stage.game);
+			await this.commit();
+			return null;
+		}
+
 		if (msg.t === "act") {
 			const runner = this.runner;
 			if (!runner) return "bad-action";
@@ -157,8 +176,9 @@ export class Party extends Server<Env> {
 
 		switch (msg.t) {
 			case "start":
-				return this.startGame(msg.game);
+				return this.introduce(msg.game);
 			case "skip":
+				if (this.room.stage.kind === "intro") return this.startGame(this.room.stage.game);
 				await this.step((r) => r.timeout());
 				return null;
 			case "lobby":
@@ -181,6 +201,19 @@ export class Party extends Server<Env> {
 				return null;
 			}
 		}
+	}
+
+	/** Show the rules first, unless the room just played this game. */
+	private async introduce(game: GameId): Promise<ErrorCode | null> {
+		if (this.activePlayers().length < GAMES[game].minPlayers) return "not-enough-players";
+		const stage = this.room.stage;
+		if (stage.kind === "podium" && stage.game === game) return this.startGame(game);
+		this.endGame();
+		const deadline = Date.now() + INTRO_MS;
+		this.room.stage = { kind: "intro", game, deadline, ready: [] };
+		await this.ctx.storage.setAlarm(deadline);
+		await this.commit();
+		return null;
 	}
 
 	private async startGame(game: GameId): Promise<ErrorCode | null> {
@@ -361,6 +394,7 @@ export class Party extends Server<Env> {
 	private stageView(viewer: Viewer): StageView {
 		const stage = this.room.stage;
 		if (stage.kind === "lobby") return stage;
+		if (stage.kind === "intro") return { ...stage, duration: INTRO_MS };
 		if (stage.kind === "podium") {
 			return { kind: "podium", game: stage.game, standings: stage.standings, apertusScore: stage.apertus };
 		}

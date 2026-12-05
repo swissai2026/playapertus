@@ -102,6 +102,11 @@ async function main() {
 			setTimeout(() => bot.ws.send(JSON.stringify({ t: "start", game } satisfies ClientMessage)), 500);
 			return;
 		}
+		if (s.kind === "intro" && me && !s.ready.includes(me.id) && !bot.acted.has("ready")) {
+			bot.acted.add("ready");
+			setTimeout(() => bot.ws.send(JSON.stringify({ t: "ready" } satisfies ClientMessage)), 500 + Math.random() * 2000);
+			return;
+		}
 		if (s.kind !== "game" || !me) return;
 		const view = s.view as Record<string, unknown> & { phase: string };
 		const key = `${s.round}:${view.phase}`;

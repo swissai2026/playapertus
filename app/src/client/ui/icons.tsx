@@ -25,6 +25,13 @@ const PATHS = {
 	share: "M12 3v12 M7 8l5-5 5 5 M5 14v6h14v-6",
 	trash: "M4 7h16 M9 7V4h6v3 M6 7l1 13h10l1-13",
 	plus: "M12 5v14 M5 12h14",
+	pen: "M4 20l4-1 11-11-3-3L5 16z M14 7l3 3",
+	eye: "M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z M12 9a3 3 0 1 1 0 6a3 3 0 1 1 0-6",
+	map: "M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z M9 4v14 M15 6v14",
+	star: "M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z",
+	word: "M5 6h14 M5 12h9 M5 18h11",
+	swap: "M4 8h13l-3-3 M20 16H7l3 3",
+	info: "M12 21a9 9 0 1 1 0-18a9 9 0 1 1 0 18 M12 11v6 M12 7.5h.01",
 } as const;
 
 export type IconName = keyof typeof PATHS;

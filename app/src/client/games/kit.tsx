@@ -9,8 +9,9 @@ import { sound } from "../sound/engine";
 import { useStyle } from "../styles/StyleProvider";
 import { Avatar } from "../ui/Avatar";
 import { Button, Chip, cx, TextArea } from "../ui/core";
-import { Timer } from "../ui/feedback";
+import { Sheet, Timer } from "../ui/feedback";
 import { Icon, type IconName } from "../ui/icons";
+import { HowToPlay } from "./HowTo";
 
 export type GameStage = Extract<StageView, { kind: "game" }>;
 
@@ -32,18 +33,34 @@ export function playerById(room: RoomView, id: string): PlayerView | undefined {
 /** Round counter, phase title, timer and the host's skip button. */
 export function RoundBar({ stage, party, title, me }: { stage: GameStage; party: PartyHandle; title?: ReactNode; me: PlayerView | null }) {
 	const t = useT();
+	const [rules, setRules] = useState(false);
 	return (
-		<div className="mb-4 flex items-center gap-3">
-			<div className="flex-1">
-				<div className="label">{t.party.round(stage.round, stage.rounds)}</div>
-				{title && <h2 className="text-2xl sm:text-3xl screen:text-5xl">{title}</h2>}
+		<div className="mb-4">
+			<div className="flex items-center gap-2">
+				{me && (
+					<>
+						<button
+							type="button"
+							className="btn btn-ghost -ml-2 size-11 shrink-0 p-0"
+							aria-label={t.howTo.info}
+							onClick={() => setRules(true)}
+						>
+							<Icon name="info" />
+						</button>
+						<Sheet open={rules} onClose={() => setRules(false)}>
+							<HowToPlay game={stage.game} />
+						</Sheet>
+					</>
+				)}
+				<div className="label flex-1 whitespace-nowrap">{t.party.round(stage.round, stage.rounds)}</div>
+				{me?.host && (
+					<Button variant="ghost" size="sm" onClick={() => party.send({ t: "skip" })}>
+						{t.party.skip} <Icon name="skip" className="size-4" />
+					</Button>
+				)}
+				<Timer deadline={stage.deadline} skew={party.skew} total={stage.duration ?? 1} />
 			</div>
-			{me?.host && (
-				<Button variant="ghost" size="sm" onClick={() => party.send({ t: "skip" })}>
-					{t.party.skip} <Icon name="skip" className="size-4" />
-				</Button>
-			)}
-			<Timer deadline={stage.deadline} skew={party.skew} total={stage.duration ?? 1} />
+			{title && <h2 className="mt-1 text-3xl sm:text-4xl screen:text-6xl">{title}</h2>}
 		</div>
 	);
 }

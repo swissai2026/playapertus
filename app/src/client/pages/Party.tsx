@@ -5,6 +5,7 @@ import { GAME_IDS, GAMES, type GameId } from "../../shared/games";
 import { pick } from "../../shared/locale";
 import type { PlayerView, RoomView } from "../../shared/protocol";
 import { GAME_VIEWS } from "../games";
+import { Intro } from "../games/Intro";
 import { GameIcon } from "../games/icons";
 import { ReactionBar, ReactionLayer } from "../games/kit";
 import { useLocale, useT } from "../i18n";
@@ -104,6 +105,7 @@ function StageContent({ room, party, me, screen }: { room: RoomView; party: Part
 	const stage = room.stage;
 	if (stage.kind === "lobby") return screen ? <ScreenLobby room={room} /> : <Lobby room={room} party={party} me={me} />;
 	if (stage.kind === "podium") return <Podium room={room} party={party} me={me} screen={screen} />;
+	if (stage.kind === "intro") return <Intro room={room} stage={stage} party={party} me={me} screen={screen} />;
 	const View = GAME_VIEWS[stage.game];
 	if (!stage.view) return <Spinner />;
 	return <View view={stage.view} room={room} stage={stage} party={party} screen={screen} me={me} />;
@@ -114,7 +116,12 @@ function PhoneLayout({ room, party, me }: { room: RoomView; party: PartyHandle; 
 	const [settings, setSettings] = useState(false);
 	const [profile, setProfile] = useState(false);
 	return (
-		<div className={cx("mx-auto flex min-h-dvh max-w-xl flex-col px-4 pt-3", room.stage.kind === "lobby" && "pb-6")}>
+		<div
+			className={cx(
+				"mx-auto flex min-h-dvh max-w-xl flex-col px-4 pt-3",
+				(room.stage.kind === "lobby" || room.stage.kind === "intro") && "pb-6",
+			)}
+		>
 			<header className="mb-4 flex items-center gap-2">
 				<Link to="/" className="btn btn-ghost px-2 text-sm" aria-label={t.party.leave}>
 					<Icon name="back" />
@@ -136,7 +143,7 @@ function PhoneLayout({ room, party, me }: { room: RoomView; party: PartyHandle; 
 			<Swap id={stageKey(room)} className="flex-1">
 				<StageContent room={room} party={party} me={me} screen={false} />
 			</Swap>
-			{room.stage.kind !== "lobby" && (
+			{(room.stage.kind === "game" || room.stage.kind === "podium") && (
 				<div className="sticky bottom-0 -mx-4 mt-6 border-line/40 border-t bg-surface/85 px-4 pt-2 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-md">
 					<ReactionBar party={party} />
 				</div>
