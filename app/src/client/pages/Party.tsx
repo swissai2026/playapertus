@@ -141,14 +141,15 @@ function PhoneLayout({ room, party, me }: { room: RoomView; party: PartyHandle; 
 				<span className="chip font-mono tracking-widest">{room.code}</span>
 				<span className="mr-auto" />
 				{me && (
-					<button type="button" onClick={() => setProfile(true)} className="flex items-center gap-2" aria-label={t.profile.edit}>
+					<button type="button" onClick={() => setProfile(true)} className="flex items-center gap-2">
+						<span className="sr-only">{t.profile.edit}</span>
 						<span className="font-bold">
 							<CountUp value={me.score} />
 						</span>
 						<Avatar id={me.id} name={me.name} size={36} />
 					</button>
 				)}
-				<button type="button" className="btn btn-plain px-2.5 py-2 text-sm" onClick={() => setSettings(true)} aria-label={t.nav.style}>
+				<button type="button" className="btn btn-plain px-2.5 py-2 text-sm" onClick={() => setSettings(true)} aria-label={t.nav.settings}>
 					<Icon name="settings" />
 				</button>
 			</header>
@@ -200,12 +201,14 @@ function ScreenLayout({ room, party }: { room: RoomView; party: PartyHandle }) {
 										layout
 										className="flex items-center gap-3"
 										initial={{ opacity: 0, x: 30 }}
-										animate={{ opacity: p.connected ? 1 : 0.4, x: 0 }}
+										animate={{ opacity: 1, x: 0 }}
 										exit={{ opacity: 0 }}
 										transition={spec.motion.enter}
 									>
-										<Avatar id={p.id} name={p.name} size={40} />
-										<span className="flex-1 truncate font-bold text-lg">{p.name}</span>
+										<span className={cx("transition-opacity", !p.connected && "opacity-40 grayscale")}>
+											<Avatar id={p.id} name={p.name} size={40} />
+										</span>
+										<span className={cx("flex-1 truncate font-bold text-lg", !p.connected && "text-muted")}>{p.name}</span>
 										{p.canton && <span className="font-mono text-muted text-sm">{p.canton}</span>}
 										<span className="display text-xl tabular-nums">
 											<CountUp value={p.score} />
@@ -232,12 +235,14 @@ function PlayerGrid({ room, me, party, big = false }: { room: RoomView; me: Play
 						layout
 						className="flex flex-col items-center gap-1 text-center"
 						initial={{ scale: 0, rotate: spec.motion.tilt ? -20 : 0 }}
-						animate={{ scale: 1, rotate: 0, opacity: p.connected ? 1 : 0.4 }}
+						animate={{ scale: 1, rotate: 0 }}
 						exit={{ scale: 0 }}
 						transition={{ ...spec.motion.enter, delay: i * 0.03 }}
 					>
-						<Avatar id={p.id} name={p.name} size={big ? 96 : 60} />
-						<span className={cx("max-w-full truncate font-bold", big && "text-2xl")}>{p.name}</span>
+						<span className={cx("transition-opacity", !p.connected && "opacity-40 grayscale")}>
+							<Avatar id={p.id} name={p.name} size={big ? 96 : 60} />
+						</span>
+						<span className={cx("max-w-full truncate font-bold", big && "text-2xl", !p.connected && "text-muted")}>{p.name}</span>
 						<span className="flex gap-1">
 							{p.host && <Chip tone="accent">{t.party.host}</Chip>}
 							{p.id === me?.id && <Chip>{t.party.you}</Chip>}
@@ -258,9 +263,11 @@ function PlayerGrid({ room, me, party, big = false }: { room: RoomView; me: Play
 function Lobby({ room, party, me }: { room: RoomView; party: PartyHandle; me: PlayerView | null }) {
 	const t = useT();
 	const locale = useLocale();
-	const [chosen, setChosen] = useState<GameId>("impostor");
+	const [picked, setChosen] = useState<GameId | null>(null);
 	const host = room.players.find((p) => p.host);
 	const online = room.players.filter((p) => p.connected).length;
+	// Until the host picks, suggest the first game the table can play right now.
+	const chosen = picked ?? GAME_IDS.find((id) => online >= GAMES[id].minPlayers) ?? GAME_IDS[0];
 	const [copied, setCopied] = useState(false);
 
 	return (
@@ -314,13 +321,9 @@ function Lobby({ room, party, me }: { room: RoomView; party: PartyHandle; me: Pl
 										sound.play("tap");
 										setChosen(id);
 									}}
-									className={cx(
-										"card flex items-center gap-3 p-3 text-left",
-										chosen === id && "ring-4 ring-accent",
-										!enough && "opacity-50",
-									)}
+									className={cx("card flex items-center gap-3 p-3 text-left", chosen === id && "ring-4 ring-accent")}
 								>
-									<GameIcon game={id} className="size-12 shrink-0" />
+									<GameIcon game={id} className={cx("size-12 shrink-0 transition", !enough && "opacity-40 grayscale")} />
 									<span className="flex-1">
 										<span className="block font-bold text-lg">{pick(GAMES[id].name, locale)}</span>
 										<span className="block text-muted text-sm">
