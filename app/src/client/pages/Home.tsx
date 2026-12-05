@@ -95,7 +95,7 @@ export function HomePage() {
 					>
 						<input
 							aria-label={t.party.code}
-							className="field text-center font-mono text-3xl uppercase tracking-[0.4em]"
+							className="field min-w-0 flex-1 text-center font-mono text-2xl uppercase tracking-[0.4em] sm:text-3xl"
 							placeholder={t.home.codePlaceholder}
 							value={code}
 							inputMode="text"
@@ -133,7 +133,7 @@ export function HomePage() {
 				<Card tiltKey="mission" className="p-6" title="WHY">
 					<p className="text-lg leading-relaxed">{t.home.mission}</p>
 					<Link to="/atlas" className="btn btn-plain mt-5">
-						{t.home.atlasTeaser} →
+						{t.home.atlasTeaser} →
 					</Link>
 				</Card>
 				<Card tiltKey="how" className="p-6" title="HOW">

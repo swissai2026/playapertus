@@ -22,7 +22,7 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 	cue?: Cue | null;
 }
 
-const SIZES = { sm: "text-sm", md: "text-base", lg: "text-xl", xl: "text-2xl tv:text-4xl" };
+const SIZES = { sm: "text-sm", md: "text-base", lg: "text-xl", xl: "text-xl sm:text-2xl tv:text-4xl" };
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
 	{ variant = "primary", size = "md", cue = "tap", className, onClick, ...rest },

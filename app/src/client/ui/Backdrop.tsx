@@ -25,7 +25,7 @@ function Doodles({ quiet }: { quiet: boolean }) {
 		{ d: "M25 5 l6 14 15 1 -12 9 4 15 -13 -8 -13 8 4 -15 -12 -9 15 -1z", x: "88%", y: "12%", r: 10, c: "var(--s-sun)" },
 		{ d: "M5 25 a20 20 0 1 0 40 0 a20 20 0 1 0 -40 0", x: "80%", y: "70%", r: 0, c: "var(--s-pop)" },
 		{ d: "M5 40 L25 5 L45 40 Z", x: "10%", y: "78%", r: 18, c: "var(--s-bot)" },
-		{ d: "M5 15 h40 M5 25 h40 M5 35 h40", x: "50%", y: "90%", r: -6, c: "var(--s-good)" },
+		{ d: "M5 15 h40 M5 25 h40 M5 35 h40", x: "92%", y: "52%", r: -6, c: "var(--s-good)" },
 	];
 	return (
 		<div className={cx("pointer-events-none fixed inset-0 -z-10 overflow-hidden", quiet && "opacity-25 max-sm:hidden")} aria-hidden>
