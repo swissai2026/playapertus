@@ -80,7 +80,8 @@ async function api(request: Request, env: Env, ctx: ExecutionContext, path: stri
 		return state ? Response.json(state, { headers }) : new Response("bad request", { status: 400, headers });
 	}
 	if (path === "/api/data" && request.method === "GET") {
-		return Response.json(await env.Pulse.getByName("data").stats(new URL(request.url).searchParams.get("model")), {
+		const params = new URL(request.url).searchParams;
+		return Response.json(await env.Pulse.getByName("data").stats(params.get("model"), params.get("only") === "played"), {
 			headers: { "Cache-Control": "no-store" },
 		});
 	}

@@ -486,6 +486,7 @@ export const en = {
 		title: "Data",
 		subtitle: "How well does Apertus know Switzerland? Every round anyone plays adds to this map, live and in the open.",
 		sim: "sim",
+		source: { label: "Rounds", all: "All data", played: "Real games" },
 		simulated: (n: number) => `${n} rounds are simulated, with real Apertus answers.`,
 		rounds: "rounds",
 		players: "players",

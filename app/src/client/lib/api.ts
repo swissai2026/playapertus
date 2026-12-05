@@ -29,7 +29,12 @@ export const api = {
 	daily: () => request<DailyState>("/api/daily"),
 	answerDaily: (choice: string) => post<DailyState>("/api/daily", { choice }),
 	rounds: () => request<{ rounds: number }>("/api/rounds"),
-	dataStats: (model: string | null) => request<DataStats>(model ? `/api/data?model=${encodeURIComponent(model)}` : "/api/data"),
+	dataStats: (model: string | null, played: boolean) => {
+		const params = new URLSearchParams();
+		if (model) params.set("model", model);
+		if (played) params.set("only", "played");
+		return request<DataStats>(params.size ? `/api/data?${params}` : "/api/data");
+	},
 	leaderboard: () => request<Leaderboard>("/api/leaderboard"),
 	profile: (handle: string) => request<PublicProfile>(`/api/u/${handle}`),
 	async report(handle: string): Promise<void> {

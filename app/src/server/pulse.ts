@@ -19,7 +19,7 @@ interface Cached<T> {
 export class Pulse extends Server<Env> {
 	static override options = { hibernate: true };
 
-	/** Aggregates per model filter ("" for every model). */
+	/** Aggregates per model ("" for every model) and source filter. */
 	#stats = new Map<string, Cached<DataStats>>();
 	#rounds: Cached<number> | null = null;
 
@@ -28,14 +28,14 @@ export class Pulse extends Server<Env> {
 		this.broadcast(JSON.stringify({ t: "evidence", evidence: { ...rest, players: contributions.length } }));
 	}
 
-	stats(filter: string | null): Promise<DataStats> {
+	stats(filter: string | null, played: boolean): Promise<DataStats> {
 		// Only known models make their own entry; anything else is the page for every model.
 		const model = isModel(filter) ? filter : null;
-		const key = model ?? "";
+		const key = `${model ?? ""}|${played}`;
 		const kept = this.#stats.get(key);
 		if (fresh(kept)) return kept.value;
 		const entry = cache(
-			() => dataStats(this.env.DB, model),
+			() => dataStats(this.env.DB, model, played),
 			() => this.#stats.delete(key),
 		);
 		this.#stats.set(key, entry);

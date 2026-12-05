@@ -49,6 +49,14 @@ describe("dataStats", () => {
 		expect(data.compare.reduce((n, c) => n + c.n, 0)).toBe(6);
 	});
 
+	it("narrow to the rounds real people played, comparison included", async () => {
+		const d1 = await seeded();
+		const data = await dataStats(d1, null, true);
+		expect(data.totals.rounds).toBe(5);
+		expect(data.simulated).toBe(0);
+		expect(data.compare.reduce((n, c) => n + c.n, 0)).toBe(5);
+	});
+
 	it("ignore a model that is not known", async () => {
 		const d1 = await seeded();
 		expect((await dataStats(d1, "x'; DROP TABLE evidence; --")).totals.rounds).toBe(6);

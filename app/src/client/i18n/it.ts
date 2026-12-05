@@ -490,6 +490,7 @@ export const it: Messages = {
 		title: "Dati",
 		subtitle: "Quanto conosce Apertus la Svizzera? Ogni round giocato arricchisce questa mappa, dal vivo e alla luce del sole.",
 		sim: "simulato",
+		source: { label: "Turni", all: "Tutti i dati", played: "Partite vere" },
 		simulated: (n: number) => `${n} round sono simulati, con risposte vere di Apertus.`,
 		rounds: "round",
 		players: "giocatori",

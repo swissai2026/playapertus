@@ -37,7 +37,8 @@ import { cantonCentroid, SwissMap } from "../viz/SwissMap";
 export default function DataPage() {
 	const t = useT();
 	const [model, setModel] = useState<ModelId | null>(null);
-	const stats = useQuery(dataQuery(model));
+	const [played, setPlayed] = useState(false);
+	const stats = useQuery(dataQuery(model, played));
 	// The comparison always covers every model, so it lists the ones with rounds whatever is picked.
 	const models = MODEL_IDS.filter((m) => stats.data?.compare.some((c) => c.model === m));
 	return (
@@ -51,9 +52,18 @@ export default function DataPage() {
 					</a>
 				</div>
 				<p className="mt-3 max-w-2xl text-lg text-muted">{t.data.subtitle}</p>
-				{models.length > 1 && (
-					<div className="mt-5">
-						{/* On a phone the models stay on one row that scrolls out to the screen edge. */}
+				<div className="mt-5 flex flex-wrap gap-x-6 gap-y-3">
+					<Segmented
+						label={t.data.source.label}
+						value={played ? "played" : "all"}
+						onChange={(v) => setPlayed(v === "played")}
+						options={[
+							{ value: "all", label: t.data.source.all },
+							{ value: "played", label: t.data.source.played },
+						]}
+					/>
+					{models.length > 1 && (
+						/* On a phone the models stay on one row that scrolls out to the screen edge. */
 						<Segmented
 							className="min-w-0 max-sm:-mx-4 max-sm:flex-nowrap max-sm:overflow-x-auto max-sm:px-4 max-sm:pb-1 max-sm:[scrollbar-width:none] [&>*]:shrink-0 [&>*]:whitespace-nowrap"
 							label={t.party.model}
@@ -61,8 +71,8 @@ export default function DataPage() {
 							onChange={(v) => setModel(v === "all" ? null : v)}
 							options={[{ value: "all", label: t.data.compare.allModels }, ...models.map((m) => ({ value: m, label: shortModel(m) }))]}
 						/>
-					</div>
-				)}
+					)}
+				</div>
 			</header>
 			{stats.isLoading && (
 				<div className="grid place-items-center gap-3 py-20 text-accent-ink" role="status">

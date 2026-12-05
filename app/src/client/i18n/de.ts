@@ -497,6 +497,7 @@ export const de: Messages = {
 		title: "Daten",
 		subtitle: "Wie gut kennt Apertus die Schweiz? Jede Runde, die jemand spielt, ergänzt diese Karte, live und offen.",
 		sim: "simuliert",
+		source: { label: "Runden", all: "Alle Daten", played: "Echte Partien" },
 		simulated: (n: number) => `${n} Runden sind simuliert, mit echten Antworten von Apertus.`,
 		rounds: "Runden",
 		players: "Spielende",

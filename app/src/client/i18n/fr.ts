@@ -488,6 +488,7 @@ export const fr: Messages = {
 		title: "Données",
 		subtitle: "Apertus connaît-elle bien la Suisse ? Chaque manche jouée enrichit cette carte, en direct et en accès libre.",
 		sim: "simulée",
+		source: { label: "Manches", all: "Toutes les données", played: "Vraies parties" },
 		simulated: (n: number) => `${n} manches sont simulées, avec de vraies réponses d'Apertus.`,
 		rounds: "manches",
 		players: "joueurs",

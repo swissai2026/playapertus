@@ -51,12 +51,14 @@ export async function realRounds(d1: D1Database): Promise<number> {
 }
 
 /**
- * Everything the data page shows, over every round played and simulated, optionally for one model.
- * The model is whitelisted before it reaches the SQL; the model comparison always covers every model.
+ * Everything the data page shows, over every round played and simulated or only those real people played,
+ * optionally for one model. The model is whitelisted before it reaches the SQL; the model comparison always
+ * covers every model.
  */
-export async function dataStats(d1: D1Database, model: string | null = null): Promise<DataStats> {
-	const every = `(SELECT * FROM evidence WHERE ${NOT_TRAP}) AS evidence`;
-	const evidence = model && isModel(model) ? `(SELECT * FROM evidence WHERE ${NOT_TRAP} AND model = '${model}') AS evidence` : every;
+export async function dataStats(d1: D1Database, model: string | null = null, played = false): Promise<DataStats> {
+	const rounds = played ? `${NOT_TRAP} AND source = 'play'` : NOT_TRAP;
+	const every = `(SELECT * FROM evidence WHERE ${rounds}) AS evidence`;
+	const evidence = model && isModel(model) ? `(SELECT * FROM evidence WHERE ${rounds} AND model = '${model}') AS evidence` : every;
 	const [
 		totals,
 		byCanton,
@@ -124,7 +126,10 @@ export async function dataStats(d1: D1Database, model: string | null = null): Pr
 		),
 		all<StoryRow>(d1, `SELECT ${STORY} FROM ${evidence} WHERE score < 0.5 ORDER BY reactions DESC, created_at DESC LIMIT 18`),
 		all<StoryRow>(d1, `SELECT ${STORY} FROM ${evidence} WHERE score >= 0.8 ORDER BY reactions DESC, created_at DESC LIMIT 9`),
-		all<DataStats["contributors"][number]>(d1, "SELECT canton, COUNT(*) AS n FROM players WHERE canton IS NOT NULL GROUP BY canton"),
+		all<DataStats["contributors"][number]>(
+			d1,
+			`SELECT canton, COUNT(*) AS n FROM players WHERE canton IS NOT NULL ${played ? "AND source = 'play'" : ""} GROUP BY canton`,
+		),
 		all<DataStats["cantonTopic"][number]>(
 			d1,
 			`SELECT canton, topic, COUNT(*) AS n, AVG(score) AS score FROM ${evidence} WHERE canton IS NOT NULL GROUP BY canton, topic`,
@@ -136,7 +141,7 @@ export async function dataStats(d1: D1Database, model: string | null = null): Pr
 			 GROUP BY 1, 2 ORDER BY n DESC`,
 		),
 		inferenceStats(d1),
-		all<{ n: number }>(d1, `SELECT COUNT(*) AS n FROM evidence WHERE source = 'sim' AND ${NOT_TRAP}`),
+		all<{ n: number }>(d1, `SELECT COUNT(*) AS n FROM ${evidence} WHERE source = 'sim'`),
 	]);
 	const slipOf = new Map(lensSlips.map((row) => [row.game, story(row)]));
 	return {

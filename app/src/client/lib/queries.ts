@@ -11,10 +11,10 @@ export const featuresQuery = queryOptions({ queryKey: ["features"], queryFn: api
 
 export const dailyQuery = queryOptions({ queryKey: ["daily"], queryFn: api.daily, retry: false });
 
-/** The data page stats, for every model or for one. */
-export const dataQuery = (model: string | null = null) =>
+/** The data page stats, for every model or for one, over all rounds or only those real people played. */
+export const dataQuery = (model: string | null = null, played = false) =>
 	queryOptions({
-		queryKey: ["data", model],
-		queryFn: () => api.dataStats(model),
+		queryKey: ["data", model, played],
+		queryFn: () => api.dataStats(model, played),
 		placeholderData: keepPreviousData,
 	});
