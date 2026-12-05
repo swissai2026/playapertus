@@ -32,7 +32,7 @@ export default function MePage() {
 					<Spinner />
 				</div>
 			)}
-			{me.isError && <Empty />}
+			{(me.isError || me.data === null) && <Empty />}
 			{me.data && (me.data.totals.rounds === 0 ? <Empty /> : <MeBody data={me.data} />)}
 			{!me.isPending && (
 				<div className="mt-6">

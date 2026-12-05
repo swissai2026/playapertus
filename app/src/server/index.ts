@@ -87,7 +87,8 @@ async function api(request: Request, env: Env, path: string): Promise<Response> 
 		if (!player) return new Response("no session", { status: 401 });
 		if (path === "/api/me" && request.method === "GET") {
 			const data = await me(env.DB, player);
-			return data ? Response.json(data) : new Response("unknown player", { status: 404 });
+			// Someone who has not played yet is not an error: there is just nothing to show.
+			return data ? Response.json(data) : new Response(null, { status: 204 });
 		}
 		if (path === "/api/me/handle" && request.method === "POST") {
 			const claim = await body(request, claimSchema);
