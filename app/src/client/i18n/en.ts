@@ -390,7 +390,7 @@ export const en = {
 		since: (date: string) => `Playing since ${date}`,
 		rounds: "rounds played",
 		points: "points",
-		accuracy: "saw through Apertus",
+		accuracy: "right answers",
 		rank: "rank",
 		rankOf: (total: number) => `of ${total} players`,
 		byGame: "By game",

@@ -397,7 +397,7 @@ export const de: Messages = {
 		since: (date: string) => `Dabei seit ${date}`,
 		rounds: "Runden gespielt",
 		points: "Punkte",
-		accuracy: "Apertus durchschaut",
+		accuracy: "richtige Antworten",
 		rank: "Rang",
 		rankOf: (total: number) => (total === 1 ? "von 1 Person" : `von ${total} Spielenden`),
 		byGame: "Nach Spiel",
