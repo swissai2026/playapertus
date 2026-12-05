@@ -1,0 +1,452 @@
+[
+  {
+    "id": "sit-everyday-01",
+    "prompt": {
+      "en": "Text a friend: you're 10 minutes late, they should order you a drink.",
+      "fr": "Écris à un·e ami·e : tu as 10 minutes de retard, qu'il ou elle te commande un verre.",
+      "de": "Schreib einem Freund: Du bist 10 Minuten zu spät, er soll dir schon etwas zu trinken bestellen.",
+      "it": "Scrivi a un amico: sei in ritardo di 10 minuti, che ti ordini già da bere."
+    },
+    "topic": "everyday"
+  },
+  {
+    "id": "sit-everyday-02",
+    "prompt": {
+      "en": "Greet the neighbour you meet in the stairwell every morning.",
+      "fr": "Salue le voisin que tu croises chaque matin dans la cage d'escalier.",
+      "de": "Grüss die Nachbarin, die du jeden Morgen im Treppenhaus triffst.",
+      "it": "Saluta il vicino che incontri ogni mattina sulle scale."
+    },
+    "topic": "everyday"
+  },
+  {
+    "id": "sit-everyday-03",
+    "prompt": {
+      "en": "Leave a note for the neighbour who used your laundry slot.",
+      "fr": "Laisse un mot au voisin qui a pris ton tour de lessive.",
+      "de": "Hinterlass dem Nachbarn einen Zettel, weil er deinen Waschtag benutzt hat.",
+      "it": "Lascia un biglietto al vicino che ha usato il tuo turno in lavanderia."
+    },
+    "topic": "everyday"
+  },
+  {
+    "id": "sit-everyday-04",
+    "prompt": {
+      "en": "Tell a colleague you're off for your coffee break.",
+      "fr": "Dis à un·e collègue que tu pars en pause café.",
+      "de": "Sag einer Kollegin, dass du in die Kaffeepause gehst.",
+      "it": "Di' a un collega che vai a fare la pausa caffè."
+    },
+    "topic": "everyday"
+  },
+  {
+    "id": "sit-everyday-05",
+    "prompt": {
+      "en": "Say goodbye when you leave a small shop.",
+      "fr": "Dis au revoir en sortant d'un petit magasin.",
+      "de": "Verabschiede dich, wenn du einen kleinen Laden verlässt.",
+      "it": "Saluta quando esci da un piccolo negozio."
+    },
+    "topic": "everyday"
+  },
+  {
+    "id": "sit-everyday-06",
+    "prompt": {
+      "en": "Ask the cashier if you can pay with Twint.",
+      "fr": "Demande à la caissière si tu peux payer avec Twint.",
+      "de": "Frag die Kassiererin, ob du mit Twint zahlen kannst.",
+      "it": "Chiedi alla cassiera se puoi pagare con Twint."
+    },
+    "topic": "everyday"
+  },
+  {
+    "id": "sit-everyday-07",
+    "prompt": {
+      "en": "Ask someone on the street for directions to the station.",
+      "fr": "Demande à quelqu'un dans la rue le chemin de la gare.",
+      "de": "Frag jemanden auf der Strasse nach dem Weg zum Bahnhof.",
+      "it": "Chiedi a qualcuno per strada la strada per la stazione."
+    },
+    "topic": "everyday"
+  },
+  {
+    "id": "sit-everyday-08",
+    "prompt": {
+      "en": "Text your flatmate that the dishes have been in the sink for three days.",
+      "fr": "Écris à ton coloc que la vaisselle traîne dans l'évier depuis trois jours.",
+      "de": "Schreib deiner Mitbewohnerin, dass das Geschirr seit drei Tagen in der Spüle steht.",
+      "it": "Scrivi al coinquilino che i piatti sono nel lavandino da tre giorni."
+    },
+    "topic": "everyday"
+  },
+  {
+    "id": "sit-everyday-09",
+    "prompt": {
+      "en": "You bump into someone with your shopping bag. Apologise.",
+      "fr": "Tu bouscules quelqu'un avec ton sac de courses. Excuse-toi.",
+      "de": "Du stösst jemanden mit deiner Einkaufstasche an. Entschuldige dich.",
+      "it": "Urti qualcuno con la borsa della spesa. Chiedi scusa."
+    },
+    "topic": "everyday"
+  },
+  {
+    "id": "sit-food-10",
+    "prompt": {
+      "en": "Order a coffee and a croissant at the bakery counter.",
+      "fr": "Commande un café et un croissant au comptoir de la boulangerie.",
+      "de": "Bestell an der Bäckertheke einen Kaffee und ein Gipfeli.",
+      "it": "Ordina un caffè e un cornetto al banco della panetteria."
+    },
+    "topic": "food"
+  },
+  {
+    "id": "sit-food-11",
+    "prompt": {
+      "en": "Invite friends over for fondue on Saturday.",
+      "fr": "Invite des amis pour une fondue samedi.",
+      "de": "Lade Freunde am Samstag zum Fondue ein.",
+      "it": "Invita degli amici per una fondue sabato."
+    },
+    "topic": "food"
+  },
+  {
+    "id": "sit-food-12",
+    "prompt": {
+      "en": "Say what you say before everyone starts eating.",
+      "fr": "Dis ce que tu dis juste avant que tout le monde commence à manger.",
+      "de": "Sag, was du sagst, bevor alle anfangen zu essen.",
+      "it": "Di' quello che dici prima che tutti comincino a mangiare."
+    },
+    "topic": "food"
+  },
+  {
+    "id": "sit-food-13",
+    "prompt": {
+      "en": "Tell the waiter the food was excellent, and ask for the bill.",
+      "fr": "Dis au serveur que c'était excellent et demande l'addition.",
+      "de": "Sag der Kellnerin, dass es ausgezeichnet war, und verlang die Rechnung.",
+      "it": "Di' al cameriere che era ottimo e chiedi il conto."
+    },
+    "topic": "food"
+  },
+  {
+    "id": "sit-food-14",
+    "prompt": {
+      "en": "Your friend brought a store-bought cake to your party. React.",
+      "fr": "Ton ami a apporté un gâteau acheté au magasin à ta fête. Réagis.",
+      "de": "Dein Freund bringt einen gekauften Kuchen an dein Fest. Reagiere.",
+      "it": "Il tuo amico porta una torta comprata alla tua festa. Reagisci."
+    },
+    "topic": "food"
+  },
+  {
+    "id": "sit-food-15",
+    "prompt": {
+      "en": "Describe your perfect Sunday lunch in one sentence.",
+      "fr": "Décris ton dîner du dimanche idéal en une phrase.",
+      "de": "Beschreib dein perfektes Sonntagsmittagessen in einem Satz.",
+      "it": "Descrivi il tuo pranzo della domenica ideale in una frase."
+    },
+    "topic": "food"
+  },
+  {
+    "id": "sit-food-16",
+    "prompt": {
+      "en": "Ask for tap water at a restaurant.",
+      "fr": "Demande de l'eau du robinet au restaurant.",
+      "de": "Verlang im Restaurant Hahnenwasser.",
+      "it": "Chiedi acqua del rubinetto al ristorante."
+    },
+    "topic": "food"
+  },
+  {
+    "id": "sit-food-17",
+    "prompt": {
+      "en": "Someone puts pineapple on a raclette. Comment.",
+      "fr": "Quelqu'un met de l'ananas sur sa raclette. Commente.",
+      "de": "Jemand legt Ananas auf seine Raclette. Kommentiere.",
+      "it": "Qualcuno mette l'ananas sulla raclette. Commenta."
+    },
+    "topic": "food"
+  },
+  {
+    "id": "sit-humour-18",
+    "prompt": {
+      "en": "Your friend tells a terrible pun. Respond.",
+      "fr": "Ton ami fait un jeu de mots nul. Réponds.",
+      "de": "Dein Freund macht ein furchtbares Wortspiel. Antworte.",
+      "it": "Il tuo amico fa un pessimo gioco di parole. Rispondi."
+    },
+    "topic": "humour"
+  },
+  {
+    "id": "sit-humour-19",
+    "prompt": {
+      "en": "Tease a friend who supports the rival hockey team.",
+      "fr": "Taquine un ami qui soutient l'équipe de hockey rivale.",
+      "de": "Zieh einen Freund auf, der für das gegnerische Hockeyteam ist.",
+      "it": "Prendi in giro un amico che tifa per la squadra di hockey rivale."
+    },
+    "topic": "humour"
+  },
+  {
+    "id": "sit-humour-20",
+    "prompt": {
+      "en": "Your friend shows up in shorts in January. Comment.",
+      "fr": "Ton ami arrive en short en janvier. Commente.",
+      "de": "Dein Freund kommt im Januar in kurzen Hosen. Kommentiere.",
+      "it": "Il tuo amico arriva in pantaloncini a gennaio. Commenta."
+    },
+    "topic": "humour"
+  },
+  {
+    "id": "sit-humour-21",
+    "prompt": {
+      "en": "Reply sarcastically to: 'The train is late again.'",
+      "fr": "Réponds avec ironie à : « Le train est encore en retard. »",
+      "de": "Antworte ironisch auf: «Der Zug hat schon wieder Verspätung.»",
+      "it": "Rispondi con ironia a: «Il treno è di nuovo in ritardo.»"
+    },
+    "topic": "humour"
+  },
+  {
+    "id": "sit-tone-22",
+    "prompt": {
+      "en": "Tell a friend, kindly, that their new haircut is not great.",
+      "fr": "Dis gentiment à un ami que sa nouvelle coupe n'est pas terrible.",
+      "de": "Sag einer Freundin nett, dass ihr neuer Haarschnitt nicht so toll ist.",
+      "it": "Di' gentilmente a un amico che il nuovo taglio non è un granché."
+    },
+    "topic": "tone"
+  },
+  {
+    "id": "sit-tone-23",
+    "prompt": {
+      "en": "Turn down an invitation without saying no directly.",
+      "fr": "Refuse une invitation sans dire non directement.",
+      "de": "Lehn eine Einladung ab, ohne direkt Nein zu sagen.",
+      "it": "Rifiuta un invito senza dire di no direttamente."
+    },
+    "topic": "tone"
+  },
+  {
+    "id": "sit-tone-24",
+    "prompt": {
+      "en": "Your boss asks if you can work on Saturday. Answer.",
+      "fr": "Ton chef te demande si tu peux travailler samedi. Réponds.",
+      "de": "Deine Chefin fragt, ob du am Samstag arbeiten kannst. Antworte.",
+      "it": "Il capo ti chiede se puoi lavorare sabato. Rispondi."
+    },
+    "topic": "tone"
+  },
+  {
+    "id": "sit-tone-25",
+    "prompt": {
+      "en": "Express that you are really, really happy, in one short sentence.",
+      "fr": "Exprime que tu es vraiment, vraiment content, en une courte phrase.",
+      "de": "Sag in einem kurzen Satz, dass du richtig, richtig glücklich bist.",
+      "it": "Esprimi in una breve frase che sei davvero, davvero felice."
+    },
+    "topic": "tone"
+  },
+  {
+    "id": "sit-tone-26",
+    "prompt": {
+      "en": "Complain that something is expensive, the way you'd say it to a friend.",
+      "fr": "Râle que quelque chose est cher, comme tu le dirais à un ami.",
+      "de": "Beklag dich, dass etwas teuer ist, so wie du es einem Freund sagen würdest.",
+      "it": "Lamentati che qualcosa è caro, come lo diresti a un amico."
+    },
+    "topic": "tone"
+  },
+  {
+    "id": "sit-tone-27",
+    "prompt": {
+      "en": "Reassure someone who just missed their train.",
+      "fr": "Rassure quelqu'un qui vient de rater son train.",
+      "de": "Beruhige jemanden, der gerade den Zug verpasst hat.",
+      "it": "Rassicura qualcuno che ha appena perso il treno."
+    },
+    "topic": "tone"
+  },
+  {
+    "id": "sit-tone-28",
+    "prompt": {
+      "en": "Wish a friend good luck before an exam.",
+      "fr": "Souhaite bonne chance à un ami avant un examen.",
+      "de": "Wünsch einer Freundin vor einer Prüfung viel Glück.",
+      "it": "Augura buona fortuna a un amico prima di un esame."
+    },
+    "topic": "tone"
+  },
+  {
+    "id": "sit-weather-29",
+    "prompt": {
+      "en": "Text a friend that it is pouring rain.",
+      "fr": "Écris à un ami qu'il pleut des cordes.",
+      "de": "Schreib einem Freund, dass es in Strömen regnet.",
+      "it": "Scrivi a un amico che piove a dirotto."
+    },
+    "topic": "weather"
+  },
+  {
+    "id": "sit-weather-30",
+    "prompt": {
+      "en": "Complain about the fog that has not lifted for a week.",
+      "fr": "Plains-toi du brouillard qui ne se lève pas depuis une semaine.",
+      "de": "Beklag dich über den Nebel, der sich seit einer Woche nicht lichtet.",
+      "it": "Lamentati della nebbia che non si alza da una settimana."
+    },
+    "topic": "weather"
+  },
+  {
+    "id": "sit-weather-31",
+    "prompt": {
+      "en": "It is 35 degrees. Describe the heat in one sentence.",
+      "fr": "Il fait 35 degrés. Décris la chaleur en une phrase.",
+      "de": "Es ist 35 Grad. Beschreib die Hitze in einem Satz.",
+      "it": "Ci sono 35 gradi. Descrivi il caldo in una frase."
+    },
+    "topic": "weather"
+  },
+  {
+    "id": "sit-weather-32",
+    "prompt": {
+      "en": "The first snow just fell. Text your family.",
+      "fr": "La première neige vient de tomber. Écris à ta famille.",
+      "de": "Der erste Schnee ist gefallen. Schreib deiner Familie.",
+      "it": "È caduta la prima neve. Scrivi alla tua famiglia."
+    },
+    "topic": "weather"
+  },
+  {
+    "id": "sit-weather-33",
+    "prompt": {
+      "en": "Say it is freezing cold outside.",
+      "fr": "Dis qu'il fait un froid glacial dehors.",
+      "de": "Sag, dass es draussen eiskalt ist.",
+      "it": "Di' che fuori fa un freddo cane."
+    },
+    "topic": "weather"
+  },
+  {
+    "id": "sit-transport-34",
+    "prompt": {
+      "en": "Text that your train is stuck and you'll be late.",
+      "fr": "Écris que ton train est bloqué et que tu seras en retard.",
+      "de": "Schreib, dass dein Zug steckt und du zu spät kommst.",
+      "it": "Scrivi che il tuo treno è fermo e arriverai tardi."
+    },
+    "topic": "transport"
+  },
+  {
+    "id": "sit-transport-35",
+    "prompt": {
+      "en": "Ask the person next to you on the bus if the seat is free.",
+      "fr": "Demande à la personne à côté de toi dans le bus si la place est libre.",
+      "de": "Frag die Person neben dir im Bus, ob der Platz frei ist.",
+      "it": "Chiedi alla persona accanto a te sul bus se il posto è libero."
+    },
+    "topic": "transport"
+  },
+  {
+    "id": "sit-transport-36",
+    "prompt": {
+      "en": "Someone parks their bike in front of your door every day. Leave a note.",
+      "fr": "Quelqu'un gare son vélo devant ta porte tous les jours. Laisse un mot.",
+      "de": "Jemand stellt jeden Tag sein Velo vor deine Tür. Hinterlass einen Zettel.",
+      "it": "Qualcuno parcheggia la bici davanti alla tua porta ogni giorno. Lascia un biglietto."
+    },
+    "topic": "transport"
+  },
+  {
+    "id": "sit-transport-37",
+    "prompt": {
+      "en": "Tell a tourist which train goes to the mountains.",
+      "fr": "Explique à un touriste quel train va à la montagne.",
+      "de": "Erklär einem Touristen, welcher Zug in die Berge fährt.",
+      "it": "Spiega a un turista quale treno va in montagna."
+    },
+    "topic": "transport"
+  },
+  {
+    "id": "sit-transport-38",
+    "prompt": {
+      "en": "React when the ticket inspector says your half-fare card has expired.",
+      "fr": "Réagis quand le contrôleur te dit que ton demi-tarif a expiré.",
+      "de": "Reagiere, wenn der Kontrolleur sagt, dass dein Halbtax abgelaufen ist.",
+      "it": "Reagisci quando il controllore ti dice che il tuo metà-prezzo è scaduto."
+    },
+    "topic": "transport"
+  },
+  {
+    "id": "sit-family-39",
+    "prompt": {
+      "en": "Call your grandmother to say you're coming on Sunday.",
+      "fr": "Appelle ta grand-mère pour dire que tu viens dimanche.",
+      "de": "Ruf deine Grossmutter an und sag, dass du am Sonntag kommst.",
+      "it": "Chiama la nonna per dire che vieni domenica."
+    },
+    "topic": "family"
+  },
+  {
+    "id": "sit-family-40",
+    "prompt": {
+      "en": "Tell your child to tidy their room, for the third time.",
+      "fr": "Dis à ton enfant de ranger sa chambre, pour la troisième fois.",
+      "de": "Sag deinem Kind zum dritten Mal, es soll sein Zimmer aufräumen.",
+      "it": "Di' a tuo figlio di mettere in ordine la camera, per la terza volta."
+    },
+    "topic": "family"
+  },
+  {
+    "id": "sit-family-41",
+    "prompt": {
+      "en": "Answer when your aunt asks when you're finally getting married.",
+      "fr": "Réponds quand ta tante demande quand tu vas enfin te marier.",
+      "de": "Antworte, wenn deine Tante fragt, wann du endlich heiratest.",
+      "it": "Rispondi quando la zia chiede quando ti sposi finalmente."
+    },
+    "topic": "family"
+  },
+  {
+    "id": "sit-family-42",
+    "prompt": {
+      "en": "Wish your cousin a happy birthday in the family group chat.",
+      "fr": "Souhaite un joyeux anniversaire à ton cousin dans le groupe familial.",
+      "de": "Gratulier deinem Cousin im Familienchat zum Geburtstag.",
+      "it": "Fai gli auguri di compleanno a tuo cugino nel gruppo di famiglia."
+    },
+    "topic": "family"
+  },
+  {
+    "id": "sit-family-43",
+    "prompt": {
+      "en": "Tell your parents you'll be home late tonight.",
+      "fr": "Dis à tes parents que tu rentreras tard ce soir.",
+      "de": "Sag deinen Eltern, dass du heute Abend spät nach Hause kommst.",
+      "it": "Di' ai tuoi che stasera torni tardi."
+    },
+    "topic": "family"
+  },
+  {
+    "id": "sit-everyday-44",
+    "prompt": {
+      "en": "Wish everyone a happy new year as you walk into the office in January.",
+      "fr": "Souhaite la bonne année à tout le monde en arrivant au bureau en janvier.",
+      "de": "Wünsch allen ein gutes neues Jahr, wenn du im Januar ins Büro kommst.",
+      "it": "Augura buon anno a tutti quando arrivi in ufficio a gennaio."
+    },
+    "topic": "everyday"
+  },
+  {
+    "id": "sit-everyday-45",
+    "prompt": {
+      "en": "Say 'cheers' and make a toast at a friend's apéro.",
+      "fr": "Trinque et porte un toast à l'apéro d'un ami.",
+      "de": "Stoss an und sag einen Trinkspruch beim Apéro eines Freundes.",
+      "it": "Fai un brindisi all'aperitivo di un amico."
+    },
+    "topic": "everyday"
+  }
+]

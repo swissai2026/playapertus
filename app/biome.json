@@ -1,0 +1,16 @@
+{
+	"$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+	"files": {
+		"includes": ["**", "!src/server/worker-configuration.d.ts", "!drizzle/meta", "!data/seed", "!src/client/viz/data"]
+	},
+	"formatter": { "indentStyle": "tab", "lineWidth": 140 },
+	"css": { "parser": { "tailwindDirectives": true } },
+	"linter": {
+		"rules": {
+			"preset": "recommended",
+			"a11y": { "noSvgWithoutTitle": "off", "noStaticElementInteractions": "off", "useKeyWithClickEvents": "off" },
+			"style": { "noNonNullAssertion": "off" }
+		}
+	},
+	"assist": { "actions": { "source": { "organizeImports": "on" } } }
+}

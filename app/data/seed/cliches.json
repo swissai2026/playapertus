@@ -1,0 +1,574 @@
+[
+  {
+    "id": "cliche-be-01",
+    "canton": "BE",
+    "prompt": {
+      "en": "In Bern, people are famous for being ___.",
+      "fr": "À Berne, les gens sont réputés pour être ___.",
+      "de": "In Bern sind die Leute berühmt dafür, ___ zu sein.",
+      "it": "A Berna, la gente è famosa per essere ___."
+    },
+    "topic": "character"
+  },
+  {
+    "id": "cliche-zh-02",
+    "canton": "ZH",
+    "prompt": {
+      "en": "People from Zurich are often said to be ___.",
+      "fr": "On dit souvent des Zurichois qu'ils sont ___.",
+      "de": "Von den Zürchern sagt man oft, sie seien ___.",
+      "it": "Degli zurighesi si dice spesso che sono ___."
+    },
+    "topic": "character"
+  },
+  {
+    "id": "cliche-zh-03",
+    "canton": "ZH",
+    "prompt": {
+      "en": "On a Saturday in Zurich, everyone goes to ___.",
+      "fr": "Le samedi à Zurich, tout le monde va ___.",
+      "de": "Am Samstag gehen in Zürich alle ___.",
+      "it": "Il sabato a Zurigo tutti vanno ___."
+    },
+    "topic": "habits"
+  },
+  {
+    "id": "cliche-bs-04",
+    "canton": "BS",
+    "prompt": {
+      "en": "For three days a year, Basel is completely taken over by ___.",
+      "fr": "Trois jours par an, Bâle est entièrement envahie par ___.",
+      "de": "Drei Tage im Jahr ist Basel ganz im Griff von ___.",
+      "it": "Per tre giorni all'anno Basilea è completamente invasa da ___."
+    },
+    "topic": "habits"
+  },
+  {
+    "id": "cliche-bs-05",
+    "canton": "BS",
+    "prompt": {
+      "en": "The sweet treat you must bring back from Basel is ___.",
+      "fr": "La douceur à rapporter absolument de Bâle, c'est ___.",
+      "de": "Das Süsse, das man aus Basel unbedingt mitbringen muss, ist ___.",
+      "it": "Il dolce da riportare assolutamente da Basilea è ___."
+    },
+    "topic": "food"
+  },
+  {
+    "id": "cliche-ge-06",
+    "canton": "GE",
+    "prompt": {
+      "en": "Geneva is best known for its ___.",
+      "fr": "Genève est surtout connue pour ses ___.",
+      "de": "Genf ist vor allem bekannt für seine ___.",
+      "it": "Ginevra è conosciuta soprattutto per i suoi ___."
+    },
+    "topic": "character"
+  },
+  {
+    "id": "cliche-ge-07",
+    "canton": "GE",
+    "prompt": {
+      "en": "Every December, Genevans celebrate the Escalade by smashing a ___.",
+      "fr": "Chaque décembre, les Genevois fêtent l'Escalade en cassant une ___.",
+      "de": "Jeden Dezember feiern die Genfer die Escalade, indem sie ein ___ zerschlagen.",
+      "it": "Ogni dicembre i ginevrini festeggiano l'Escalade rompendo una ___."
+    },
+    "topic": "habits"
+  },
+  {
+    "id": "cliche-vd-08",
+    "canton": "VD",
+    "prompt": {
+      "en": "In Vaud, if someone answers a question with 'peut-être', they actually mean ___.",
+      "fr": "Dans le canton de Vaud, quand quelqu'un répond « peut-être », il veut dire ___.",
+      "de": "Wenn in der Waadt jemand mit «peut-être» antwortet, meint er eigentlich ___.",
+      "it": "Nel Canton Vaud, quando qualcuno risponde «peut-être», in realtà intende ___."
+    },
+    "topic": "character"
+  },
+  {
+    "id": "cliche-vd-09",
+    "canton": "VD",
+    "prompt": {
+      "en": "The dish every Vaudois grandmother makes with leeks and sausage is ___.",
+      "fr": "Le plat que toute grand-maman vaudoise fait avec des poireaux et de la saucisse, c'est ___.",
+      "de": "Das Gericht, das jede Waadtländer Grossmutter mit Lauch und Wurst kocht, ist ___.",
+      "it": "Il piatto che ogni nonna vodese prepara con porri e salsiccia è ___."
+    },
+    "topic": "food"
+  },
+  {
+    "id": "cliche-vd-10",
+    "canton": "VD",
+    "prompt": {
+      "en": "On a sunny Sunday, people in Lausanne go ___.",
+      "fr": "Un dimanche ensoleillé, les Lausannois vont ___.",
+      "de": "An einem sonnigen Sonntag gehen die Lausanner ___.",
+      "it": "In una domenica di sole, i losannesi vanno ___."
+    },
+    "topic": "habits"
+  },
+  {
+    "id": "cliche-vs-11",
+    "canton": "VS",
+    "prompt": {
+      "en": "People from Valais are proud above all of their ___.",
+      "fr": "Les Valaisans sont fiers avant tout de leur ___.",
+      "de": "Die Walliser sind vor allem stolz auf ihren ___.",
+      "it": "I vallesani sono fieri soprattutto del loro ___."
+    },
+    "topic": "character"
+  },
+  {
+    "id": "cliche-vs-12",
+    "canton": "VS",
+    "prompt": {
+      "en": "In Valais, the only acceptable drink with raclette is ___.",
+      "fr": "En Valais, la seule boisson acceptable avec la raclette, c'est ___.",
+      "de": "Im Wallis ist das einzige akzeptable Getränk zur Raclette ___.",
+      "it": "In Vallese l'unica bevanda accettabile con la raclette è ___."
+    },
+    "topic": "food"
+  },
+  {
+    "id": "cliche-vs-13",
+    "canton": "VS",
+    "prompt": {
+      "en": "In Valais, cows are not milked for a living, they ___.",
+      "fr": "En Valais, les vaches d'Hérens ne sont pas là que pour le lait, elles ___.",
+      "de": "Im Wallis sind die Eringerkühe nicht nur für die Milch da, sie ___.",
+      "it": "In Vallese le mucche d'Hérens non servono solo per il latte, loro ___."
+    },
+    "topic": "habits"
+  },
+  {
+    "id": "cliche-fr-14",
+    "canton": "FR",
+    "prompt": {
+      "en": "In Fribourg, people switch between French and German in the middle of ___.",
+      "fr": "À Fribourg, les gens passent du français à l'allemand au milieu ___.",
+      "de": "In Freiburg wechseln die Leute mitten ___ zwischen Französisch und Deutsch.",
+      "it": "A Friburgo la gente passa dal francese al tedesco nel mezzo ___."
+    },
+    "topic": "language"
+  },
+  {
+    "id": "cliche-fr-15",
+    "canton": "FR",
+    "prompt": {
+      "en": "The Bénichon feast in Fribourg would not be complete without ___.",
+      "fr": "La Bénichon fribourgeoise ne serait pas complète sans ___.",
+      "de": "Die Freiburger Chilbi (Bénichon) wäre nicht komplett ohne ___.",
+      "it": "La Bénichon friburghese non sarebbe completa senza ___."
+    },
+    "topic": "food"
+  },
+  {
+    "id": "cliche-ne-16",
+    "canton": "NE",
+    "prompt": {
+      "en": "People in Neuchâtel claim to speak the purest ___.",
+      "fr": "Les Neuchâtelois prétendent parler le ___ le plus pur.",
+      "de": "Die Neuenburger behaupten, das reinste ___ zu sprechen.",
+      "it": "I neocastellani sostengono di parlare il ___ più puro."
+    },
+    "topic": "character"
+  },
+  {
+    "id": "cliche-ne-17",
+    "canton": "NE",
+    "prompt": {
+      "en": "In the Neuchâtel mountains, people are famous for making ___.",
+      "fr": "Dans les Montagnes neuchâteloises, les gens sont célèbres pour fabriquer des ___.",
+      "de": "In den Neuenburger Bergen sind die Leute berühmt dafür, ___ herzustellen.",
+      "it": "Nelle montagne neocastellane la gente è famosa per fabbricare ___."
+    },
+    "topic": "habits"
+  },
+  {
+    "id": "cliche-ju-18",
+    "canton": "JU",
+    "prompt": {
+      "en": "The people of Jura are known for being ___.",
+      "fr": "Les Jurassiens sont connus pour être ___.",
+      "de": "Die Jurassier sind dafür bekannt, ___ zu sein.",
+      "it": "I giurassiani sono noti per essere ___."
+    },
+    "topic": "character"
+  },
+  {
+    "id": "cliche-ju-19",
+    "canton": "JU",
+    "prompt": {
+      "en": "The cheese everyone associates with the Jura is ___.",
+      "fr": "Le fromage que tout le monde associe au Jura, c'est ___.",
+      "de": "Der Käse, den alle mit dem Jura verbinden, ist ___.",
+      "it": "Il formaggio che tutti associano al Giura è ___."
+    },
+    "topic": "food"
+  },
+  {
+    "id": "cliche-ti-20",
+    "canton": "TI",
+    "prompt": {
+      "en": "People from Ticino are often described as ___.",
+      "fr": "On décrit souvent les Tessinois comme ___.",
+      "de": "Die Tessiner werden oft als ___ beschrieben.",
+      "it": "I ticinesi vengono spesso descritti come ___."
+    },
+    "topic": "character"
+  },
+  {
+    "id": "cliche-ti-21",
+    "canton": "TI",
+    "prompt": {
+      "en": "On a summer evening in Ticino, you eat at a ___.",
+      "fr": "Un soir d'été au Tessin, on mange dans un ___.",
+      "de": "An einem Sommerabend isst man im Tessin in einem ___.",
+      "it": "In una sera d'estate in Ticino si mangia in un ___."
+    },
+    "topic": "food"
+  },
+  {
+    "id": "cliche-ti-22",
+    "canton": "TI",
+    "prompt": {
+      "en": "Swiss Germans go to Ticino mainly for the ___.",
+      "fr": "Les Suisses alémaniques vont au Tessin surtout pour ___.",
+      "de": "Die Deutschschweizer fahren vor allem wegen ___ ins Tessin.",
+      "it": "Gli svizzero-tedeschi vanno in Ticino soprattutto per ___."
+    },
+    "topic": "weather"
+  },
+  {
+    "id": "cliche-gr-23",
+    "canton": "GR",
+    "prompt": {
+      "en": "In Graubünden, the language you hear in a village depends on ___.",
+      "fr": "Aux Grisons, la langue qu'on entend dans un village dépend ___.",
+      "de": "In Graubünden hängt die Sprache, die man im Dorf hört, von ___ ab.",
+      "it": "Nei Grigioni la lingua che si sente in un villaggio dipende da ___."
+    },
+    "topic": "language"
+  },
+  {
+    "id": "cliche-gr-24",
+    "canton": "GR",
+    "prompt": {
+      "en": "The dish from Graubünden wrapped in chard leaves is called ___.",
+      "fr": "Le plat grison enroulé dans des feuilles de bette s'appelle ___.",
+      "de": "Das Bündner Gericht in Mangoldblättern heisst ___.",
+      "it": "Il piatto grigionese avvolto nelle foglie di bietola si chiama ___."
+    },
+    "topic": "food"
+  },
+  {
+    "id": "cliche-lu-25",
+    "canton": "LU",
+    "prompt": {
+      "en": "In Lucerne, the whole city goes crazy during ___.",
+      "fr": "À Lucerne, toute la ville devient folle pendant ___.",
+      "de": "In Luzern dreht die ganze Stadt während ___ durch.",
+      "it": "A Lucerna tutta la città impazzisce durante ___."
+    },
+    "topic": "habits"
+  },
+  {
+    "id": "cliche-lu-26",
+    "canton": "LU",
+    "prompt": {
+      "en": "The Lucerne vol-au-vent filled with veal and mushrooms is called ___.",
+      "fr": "La bouchée à la reine lucernoise au veau et aux champignons s'appelle ___.",
+      "de": "Die Luzerner Pastete mit Kalbfleisch und Pilzen heisst ___.",
+      "it": "Il vol-au-vent lucernese con vitello e funghi si chiama ___."
+    },
+    "topic": "food"
+  },
+  {
+    "id": "cliche-ai-27",
+    "canton": "AI",
+    "prompt": {
+      "en": "People from Appenzell are famous for their ___.",
+      "fr": "Les Appenzellois sont célèbres pour leur ___.",
+      "de": "Die Appenzeller sind berühmt für ihren ___.",
+      "it": "Gli appenzellesi sono famosi per il loro ___."
+    },
+    "topic": "character"
+  },
+  {
+    "id": "cliche-ar-28",
+    "canton": "AR",
+    "prompt": {
+      "en": "The recipe for Appenzeller cheese brine is ___.",
+      "fr": "La recette de la saumure du fromage d'Appenzell est ___.",
+      "de": "Das Rezept für die Kräutersulz des Appenzeller Käses ist ___.",
+      "it": "La ricetta della salamoia del formaggio di Appenzello è ___."
+    },
+    "topic": "food"
+  },
+  {
+    "id": "cliche-sg-29",
+    "canton": "SG",
+    "prompt": {
+      "en": "In St. Gallen, you eat your bratwurst without ___.",
+      "fr": "À Saint-Gall, on mange la saucisse à rôtir sans ___.",
+      "de": "In St. Gallen isst man die Bratwurst ohne ___.",
+      "it": "A San Gallo la salsiccia arrosto si mangia senza ___."
+    },
+    "topic": "food"
+  },
+  {
+    "id": "cliche-ur-30",
+    "canton": "UR",
+    "prompt": {
+      "en": "Uri is the canton where everyone drives through but nobody ___.",
+      "fr": "Uri, c'est le canton que tout le monde traverse mais où personne ne ___.",
+      "de": "Uri ist der Kanton, durch den alle fahren, aber wo niemand ___.",
+      "it": "Uri è il cantone che tutti attraversano ma dove nessuno ___."
+    },
+    "topic": "places"
+  },
+  {
+    "id": "cliche-zg-31",
+    "canton": "ZG",
+    "prompt": {
+      "en": "Zug is mostly known for its ___.",
+      "fr": "Zoug est surtout connue pour ses ___.",
+      "de": "Zug ist vor allem für seine ___ bekannt.",
+      "it": "Zugo è conosciuta soprattutto per i suoi ___."
+    },
+    "topic": "character"
+  },
+  {
+    "id": "cliche-zg-32",
+    "canton": "ZG",
+    "prompt": {
+      "en": "The famous cake from Zug is soaked in ___.",
+      "fr": "Le célèbre gâteau de Zoug est imbibé de ___.",
+      "de": "Die berühmte Zuger Torte ist getränkt mit ___.",
+      "it": "La famosa torta di Zugo è imbevuta di ___."
+    },
+    "topic": "food"
+  },
+  {
+    "id": "cliche-sz-33",
+    "canton": "SZ",
+    "prompt": {
+      "en": "Schwyz gave Switzerland its ___.",
+      "fr": "Schwytz a donné à la Suisse son ___.",
+      "de": "Schwyz hat der Schweiz ihren ___ gegeben.",
+      "it": "Svitto ha dato alla Svizzera il suo ___."
+    },
+    "topic": "places"
+  },
+  {
+    "id": "cliche-gl-34",
+    "canton": "GL",
+    "prompt": {
+      "en": "Once a year in Glarus, citizens vote by raising their ___.",
+      "fr": "Une fois par an à Glaris, les citoyens votent en levant ___.",
+      "de": "Einmal im Jahr stimmen die Glarner ab, indem sie ___ heben.",
+      "it": "Una volta all'anno a Glarona i cittadini votano alzando ___."
+    },
+    "topic": "habits"
+  },
+  {
+    "id": "cliche-sh-35",
+    "canton": "SH",
+    "prompt": {
+      "en": "Tourists come to Schaffhausen mainly to see ___.",
+      "fr": "Les touristes viennent à Schaffhouse surtout pour voir ___.",
+      "de": "Touristen kommen vor allem nach Schaffhausen, um ___ zu sehen.",
+      "it": "I turisti vengono a Sciaffusa soprattutto per vedere ___."
+    },
+    "topic": "places"
+  },
+  {
+    "id": "cliche-tg-36",
+    "canton": "TG",
+    "prompt": {
+      "en": "Thurgau is so full of apple trees that people call it ___.",
+      "fr": "La Thurgovie est si pleine de pommiers qu'on l'appelle ___.",
+      "de": "Der Thurgau hat so viele Apfelbäume, dass man ihn ___ nennt.",
+      "it": "La Turgovia è così piena di meli che la chiamano ___."
+    },
+    "topic": "food"
+  },
+  {
+    "id": "cliche-ag-37",
+    "canton": "AG",
+    "prompt": {
+      "en": "The Aargau is jokingly known as the canton of ___.",
+      "fr": "L'Argovie est surnommée en plaisantant le canton des ___.",
+      "de": "Der Aargau wird scherzhaft der Kanton der ___ genannt.",
+      "it": "L'Argovia viene chiamata scherzosamente il cantone dei ___."
+    },
+    "topic": "character"
+  },
+  {
+    "id": "cliche-so-38",
+    "canton": "SO",
+    "prompt": {
+      "en": "In Solothurn, everything comes in groups of ___.",
+      "fr": "À Soleure, tout va par groupes de ___.",
+      "de": "In Solothurn kommt alles in Gruppen zu ___.",
+      "it": "A Soletta tutto va a gruppi di ___."
+    },
+    "topic": "habits"
+  },
+  {
+    "id": "cliche-bl-39",
+    "canton": "BL",
+    "prompt": {
+      "en": "People from Basel-Landschaft get annoyed when you confuse them with ___.",
+      "fr": "Les gens de Bâle-Campagne s'agacent quand on les confond avec ___.",
+      "de": "Baselbieter ärgern sich, wenn man sie mit ___ verwechselt.",
+      "it": "Gli abitanti di Basilea Campagna si irritano quando li si confonde con ___."
+    },
+    "topic": "character"
+  },
+  {
+    "id": "cliche-ow-40",
+    "canton": "OW",
+    "prompt": {
+      "en": "Obwalden and Nidwalden are best told apart by ___.",
+      "fr": "On distingue le mieux Obwald et Nidwald grâce à ___.",
+      "de": "Obwalden und Nidwalden unterscheidet man am besten an ___.",
+      "it": "Obvaldo e Nidvaldo si distinguono meglio grazie a ___."
+    },
+    "topic": "places"
+  },
+  {
+    "id": "cliche-nw-41",
+    "canton": "NW",
+    "prompt": {
+      "en": "From Nidwalden, the mountain everyone climbs on a Sunday is ___.",
+      "fr": "Depuis Nidwald, la montagne que tout le monde gravit le dimanche, c'est ___.",
+      "de": "Von Nidwalden aus ist der Berg, auf den alle am Sonntag gehen, ___.",
+      "it": "Da Nidvaldo, la montagna che tutti salgono la domenica è ___."
+    },
+    "topic": "places"
+  },
+  {
+    "id": "cliche-ch-42",
+    "canton": null,
+    "prompt": {
+      "en": "When the foehn blows, Swiss people blame it for ___.",
+      "fr": "Quand le foehn souffle, les Suisses lui reprochent ___.",
+      "de": "Wenn der Föhn bläst, geben ihm die Schweizer die Schuld an ___.",
+      "it": "Quando soffia il favonio, gli svizzeri gli danno la colpa di ___."
+    },
+    "topic": "weather"
+  },
+  {
+    "id": "cliche-ch-43",
+    "canton": null,
+    "prompt": {
+      "en": "In November, the Swiss Plateau is covered by ___.",
+      "fr": "En novembre, le Plateau suisse est couvert par ___.",
+      "de": "Im November liegt über dem Mittelland ___.",
+      "it": "A novembre l'Altopiano svizzero è coperto da ___."
+    },
+    "topic": "weather"
+  },
+  {
+    "id": "cliche-ch-44",
+    "canton": null,
+    "prompt": {
+      "en": "The rule every Swiss apartment building agrees on is ___.",
+      "fr": "La règle sur laquelle tout immeuble suisse est d'accord, c'est ___.",
+      "de": "Die Regel, auf die sich jedes Schweizer Mehrfamilienhaus einigt, ist ___.",
+      "it": "La regola su cui ogni condominio svizzero è d'accordo è ___."
+    },
+    "topic": "habits"
+  },
+  {
+    "id": "cliche-ch-45",
+    "canton": null,
+    "prompt": {
+      "en": "On Sunday in Switzerland, you must never ___.",
+      "fr": "Le dimanche en Suisse, il ne faut jamais ___.",
+      "de": "Am Sonntag darf man in der Schweiz niemals ___.",
+      "it": "La domenica in Svizzera non bisogna mai ___."
+    },
+    "topic": "habits"
+  },
+  {
+    "id": "cliche-ch-46",
+    "canton": null,
+    "prompt": {
+      "en": "The Röstigraben separates people who say 'merci' from people who say ___.",
+      "fr": "Le Röstigraben sépare ceux qui disent « merci » de ceux qui disent ___.",
+      "de": "Der Röstigraben trennt Leute, die «merci» sagen, von denen, die ___ sagen.",
+      "it": "Il Röstigraben separa chi dice «merci» da chi dice ___."
+    },
+    "topic": "language"
+  },
+  {
+    "id": "cliche-ch-47",
+    "canton": null,
+    "prompt": {
+      "en": "When Swiss Germans speak French, they always add ___.",
+      "fr": "Quand les Alémaniques parlent français, ils ajoutent toujours ___.",
+      "de": "Wenn Deutschschweizer Französisch reden, fügen sie immer ___ hinzu.",
+      "it": "Quando gli svizzero-tedeschi parlano francese, aggiungono sempre ___."
+    },
+    "topic": "language"
+  },
+  {
+    "id": "cliche-ch-48",
+    "canton": null,
+    "prompt": {
+      "en": "A real Swiss fondue is made with ___.",
+      "fr": "Une vraie fondue suisse se fait avec ___.",
+      "de": "Ein echtes Schweizer Fondue macht man mit ___.",
+      "it": "Una vera fondue svizzera si fa con ___."
+    },
+    "topic": "food"
+  },
+  {
+    "id": "cliche-ch-49",
+    "canton": null,
+    "prompt": {
+      "en": "If you lose your bread in the fondue, you have to ___.",
+      "fr": "Si tu perds ton pain dans la fondue, tu dois ___.",
+      "de": "Wenn du dein Brot im Fondue verlierst, musst du ___.",
+      "it": "Se perdi il pane nella fondue, devi ___."
+    },
+    "topic": "food"
+  },
+  {
+    "id": "cliche-ch-50",
+    "canton": null,
+    "prompt": {
+      "en": "The best thing to eat at 10 in the morning in Switzerland is ___.",
+      "fr": "Le meilleur truc à manger à 10 heures du matin en Suisse, c'est ___.",
+      "de": "Das Beste zum Znüni in der Schweiz ist ___.",
+      "it": "La cosa migliore da mangiare alle 10 del mattino in Svizzera è ___."
+    },
+    "topic": "food"
+  },
+  {
+    "id": "cliche-ch-51",
+    "canton": null,
+    "prompt": {
+      "en": "Swiss people are always ___ minutes early.",
+      "fr": "Les Suisses sont toujours en avance de ___ minutes.",
+      "de": "Schweizer sind immer ___ Minuten zu früh.",
+      "it": "Gli svizzeri sono sempre in anticipo di ___ minuti."
+    },
+    "topic": "character"
+  },
+  {
+    "id": "cliche-ch-52",
+    "canton": null,
+    "prompt": {
+      "en": "The most overrated place in Switzerland is ___.",
+      "fr": "L'endroit le plus surcoté de Suisse, c'est ___.",
+      "de": "Der meistüberschätzte Ort der Schweiz ist ___.",
+      "it": "Il posto più sopravvalutato della Svizzera è ___."
+    },
+    "topic": "places"
+  }
+]

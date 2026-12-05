@@ -1,0 +1,28 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "apertus-party",
+	"main": "src/server/index.ts",
+	"compatibility_date": "2026-11-01",
+	"compatibility_flags": ["nodejs_compat"],
+	"assets": {
+		"not_found_handling": "single-page-application",
+		"run_worker_first": ["/api/*", "/parties/*"]
+	},
+	"durable_objects": {
+		"bindings": [{ "name": "Party", "class_name": "Party" }, { "name": "Pulse", "class_name": "Pulse" }]
+	},
+	"migrations": [{ "tag": "v1", "new_sqlite_classes": ["Party", "Pulse"] }],
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "apertus-party",
+			"database_id": "00000000-0000-0000-0000-000000000000",
+			"migrations_dir": "drizzle"
+		}
+	],
+	"vars": {
+		"PUBLICAI_BASE_URL": "https://api.publicai.co/v1",
+		"APERTUS_MODEL": "swiss-ai/apertus-v1.5-70b",
+		"PUBLICAI_USER_AGENT": "apertus-party/0.1"
+	}
+}

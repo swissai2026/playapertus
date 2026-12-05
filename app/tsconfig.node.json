@@ -1,0 +1,10 @@
+{
+	"extends": "./tsconfig.base.json",
+	"compilerOptions": {
+		"composite": true,
+		"tsBuildInfoFile": "node_modules/.tmp/node.tsbuildinfo",
+		"lib": ["ES2023", "DOM"],
+		"types": ["node", "./src/server/worker-configuration.d.ts", "vite/client"]
+	},
+	"include": ["vite.config.ts", "drizzle.config.ts", "vitest.config.ts", "test", "src/server", "src/shared", "data"]
+}

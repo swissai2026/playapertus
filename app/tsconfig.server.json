@@ -1,0 +1,10 @@
+{
+	"extends": "./tsconfig.base.json",
+	"compilerOptions": {
+		"composite": true,
+		"tsBuildInfoFile": "node_modules/.tmp/server.tsbuildinfo",
+		"lib": ["ES2023"],
+		"types": ["./src/server/worker-configuration.d.ts", "vite/client"]
+	},
+	"include": ["src/server", "src/shared", "data"]
+}

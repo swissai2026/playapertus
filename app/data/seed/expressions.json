@@ -1,0 +1,4211 @@
+[
+  {
+    "id": "fr-ch-poutzer",
+    "term": "poutzer",
+    "language": "fr",
+    "variety": "Swiss French",
+    "cantons": [
+      "VD",
+      "GE",
+      "FR",
+      "VS",
+      "NE",
+      "JU"
+    ],
+    "meaning": {
+      "en": "to clean thoroughly, scrub",
+      "fr": "nettoyer à fond, astiquer",
+      "de": "gründlich putzen",
+      "it": "pulire a fondo"
+    },
+    "example": "Samedi, on poutze tout l'appartement.",
+    "category": "vocabulary",
+    "source": "https://fr.wiktionary.org/wiki/poutzer",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "fr-ch-panosse",
+    "term": "panosse",
+    "language": "fr",
+    "variety": "Swiss French",
+    "cantons": [
+      "VD",
+      "GE",
+      "FR",
+      "VS",
+      "NE",
+      "JU"
+    ],
+    "meaning": {
+      "en": "floor cloth, mop",
+      "fr": "serpillière",
+      "de": "Putzlappen, Aufnehmer",
+      "it": "straccio per pavimenti"
+    },
+    "example": "Passe la panosse dans la cuisine.",
+    "category": "vocabulary",
+    "source": "https://fr.wiktionary.org/wiki/panosse",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "fr-ch-agender",
+    "term": "agender",
+    "language": "fr",
+    "variety": "Swiss French",
+    "cantons": [
+      "VD",
+      "GE",
+      "FR",
+      "VS",
+      "NE",
+      "JU"
+    ],
+    "meaning": {
+      "en": "to schedule, put in one's diary",
+      "fr": "fixer un rendez-vous, inscrire à l'agenda",
+      "de": "einen Termin festlegen, eintragen",
+      "it": "fissare un appuntamento, mettere in agenda"
+    },
+    "example": "On agende une séance la semaine prochaine ?",
+    "category": "vocabulary",
+    "source": "https://fr.wiktionary.org/wiki/agender",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "fr-ch-bonne-main",
+    "term": "bonne-main",
+    "language": "fr",
+    "variety": "Swiss French",
+    "cantons": [
+      "VD",
+      "GE",
+      "FR",
+      "VS",
+      "NE",
+      "JU"
+    ],
+    "meaning": {
+      "en": "tip (gratuity)",
+      "fr": "pourboire",
+      "de": "Trinkgeld",
+      "it": "mancia"
+    },
+    "example": "Tu laisses une bonne-main au serveur ?",
+    "category": "vocabulary",
+    "source": "https://fr.wiktionary.org/wiki/bonne-main",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "fr-ch-natel",
+    "term": "natel",
+    "language": "fr",
+    "variety": "Swiss French",
+    "cantons": [
+      "VD",
+      "GE",
+      "FR",
+      "VS",
+      "NE",
+      "JU"
+    ],
+    "meaning": {
+      "en": "mobile phone",
+      "fr": "téléphone portable",
+      "de": "Handy",
+      "it": "cellulare"
+    },
+    "example": "Julien a perdu son natel !",
+    "category": "vocabulary",
+    "source": "https://fr.wiktionary.org/wiki/natel",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "fr-ch-cheni",
+    "term": "cheni",
+    "language": "fr",
+    "variety": "Swiss French",
+    "cantons": [
+      "VD",
+      "GE",
+      "FR",
+      "VS",
+      "NE",
+      "JU"
+    ],
+    "meaning": {
+      "en": "mess, clutter; dust bunnies",
+      "fr": "désordre, fouillis ; moutons de poussière",
+      "de": "Unordnung, Durcheinander; Staubflocken",
+      "it": "disordine, confusione; batuffoli di polvere"
+    },
+    "example": "Range ta chambre, elle est en cheni.",
+    "category": "vocabulary",
+    "source": "https://fr.wiktionary.org/wiki/cheni",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "fr-ch-royer",
+    "term": "royer",
+    "language": "fr",
+    "variety": "Swiss French",
+    "cantons": [
+      "VD",
+      "GE",
+      "FR",
+      "VS",
+      "NE",
+      "JU"
+    ],
+    "meaning": {
+      "en": "to rain (hard)",
+      "fr": "pleuvoir (fort)",
+      "de": "(stark) regnen",
+      "it": "piovere (forte)"
+    },
+    "example": "Ça roye depuis ce matin.",
+    "category": "vocabulary",
+    "source": "https://fr.wiktionary.org/wiki/royer",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "medium",
+    "reviewed": false
+  },
+  {
+    "id": "fr-ch-ruper",
+    "term": "ruper",
+    "language": "fr",
+    "variety": "Swiss French",
+    "cantons": [
+      "VD",
+      "GE",
+      "FR",
+      "VS",
+      "NE",
+      "JU"
+    ],
+    "meaning": {
+      "en": "to eat greedily, wolf down",
+      "fr": "manger goulûment, s'empiffrer",
+      "de": "gierig essen, futtern",
+      "it": "mangiare con ingordigia"
+    },
+    "example": "Il a rupé toute la tarte.",
+    "category": "vocabulary",
+    "source": "https://fr.wiktionary.org/wiki/ruper",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "medium",
+    "reviewed": false
+  },
+  {
+    "id": "fr-ch-s-encoubler",
+    "term": "s'encoubler",
+    "language": "fr",
+    "variety": "Swiss French",
+    "cantons": [
+      "VD",
+      "GE",
+      "FR",
+      "VS",
+      "NE",
+      "JU"
+    ],
+    "meaning": {
+      "en": "to trip over something",
+      "fr": "trébucher, se prendre les pieds",
+      "de": "stolpern, sich verheddern",
+      "it": "inciampare"
+    },
+    "example": "Je suis tombé en m'encoublant sur une racine.",
+    "category": "vocabulary",
+    "source": "https://fr.wiktionary.org/wiki/encoubler",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "fr-ch-galetas",
+    "term": "galetas",
+    "language": "fr",
+    "variety": "Swiss French",
+    "cantons": [
+      "VD",
+      "GE",
+      "FR",
+      "VS",
+      "NE",
+      "JU"
+    ],
+    "meaning": {
+      "en": "attic, loft",
+      "fr": "grenier",
+      "de": "Dachboden, Estrich",
+      "it": "soffitta, solaio"
+    },
+    "example": "Les skis sont au galetas.",
+    "category": "vocabulary",
+    "source": "https://fr.wiktionary.org/wiki/galetas",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "fr-ch-tablar",
+    "term": "tablar",
+    "language": "fr",
+    "variety": "Swiss French",
+    "cantons": [
+      "VD",
+      "GE",
+      "FR",
+      "VS",
+      "NE",
+      "JU"
+    ],
+    "meaning": {
+      "en": "shelf",
+      "fr": "étagère, rayon",
+      "de": "Regalbrett, Tablar",
+      "it": "mensola, ripiano"
+    },
+    "example": "Pose les verres sur le tablar du haut.",
+    "category": "vocabulary",
+    "source": "https://fr.wiktionary.org/wiki/tablar",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "fr-ch-gouille",
+    "term": "gouille",
+    "language": "fr",
+    "variety": "Swiss French",
+    "cantons": [
+      "VD",
+      "GE",
+      "FR",
+      "VS",
+      "NE",
+      "JU"
+    ],
+    "meaning": {
+      "en": "puddle; small pond",
+      "fr": "flaque ; petite mare",
+      "de": "Pfütze; kleiner Teich",
+      "it": "pozzanghera; stagno"
+    },
+    "example": "Les enfants sautent dans les gouilles.",
+    "category": "vocabulary",
+    "source": "https://fr.wiktionary.org/wiki/gouille",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "fr-ch-pive",
+    "term": "pive",
+    "language": "fr",
+    "variety": "Swiss French",
+    "cantons": [
+      "VD",
+      "GE",
+      "FR",
+      "VS",
+      "NE",
+      "JU"
+    ],
+    "meaning": {
+      "en": "pine or fir cone",
+      "fr": "pomme de pin, cône de sapin",
+      "de": "Tannzapfen",
+      "it": "pigna"
+    },
+    "example": "On a ramassé des pives en forêt.",
+    "category": "vocabulary",
+    "source": "https://fr.wiktionary.org/wiki/pive",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "fr-ch-cornet",
+    "term": "cornet",
+    "language": "fr",
+    "variety": "Swiss French",
+    "cantons": [
+      "VD",
+      "GE",
+      "FR",
+      "VS",
+      "NE",
+      "JU"
+    ],
+    "meaning": {
+      "en": "shopping bag (plastic or paper)",
+      "fr": "sac en plastique ou en papier",
+      "de": "Tüte, Plastiksack",
+      "it": "sacchetto di plastica o carta"
+    },
+    "example": "Vous voulez un cornet ?",
+    "category": "vocabulary",
+    "source": "https://fr.wiktionary.org/wiki/cornet",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "fr-ch-lolette",
+    "term": "lolette",
+    "language": "fr",
+    "variety": "Swiss French",
+    "cantons": [
+      "VD",
+      "GE",
+      "FR",
+      "VS",
+      "NE",
+      "JU"
+    ],
+    "meaning": {
+      "en": "baby's dummy, pacifier",
+      "fr": "tétine",
+      "de": "Schnuller, Nuggi",
+      "it": "ciuccio"
+    },
+    "example": "Le petit a encore perdu sa lolette.",
+    "category": "vocabulary",
+    "source": "https://fr.wiktionary.org/wiki/lolette",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "fr-ch-diner",
+    "term": "dîner",
+    "language": "fr",
+    "variety": "Swiss French",
+    "cantons": [
+      "VD",
+      "GE",
+      "FR",
+      "VS",
+      "NE",
+      "JU"
+    ],
+    "meaning": {
+      "en": "lunch (midday meal), not dinner",
+      "fr": "repas de midi",
+      "de": "Mittagessen",
+      "it": "pranzo"
+    },
+    "example": "On dîne à midi pile.",
+    "category": "food",
+    "source": "https://en.wiktionary.org/wiki/d%C3%AEner#French",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "fr-ch-decu-en-bien",
+    "term": "déçu en bien",
+    "language": "fr",
+    "variety": "Swiss French",
+    "cantons": [
+      "VD",
+      "GE",
+      "FR",
+      "VS",
+      "NE",
+      "JU"
+    ],
+    "meaning": {
+      "en": "pleasantly surprised",
+      "fr": "agréablement surpris",
+      "de": "positiv überrascht",
+      "it": "piacevolmente sorpreso"
+    },
+    "example": "Le resto ? J'ai été déçu en bien.",
+    "category": "idiom",
+    "source": "https://fr.wiktionary.org/wiki/d%C3%A9%C3%A7u_en_bien",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "fr-ch-avoir-meilleur-temps-de",
+    "term": "avoir meilleur temps de",
+    "language": "fr",
+    "variety": "Swiss French",
+    "cantons": [
+      "VD",
+      "GE",
+      "FR",
+      "VS",
+      "NE",
+      "JU"
+    ],
+    "meaning": {
+      "en": "to be better off doing something",
+      "fr": "avoir intérêt à, faire mieux de",
+      "de": "besser daran tun",
+      "it": "fare meglio a"
+    },
+    "example": "C'est loin, tu as meilleur temps de prendre le tram.",
+    "category": "idiom",
+    "source": "https://fr.wiktionary.org/wiki/avoir_meilleur_temps_de",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "fr-ch-envoyer-aux-pives",
+    "term": "envoyer aux pives",
+    "language": "fr",
+    "variety": "Swiss French",
+    "cantons": [
+      "VD",
+      "GE",
+      "FR",
+      "VS",
+      "NE",
+      "JU"
+    ],
+    "meaning": {
+      "en": "to send someone packing",
+      "fr": "envoyer promener, envoyer au diable",
+      "de": "jemanden zum Teufel schicken",
+      "it": "mandare a quel paese"
+    },
+    "category": "idiom",
+    "source": "https://fr.wiktionary.org/wiki/envoyer_aux_pives",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "medium",
+    "reviewed": false
+  },
+  {
+    "id": "fr-ch-piquer-la-mouche",
+    "term": "piquer la mouche",
+    "language": "fr",
+    "variety": "Swiss French",
+    "cantons": [
+      "VD",
+      "GE",
+      "FR",
+      "VS",
+      "NE",
+      "JU"
+    ],
+    "meaning": {
+      "en": "to flare up over nothing",
+      "fr": "se fâcher pour peu",
+      "de": "wegen nichts wütend werden",
+      "it": "arrabbiarsi per poco"
+    },
+    "category": "idiom",
+    "source": "https://fr.wiktionary.org/wiki/piquer_la_mouche",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "medium",
+    "reviewed": false
+  },
+  {
+    "id": "fr-ch-tenir-les-pouces",
+    "term": "tenir les pouces",
+    "language": "fr",
+    "variety": "Swiss French",
+    "cantons": [
+      "VD",
+      "GE",
+      "FR",
+      "VS",
+      "NE",
+      "JU"
+    ],
+    "meaning": {
+      "en": "to keep one's fingers crossed",
+      "fr": "souhaiter bonne chance",
+      "de": "die Daumen drücken",
+      "it": "incrociare le dita"
+    },
+    "example": "Je te tiens les pouces pour l'examen !",
+    "category": "idiom",
+    "source": "https://fr.wiktionary.org/wiki/tenir_les_pouces",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "fr-ch-peindre-le-diable-sur-la-muraille",
+    "term": "peindre le diable sur la muraille",
+    "language": "fr",
+    "variety": "Swiss French",
+    "cantons": [
+      "VD",
+      "GE",
+      "FR",
+      "VS",
+      "NE",
+      "JU"
+    ],
+    "meaning": {
+      "en": "to paint things blacker than they are",
+      "fr": "noircir la situation",
+      "de": "den Teufel an die Wand malen",
+      "it": "vedere tutto nero"
+    },
+    "category": "idiom",
+    "source": "https://fr.wiktionary.org/wiki/peindre_le_diable_sur_la_muraille",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "medium",
+    "reviewed": false
+  },
+  {
+    "id": "fr-ch-sans-autre",
+    "term": "sans autre",
+    "language": "fr",
+    "variety": "Swiss French",
+    "cantons": [
+      "VD",
+      "GE",
+      "FR",
+      "VS",
+      "NE",
+      "JU"
+    ],
+    "meaning": {
+      "en": "sure, no problem; without further ado",
+      "fr": "bien sûr, sans problème",
+      "de": "ohne Weiteres, klar",
+      "it": "certo, senza problemi"
+    },
+    "example": "Tu peux passer demain ? — Sans autre !",
+    "category": "idiom",
+    "source": "https://fr.wiktionary.org/wiki/sans_autre",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "fr-ch-tout-de-bon",
+    "term": "tout de bon",
+    "language": "fr",
+    "variety": "Swiss French",
+    "cantons": [
+      "VD",
+      "GE",
+      "FR",
+      "VS",
+      "NE",
+      "JU"
+    ],
+    "meaning": {
+      "en": "all the best, take care (goodbye)",
+      "fr": "bonne continuation, au revoir",
+      "de": "alles Gute, mach's gut",
+      "it": "tante belle cose, ciao"
+    },
+    "example": "Allez, tout de bon !",
+    "category": "greeting",
+    "source": "https://fr.wiktionary.org/wiki/tout_de_bon",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "fr-ch-ou-bien",
+    "term": "ou bien ?",
+    "language": "fr",
+    "variety": "Swiss French",
+    "cantons": [
+      "VD",
+      "GE",
+      "FR",
+      "VS",
+      "NE",
+      "JU"
+    ],
+    "meaning": {
+      "en": "tag question: right? isn't it?",
+      "fr": "marqueur de question : non ?",
+      "de": "Fragepartikel: oder?",
+      "it": "intercalare: vero? no?"
+    },
+    "example": "Tu veux une pomme, ou bien ?",
+    "category": "other",
+    "source": "https://fr.wiktionary.org/wiki/ou_bien",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "fr-ch-comme-que-comme",
+    "term": "comme que comme",
+    "language": "fr",
+    "variety": "Swiss French",
+    "cantons": [
+      "VD",
+      "GE",
+      "FR",
+      "VS",
+      "NE",
+      "JU"
+    ],
+    "meaning": {
+      "en": "in any case, whatever happens",
+      "fr": "quoi qu'il en soit",
+      "de": "wie auch immer, so oder so",
+      "it": "in ogni caso"
+    },
+    "example": "Comme que comme, on se voit samedi.",
+    "category": "idiom",
+    "source": "https://fr.wiktionary.org/wiki/comme_que_comme",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "medium",
+    "reviewed": false
+  },
+  {
+    "id": "fr-ch-couter-le-lard-du-chat",
+    "term": "coûter le lard du chat",
+    "language": "fr",
+    "variety": "Swiss French",
+    "cantons": [
+      "VD",
+      "GE",
+      "FR",
+      "VS",
+      "NE",
+      "JU"
+    ],
+    "meaning": {
+      "en": "to cost a fortune",
+      "fr": "coûter très cher",
+      "de": "sündhaft teuer sein",
+      "it": "costare un occhio della testa"
+    },
+    "category": "idiom",
+    "source": "https://fr.wiktionary.org/wiki/co%C3%BBter_le_lard_du_chat",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "medium",
+    "reviewed": false
+  },
+  {
+    "id": "fr-ch-gentiment",
+    "term": "gentiment",
+    "language": "fr",
+    "variety": "Swiss French",
+    "cantons": [
+      "VD",
+      "GE",
+      "FR",
+      "VS",
+      "NE",
+      "JU"
+    ],
+    "meaning": {
+      "en": "slowly, calmly, without rushing",
+      "fr": "tranquillement, sans se presser",
+      "de": "gemächlich, in aller Ruhe",
+      "it": "con calma, senza fretta"
+    },
+    "example": "On y va gentiment ?",
+    "category": "vocabulary",
+    "source": "https://fr.wiktionary.org/wiki/gentiment",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "fr-ch-se-rejouir",
+    "term": "se réjouir",
+    "language": "fr",
+    "variety": "Swiss French",
+    "cantons": [
+      "VD",
+      "GE",
+      "FR",
+      "VS",
+      "NE",
+      "JU"
+    ],
+    "meaning": {
+      "en": "to look forward to",
+      "fr": "avoir hâte",
+      "de": "sich auf etwas freuen",
+      "it": "non vedere l'ora"
+    },
+    "example": "Je me réjouis de te voir !",
+    "category": "vocabulary",
+    "source": "https://fr.wiktionary.org/wiki/r%C3%A9jouir",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "fr-ch-vigousse",
+    "term": "vigousse",
+    "language": "fr",
+    "variety": "Swiss French",
+    "cantons": [
+      "VD",
+      "GE",
+      "FR",
+      "VS",
+      "NE",
+      "JU"
+    ],
+    "meaning": {
+      "en": "lively, sprightly, full of beans",
+      "fr": "vif, vigoureux, en forme",
+      "de": "munter, rüstig",
+      "it": "vispo, arzillo"
+    },
+    "example": "Mon grand-père est encore bien vigousse.",
+    "category": "vocabulary",
+    "source": "https://fr.wiktionary.org/wiki/vigousse",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "fr-ch-crouille",
+    "term": "crouille",
+    "language": "fr",
+    "variety": "Swiss French",
+    "cantons": [
+      "VD",
+      "GE",
+      "FR",
+      "VS",
+      "NE",
+      "JU"
+    ],
+    "meaning": {
+      "en": "lousy, poor quality; mischievous",
+      "fr": "de mauvaise qualité ; coquin",
+      "de": "mies, schlecht; frech",
+      "it": "scadente; birichino"
+    },
+    "example": "Ce fut une crouille soirée.",
+    "category": "vocabulary",
+    "source": "https://fr.wiktionary.org/wiki/crouille",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "medium",
+    "reviewed": false
+  },
+  {
+    "id": "fr-ch-cuite-federale",
+    "term": "cuite fédérale",
+    "language": "fr",
+    "variety": "Swiss French",
+    "cantons": [
+      "VD",
+      "GE",
+      "FR",
+      "VS",
+      "NE",
+      "JU"
+    ],
+    "meaning": {
+      "en": "a monumental drinking binge",
+      "fr": "grosse cuite, ivresse carabinée",
+      "de": "ein riesiger Rausch",
+      "it": "una sbronza colossale"
+    },
+    "category": "idiom",
+    "source": "https://fr.wiktionary.org/wiki/cuite_f%C3%A9d%C3%A9rale",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "medium",
+    "reviewed": false
+  },
+  {
+    "id": "fr-ch-tchaff",
+    "term": "tchaff",
+    "language": "fr",
+    "variety": "Swiss French",
+    "cantons": [
+      "VD",
+      "GE",
+      "FR",
+      "VS",
+      "NE",
+      "JU"
+    ],
+    "meaning": {
+      "en": "sweltering heat",
+      "fr": "forte chaleur",
+      "de": "grosse Hitze",
+      "it": "caldo afoso"
+    },
+    "example": "Il fait une de ces tchaff cet après-midi.",
+    "category": "vocabulary",
+    "source": "https://fr.wiktionary.org/wiki/tchaff",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "medium",
+    "reviewed": false
+  },
+  {
+    "id": "fr-ch-septante",
+    "term": "septante",
+    "language": "fr",
+    "variety": "Swiss French",
+    "cantons": [
+      "VD",
+      "GE",
+      "FR",
+      "VS",
+      "NE",
+      "JU"
+    ],
+    "meaning": {
+      "en": "seventy (70)",
+      "fr": "soixante-dix (70)",
+      "de": "siebzig (70)",
+      "it": "settanta (70)"
+    },
+    "example": "Ça coûte septante francs.",
+    "category": "number",
+    "source": "https://fr.wiktionary.org/wiki/septante",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "fr-ch-huitante",
+    "term": "huitante",
+    "language": "fr",
+    "variety": "Vaud, Fribourg and Valais French",
+    "cantons": [
+      "VD",
+      "FR",
+      "VS"
+    ],
+    "meaning": {
+      "en": "eighty (80)",
+      "fr": "quatre-vingts (80)",
+      "de": "achtzig (80)",
+      "it": "ottanta (80)"
+    },
+    "example": "Ma grand-mère a huitante ans.",
+    "category": "number",
+    "source": "https://fr.wiktionary.org/wiki/huitante",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "fr-ch-nonante",
+    "term": "nonante",
+    "language": "fr",
+    "variety": "Swiss French",
+    "cantons": [
+      "VD",
+      "GE",
+      "FR",
+      "VS",
+      "NE",
+      "JU"
+    ],
+    "meaning": {
+      "en": "ninety (90)",
+      "fr": "quatre-vingt-dix (90)",
+      "de": "neunzig (90)",
+      "it": "novanta (90)"
+    },
+    "category": "number",
+    "source": "https://fr.wiktionary.org/wiki/nonante",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "fr-ch-taille-aux-greubons",
+    "term": "taillé aux greubons",
+    "language": "fr",
+    "variety": "Vaud, Neuchâtel and Fribourg French",
+    "cantons": [
+      "VD",
+      "NE",
+      "FR"
+    ],
+    "meaning": {
+      "en": "savoury pastry with pork crackling bits",
+      "fr": "pâtisserie salée aux résidus de lard fondu",
+      "de": "salziges Gebäck mit Grieben",
+      "it": "focaccia salata con ciccioli"
+    },
+    "category": "food",
+    "source": "https://fr.wiktionary.org/wiki/taill%C3%A9_aux_greubons",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "fr-ch-carac",
+    "term": "carac",
+    "language": "fr",
+    "variety": "Swiss French",
+    "cantons": [
+      "VD",
+      "GE",
+      "FR",
+      "VS",
+      "NE",
+      "JU"
+    ],
+    "meaning": {
+      "en": "small chocolate tart with green icing",
+      "fr": "tartelette au chocolat glacée de vert",
+      "de": "Schokoladentörtchen mit grüner Glasur",
+      "it": "tortina al cioccolato glassata verde"
+    },
+    "category": "food",
+    "source": "https://fr.wiktionary.org/wiki/carac",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "fr-vd-papet",
+    "term": "papet",
+    "language": "fr",
+    "variety": "Vaud French",
+    "cantons": [
+      "VD"
+    ],
+    "meaning": {
+      "en": "Vaud leek-and-potato stew with sausage",
+      "fr": "plat vaudois de poireaux et pommes de terre",
+      "de": "Waadtländer Lauch-Kartoffel-Eintopf mit Wurst",
+      "it": "stufato vodese di porri e patate"
+    },
+    "example": "Un papet vaudois avec une saucisse aux choux.",
+    "category": "food",
+    "source": "https://fr.wiktionary.org/wiki/papet",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "fr-ch-abbaye",
+    "term": "abbaye",
+    "language": "fr",
+    "variety": "Vaud and Neuchâtel French",
+    "cantons": [
+      "VD",
+      "NE"
+    ],
+    "meaning": {
+      "en": "village shooting society and its summer festival",
+      "fr": "société de tir et sa fête",
+      "de": "Schützengesellschaft und ihr Dorffest",
+      "it": "società di tiro e la sua festa"
+    },
+    "example": "Ce week-end, c'est l'abbaye au village.",
+    "category": "other",
+    "source": "https://fr.wiktionary.org/wiki/abbaye",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "fr-vd-rebibe",
+    "term": "rebibe",
+    "language": "fr",
+    "variety": "Vaud French",
+    "cantons": [
+      "VD"
+    ],
+    "meaning": {
+      "en": "thin wood shaving; curl of shaved cheese",
+      "fr": "copeau de bois ; copeau de fromage",
+      "de": "Holzspan; Käsehobel-Röllchen",
+      "it": "truciolo di legno; ricciolo di formaggio"
+    },
+    "category": "food",
+    "source": "https://fr.wiktionary.org/wiki/rebibe",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "medium",
+    "reviewed": false
+  },
+  {
+    "id": "fr-ge-etre-a-chancy",
+    "term": "être à Chancy",
+    "language": "fr",
+    "variety": "Geneva French",
+    "cantons": [
+      "GE"
+    ],
+    "meaning": {
+      "en": "to be lost in one's thoughts",
+      "fr": "être perdu dans ses pensées",
+      "de": "in Gedanken versunken sein",
+      "it": "essere sovrappensiero"
+    },
+    "category": "idiom",
+    "source": "https://fr.wiktionary.org/wiki/%C3%AAtre_%C3%A0_Chancy",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "medium",
+    "reviewed": false
+  },
+  {
+    "id": "fr-ge-beguer",
+    "term": "béguer",
+    "language": "fr",
+    "variety": "Geneva French",
+    "cantons": [
+      "GE"
+    ],
+    "meaning": {
+      "en": "to stammer",
+      "fr": "bégayer",
+      "de": "stottern",
+      "it": "balbettare"
+    },
+    "category": "vocabulary",
+    "source": "https://fr.wiktionary.org/wiki/b%C3%A9guer",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "medium",
+    "reviewed": false
+  },
+  {
+    "id": "fr-ge-acagner",
+    "term": "acagner",
+    "language": "fr",
+    "variety": "Geneva French",
+    "cantons": [
+      "GE"
+    ],
+    "meaning": {
+      "en": "to snuggle up, curl up",
+      "fr": "se blottir",
+      "de": "sich zusammenkuscheln",
+      "it": "rannicchiarsi"
+    },
+    "category": "vocabulary",
+    "source": "https://fr.wiktionary.org/wiki/acagner",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "medium",
+    "reviewed": false
+  },
+  {
+    "id": "fr-ge-echaravouter",
+    "term": "écharavoûter",
+    "language": "fr",
+    "variety": "Geneva French",
+    "cantons": [
+      "GE"
+    ],
+    "meaning": {
+      "en": "to tangle (thread, hair)",
+      "fr": "emmêler, embrouiller",
+      "de": "verheddern, zerzausen",
+      "it": "aggrovigliare"
+    },
+    "category": "vocabulary",
+    "source": "https://fr.wiktionary.org/wiki/%C3%A9charavo%C3%BBter",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "medium",
+    "reviewed": false
+  },
+  {
+    "id": "fr-ge-longeole",
+    "term": "longeole",
+    "language": "fr",
+    "variety": "Geneva French",
+    "cantons": [
+      "GE"
+    ],
+    "meaning": {
+      "en": "Geneva pork sausage flavoured with fennel",
+      "fr": "saucisse genevoise de porc au fenouil",
+      "de": "Genfer Schweinswurst mit Fenchel",
+      "it": "salsiccia ginevrina di maiale al finocchio"
+    },
+    "category": "food",
+    "source": "https://fr.wiktionary.org/wiki/longeole",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "fr-fr-cuchaule",
+    "term": "cuchaule",
+    "language": "fr",
+    "variety": "Fribourg French",
+    "cantons": [
+      "FR"
+    ],
+    "meaning": {
+      "en": "saffron brioche from Fribourg",
+      "fr": "brioche fribourgeoise au safran",
+      "de": "Freiburger Safranbrot",
+      "it": "brioche friburghese allo zafferano"
+    },
+    "example": "Une cuchaule avec de la moutarde de Bénichon.",
+    "category": "food",
+    "source": "https://fr.wiktionary.org/wiki/cuchaule",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "fr-fr-moitie-moitie",
+    "term": "moitié-moitié",
+    "language": "fr",
+    "variety": "Fribourg French",
+    "cantons": [
+      "FR"
+    ],
+    "meaning": {
+      "en": "fondue of half Gruyère, half Vacherin",
+      "fr": "fondue mi-gruyère mi-vacherin",
+      "de": "Fondue halb Greyerzer, halb Vacherin",
+      "it": "fondue metà Gruyère metà Vacherin"
+    },
+    "category": "food",
+    "source": "https://fr.wiktionary.org/wiki/moiti%C3%A9-moiti%C3%A9",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "fr-fr-griot",
+    "term": "griot",
+    "language": "fr",
+    "variety": "Fribourg French",
+    "cantons": [
+      "FR"
+    ],
+    "meaning": {
+      "en": "kid, child",
+      "fr": "enfant, gosse",
+      "de": "Kind, Göre",
+      "it": "bambino, ragazzino"
+    },
+    "category": "vocabulary",
+    "source": "https://fr.wiktionary.org/wiki/griot",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "medium",
+    "reviewed": false
+  },
+  {
+    "id": "fr-fr-armailli",
+    "term": "armailli",
+    "language": "fr",
+    "variety": "Fribourg French",
+    "cantons": [
+      "FR"
+    ],
+    "meaning": {
+      "en": "alpine cowherd",
+      "fr": "pâtre des alpages",
+      "de": "Alphirt, Senn",
+      "it": "mandriano d'alpeggio"
+    },
+    "category": "vocabulary",
+    "source": "https://fr.wiktionary.org/wiki/armailli",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "fr-fr-bredzon",
+    "term": "bredzon",
+    "language": "fr",
+    "variety": "Fribourg French",
+    "cantons": [
+      "FR"
+    ],
+    "meaning": {
+      "en": "herdsman's short embroidered jacket",
+      "fr": "veste de travail de l'armailli",
+      "de": "kurze Sennenjacke",
+      "it": "giacca corta del mandriano"
+    },
+    "category": "other",
+    "source": "https://fr.wiktionary.org/wiki/bredzon",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "fr-vs-bisse",
+    "term": "bisse",
+    "language": "fr",
+    "variety": "Valais French",
+    "cantons": [
+      "VS"
+    ],
+    "meaning": {
+      "en": "traditional mountain irrigation channel",
+      "fr": "canal d'irrigation des vallées valaisannes",
+      "de": "Walliser Wasserleite, Suone",
+      "it": "canale d'irrigazione vallesano"
+    },
+    "example": "On a marché le long du bisse.",
+    "category": "vocabulary",
+    "source": "https://fr.wiktionary.org/wiki/bisse",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "fr-vs-raccard",
+    "term": "raccard",
+    "language": "fr",
+    "variety": "Valais French",
+    "cantons": [
+      "VS"
+    ],
+    "meaning": {
+      "en": "wooden granary on stone-capped stilts",
+      "fr": "grenier en bois sur pilotis",
+      "de": "Holzspeicher auf Stelzen",
+      "it": "granaio di legno su pilastrini"
+    },
+    "category": "vocabulary",
+    "source": "https://fr.wiktionary.org/wiki/raccard",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "fr-vs-mayen",
+    "term": "mayen",
+    "language": "fr",
+    "variety": "Valais French",
+    "cantons": [
+      "VS"
+    ],
+    "meaning": {
+      "en": "mid-altitude pasture with a hut",
+      "fr": "alpage intermédiaire avec chalet",
+      "de": "Maiensäss",
+      "it": "maggengo"
+    },
+    "category": "vocabulary",
+    "source": "https://fr.wiktionary.org/wiki/mayen",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "fr-vs-brisolee",
+    "term": "brisolée",
+    "language": "fr",
+    "variety": "Valais French",
+    "cantons": [
+      "VS"
+    ],
+    "meaning": {
+      "en": "autumn meal of roasted chestnuts",
+      "fr": "repas de châtaignes rôties",
+      "de": "Kastanienessen mit gebratenen Marroni",
+      "it": "pasto di castagne arrostite"
+    },
+    "category": "food",
+    "source": "https://fr.wiktionary.org/wiki/brisol%C3%A9e",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "fr-ch-chotte",
+    "term": "chotte",
+    "language": "fr",
+    "variety": "Swiss French",
+    "cantons": [
+      "VS",
+      "JU",
+      "VD"
+    ],
+    "meaning": {
+      "en": "shelter from rain or snow",
+      "fr": "abri contre la pluie ou la neige",
+      "de": "Unterstand bei Regen oder Schnee",
+      "it": "riparo dalla pioggia o neve"
+    },
+    "example": "On s'est mis à la chotte sous le sapin.",
+    "category": "vocabulary",
+    "source": "https://fr.wiktionary.org/wiki/chotte",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "fr-ch-torree",
+    "term": "torrée",
+    "language": "fr",
+    "variety": "Neuchâtel and Jura French",
+    "cantons": [
+      "NE",
+      "JU"
+    ],
+    "meaning": {
+      "en": "open-air meal of sausage cooked in embers",
+      "fr": "repas en plein air, saucisson sous la braise",
+      "de": "Picknick mit Wurst in der Glut",
+      "it": "grigliata all'aperto sotto la brace"
+    },
+    "category": "food",
+    "source": "https://fr.wiktionary.org/wiki/torr%C3%A9e",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "fr-ne-la-tchaux",
+    "term": "La Tchaux",
+    "language": "fr",
+    "variety": "Neuchâtel French",
+    "cantons": [
+      "NE"
+    ],
+    "meaning": {
+      "en": "nickname for La Chaux-de-Fonds",
+      "fr": "surnom de La Chaux-de-Fonds",
+      "de": "Spitzname für La Chaux-de-Fonds",
+      "it": "soprannome di La Chaux-de-Fonds"
+    },
+    "category": "other",
+    "source": "https://fr.wiktionary.org/wiki/La_Tchaux",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "fr-ne-neuch",
+    "term": "Neuch",
+    "language": "fr",
+    "variety": "Neuchâtel French",
+    "cantons": [
+      "NE"
+    ],
+    "meaning": {
+      "en": "nickname for the city of Neuchâtel",
+      "fr": "surnom de la ville de Neuchâtel",
+      "de": "Spitzname für die Stadt Neuenburg",
+      "it": "soprannome della città di Neuchâtel"
+    },
+    "category": "other",
+    "source": "https://fr.wiktionary.org/wiki/Neuch",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "fr-ju-totche",
+    "term": "totché",
+    "language": "fr",
+    "variety": "Jura French",
+    "cantons": [
+      "JU"
+    ],
+    "meaning": {
+      "en": "savoury sour-cream tart from Jura",
+      "fr": "gâteau à la crème aigre jurassien",
+      "de": "jurassischer Sauerrahmkuchen",
+      "it": "torta salata alla panna acida"
+    },
+    "category": "food",
+    "source": "https://fr.wiktionary.org/wiki/totch%C3%A9",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "fr-ju-porette",
+    "term": "porette",
+    "language": "fr",
+    "variety": "Jura French",
+    "cantons": [
+      "JU"
+    ],
+    "meaning": {
+      "en": "leek soup",
+      "fr": "soupe aux poireaux",
+      "de": "Lauchsuppe",
+      "it": "zuppa di porri"
+    },
+    "category": "food",
+    "source": "https://fr.wiktionary.org/wiki/porette",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "medium",
+    "reviewed": false
+  },
+  {
+    "id": "fr-ju-derbon",
+    "term": "derbon",
+    "language": "fr",
+    "variety": "Jura French",
+    "cantons": [
+      "JU"
+    ],
+    "meaning": {
+      "en": "mole (the animal)",
+      "fr": "taupe",
+      "de": "Maulwurf",
+      "it": "talpa"
+    },
+    "category": "vocabulary",
+    "source": "https://fr.wiktionary.org/wiki/derbon",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "medium",
+    "reviewed": false
+  },
+  {
+    "id": "fr-ju-coquillard",
+    "term": "coquillard",
+    "language": "fr",
+    "variety": "Jura French",
+    "cantons": [
+      "JU"
+    ],
+    "meaning": {
+      "en": "snail",
+      "fr": "escargot",
+      "de": "Schnecke",
+      "it": "lumaca"
+    },
+    "category": "vocabulary",
+    "source": "https://fr.wiktionary.org/wiki/coquillard",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "medium",
+    "reviewed": false
+  },
+  {
+    "id": "fr-ju-chneuquer",
+    "term": "chneuquer",
+    "language": "fr",
+    "variety": "Jura French",
+    "cantons": [
+      "JU"
+    ],
+    "meaning": {
+      "en": "to snoop around, rummage",
+      "fr": "fouiner, farfouiller",
+      "de": "herumschnüffeln, wühlen",
+      "it": "ficcanasare, frugare"
+    },
+    "category": "vocabulary",
+    "source": "https://fr.wiktionary.org/wiki/chneuquer",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "medium",
+    "reviewed": false
+  },
+  {
+    "id": "fr-ju-grouler",
+    "term": "grouler",
+    "language": "fr",
+    "variety": "Jura French",
+    "cantons": [
+      "JU"
+    ],
+    "meaning": {
+      "en": "to shiver with cold",
+      "fr": "grelotter",
+      "de": "vor Kälte zittern",
+      "it": "tremare dal freddo"
+    },
+    "category": "vocabulary",
+    "source": "https://fr.wiktionary.org/wiki/grouler",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "medium",
+    "reviewed": false
+  },
+  {
+    "id": "fr-be-ca-bide",
+    "term": "ça bide",
+    "language": "fr",
+    "variety": "Bernese Jura French",
+    "cantons": [
+      "BE"
+    ],
+    "meaning": {
+      "en": "it's going fast!",
+      "fr": "ça va vite !",
+      "de": "es geht schnell!",
+      "it": "va veloce!"
+    },
+    "category": "idiom",
+    "source": "https://fr.wiktionary.org/wiki/%C3%A7a_bide",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "medium",
+    "reviewed": false
+  },
+  {
+    "id": "fr-be-cafignons",
+    "term": "cafignons",
+    "language": "fr",
+    "variety": "Bernese Jura French",
+    "cantons": [
+      "BE"
+    ],
+    "meaning": {
+      "en": "slippers",
+      "fr": "pantoufles",
+      "de": "Hausschuhe, Finken",
+      "it": "pantofole"
+    },
+    "category": "vocabulary",
+    "source": "https://fr.wiktionary.org/wiki/cafignons",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "medium",
+    "reviewed": false
+  },
+  {
+    "id": "fr-be-petche",
+    "term": "pètche",
+    "language": "fr",
+    "variety": "Bernese Jura French",
+    "cantons": [
+      "BE"
+    ],
+    "meaning": {
+      "en": "dirty slushy melting snow",
+      "fr": "neige sale et fondante",
+      "de": "Schneematsch",
+      "it": "neve sporca e sciolta"
+    },
+    "category": "vocabulary",
+    "source": "https://fr.wiktionary.org/wiki/p%C3%A8tche",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "medium",
+    "reviewed": false
+  },
+  {
+    "id": "gsw-ch-chuchichaschtli",
+    "term": "Chuchichäschtli",
+    "language": "gsw",
+    "variety": "Swiss German",
+    "cantons": [
+      "ZH",
+      "BE",
+      "LU",
+      "SG",
+      "AG",
+      "BS"
+    ],
+    "meaning": {
+      "en": "kitchen cupboard (classic Swiss German shibboleth)",
+      "fr": "placard de cuisine",
+      "de": "Küchenschrank",
+      "it": "pensile della cucina"
+    },
+    "category": "vocabulary",
+    "source": "https://en.wiktionary.org/wiki/Chuchich%C3%A4schtli#Alemannic_German",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "gsw-ch-frucht",
+    "term": "Frucht",
+    "language": "gsw",
+    "variety": "Central/NE Swiss German",
+    "cantons": [
+      "LU",
+      "ZH",
+      "SG",
+      "TG"
+    ],
+    "meaning": {
+      "en": "grain, cereal (not fruit)",
+      "fr": "céréale, grain (pas fruit)",
+      "de": "Getreide, Korn (nicht Obst)",
+      "it": "cereale, grano (non frutta)"
+    },
+    "category": "vocabulary",
+    "source": "https://en.wiktionary.org/wiki/Frucht#Alemannic_German",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "gsw-ch-gluggsi",
+    "term": "Gluggsi",
+    "language": "gsw",
+    "variety": "West-central Swiss German",
+    "cantons": [
+      "BE",
+      "SO",
+      "FR"
+    ],
+    "meaning": {
+      "en": "hiccup",
+      "fr": "hoquet",
+      "de": "Schluckauf",
+      "it": "singhiozzo"
+    },
+    "example": "I ha dr Gluggsi.",
+    "category": "vocabulary",
+    "source": "https://en.wiktionary.org/wiki/Gluggsi#Alemannic_German",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "gsw-ch-hitzgi",
+    "term": "Hitzgi",
+    "language": "gsw",
+    "variety": "Central/Eastern Swiss German",
+    "cantons": [
+      "ZH",
+      "LU",
+      "SG",
+      "TG"
+    ],
+    "meaning": {
+      "en": "hiccup",
+      "fr": "hoquet",
+      "de": "Schluckauf",
+      "it": "singhiozzo"
+    },
+    "category": "vocabulary",
+    "source": "https://en.wiktionary.org/wiki/Hitzgi#Alemannic_German",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "gsw-ch-chindsgi",
+    "term": "Chindsgi",
+    "language": "gsw",
+    "variety": "Swiss German",
+    "cantons": [
+      "ZH",
+      "BE",
+      "LU",
+      "AG",
+      "SG"
+    ],
+    "meaning": {
+      "en": "kindergarten",
+      "fr": "jardin d'enfants, école enfantine",
+      "de": "Kindergarten",
+      "it": "asilo, scuola dell'infanzia"
+    },
+    "category": "vocabulary",
+    "source": "https://en.wiktionary.org/wiki/Chindsgi#Alemannic_German",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "gsw-ch-brocki",
+    "term": "Brocki",
+    "language": "gsw",
+    "variety": "Swiss German",
+    "cantons": [
+      "ZH",
+      "BE",
+      "BS",
+      "AG",
+      "LU"
+    ],
+    "meaning": {
+      "en": "second-hand / charity shop",
+      "fr": "magasin de seconde main",
+      "de": "Brockenhaus, Secondhandladen",
+      "it": "negozio dell'usato"
+    },
+    "category": "vocabulary",
+    "source": "https://en.wiktionary.org/wiki/Brocki#Alemannic_German",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "gsw-zh-schnagg",
+    "term": "Schnägg",
+    "language": "gsw",
+    "variety": "Zurich German",
+    "cantons": [
+      "ZH"
+    ],
+    "meaning": {
+      "en": "snail; in Zurich slang also a five-franc coin",
+      "fr": "escargot ; argot zurichois : pièce de cinq francs",
+      "de": "Schnecke; Zürcher Slang: Fünfliber",
+      "it": "lumaca; gergo zurighese: moneta da cinque franchi"
+    },
+    "category": "vocabulary",
+    "source": "https://en.wiktionary.org/wiki/Schn%C3%A4gg#Alemannic_German",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "medium",
+    "reviewed": false
+  },
+  {
+    "id": "gsw-zh-butschgi",
+    "term": "Bütschgi",
+    "language": "gsw",
+    "variety": "Zurich German",
+    "cantons": [
+      "ZH"
+    ],
+    "meaning": {
+      "en": "apple core; also Adam's apple",
+      "fr": "trognon de pomme ; pomme d'Adam",
+      "de": "Kerngehäuse; Adamsapfel",
+      "it": "torsolo; pomo d'Adamo"
+    },
+    "category": "vocabulary",
+    "source": "https://en.wiktionary.org/wiki/B%C3%BCtschgi#Alemannic_German",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "gsw-bs-drammli",
+    "term": "Drämmli",
+    "language": "gsw",
+    "variety": "Basel German",
+    "cantons": [
+      "BS"
+    ],
+    "meaning": {
+      "en": "tram",
+      "fr": "tram",
+      "de": "Tram, Strassenbahn",
+      "it": "tram"
+    },
+    "category": "vocabulary",
+    "source": "https://en.wiktionary.org/wiki/Dr%C3%A4mmli#Alemannic_German",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "gsw-bs-muggedatscher",
+    "term": "Muggedätscher",
+    "language": "gsw",
+    "variety": "Basel German",
+    "cantons": [
+      "BS"
+    ],
+    "meaning": {
+      "en": "fly swatter",
+      "fr": "tapette à mouches",
+      "de": "Fliegenklatsche",
+      "it": "acchiappamosche"
+    },
+    "category": "vocabulary",
+    "source": "https://en.wiktionary.org/wiki/Mugged%C3%A4tscher#Alemannic_German",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "gsw-bs-baareblyy",
+    "term": "Baareblyy",
+    "language": "gsw",
+    "variety": "Basel German",
+    "cantons": [
+      "BS"
+    ],
+    "meaning": {
+      "en": "umbrella (old Basel word)",
+      "fr": "parapluie (vieux bâlois)",
+      "de": "Regenschirm (altbaslerisch)",
+      "it": "ombrello (basilese antico)"
+    },
+    "category": "vocabulary",
+    "source": "https://en.wiktionary.org/wiki/Baareblyy#Alemannic_German",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "medium",
+    "reviewed": false
+  },
+  {
+    "id": "gsw-bs-sali",
+    "term": "sali",
+    "language": "gsw",
+    "variety": "Basel German",
+    "cantons": [
+      "BS"
+    ],
+    "meaning": {
+      "en": "hi / bye (informal)",
+      "fr": "salut",
+      "de": "hallo / tschüss",
+      "it": "ciao"
+    },
+    "category": "greeting",
+    "source": "https://en.wiktionary.org/wiki/sali#Alemannic_German",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "gsw-be-ghuder",
+    "term": "Ghüder",
+    "language": "gsw",
+    "variety": "Bernese German",
+    "cantons": [
+      "BE"
+    ],
+    "meaning": {
+      "en": "rubbish, trash",
+      "fr": "ordures, déchets",
+      "de": "Abfall, Müll",
+      "it": "spazzatura"
+    },
+    "category": "vocabulary",
+    "source": "https://en.wiktionary.org/wiki/Gh%C3%BCder#Alemannic_German",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "gsw-be-gaud",
+    "term": "Gäud",
+    "language": "gsw",
+    "variety": "Bernese German",
+    "cantons": [
+      "BE"
+    ],
+    "meaning": {
+      "en": "money",
+      "fr": "argent",
+      "de": "Geld",
+      "it": "soldi"
+    },
+    "category": "vocabulary",
+    "source": "https://en.wiktionary.org/wiki/G%C3%A4ud#Alemannic_German",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "gsw-be-hinech",
+    "term": "hinech",
+    "language": "gsw",
+    "variety": "Bernese German",
+    "cantons": [
+      "BE"
+    ],
+    "meaning": {
+      "en": "tonight",
+      "fr": "ce soir",
+      "de": "heute Abend",
+      "it": "stasera"
+    },
+    "category": "vocabulary",
+    "source": "https://en.wiktionary.org/wiki/hinech#Alemannic_German",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "gsw-be-tschou-zame",
+    "term": "tschou zäme",
+    "language": "gsw",
+    "variety": "Bernese German",
+    "cantons": [
+      "BE"
+    ],
+    "meaning": {
+      "en": "hi / bye everybody",
+      "fr": "salut tout le monde",
+      "de": "hallo / tschüss zusammen",
+      "it": "ciao a tutti"
+    },
+    "category": "greeting",
+    "source": "https://en.wiktionary.org/wiki/tschou#Alemannic_German",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "gsw-ch-gruezi",
+    "term": "grüezi",
+    "language": "gsw",
+    "variety": "Zurich and Eastern Swiss German",
+    "cantons": [
+      "ZH",
+      "SG",
+      "TG",
+      "SH",
+      "AR",
+      "AI"
+    ],
+    "meaning": {
+      "en": "hello (polite)",
+      "fr": "bonjour (poli)",
+      "de": "guten Tag (höflich)",
+      "it": "buongiorno (cortese)"
+    },
+    "example": "Grüezi mitenand!",
+    "category": "greeting",
+    "source": "https://en.wiktionary.org/wiki/gr%C3%BCezi#Alemannic_German",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "gsw-ch-hoi",
+    "term": "hoi",
+    "language": "gsw",
+    "variety": "Swiss German",
+    "cantons": [
+      "ZH",
+      "SG",
+      "LU",
+      "AG",
+      "TG"
+    ],
+    "meaning": {
+      "en": "hi (informal)",
+      "fr": "salut",
+      "de": "hallo",
+      "it": "ciao"
+    },
+    "category": "greeting",
+    "source": "https://en.wiktionary.org/wiki/hoi#Alemannic_German",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "gsw-ch-en-guete",
+    "term": "en Guete",
+    "language": "gsw",
+    "variety": "Swiss German",
+    "cantons": [
+      "ZH",
+      "BE",
+      "LU",
+      "BS",
+      "SG"
+    ],
+    "meaning": {
+      "en": "enjoy your meal",
+      "fr": "bon appétit",
+      "de": "guten Appetit",
+      "it": "buon appetito"
+    },
+    "category": "greeting",
+    "source": "https://en.wiktionary.org/wiki/en_Guete#Alemannic_German",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "gsw-ch-ruudig",
+    "term": "rüüdig",
+    "language": "gsw",
+    "variety": "Lucerne German / Sensler",
+    "cantons": [
+      "LU",
+      "FR"
+    ],
+    "meaning": {
+      "en": "very, really, super",
+      "fr": "très, super",
+      "de": "sehr, mega",
+      "it": "molto, super"
+    },
+    "example": "Lozärn hed e rüüdig schööni Fasnacht.",
+    "category": "vocabulary",
+    "source": "https://en.wiktionary.org/wiki/r%C3%BC%C3%BCdig#Alemannic_German",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "gsw-sz-gumel",
+    "term": "Gumel",
+    "language": "gsw",
+    "variety": "Schwyz German",
+    "cantons": [
+      "SZ"
+    ],
+    "meaning": {
+      "en": "potato",
+      "fr": "pomme de terre",
+      "de": "Kartoffel",
+      "it": "patata"
+    },
+    "category": "food",
+    "source": "https://en.wiktionary.org/wiki/Gumel#Alemannic_German",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "gsw-ch-bolle",
+    "term": "Bölle",
+    "language": "gsw",
+    "variety": "Central/Eastern Swiss German",
+    "cantons": [
+      "SZ",
+      "UR",
+      "AI"
+    ],
+    "meaning": {
+      "en": "onion",
+      "fr": "oignon",
+      "de": "Zwiebel",
+      "it": "cipolla"
+    },
+    "category": "food",
+    "source": "https://en.wiktionary.org/wiki/B%C3%B6lle#Alemannic_German",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "gsw-ch-tschoope",
+    "term": "Tschoope",
+    "language": "gsw",
+    "variety": "Central Swiss German",
+    "cantons": [
+      "VS",
+      "NW",
+      "OW",
+      "SZ",
+      "ZG",
+      "GL",
+      "GR"
+    ],
+    "meaning": {
+      "en": "jacket, coat",
+      "fr": "veste, manteau",
+      "de": "Jacke, Mantel",
+      "it": "giacca, cappotto"
+    },
+    "category": "vocabulary",
+    "source": "https://en.wiktionary.org/wiki/Tschoope#Alemannic_German",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "gsw-ur-de-lombatzi-mache",
+    "term": "de Lombatzi mache",
+    "language": "gsw",
+    "variety": "Uri German (Urseren)",
+    "cantons": [
+      "UR"
+    ],
+    "meaning": {
+      "en": "to chatter loudly (especially in class)",
+      "fr": "bavarder bruyamment (surtout en classe)",
+      "de": "laut schwatzen (v. a. in der Schule)",
+      "it": "chiacchierare rumorosamente"
+    },
+    "category": "idiom",
+    "source": "https://en.wiktionary.org/wiki/de_Lombatzi_mache#Alemannic_German",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "medium",
+    "reviewed": false
+  },
+  {
+    "id": "gsw-ur-choli",
+    "term": "Choli",
+    "language": "gsw",
+    "variety": "Uri German (Urseren)",
+    "cantons": [
+      "UR"
+    ],
+    "meaning": {
+      "en": "locomotive (jocular)",
+      "fr": "locomotive (familier)",
+      "de": "Lokomotive (scherzhaft)",
+      "it": "locomotiva (scherzoso)"
+    },
+    "category": "vocabulary",
+    "source": "https://en.wiktionary.org/wiki/Choli#Alemannic_German",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "medium",
+    "reviewed": false
+  },
+  {
+    "id": "gsw-ch-gschwellti",
+    "term": "Gschwellti",
+    "language": "gsw",
+    "variety": "Swiss German",
+    "cantons": [
+      "ZH",
+      "BE",
+      "LU",
+      "AG",
+      "SG"
+    ],
+    "meaning": {
+      "en": "potatoes boiled in their skins",
+      "fr": "pommes de terre en robe des champs",
+      "de": "Pellkartoffeln",
+      "it": "patate lesse con la buccia"
+    },
+    "category": "food",
+    "source": "https://en.wiktionary.org/wiki/Gschwellti#Alemannic_German",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "gsw-ch-chaaschuechli",
+    "term": "Chääschüechli",
+    "language": "gsw",
+    "variety": "Swiss German",
+    "cantons": [
+      "ZH",
+      "BE",
+      "LU",
+      "AG"
+    ],
+    "meaning": {
+      "en": "small cheese tart",
+      "fr": "petite tarte au fromage",
+      "de": "Käsetörtchen",
+      "it": "tortina al formaggio"
+    },
+    "category": "food",
+    "source": "https://en.wiktionary.org/wiki/Ch%C3%A4%C3%A4sch%C3%BCechli#Alemannic_German",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "gsw-ch-aaschnitt",
+    "term": "Aaschnitt",
+    "language": "gsw",
+    "variety": "Swiss German",
+    "cantons": [
+      "ZH",
+      "BE",
+      "LU",
+      "AG"
+    ],
+    "meaning": {
+      "en": "heel (end crust) of a loaf",
+      "fr": "quignon, entame du pain",
+      "de": "Brotanschnitt, Ranft",
+      "it": "culaccino del pane"
+    },
+    "category": "food",
+    "source": "https://en.wiktionary.org/wiki/Aaschnitt#Alemannic_German",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "gsw-ch-chatschgummi",
+    "term": "Chätschgummi",
+    "language": "gsw",
+    "variety": "Swiss German",
+    "cantons": [
+      "ZH",
+      "BE",
+      "LU",
+      "AG"
+    ],
+    "meaning": {
+      "en": "chewing gum",
+      "fr": "chewing-gum",
+      "de": "Kaugummi",
+      "it": "gomma da masticare"
+    },
+    "category": "vocabulary",
+    "source": "https://en.wiktionary.org/wiki/Ch%C3%A4tschgummi#Alemannic_German",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "gsw-ch-busi",
+    "term": "Büsi",
+    "language": "gsw",
+    "variety": "Swiss German",
+    "cantons": [
+      "ZH",
+      "BE",
+      "LU",
+      "BS",
+      "SG"
+    ],
+    "meaning": {
+      "en": "cat, kitty",
+      "fr": "chat, minou",
+      "de": "Katze, Mieze",
+      "it": "gatto, micio"
+    },
+    "category": "vocabulary",
+    "source": "https://en.wiktionary.org/wiki/B%C3%BCsi#Alemannic_German",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "gsw-ch-chummispalter",
+    "term": "Chümmispalter",
+    "language": "gsw",
+    "variety": "Swiss German",
+    "cantons": [
+      "ZH",
+      "BE",
+      "LU",
+      "AG"
+    ],
+    "meaning": {
+      "en": "nitpicker (literally 'caraway splitter')",
+      "fr": "pinailleur (litt. « fendeur de cumin »)",
+      "de": "Haarspalter (wörtl. Kümmelspalter)",
+      "it": "pignolo (lett. «spacca-cumino»)"
+    },
+    "category": "insult-mild",
+    "source": "https://en.wiktionary.org/wiki/Ch%C3%BCmmispalter#Alemannic_German",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "gsw-ch-loli",
+    "term": "Löli",
+    "language": "gsw",
+    "variety": "Swiss German",
+    "cantons": [
+      "ZH",
+      "BE",
+      "LU",
+      "AG"
+    ],
+    "meaning": {
+      "en": "fool, silly person",
+      "fr": "idiot, nigaud",
+      "de": "Dummkopf, Trottel",
+      "it": "sciocco, tonto"
+    },
+    "category": "insult-mild",
+    "source": "https://en.wiktionary.org/wiki/L%C3%B6li#Alemannic_German",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "gsw-ch-chuuderwaltsch",
+    "term": "Chuuderwältsch",
+    "language": "gsw",
+    "variety": "Swiss German",
+    "cantons": [
+      "ZH",
+      "BE",
+      "LU",
+      "AG"
+    ],
+    "meaning": {
+      "en": "gibberish, double Dutch",
+      "fr": "charabia",
+      "de": "Kauderwelsch",
+      "it": "linguaggio incomprensibile"
+    },
+    "category": "vocabulary",
+    "source": "https://en.wiktionary.org/wiki/Chuuderw%C3%A4ltsch#Alemannic_German",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "gsw-ch-twinte",
+    "term": "twinte",
+    "language": "gsw",
+    "variety": "Swiss German",
+    "cantons": [
+      "ZH",
+      "BE",
+      "LU",
+      "BS",
+      "SG"
+    ],
+    "meaning": {
+      "en": "to pay someone with the Twint app",
+      "fr": "payer quelqu'un par Twint",
+      "de": "jemandem per Twint zahlen",
+      "it": "pagare qualcuno con Twint"
+    },
+    "example": "I ha dir s Gäld scho twintet.",
+    "category": "vocabulary",
+    "source": "https://en.wiktionary.org/wiki/twinte#Alemannic_German",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "gsw-ch-poschte",
+    "term": "poschte",
+    "language": "gsw",
+    "variety": "Swiss German",
+    "cantons": [
+      "ZH",
+      "BE",
+      "LU",
+      "AG"
+    ],
+    "meaning": {
+      "en": "to go grocery shopping, run errands",
+      "fr": "faire les courses",
+      "de": "einkaufen gehen",
+      "it": "fare la spesa"
+    },
+    "category": "vocabulary",
+    "source": "https://en.wiktionary.org/wiki/poschte#Alemannic_German",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "gsw-ch-migi",
+    "term": "Migi",
+    "language": "gsw",
+    "variety": "Swiss German",
+    "cantons": [
+      "ZH",
+      "BE",
+      "LU",
+      "AG",
+      "SG"
+    ],
+    "meaning": {
+      "en": "Migros (the supermarket), colloquial",
+      "fr": "la Migros (familier)",
+      "de": "Migros (umgangssprachlich)",
+      "it": "la Migros (colloquiale)"
+    },
+    "category": "vocabulary",
+    "source": "https://en.wiktionary.org/wiki/Migi#Alemannic_German",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "gsw-ch-nomi",
+    "term": "Nomi",
+    "language": "gsw",
+    "variety": "Swiss German",
+    "cantons": [
+      "ZH",
+      "BE",
+      "LU",
+      "AG"
+    ],
+    "meaning": {
+      "en": "afternoon (clipping of Nomittag)",
+      "fr": "après-midi",
+      "de": "Nachmittag",
+      "it": "pomeriggio"
+    },
+    "category": "vocabulary",
+    "source": "https://en.wiktionary.org/wiki/Nomi#Alemannic_German",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "gsw-ch-moorn",
+    "term": "moorn",
+    "language": "gsw",
+    "variety": "Northern Swiss German",
+    "cantons": [
+      "AG",
+      "BS",
+      "LU",
+      "SO",
+      "ZH"
+    ],
+    "meaning": {
+      "en": "tomorrow",
+      "fr": "demain",
+      "de": "morgen",
+      "it": "domani"
+    },
+    "category": "vocabulary",
+    "source": "https://en.wiktionary.org/wiki/moorn#Alemannic_German",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "gsw-ch-gheie",
+    "term": "gheie",
+    "language": "gsw",
+    "variety": "Swiss German",
+    "cantons": [
+      "ZH",
+      "BE",
+      "LU",
+      "AG"
+    ],
+    "meaning": {
+      "en": "to fall, drop",
+      "fr": "tomber",
+      "de": "fallen, runterfallen",
+      "it": "cadere"
+    },
+    "category": "vocabulary",
+    "source": "https://en.wiktionary.org/wiki/gheie#Alemannic_German",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "gsw-ch-briegge",
+    "term": "briegge",
+    "language": "gsw",
+    "variety": "Swiss German",
+    "cantons": [
+      "ZH",
+      "BE",
+      "LU",
+      "AG"
+    ],
+    "meaning": {
+      "en": "to cry (quietly), whimper",
+      "fr": "pleurer, pleurnicher",
+      "de": "weinen, flennen",
+      "it": "piangere, frignare"
+    },
+    "category": "vocabulary",
+    "source": "https://en.wiktionary.org/wiki/briegge#Alemannic_German",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "gsw-ch-gall",
+    "term": "gäll",
+    "language": "gsw",
+    "variety": "Swiss German",
+    "cantons": [
+      "ZH",
+      "BE",
+      "LU",
+      "SG"
+    ],
+    "meaning": {
+      "en": "right? isn't it? (friendly tag)",
+      "fr": "hein ? n'est-ce pas ?",
+      "de": "nicht wahr?, oder?",
+      "it": "vero? eh?"
+    },
+    "category": "other",
+    "source": "https://en.wiktionary.org/wiki/g%C3%A4ll#Alemannic_German",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "gsw-ch-fiiraabig",
+    "term": "Fiiraabig",
+    "language": "gsw",
+    "variety": "Swiss German",
+    "cantons": [
+      "ZH",
+      "BE",
+      "LU",
+      "AG"
+    ],
+    "meaning": {
+      "en": "end of the working day, knocking-off time",
+      "fr": "fin de la journée de travail",
+      "de": "Feierabend",
+      "it": "fine della giornata lavorativa"
+    },
+    "category": "vocabulary",
+    "source": "https://en.wiktionary.org/wiki/Fiiraabig#Alemannic_German",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "de-ch-zugeln",
+    "term": "zügeln",
+    "language": "de",
+    "variety": "Swiss Standard German",
+    "cantons": [
+      "ZH",
+      "BE",
+      "LU",
+      "BS",
+      "SG",
+      "AG"
+    ],
+    "meaning": {
+      "en": "to move house",
+      "fr": "déménager",
+      "de": "umziehen",
+      "it": "traslocare"
+    },
+    "example": "Wir zügeln im März nach Bern.",
+    "category": "vocabulary",
+    "source": "https://de.wiktionary.org/wiki/z%C3%BCgeln",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "de-ch-estrich",
+    "term": "Estrich",
+    "language": "de",
+    "variety": "Swiss Standard German",
+    "cantons": [
+      "ZH",
+      "BE",
+      "LU",
+      "BS",
+      "SG",
+      "AG"
+    ],
+    "meaning": {
+      "en": "attic, loft (not floor screed)",
+      "fr": "grenier, combles",
+      "de": "Dachboden",
+      "it": "soffitta"
+    },
+    "category": "vocabulary",
+    "source": "https://de.wiktionary.org/wiki/Estrich",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "de-ch-pendenz",
+    "term": "Pendenz",
+    "language": "de",
+    "variety": "Swiss Standard German",
+    "cantons": [
+      "ZH",
+      "BE",
+      "LU",
+      "BS",
+      "SG",
+      "AG"
+    ],
+    "meaning": {
+      "en": "pending task, open item",
+      "fr": "tâche en suspens",
+      "de": "unerledigte Angelegenheit",
+      "it": "pratica in sospeso"
+    },
+    "category": "vocabulary",
+    "source": "https://de.wiktionary.org/wiki/Pendenz",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "de-ch-traktandum",
+    "term": "Traktandum",
+    "language": "de",
+    "variety": "Swiss Standard German",
+    "cantons": [
+      "ZH",
+      "BE",
+      "LU",
+      "BS",
+      "SG",
+      "AG"
+    ],
+    "meaning": {
+      "en": "agenda item at a meeting",
+      "fr": "point de l'ordre du jour",
+      "de": "Tagesordnungspunkt",
+      "it": "punto all'ordine del giorno"
+    },
+    "category": "vocabulary",
+    "source": "https://de.wiktionary.org/wiki/Traktandum",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "de-ch-ringhorig",
+    "term": "ringhörig",
+    "language": "de",
+    "variety": "Swiss Standard German",
+    "cantons": [
+      "ZH",
+      "BE",
+      "LU",
+      "BS",
+      "SG",
+      "AG"
+    ],
+    "meaning": {
+      "en": "poorly soundproofed (thin walls)",
+      "fr": "mal insonorisé",
+      "de": "hellhörig",
+      "it": "con pareti sottili, poco insonorizzato"
+    },
+    "category": "vocabulary",
+    "source": "https://de.wiktionary.org/wiki/ringh%C3%B6rig",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "de-ch-stutz",
+    "term": "Stutz",
+    "language": "de",
+    "variety": "Swiss Standard German",
+    "cantons": [
+      "ZH",
+      "BE",
+      "LU",
+      "BS",
+      "SG",
+      "AG"
+    ],
+    "meaning": {
+      "en": "a franc (coin); also a steep slope",
+      "fr": "un franc ; aussi une pente raide",
+      "de": "Franken; auch steiler Hang",
+      "it": "un franco; anche salita ripida"
+    },
+    "example": "Das kostet zwei Stutz.",
+    "category": "vocabulary",
+    "source": "https://de.wiktionary.org/wiki/Stutz",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "de-ch-schwingbesen",
+    "term": "Schwingbesen",
+    "language": "de",
+    "variety": "Swiss Standard German",
+    "cantons": [
+      "ZH",
+      "BE",
+      "LU",
+      "BS",
+      "SG",
+      "AG"
+    ],
+    "meaning": {
+      "en": "whisk",
+      "fr": "fouet de cuisine",
+      "de": "Schneebesen",
+      "it": "frusta da cucina"
+    },
+    "category": "vocabulary",
+    "source": "https://de.wiktionary.org/wiki/Schwingbesen",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "de-ch-zwag",
+    "term": "zwäg",
+    "language": "de",
+    "variety": "Swiss Standard German",
+    "cantons": [
+      "ZH",
+      "BE",
+      "LU",
+      "BS",
+      "SG",
+      "AG"
+    ],
+    "meaning": {
+      "en": "fit, in good health",
+      "fr": "en forme, en bonne santé",
+      "de": "fit, gesund",
+      "it": "in forma, in salute"
+    },
+    "example": "Bisch wieder zwäg?",
+    "category": "vocabulary",
+    "source": "https://de.wiktionary.org/wiki/zw%C3%A4g",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "de-ch-urchig",
+    "term": "urchig",
+    "language": "de",
+    "variety": "Swiss Standard German",
+    "cantons": [
+      "ZH",
+      "BE",
+      "LU",
+      "BS",
+      "SG",
+      "AG"
+    ],
+    "meaning": {
+      "en": "rustic, down-to-earth, authentic",
+      "fr": "rustique, authentique",
+      "de": "urwüchsig, bodenständig",
+      "it": "rustico, genuino"
+    },
+    "category": "vocabulary",
+    "source": "https://de.wiktionary.org/wiki/urchig",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "de-ch-ufzgi",
+    "term": "Ufzgi",
+    "language": "de",
+    "variety": "Swiss Standard German (school slang)",
+    "cantons": [
+      "ZH",
+      "BE",
+      "LU",
+      "AG",
+      "SG"
+    ],
+    "meaning": {
+      "en": "homework",
+      "fr": "devoirs",
+      "de": "Hausaufgaben",
+      "it": "compiti a casa"
+    },
+    "category": "vocabulary",
+    "source": "https://de.wiktionary.org/wiki/Ufzgi",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "de-ch-sommervogel",
+    "term": "Sommervogel",
+    "language": "de",
+    "variety": "Swiss Standard German",
+    "cantons": [
+      "ZH",
+      "BE",
+      "LU",
+      "BS",
+      "SG",
+      "AG"
+    ],
+    "meaning": {
+      "en": "butterfly",
+      "fr": "papillon",
+      "de": "Schmetterling",
+      "it": "farfalla"
+    },
+    "category": "vocabulary",
+    "source": "https://de.wiktionary.org/wiki/Sommervogel",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "de-ch-toggelikasten",
+    "term": "Töggelikasten",
+    "language": "de",
+    "variety": "Swiss Standard German",
+    "cantons": [
+      "ZH",
+      "BE",
+      "LU",
+      "BS",
+      "SG",
+      "AG"
+    ],
+    "meaning": {
+      "en": "table football, foosball",
+      "fr": "baby-foot",
+      "de": "Tischfussball",
+      "it": "calcio balilla"
+    },
+    "category": "vocabulary",
+    "source": "https://de.wiktionary.org/wiki/T%C3%B6ggelikasten",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "de-ch-wahe",
+    "term": "Wähe",
+    "language": "de",
+    "variety": "Swiss Standard German",
+    "cantons": [
+      "ZH",
+      "BE",
+      "LU",
+      "BS",
+      "SG",
+      "AG"
+    ],
+    "meaning": {
+      "en": "flat sweet or savoury tart",
+      "fr": "tarte plate sucrée ou salée",
+      "de": "Blechkuchen mit Belag",
+      "it": "torta salata o dolce"
+    },
+    "category": "food",
+    "source": "https://de.wiktionary.org/wiki/W%C3%A4he",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "de-ch-hans-was-heiri",
+    "term": "Hans was Heiri",
+    "language": "de",
+    "variety": "Swiss Standard German",
+    "cantons": [
+      "ZH",
+      "BE",
+      "LU",
+      "BS",
+      "SG",
+      "AG"
+    ],
+    "meaning": {
+      "en": "six of one, half a dozen of the other",
+      "fr": "c'est du pareil au même",
+      "de": "gehupft wie gesprungen",
+      "it": "è la stessa cosa"
+    },
+    "category": "idiom",
+    "source": "https://de.wiktionary.org/wiki/Hans_was_Heiri",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "de-ch-vom-schiff-aus",
+    "term": "vom Schiff aus",
+    "language": "de",
+    "variety": "Swiss Standard German",
+    "cantons": [
+      "ZH",
+      "BE",
+      "LU",
+      "BS",
+      "SG",
+      "AG"
+    ],
+    "meaning": {
+      "en": "roughly, from a distance, at a guess",
+      "fr": "à vue de nez",
+      "de": "grob geschätzt, von aussen",
+      "it": "a occhio e croce"
+    },
+    "category": "idiom",
+    "source": "https://de.wiktionary.org/wiki/vom_Schiff_aus",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "de-ch-siebensiech",
+    "term": "Siebensiech",
+    "language": "de",
+    "variety": "Swiss Standard German",
+    "cantons": [
+      "ZH",
+      "BE",
+      "LU",
+      "BS",
+      "SG",
+      "AG"
+    ],
+    "meaning": {
+      "en": "jack of all trades, rascal",
+      "fr": "touche-à-tout, sacré numéro",
+      "de": "Tausendsassa, Teufelskerl",
+      "it": "factotum, birbante"
+    },
+    "category": "vocabulary",
+    "source": "https://de.wiktionary.org/wiki/Siebensiech",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "de-ch-rappenspalterisch",
+    "term": "rappenspalterisch",
+    "language": "de",
+    "variety": "Swiss Standard German",
+    "cantons": [
+      "ZH",
+      "BE",
+      "LU",
+      "BS",
+      "SG",
+      "AG"
+    ],
+    "meaning": {
+      "en": "penny-pinching, stingy",
+      "fr": "pingre, radin",
+      "de": "geizig, knauserig",
+      "it": "tirchio, spilorcio"
+    },
+    "category": "vocabulary",
+    "source": "https://de.wiktionary.org/wiki/rappenspalterisch",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "de-ch-putschauto",
+    "term": "Putschauto",
+    "language": "de",
+    "variety": "Swiss Standard German",
+    "cantons": [
+      "ZH",
+      "BE",
+      "LU",
+      "BS",
+      "SG",
+      "AG"
+    ],
+    "meaning": {
+      "en": "bumper car (dodgem)",
+      "fr": "auto tamponneuse",
+      "de": "Autoscooter",
+      "it": "autoscontro"
+    },
+    "category": "vocabulary",
+    "source": "https://de.wiktionary.org/wiki/Putschauto",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "de-ch-bunzli",
+    "term": "Bünzli",
+    "language": "de",
+    "variety": "Swiss Standard German",
+    "cantons": [
+      "ZH",
+      "BE",
+      "LU",
+      "BS",
+      "SG",
+      "AG"
+    ],
+    "meaning": {
+      "en": "narrow-minded petty bourgeois, stickler",
+      "fr": "petit-bourgeois étriqué",
+      "de": "Spiesser",
+      "it": "piccolo borghese gretto"
+    },
+    "category": "insult-mild",
+    "source": "https://de.wiktionary.org/wiki/B%C3%BCnzli",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "de-ch-narrenbein",
+    "term": "Narrenbein",
+    "language": "de",
+    "variety": "Swiss Standard German",
+    "cantons": [
+      "ZH",
+      "BE",
+      "LU",
+      "BS",
+      "SG",
+      "AG"
+    ],
+    "meaning": {
+      "en": "funny bone",
+      "fr": "endroit sensible du coude (nerf cubital)",
+      "de": "Musikantenknochen",
+      "it": "osso ridarello (nervo del gomito)"
+    },
+    "category": "vocabulary",
+    "source": "https://de.wiktionary.org/wiki/Narrenbein",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "de-ch-sunnelen",
+    "term": "sünnelen",
+    "language": "de",
+    "variety": "Swiss Standard German",
+    "cantons": [
+      "ZH",
+      "BE",
+      "LU",
+      "BS",
+      "SG",
+      "AG"
+    ],
+    "meaning": {
+      "en": "to sunbathe",
+      "fr": "se dorer au soleil",
+      "de": "sich sonnen",
+      "it": "prendere il sole"
+    },
+    "category": "vocabulary",
+    "source": "https://de.wiktionary.org/wiki/s%C3%BCnnelen",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "de-ch-werweissen",
+    "term": "werweissen",
+    "language": "de",
+    "variety": "Swiss Standard German",
+    "cantons": [
+      "ZH",
+      "BE",
+      "LU",
+      "BS",
+      "SG",
+      "AG"
+    ],
+    "meaning": {
+      "en": "to speculate, dither, guess",
+      "fr": "se perdre en conjectures",
+      "de": "hin und her raten, rätseln",
+      "it": "fare congetture, tentennare"
+    },
+    "category": "vocabulary",
+    "source": "https://de.wiktionary.org/wiki/werweissen",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "de-ch-hahnenwasser",
+    "term": "Hahnenwasser",
+    "language": "de",
+    "variety": "Swiss Standard German",
+    "cantons": [
+      "ZH",
+      "BE",
+      "LU",
+      "BS",
+      "SG",
+      "AG"
+    ],
+    "meaning": {
+      "en": "tap water",
+      "fr": "eau du robinet",
+      "de": "Leitungswasser",
+      "it": "acqua del rubinetto"
+    },
+    "category": "food",
+    "source": "https://de.wiktionary.org/wiki/Hahnenwasser",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "de-ch-schletzen",
+    "term": "schletzen",
+    "language": "de",
+    "variety": "Swiss Standard German",
+    "cantons": [
+      "ZH",
+      "BE",
+      "LU",
+      "BS",
+      "SG",
+      "AG"
+    ],
+    "meaning": {
+      "en": "to slam a door",
+      "fr": "claquer la porte",
+      "de": "Tür zuknallen",
+      "it": "sbattere la porta"
+    },
+    "category": "vocabulary",
+    "source": "https://de.wiktionary.org/wiki/schletzen",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "de-ch-nidle",
+    "term": "Nidle",
+    "language": "de",
+    "variety": "Swiss Standard German",
+    "cantons": [
+      "ZH",
+      "BE",
+      "LU",
+      "SG",
+      "AG"
+    ],
+    "meaning": {
+      "en": "whipped cream",
+      "fr": "crème fouettée",
+      "de": "Schlagsahne",
+      "it": "panna montata"
+    },
+    "category": "food",
+    "source": "https://de.wiktionary.org/wiki/Nidle",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "de-ch-peterli",
+    "term": "Peterli",
+    "language": "de",
+    "variety": "Swiss Standard German",
+    "cantons": [
+      "ZH",
+      "BE",
+      "LU",
+      "BS",
+      "SG",
+      "AG"
+    ],
+    "meaning": {
+      "en": "parsley",
+      "fr": "persil",
+      "de": "Petersilie",
+      "it": "prezzemolo"
+    },
+    "category": "food",
+    "source": "https://de.wiktionary.org/wiki/Peterli",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "de-ch-trottinett",
+    "term": "Trottinett",
+    "language": "de",
+    "variety": "Swiss Standard German",
+    "cantons": [
+      "ZH",
+      "BE",
+      "LU",
+      "BS",
+      "SG",
+      "AG"
+    ],
+    "meaning": {
+      "en": "kick scooter",
+      "fr": "trottinette",
+      "de": "Tretroller",
+      "it": "monopattino"
+    },
+    "category": "vocabulary",
+    "source": "https://de.wiktionary.org/wiki/Trottinett",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "de-ch-schnurlischrift",
+    "term": "Schnürlischrift",
+    "language": "de",
+    "variety": "Swiss Standard German",
+    "cantons": [
+      "ZH",
+      "BE",
+      "LU",
+      "BS",
+      "SG",
+      "AG"
+    ],
+    "meaning": {
+      "en": "joined-up school handwriting",
+      "fr": "écriture cursive scolaire",
+      "de": "Schreibschrift (Schule)",
+      "it": "corsivo scolastico"
+    },
+    "category": "vocabulary",
+    "source": "https://de.wiktionary.org/wiki/Schn%C3%BCrlischrift",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "de-ch-judihui",
+    "term": "judihui",
+    "language": "de",
+    "variety": "Swiss Standard German",
+    "cantons": [
+      "ZH",
+      "BE",
+      "LU",
+      "BS",
+      "SG",
+      "AG"
+    ],
+    "meaning": {
+      "en": "yippee! (cry of joy)",
+      "fr": "youpi !",
+      "de": "juhu!",
+      "it": "evviva!"
+    },
+    "category": "other",
+    "source": "https://de.wiktionary.org/wiki/judihui",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "de-ch-cupli",
+    "term": "Cüpli",
+    "language": "de",
+    "variety": "Swiss Standard German",
+    "cantons": [
+      "ZH",
+      "BE",
+      "LU",
+      "BS",
+      "SG",
+      "AG"
+    ],
+    "meaning": {
+      "en": "a glass of champagne",
+      "fr": "une coupe de champagne",
+      "de": "ein Glas Champagner",
+      "it": "una coppa di champagne"
+    },
+    "category": "food",
+    "source": "https://de.wiktionary.org/wiki/C%C3%BCpli",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "it-ch-azione",
+    "term": "azione",
+    "language": "it",
+    "variety": "Swiss Italian",
+    "cantons": [
+      "TI",
+      "GR"
+    ],
+    "meaning": {
+      "en": "special offer, sale price",
+      "fr": "offre spéciale, promotion",
+      "de": "Aktion, Sonderangebot",
+      "it": "offerta speciale"
+    },
+    "example": "Oggi i pomodori sono in azione.",
+    "category": "vocabulary",
+    "source": "https://en.wiktionary.org/wiki/azione#Italian",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "it-ch-comandare",
+    "term": "comandare",
+    "language": "it",
+    "variety": "Swiss Italian",
+    "cantons": [
+      "TI",
+      "GR"
+    ],
+    "meaning": {
+      "en": "to order (food, goods)",
+      "fr": "commander",
+      "de": "bestellen",
+      "it": "ordinare"
+    },
+    "example": "Hai già comandato la pizza?",
+    "category": "vocabulary",
+    "source": "https://it.wikipedia.org/wiki/Lingua_italiana_in_Svizzera",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "it-ch-ritorno",
+    "term": "ritorno",
+    "language": "it",
+    "variety": "Swiss Italian",
+    "cantons": [
+      "TI",
+      "GR"
+    ],
+    "meaning": {
+      "en": "change (money given back)",
+      "fr": "monnaie rendue",
+      "de": "Rückgeld",
+      "it": "resto"
+    },
+    "example": "Ecco il ritorno.",
+    "category": "vocabulary",
+    "source": "https://it.wikipedia.org/wiki/Lingua_italiana_in_Svizzera",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "it-ch-blu",
+    "term": "blu",
+    "language": "it",
+    "variety": "Swiss Italian",
+    "cantons": [
+      "TI",
+      "GR"
+    ],
+    "meaning": {
+      "en": "bruise",
+      "fr": "bleu, hématome",
+      "de": "blauer Fleck",
+      "it": "livido"
+    },
+    "example": "Mi sono fatto un blu sul ginocchio.",
+    "category": "vocabulary",
+    "source": "https://it.wikipedia.org/wiki/Lingua_italiana_in_Svizzera",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "it-ch-nota",
+    "term": "nota",
+    "language": "it",
+    "variety": "Swiss Italian",
+    "cantons": [
+      "TI",
+      "GR"
+    ],
+    "meaning": {
+      "en": "school mark, grade",
+      "fr": "note scolaire",
+      "de": "Schulnote",
+      "it": "voto scolastico"
+    },
+    "example": "Ho preso un sei come nota.",
+    "category": "vocabulary",
+    "source": "https://it.wikipedia.org/wiki/Lingua_italiana_in_Svizzera",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "it-ch-tippare",
+    "term": "tippare",
+    "language": "it",
+    "variety": "Swiss Italian",
+    "cantons": [
+      "TI",
+      "GR"
+    ],
+    "meaning": {
+      "en": "to type (on a keyboard)",
+      "fr": "taper au clavier",
+      "de": "tippen",
+      "it": "digitare"
+    },
+    "category": "vocabulary",
+    "source": "https://it.wikipedia.org/wiki/Lingua_italiana_in_Svizzera",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "it-ch-blitz",
+    "term": "blitz",
+    "language": "it",
+    "variety": "Swiss Italian",
+    "cantons": [
+      "TI",
+      "GR"
+    ],
+    "meaning": {
+      "en": "surprise test at school",
+      "fr": "interro surprise",
+      "de": "unangekündigter Test",
+      "it": "verifica a sorpresa"
+    },
+    "category": "vocabulary",
+    "source": "https://it.wikipedia.org/wiki/Lingua_italiana_in_Svizzera",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "medium",
+    "reviewed": false
+  },
+  {
+    "id": "it-ch-cocomero",
+    "term": "cocomero",
+    "language": "it",
+    "variety": "Swiss Italian",
+    "cantons": [
+      "TI",
+      "GR"
+    ],
+    "meaning": {
+      "en": "cucumber (not watermelon)",
+      "fr": "concombre (pas pastèque)",
+      "de": "Gurke (nicht Wassermelone)",
+      "it": "cetriolo (non anguria)"
+    },
+    "category": "food",
+    "source": "https://it.wikipedia.org/wiki/Lingua_italiana_in_Svizzera",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "it-ch-gabola",
+    "term": "gabola",
+    "language": "it",
+    "variety": "Swiss Italian",
+    "cantons": [
+      "TI",
+      "GR"
+    ],
+    "meaning": {
+      "en": "snag, complication, trick",
+      "fr": "embrouille, complication",
+      "de": "Schwierigkeit, Haken",
+      "it": "problema, complicazione"
+    },
+    "category": "vocabulary",
+    "source": "https://it.wikipedia.org/wiki/Lingua_italiana_in_Svizzera",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "medium",
+    "reviewed": false
+  },
+  {
+    "id": "it-ch-franchetto",
+    "term": "franchetto",
+    "language": "it",
+    "variety": "Swiss Italian",
+    "cantons": [
+      "TI",
+      "GR"
+    ],
+    "meaning": {
+      "en": "one-franc coin, a franc",
+      "fr": "une thune d'un franc, un franc",
+      "de": "Fränkli",
+      "it": "un franco"
+    },
+    "category": "vocabulary",
+    "source": "https://it.wikipedia.org/wiki/Lingua_italiana_in_Svizzera",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "it-ch-mappetta",
+    "term": "mappetta",
+    "language": "it",
+    "variety": "Swiss Italian",
+    "cantons": [
+      "TI",
+      "GR"
+    ],
+    "meaning": {
+      "en": "plastic document folder",
+      "fr": "fourre, pochette plastique",
+      "de": "Mäppchen, Sichtmappe",
+      "it": "cartellina di plastica"
+    },
+    "category": "vocabulary",
+    "source": "https://en.wiktionary.org/wiki/mappetta#Italian",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "it-ch-buralista",
+    "term": "buralista",
+    "language": "it",
+    "variety": "Swiss Italian",
+    "cantons": [
+      "TI",
+      "GR"
+    ],
+    "meaning": {
+      "en": "post-office clerk or manager",
+      "fr": "buraliste postal",
+      "de": "Postbeamter",
+      "it": "impiegato postale"
+    },
+    "category": "vocabulary",
+    "source": "https://en.wiktionary.org/wiki/buralista#Italian",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "it-ch-autopostale",
+    "term": "autopostale",
+    "language": "it",
+    "variety": "Swiss Italian",
+    "cantons": [
+      "TI",
+      "GR"
+    ],
+    "meaning": {
+      "en": "PostBus (yellow mountain bus)",
+      "fr": "car postal",
+      "de": "Postauto",
+      "it": "autobus postale"
+    },
+    "category": "vocabulary",
+    "source": "https://en.wiktionary.org/wiki/autopostale#Italian",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "it-ch-bucalettere",
+    "term": "bucalettere",
+    "language": "it",
+    "variety": "Swiss Italian",
+    "cantons": [
+      "TI",
+      "GR"
+    ],
+    "meaning": {
+      "en": "letterbox, mailbox",
+      "fr": "boîte aux lettres",
+      "de": "Briefkasten",
+      "it": "cassetta delle lettere"
+    },
+    "category": "vocabulary",
+    "source": "https://en.wiktionary.org/wiki/bucalettere#Italian",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "it-ch-chifer",
+    "term": "chifer",
+    "language": "it",
+    "variety": "Swiss Italian",
+    "cantons": [
+      "TI",
+      "GR"
+    ],
+    "meaning": {
+      "en": "croissant",
+      "fr": "croissant",
+      "de": "Gipfeli",
+      "it": "cornetto, brioche"
+    },
+    "category": "food",
+    "source": "https://en.wiktionary.org/wiki/chifer#Italian",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "it-ch-lunghino",
+    "term": "lunghino",
+    "language": "it",
+    "variety": "Swiss Italian",
+    "cantons": [
+      "TI",
+      "GR"
+    ],
+    "meaning": {
+      "en": "white bread roll",
+      "fr": "petit pain blanc",
+      "de": "weisses Brötchen",
+      "it": "panino bianco"
+    },
+    "category": "food",
+    "source": "https://en.wiktionary.org/wiki/lunghino#Italian",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "it-ch-fotbalino",
+    "term": "fotbalino",
+    "language": "it",
+    "variety": "Swiss Italian",
+    "cantons": [
+      "TI",
+      "GR"
+    ],
+    "meaning": {
+      "en": "table football, foosball",
+      "fr": "baby-foot",
+      "de": "Tischfussball",
+      "it": "calcio balilla"
+    },
+    "category": "vocabulary",
+    "source": "https://en.wiktionary.org/wiki/fotbalino#Italian",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "it-ch-riale",
+    "term": "riale",
+    "language": "it",
+    "variety": "Swiss Italian",
+    "cantons": [
+      "TI",
+      "GR"
+    ],
+    "meaning": {
+      "en": "mountain stream, torrent",
+      "fr": "torrent",
+      "de": "Bergbach",
+      "it": "torrente"
+    },
+    "category": "vocabulary",
+    "source": "https://en.wiktionary.org/wiki/riale#Italian",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "it-ch-balosso",
+    "term": "balosso",
+    "language": "it",
+    "variety": "Swiss Italian",
+    "cantons": [
+      "TI",
+      "GR"
+    ],
+    "meaning": {
+      "en": "silly, foolish, harebrained",
+      "fr": "bête, écervelé",
+      "de": "dumm, töricht",
+      "it": "sciocco, sventato"
+    },
+    "category": "insult-mild",
+    "source": "https://en.wiktionary.org/wiki/balosso#Italian",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "it-ch-barba",
+    "term": "barba",
+    "language": "it",
+    "variety": "Swiss Italian",
+    "cantons": [
+      "TI",
+      "GR"
+    ],
+    "meaning": {
+      "en": "uncle (regional)",
+      "fr": "oncle (régional)",
+      "de": "Onkel (regional)",
+      "it": "zio (regionale)"
+    },
+    "category": "vocabulary",
+    "source": "https://en.wiktionary.org/wiki/barba#Italian",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "medium",
+    "reviewed": false
+  },
+  {
+    "id": "it-ch-neh",
+    "term": "neh",
+    "language": "it",
+    "variety": "Swiss Italian",
+    "cantons": [
+      "TI",
+      "GR"
+    ],
+    "meaning": {
+      "en": "right? isn't it? (tag)",
+      "fr": "hein ? n'est-ce pas ?",
+      "de": "nicht wahr?, gell?",
+      "it": "vero?"
+    },
+    "example": "È buono, neh?",
+    "category": "other",
+    "source": "https://en.wiktionary.org/wiki/neh#Italian",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "it-ch-evidente",
+    "term": "evidente",
+    "language": "it",
+    "variety": "Swiss Italian",
+    "cantons": [
+      "TI",
+      "GR"
+    ],
+    "meaning": {
+      "en": "easy, straightforward",
+      "fr": "facile",
+      "de": "einfach",
+      "it": "facile"
+    },
+    "category": "vocabulary",
+    "source": "https://en.wiktionary.org/wiki/evidente#Italian",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "medium",
+    "reviewed": false
+  },
+  {
+    "id": "it-ch-licenza-di-condurre",
+    "term": "licenza di condurre",
+    "language": "it",
+    "variety": "Swiss Italian",
+    "cantons": [
+      "TI",
+      "GR"
+    ],
+    "meaning": {
+      "en": "driving licence",
+      "fr": "permis de conduire",
+      "de": "Führerausweis",
+      "it": "patente di guida"
+    },
+    "category": "vocabulary",
+    "source": "https://it.wikipedia.org/wiki/Lingua_italiana_in_Svizzera",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "it-ch-disco-su-ghiaccio",
+    "term": "disco su ghiaccio",
+    "language": "it",
+    "variety": "Swiss Italian",
+    "cantons": [
+      "TI",
+      "GR"
+    ],
+    "meaning": {
+      "en": "ice hockey",
+      "fr": "hockey sur glace",
+      "de": "Eishockey",
+      "it": "hockey su ghiaccio"
+    },
+    "category": "vocabulary",
+    "source": "https://en.wiktionary.org/wiki/disco_su_ghiaccio#Italian",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "it-ch-grazie-per-non-fumare",
+    "term": "Grazie per non fumare",
+    "language": "it",
+    "variety": "Swiss Italian",
+    "cantons": [
+      "TI",
+      "GR"
+    ],
+    "meaning": {
+      "en": "please do not smoke (polite sign)",
+      "fr": "merci de ne pas fumer",
+      "de": "Danke, dass Sie nicht rauchen",
+      "it": "si prega di non fumare"
+    },
+    "category": "idiom",
+    "source": "https://it.wikipedia.org/wiki/Lingua_italiana_in_Svizzera",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "rm-gr-allegra",
+    "term": "allegra",
+    "language": "rm",
+    "variety": "Romansh",
+    "cantons": [
+      "GR"
+    ],
+    "meaning": {
+      "en": "hello",
+      "fr": "bonjour, salut",
+      "de": "hallo, grüezi",
+      "it": "ciao, salve"
+    },
+    "example": "Allegra! Co vai?",
+    "category": "greeting",
+    "source": "https://en.wiktionary.org/wiki/allegra#Romansh",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "rm-gr-miez-miur-e-miez-utschi",
+    "term": "miez miur e miez utschi",
+    "language": "rm",
+    "variety": "Sursilvan Romansh",
+    "cantons": [
+      "GR"
+    ],
+    "meaning": {
+      "en": "bat (literally 'half mouse, half bird')",
+      "fr": "chauve-souris (litt. « mi-souris mi-oiseau »)",
+      "de": "Fledermaus (wörtl. «halb Maus, halb Vogel»)",
+      "it": "pipistrello (lett. «mezzo topo, mezzo uccello»)"
+    },
+    "category": "vocabulary",
+    "source": "https://en.wiktionary.org/wiki/miez_miur_e_miez_utschi#Romansh",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "rm-gr-utsche-mezmur",
+    "term": "utschè mezmür",
+    "language": "rm",
+    "variety": "Vallader/Puter Romansh",
+    "cantons": [
+      "GR"
+    ],
+    "meaning": {
+      "en": "bat (literally 'half-mouse bird')",
+      "fr": "chauve-souris",
+      "de": "Fledermaus",
+      "it": "pipistrello"
+    },
+    "category": "vocabulary",
+    "source": "https://en.wiktionary.org/wiki/utsch%C3%A8_mezm%C3%BCr#Romansh",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "rm-gr-puerch-spinus",
+    "term": "püerch spinus",
+    "language": "rm",
+    "variety": "Vallader Romansh",
+    "cantons": [
+      "GR"
+    ],
+    "meaning": {
+      "en": "hedgehog (literally 'spiny pig')",
+      "fr": "hérisson (litt. « cochon épineux »)",
+      "de": "Igel (wörtl. «stacheliges Schwein»)",
+      "it": "riccio (lett. «maiale spinoso»)"
+    },
+    "category": "vocabulary",
+    "source": "https://en.wiktionary.org/wiki/p%C3%BCerch_spinus#Romansh",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "rm-gr-pursche-da-spargn",
+    "term": "purschè da spargn",
+    "language": "rm",
+    "variety": "Rumantsch Grischun",
+    "cantons": [
+      "GR"
+    ],
+    "meaning": {
+      "en": "piggy bank",
+      "fr": "tirelire",
+      "de": "Sparschwein",
+      "it": "salvadanaio"
+    },
+    "category": "vocabulary",
+    "source": "https://en.wiktionary.org/wiki/pursch%C3%A8_da_spargn#Romansh",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "rm-gr-risch-melna",
+    "term": "risch melna",
+    "language": "rm",
+    "variety": "Rumantsch Grischun",
+    "cantons": [
+      "GR"
+    ],
+    "meaning": {
+      "en": "carrot (literally 'yellow root')",
+      "fr": "carotte (litt. « racine jaune »)",
+      "de": "Karotte (wörtl. «gelbe Wurzel»)",
+      "it": "carota (lett. «radice gialla»)"
+    },
+    "category": "food",
+    "source": "https://en.wiktionary.org/wiki/risch_melna#Romansh",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "rm-gr-stagiun-morta",
+    "term": "stagiun morta",
+    "language": "rm",
+    "variety": "Romansh",
+    "cantons": [
+      "GR"
+    ],
+    "meaning": {
+      "en": "low season (literally 'dead season')",
+      "fr": "basse saison",
+      "de": "Nebensaison",
+      "it": "bassa stagione"
+    },
+    "category": "vocabulary",
+    "source": "https://en.wiktionary.org/wiki/stagiun_morta#Romansh",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "rm-gr-far-chastels-en-l-aria",
+    "term": "far chastels en l'aria",
+    "language": "rm",
+    "variety": "Rumantsch Grischun",
+    "cantons": [
+      "GR"
+    ],
+    "meaning": {
+      "en": "to build castles in the air",
+      "fr": "bâtir des châteaux en Espagne",
+      "de": "Luftschlösser bauen",
+      "it": "fare castelli in aria"
+    },
+    "category": "idiom",
+    "source": "https://de.wiktionary.org/wiki/far_chastels_en_l%E2%80%99aria",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "rm-gr-leger-las-levitas-a-qualchun",
+    "term": "leger las levitas a qualchün",
+    "language": "rm",
+    "variety": "Vallader Romansh",
+    "cantons": [
+      "GR"
+    ],
+    "meaning": {
+      "en": "to give someone a stern telling-off",
+      "fr": "sermonner sévèrement quelqu'un",
+      "de": "jemandem die Leviten lesen",
+      "it": "fare una ramanzina a qualcuno"
+    },
+    "category": "idiom",
+    "source": "https://de.wiktionary.org/wiki/leger_las_levitas_a_qualch%C3%BCn",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "rm-gr-savair-gra",
+    "term": "savair grà",
+    "language": "rm",
+    "variety": "Rumantsch Grischun",
+    "cantons": [
+      "GR"
+    ],
+    "meaning": {
+      "en": "to be grateful",
+      "fr": "être reconnaissant",
+      "de": "dankbar sein",
+      "it": "essere grato"
+    },
+    "category": "idiom",
+    "source": "https://en.wiktionary.org/wiki/savair_gr%C3%A0#Romansh",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "rm-gr-turitg",
+    "term": "Turitg",
+    "language": "rm",
+    "variety": "Rumantsch Grischun",
+    "cantons": [
+      "GR"
+    ],
+    "meaning": {
+      "en": "Zurich (city and canton)",
+      "fr": "Zurich",
+      "de": "Zürich",
+      "it": "Zurigo"
+    },
+    "category": "other",
+    "source": "https://de.wiktionary.org/wiki/Turitg",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "rm-gr-lai-dals-quatter-chantuns",
+    "term": "Lai dals Quatter Chantuns",
+    "language": "rm",
+    "variety": "Rumantsch Grischun",
+    "cantons": [
+      "GR"
+    ],
+    "meaning": {
+      "en": "Lake Lucerne (literally 'lake of the four cantons')",
+      "fr": "lac des Quatre-Cantons",
+      "de": "Vierwaldstättersee",
+      "it": "lago dei Quattro Cantoni"
+    },
+    "category": "other",
+    "source": "https://de.wiktionary.org/wiki/Lai_dals_Quatter_Chantuns",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "rm-gr-glaruna",
+    "term": "Glaruna",
+    "language": "rm",
+    "variety": "Romansh",
+    "cantons": [
+      "GR"
+    ],
+    "meaning": {
+      "en": "Glarus (town and canton)",
+      "fr": "Glaris",
+      "de": "Glarus",
+      "it": "Glarona"
+    },
+    "category": "other",
+    "source": "https://de.wiktionary.org/wiki/Glaruna",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "rm-gr-gervosa",
+    "term": "gervosa",
+    "language": "rm",
+    "variety": "Romansh",
+    "cantons": [
+      "GR"
+    ],
+    "meaning": {
+      "en": "beer (old or jokey); also bad brew",
+      "fr": "bière (vieilli/plaisant) ; piquette",
+      "de": "Bier (veraltet/scherzhaft); Gesöff",
+      "it": "birra (antiquato/scherzoso); intruglio"
+    },
+    "category": "food",
+    "source": "https://de.wiktionary.org/wiki/gervosa",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "medium",
+    "reviewed": false
+  },
+  {
+    "id": "rm-gr-murdieu",
+    "term": "murdieu",
+    "language": "rm",
+    "variety": "Vallader Romansh",
+    "cantons": [
+      "GR"
+    ],
+    "meaning": {
+      "en": "beggar",
+      "fr": "mendiant",
+      "de": "Bettler",
+      "it": "mendicante"
+    },
+    "category": "vocabulary",
+    "source": "https://de.wiktionary.org/wiki/murdieu",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "medium",
+    "reviewed": false
+  },
+  {
+    "id": "rm-gr-tgaun",
+    "term": "tgaun",
+    "language": "rm",
+    "variety": "Sursilvan Romansh",
+    "cantons": [
+      "GR"
+    ],
+    "meaning": {
+      "en": "dog (male)",
+      "fr": "chien",
+      "de": "Hund",
+      "it": "cane"
+    },
+    "category": "vocabulary",
+    "source": "https://en.wiktionary.org/wiki/tgaun#Romansh",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "rm-gr-nona",
+    "term": "nona",
+    "language": "rm",
+    "variety": "Romansh",
+    "cantons": [
+      "GR"
+    ],
+    "meaning": {
+      "en": "grandmother",
+      "fr": "grand-mère",
+      "de": "Grossmutter",
+      "it": "nonna"
+    },
+    "category": "vocabulary",
+    "source": "https://de.wiktionary.org/wiki/nona",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "rm-gr-tat",
+    "term": "tat",
+    "language": "rm",
+    "variety": "Rumantsch Grischun",
+    "cantons": [
+      "GR"
+    ],
+    "meaning": {
+      "en": "grandfather",
+      "fr": "grand-père",
+      "de": "Grossvater",
+      "it": "nonno"
+    },
+    "category": "vocabulary",
+    "source": "https://de.wiktionary.org/wiki/tat",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "rm-gr-pignol-da-nadal",
+    "term": "pignol da Nadal",
+    "language": "rm",
+    "variety": "Rumantsch Grischun",
+    "cantons": [
+      "GR"
+    ],
+    "meaning": {
+      "en": "Christmas tree",
+      "fr": "sapin de Noël",
+      "de": "Weihnachtsbaum",
+      "it": "albero di Natale"
+    },
+    "category": "other",
+    "source": "https://de.wiktionary.org/wiki/pignol_da_Nadal",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  },
+  {
+    "id": "rm-gr-gea-bagn",
+    "term": "gea bagn",
+    "language": "rm",
+    "variety": "Surmiran Romansh",
+    "cantons": [
+      "GR"
+    ],
+    "meaning": {
+      "en": "yes (contradicting a negative, like French 'si')",
+      "fr": "si (pour contredire une négation)",
+      "de": "doch",
+      "it": "sì invece (per contraddire)"
+    },
+    "category": "other",
+    "source": "https://en.wiktionary.org/wiki/gea_bagn#Romansh",
+    "licence": "CC BY-SA 4.0",
+    "confidence": "high",
+    "reviewed": false
+  }
+]
