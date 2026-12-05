@@ -43,4 +43,8 @@ describe("isFunctionWord", () => {
 		for (const word of ["auch", "dass", "aussi", "anche", "also"]) expect(isFunctionWord(word)).toBe(true);
 		for (const word of ["sparsam", "lents", "pünktlich", "puntuali"]) expect(isFunctionWord(word)).toBe(false);
 	});
+
+	it("keeps yes and no, which can fill a blank", () => {
+		for (const word of ["no", "non", "nein", "ja", "oui", "sì", "yes"]) expect(isFunctionWord(word)).toBe(false);
+	});
 });

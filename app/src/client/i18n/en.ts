@@ -81,10 +81,10 @@ export const en = {
 			cliche: {
 				rules: [
 					"A sentence about a canton has a gap.",
-					"Fill it with what you think Apertus will say.",
+					"Fill it with the first thing that comes to mind.",
 					"See Apertus's top guesses, ranked by how sure it was.",
 				],
-				score: "Points for matching Apertus's top guesses.",
+				score: "+50 for each player who said the same as you. Apertus scores for every answer it saw coming.",
 			},
 			telephone: {
 				rules: [
@@ -195,6 +195,7 @@ export const en = {
 			writeHelp: "One or two words. Be honest, or be funny.",
 			reveal: "What Apertus expects",
 			humans: "What you said",
+			noApertus: "Apertus had no answer this round.",
 			match: "matches Apertus",
 			unique: "Only you",
 			probability: "probability",

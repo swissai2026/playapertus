@@ -83,10 +83,10 @@ export const fr: Messages = {
 			cliche: {
 				rules: [
 					"Une phrase sur un canton a un trou.",
-					"Complète-la avec ce que dirait Apertus, à ton avis.",
+					"Complète-la avec la première chose qui te vient.",
 					"Découvre les réponses favorites d'Apertus, classées selon son degré de certitude.",
 				],
-				score: "Des points si tu tombes sur les réponses favorites d'Apertus.",
+				score: "+50 pour chaque joueur qui a dit comme toi. Apertus marque pour chaque réponse qu'il avait vue venir.",
 			},
 			telephone: {
 				rules: [
@@ -197,6 +197,7 @@ export const fr: Messages = {
 			writeHelp: "Un ou deux mots. Sois honnête, ou drôle.",
 			reveal: "Ce qu'Apertus attend",
 			humans: "Ce que vous avez dit",
+			noApertus: "Apertus n'a pas trouvé de réponse cette manche.",
 			match: "comme Apertus",
 			unique: "Toi seul·e",
 			probability: "probabilité",

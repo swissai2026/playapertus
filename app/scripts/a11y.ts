@@ -4,9 +4,9 @@
  *
  *   bun scripts/a11y.ts [--styles fete,neon] [--schemes light,dark] [--pages /,/atlas] [--phone]
  */
-import AxeBuilder from "@axe-core/playwright";
 import { chromium } from "playwright";
 import { parseArgs } from "./args";
+import { audit } from "./axe";
 
 const args = parseArgs();
 
@@ -40,14 +40,11 @@ for (const style of styles) {
 		for (const path of pages) {
 			await page.goto(base + path, { waitUntil: "networkidle" });
 			await page.waitForTimeout(800);
-			const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
-			for (const v of violations) {
-				for (const node of v.nodes) {
-					const key = `${v.id} ${node.target.join(" ")}`;
-					const entry = found.get(key) ?? { help: v.help, impact: v.impact ?? "", where: new Set(), html: node.html.slice(0, 140) };
-					entry.where.add(`${path} ${style}/${scheme}`);
-					found.set(key, entry);
-				}
+			for (const f of await audit(page)) {
+				const key = `${f.rule} ${f.target}`;
+				const entry = found.get(key) ?? { help: f.help, impact: f.impact, where: new Set(), html: f.html };
+				entry.where.add(`${path} ${style}/${scheme}`);
+				found.set(key, entry);
 			}
 		}
 	}

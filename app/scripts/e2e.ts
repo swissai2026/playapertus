@@ -1,8 +1,9 @@
 /**
  * Plays a full game in a real browser (phone viewport) as the host, with
- * headless bots filling the room, and screenshots every phase.
+ * headless bots filling the room, and screenshots every phase. With --a11y,
+ * each phase is also audited for WCAG AA; any violation fails the run.
  *
- *   bun scripts/e2e.ts [--game impostor] [--bots 2] [--style fete] [--scheme dark] [--screen] [--locale fr] [--out /tmp/e2e]
+ *   bun scripts/e2e.ts [--game impostor] [--bots 2] [--style fete] [--scheme dark] [--screen] [--locale fr] [--out /tmp/e2e] [--a11y]
  */
 import { spawn } from "node:child_process";
 import { chromium, type Page } from "playwright";
@@ -13,6 +14,7 @@ import { it } from "../src/client/i18n/it";
 import { GAMES, type GameId } from "../src/shared/games";
 import { isLocale, pick } from "../src/shared/locale";
 import { parseArgs } from "./args";
+import { audit } from "./axe";
 
 const args = parseArgs();
 
@@ -76,6 +78,24 @@ async function capture(name: string) {
 	await page.screenshot({ path: file });
 	if (screen) await screen.screenshot({ path: file.replace(".png", "-tv.png") });
 	console.log(file);
+	if (args.has("a11y")) await check(name);
+}
+
+/** Violations already reported, so a phase that repeats each round reports once. */
+const reported = new Set<string>();
+async function check(name: string) {
+	for (const [view, p] of [
+		["phone", page],
+		["tv", screen],
+	] as const) {
+		if (!p) continue;
+		for (const f of await audit(p)) {
+			const key = `${view} ${f.rule} ${f.target}`;
+			if (reported.has(key)) continue;
+			reported.add(key);
+			console.log(`  a11y [${view} ${name}] ${f.rule}: ${f.help}\n    ${f.html}`);
+		}
+	}
 }
 
 await page
@@ -174,4 +194,5 @@ await page.waitForTimeout(800);
 await page.screenshot({ path: `${out}/${String(shot + 1).padStart(2, "0")}-me.png`, fullPage: true });
 console.log(`${out}/${String(shot + 1).padStart(2, "0")}-me.png`);
 await browser.close();
-process.exit(0);
+if (args.has("a11y")) console.log(`${reported.size} accessibility violations`);
+process.exit(reported.size ? 1 : 0);

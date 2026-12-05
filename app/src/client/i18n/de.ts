@@ -83,10 +83,10 @@ export const de: Messages = {
 			cliche: {
 				rules: [
 					"In einem Satz über einen Kanton fehlt ein Wort.",
-					"Füll die Lücke mit dem, was Apertus wohl sagen wird.",
+					"Füll die Lücke mit dem Ersten, was dir einfällt.",
 					"Sieh die Top-Tipps von Apertus, sortiert danach, wie sicher sie war.",
 				],
-				score: "Punkte, wenn du einen Top-Tipp von Apertus triffst.",
+				score: "+50 für jede Person, die dasselbe gesagt hat wie du. Apertus punktet für jede Antwort, die es kommen sah.",
 			},
 			telephone: {
 				rules: [
@@ -197,6 +197,7 @@ export const de: Messages = {
 			writeHelp: "Ein oder zwei Wörter. Sei ehrlich oder lustig.",
 			reveal: "Was Apertus erwartet",
 			humans: "Was ihr gesagt habt",
+			noApertus: "Apertus hatte diese Runde keine Antwort.",
 			match: "wie Apertus",
 			unique: "Nur du",
 			probability: "Wahrscheinlichkeit",

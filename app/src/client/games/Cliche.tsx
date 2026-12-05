@@ -111,6 +111,7 @@ function RevealPhase({ view, room, screen, me }: GameViewProps<Extract<ClicheVie
 					<h3 className="label flex items-center gap-2 text-bot">
 						<Icon name="bot" className="size-4" /> {t.games.cliche.reveal}
 					</h3>
+					{view.apertus.length === 0 && <p className="text-muted">{t.games.cliche.noApertus}</p>}
 					{view.apertus.map((c, i) => (
 						<div key={c.word} className="card relative overflow-hidden px-4 py-3">
 							<motion.div
