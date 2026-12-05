@@ -1,10 +1,8 @@
 import { motion } from "motion/react";
-import { useEffect } from "react";
 import { canton } from "../../shared/cantons";
 import type { ClicheAction, ClicheView } from "../../shared/games/cliche";
 import { type LocalizedText, pick } from "../../shared/locale";
 import { useFormat, useLocale, useT } from "../i18n";
-import { sound } from "../sound/engine";
 import { useStyle } from "../styles/StyleProvider";
 import { Card, Chip, cx } from "../ui/core";
 import { Icon } from "../ui/icons";
@@ -12,9 +10,6 @@ import { AnswerForm, ApertusSays, AvatarStack, type GameViewProps, PointsBadge, 
 
 export function Cliche(props: GameViewProps<ClicheView>) {
 	const { view } = props;
-	useEffect(() => {
-		sound.play(view.phase === "reveal" ? "reveal" : "phase");
-	}, [view.phase]);
 	switch (view.phase) {
 		case "write":
 			return <Write {...props} view={view} />;

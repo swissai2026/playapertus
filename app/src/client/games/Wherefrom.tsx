@@ -14,9 +14,6 @@ import { AnswerForm, ApertusSays, type GameViewProps, PointsBadge, Progress, pla
 
 export function Wherefrom(props: GameViewProps<WherefromView>) {
 	const { view } = props;
-	useEffect(() => {
-		sound.play(view.phase === "reveal" ? "reveal" : "phase");
-	}, [view.phase]);
 	switch (view.phase) {
 		case "write":
 			return <Write {...props} view={view} />;

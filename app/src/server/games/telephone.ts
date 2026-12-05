@@ -3,8 +3,19 @@ import { SAYING, type TelephoneAction, type TelephoneView, telephoneActions } fr
 import type { Locale } from "../../shared/locale";
 import { cleanLine } from "../apertus";
 import { PROVERBS } from "../content";
-import { type GameContext, type GameServer, sample, shuffle } from "../engine";
-import { allDone, humanAnswers, labelOptions, languageName, MAX_WRITERS, pickWriters, SECOND, tableLocale, votersOf } from "./common";
+import { type GameContext, type GameServer, mulberry32, sample, shuffle } from "../engine";
+import {
+	allDone,
+	humanAnswers,
+	LANGUAGE_NAMES,
+	labelOptions,
+	languageName,
+	MAX_WRITERS,
+	pickWriters,
+	SECOND,
+	tableLocale,
+	votersOf,
+} from "./common";
 
 const WRITE_MS = 75 * SECOND;
 const MATCH_MS = 35 * SECOND;
@@ -15,15 +26,24 @@ const MATCH_POINTS = 100;
 const KEPT_POINTS = 50;
 const NATIONAL = ["de", "fr", "it", "rm"];
 
+/** Where a sentence went: its language, the languages it passed through, and the text at each stop. */
+interface Trip {
+	language: string;
+	route: string[];
+	chain: string[];
+}
+
 interface Original {
 	author: string;
 	text: string;
-	language: string;
 	/** Seed id, for a Swiss saying. */
 	proverb: string | null;
-	route: string[];
-	/** Text at each stop of the route; undefined while travelling, null if the trip failed. */
-	chain: string[] | null | undefined;
+	/** Known up front for a saying; detected by Apertus for what players write. */
+	language: string | null;
+	/** Picks the stops, once the language is known. */
+	seed: number;
+	/** Undefined while travelling, null if the trip failed. */
+	trip: Trip | null | undefined;
 }
 
 interface State {
@@ -54,43 +74,69 @@ function routeFrom(start: string, end: Locale, random: () => number): string[] {
 }
 
 function travel(state: State, ctx: Ctx) {
-	const players = new Map(ctx.players().map((p) => [p.id, p]));
-	const humans: Original[] = Object.entries(state.written).map(([author, text]) => {
-		const language = players.get(author)?.locale ?? state.locale;
-		return { author, text, language, proverb: null, route: routeFrom(language, state.locale, ctx.random), chain: undefined };
-	});
+	const seed = () => Math.floor(ctx.random() * 2 ** 31);
+	const humans: Original[] = Object.entries(state.written).map(([author, text]) => ({
+		author,
+		text,
+		proverb: null,
+		language: null,
+		seed: seed(),
+		trip: undefined,
+	}));
 	// A Swiss saying always travels too: every game gets one, and two players still have choices.
 	const proverb = sample(PROVERBS, ctx.random);
 	const saying: Original = {
 		author: SAYING,
 		text: proverb.text,
-		language: proverb.language,
 		proverb: proverb.id,
-		route: routeFrom(proverb.language, state.locale, ctx.random),
-		chain: undefined,
+		language: proverb.language,
+		seed: seed(),
+		trip: undefined,
 	};
 	state.originals = shuffle([...humans, saying], ctx.random);
 	state.phase = "travel";
 	ctx.deadline(null);
 	state.originals.forEach((original, i) => {
 		ctx.spawn(
-			() => translateAlong(ctx, original),
-			(s, chain, c) => {
-				(s.originals[i] as Original).chain = chain;
+			() => translateAlong(ctx, original, state.locale),
+			(s, trip, c) => {
+				(s.originals[i] as Original).trip = trip;
 				return maybeMatch(s, c);
 			},
 			(s, _error, c) => {
-				(s.originals[i] as Original).chain = null;
+				(s.originals[i] as Original).trip = null;
 				return maybeMatch(s, c);
 			},
 		);
 	});
 }
 
+/** What players actually wrote in, dialect included: the route and the evidence start there. */
+async function detectLanguage(ctx: Ctx, text: string): Promise<string> {
+	const codes = Object.keys(LANGUAGE_NAMES);
+	const result = await ctx.apertus.chat(
+		[
+			{
+				role: "user",
+				content: `Which language is this text written in? Reply with one code only: ${codes.map((c) => `${c} (${languageName(c)})`).join(", ")}, or "other".\n\n${text}`,
+			},
+		],
+		{ purpose: "telephone.detect", maxTokens: 4, temperature: 0 },
+	);
+	const code =
+		result.text
+			.trim()
+			.toLowerCase()
+			.match(/[a-z]+/)?.[0] ?? "";
+	return codes.includes(code) ? code : "other";
+}
+
 /** One translation per hop, each from the previous result: a game of telephone. */
-async function translateAlong(ctx: Ctx, original: Original): Promise<string[]> {
+async function translateAlong(ctx: Ctx, original: Original, end: Locale): Promise<Trip> {
+	const language = original.language ?? (await detectLanguage(ctx, original.text));
+	const route = routeFrom(language, end, mulberry32(original.seed));
 	const chain = [original.text];
-	for (const language of original.route.slice(1)) {
+	for (const language of route.slice(1)) {
 		const result = await ctx.apertus.chat(
 			[
 				{
@@ -102,13 +148,13 @@ async function translateAlong(ctx: Ctx, original: Original): Promise<string[]> {
 		);
 		chain.push(cleanLine(result.text).slice(0, 280) || "…");
 	}
-	return chain;
+	return { language, route, chain };
 }
 
 /** Start matching once every trip has ended. */
 function maybeMatch(state: State, ctx: Ctx): State {
-	if (state.phase !== "travel" || state.originals.some((o) => o.chain === undefined)) return state;
-	const arrived = state.originals.map((o, i) => [o, i] as const).filter(([o]) => o.chain);
+	if (state.phase !== "travel" || state.originals.some((o) => o.trip === undefined)) return state;
+	const arrived = state.originals.map((o, i) => [o, i] as const).filter(([o]) => o.trip);
 	if (arrived.length < 2) {
 		state.phase = "done";
 		return state;
@@ -127,8 +173,8 @@ function maybeMatch(state: State, ctx: Ctx): State {
 	return startMatch(state, ctx);
 }
 
-function current(state: State): Original {
-	return state.originals[state.rounds[state.index] as number] as Original;
+function current(state: State): Original & { trip: Trip } {
+	return state.originals[state.rounds[state.index] as number] as Original & { trip: Trip };
 }
 
 function answerKey(state: State): string {
@@ -173,12 +219,12 @@ function survived(state: State): boolean {
 
 function record(state: State, right: string[], ctx: Ctx) {
 	const original = current(state);
-	const chain = original.chain as string[];
+	const { language, route, chain } = original.trip;
 	const voters = Object.keys(state.votes);
 	if (voters.length === 0) return;
 	ctx.emit({
 		round: state.index + 1,
-		language: original.language,
+		language,
 		canton: null,
 		topic: "translation",
 		prompt: original.text,
@@ -186,7 +232,7 @@ function record(state: State, right: string[], ctx: Ctx) {
 		score: right.length / voters.length,
 		outcome: survived(state) ? "survived" : "lost",
 		reason: survived(state) ? "none" : "meaning",
-		detail: { route: original.route, chain, proverb: original.proverb, options: state.order.length },
+		detail: { route, chain, proverb: original.proverb, options: state.order.length },
 		contributions: [
 			...(original.author === SAYING ? [] : [{ playerId: original.author, role: "author" as const, points: 0, correct: null }]),
 			...voters.map((playerId) => ({
@@ -283,11 +329,11 @@ export const telephone: GameServer<State, TelephoneAction> = {
 					mine: viewer ? (state.written[viewer] ?? null) : null,
 				};
 			case "travel":
-				return { phase: "travel", total: state.originals.length, arrived: state.originals.filter((o) => o.chain !== undefined).length };
+				return { phase: "travel", total: state.originals.length, arrived: state.originals.filter((o) => o.trip !== undefined).length };
 			case "match":
 			case "reveal": {
-				const original = current(state);
-				const chain = original.chain as string[];
+				const { author, trip } = current(state);
+				const { route, chain } = trip;
 				const options = state.order.map((key) => ({ key, text: (state.originals[state.keys[key] as number] as Original).text }));
 				const own = viewer ? (state.order.find((k) => state.originals[state.keys[k] as number]?.author === viewer) ?? null) : null;
 				const result = chain.at(-1) ?? "";
@@ -295,8 +341,8 @@ export const telephone: GameServer<State, TelephoneAction> = {
 					return {
 						phase: "match",
 						result,
-						route: original.route,
-						author: original.author,
+						route,
+						author,
 						options,
 						// Your own sentence is never the answer while you vote: authors sit their round out.
 						own,
@@ -307,9 +353,9 @@ export const telephone: GameServer<State, TelephoneAction> = {
 				return {
 					phase: "reveal",
 					result,
-					route: original.route,
+					route,
 					chain,
-					author: original.author,
+					author,
 					answer: answerKey(state),
 					options: options.map((o) => ({ ...o, voters: votersOf(state.votes, o.key) })),
 					survived: survived(state),

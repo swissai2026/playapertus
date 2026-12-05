@@ -101,8 +101,18 @@ function stageKey(room: RoomView): string {
 	return `${s.game}-${s.round}-${s.phase}`;
 }
 
+/** Every new game phase gets a sound cue; reveals get their own. */
+function usePhaseSound(room: RoomView) {
+	const phase = room.stage.kind === "game" ? stageKey(room) : null;
+	const reveal = room.stage.kind === "game" && room.stage.phase === "reveal";
+	useEffect(() => {
+		if (phase) sound.play(reveal ? "reveal" : "phase");
+	}, [phase, reveal]);
+}
+
 function StageContent({ room, party, me, screen }: { room: RoomView; party: PartyHandle; me: PlayerView | null; screen: boolean }) {
 	const stage = room.stage;
+	usePhaseSound(room);
 	if (stage.kind === "lobby") return screen ? <ScreenLobby room={room} /> : <Lobby room={room} party={party} me={me} />;
 	if (stage.kind === "podium") return <Podium room={room} party={party} me={me} screen={screen} />;
 	if (stage.kind === "intro") return <Intro room={room} stage={stage} party={party} me={me} screen={screen} />;

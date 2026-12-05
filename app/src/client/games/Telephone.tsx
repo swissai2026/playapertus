@@ -2,7 +2,6 @@ import { motion } from "motion/react";
 import { Fragment, useEffect } from "react";
 import { SAYING, type TelephoneAction, type TelephoneView } from "../../shared/games/telephone";
 import { useT } from "../i18n";
-import { sound } from "../sound/engine";
 import { useStyle } from "../styles/StyleProvider";
 import { Avatar } from "../ui/Avatar";
 import { Card, Chip, cx } from "../ui/core";
@@ -24,9 +23,6 @@ import {
 
 export function Telephone(props: GameViewProps<TelephoneView>) {
 	const { view } = props;
-	useEffect(() => {
-		sound.play(view.phase === "reveal" ? "reveal" : "phase");
-	}, [view.phase]);
 	switch (view.phase) {
 		case "write":
 			return <Write {...props} view={view} />;
@@ -39,15 +35,18 @@ export function Telephone(props: GameViewProps<TelephoneView>) {
 	}
 }
 
+/** A language code as a chip label; "other" is a language Apertus could not name. */
+const stopLabel = (code: string | undefined) => (code === "other" ? "?" : code);
+
 /** Language stops as chips with arrows: FR → DE → RM → EN. */
 function Route({ route, active }: { route: string[]; active?: number }) {
 	return (
-		<div className="flex flex-wrap items-center gap-1.5" role="img" aria-label={route.join(" → ")}>
+		<div className="flex flex-wrap items-center gap-1.5" role="img" aria-label={route.map(stopLabel).join(" → ")}>
 			{route.map((language, i) => (
 				// biome-ignore lint/suspicious/noArrayIndexKey: stops are positional; a language can appear twice
 				<Fragment key={i}>
 					{i > 0 && <Icon name="back" className="size-3 rotate-180 text-muted" />}
-					<span className={cx("chip font-mono text-xs uppercase", active === i && "bg-accent text-on-accent")}>{language}</span>
+					<span className={cx("chip font-mono text-xs uppercase", active === i && "bg-accent text-on-accent")}>{stopLabel(language)}</span>
 				</Fragment>
 			))}
 		</div>
@@ -188,7 +187,7 @@ function RevealPhase({ view, room, screen, me }: GameViewProps<Extract<Telephone
 							transition={{ ...spec.motion.enter, delay: i * stepDelay }}
 						>
 							<div className="mb-1 flex flex-wrap items-center gap-2">
-								<span className="chip font-mono text-xs uppercase">{view.route[i]}</span>
+								<span className="chip font-mono text-xs uppercase">{stopLabel(view.route[i])}</span>
 								{first && (
 									<span className="label flex items-center gap-1.5">
 										{t.games.telephone.original} ·{" "}
@@ -203,7 +202,7 @@ function RevealPhase({ view, room, screen, me }: GameViewProps<Extract<Telephone
 								)}
 								{last && <span className="label">{t.games.telephone.result}</span>}
 							</div>
-							<p className={cx("text-lg", screen && "text-2xl")} lang={view.route[i]}>
+							<p className={cx("text-lg", screen && "text-2xl")} lang={view.route[i] === "other" ? undefined : view.route[i]}>
 								{text}
 							</p>
 						</motion.li>

@@ -12,6 +12,7 @@ const REPLIES: Record<string, string> = {
 	"impostor.analyse": '{"reason": "too tidy for a phone", "comment": {"en": "Caught!", "fr": "Eh!", "de": "Hoppla!", "it": "Ops!"}}',
 	"bluff.guess": '{"pick": "A"}',
 	"wherefrom.guess": '{"canton": "ZH", "clues": "Züritüütsch spelling"}',
+	"telephone.detect": "gsw",
 	"telephone.translate": "Ich bin im Zug, bestell mir ein Bier",
 };
 

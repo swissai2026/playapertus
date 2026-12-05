@@ -27,9 +27,6 @@ import {
 
 export function Impostor(props: GameViewProps<ImpostorView>) {
 	const { view } = props;
-	useEffect(() => {
-		sound.play(view.phase === "reveal" ? "reveal" : "phase");
-	}, [view.phase]);
 	switch (view.phase) {
 		case "write":
 			return <Write {...props} view={view} />;
