@@ -1,4 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
+import { Link } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "motion/react";
 import { type ReactNode, useState } from "react";
 import type { AtlasData, EvidenceStory, Lens, Scope } from "../../shared/api";
@@ -139,6 +140,9 @@ function AtlasBody({ data, scope, level, model }: { data: AtlasData; scope: Scop
 			<Card className="p-10 text-center">
 				<Art scene="nodata" className="mx-auto mb-4 w-full max-w-sm" />
 				<p className="display text-3xl">{t.atlas.noData}</p>
+				<Link to="/" className="btn btn-primary mt-6 text-lg">
+					{t.home.create}
+				</Link>
 			</Card>
 		);
 	}
