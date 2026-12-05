@@ -1,12 +1,13 @@
 import { geoMercator, geoPath } from "d3";
 import type { Feature, FeatureCollection, Geometry } from "geojson";
 import { motion } from "motion/react";
-import { type ReactNode, useMemo, useState } from "react";
+import { type PointerEvent, type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { feature, mesh } from "topojson-client";
 import type { GeometryCollection, Topology } from "topojson-specification";
 import { type CantonCode, cantonByBfs } from "../../shared/cantons";
-import { useCantonName } from "../i18n";
-import { cx } from "../ui/core";
+import { useCantonName, useT } from "../i18n";
+import { Button, cx } from "../ui/core";
+import { Icon } from "../ui/icons";
 // swisstopo generalized boundaries, simplified to 30% of their points and quantized to a 4000-step grid.
 import topology from "./data/switzerland.json";
 
@@ -48,6 +49,70 @@ function shapes(): Shapes {
 	return cached;
 }
 
+const MAX_ZOOM = 5;
+/** Smallest comfortable tap target, in CSS pixels. */
+const TAP = 40;
+/** Label text size on screen, however far the map is zoomed. */
+const LABEL_PX = 11;
+
+/** The visible window of the map: its left and top edge and its width, in map units (the height follows). */
+interface View {
+	x: number;
+	y: number;
+	w: number;
+}
+
+const FULL: View = { x: 0, y: 0, w: WIDTH };
+const viewHeight = (w: number) => (w * HEIGHT) / WIDTH;
+
+function clampView(v: View): View {
+	const w = Math.min(WIDTH, Math.max(WIDTH / MAX_ZOOM, v.w));
+	return { w, x: Math.min(WIDTH - w, Math.max(0, v.x)), y: Math.min(HEIGHT - viewHeight(w), Math.max(0, v.y)) };
+}
+
+function centeredView(cx: number, cy: number, w: number): View {
+	return clampView({ w, x: cx - w / 2, y: cy - viewHeight(w) / 2 });
+}
+
+/** The tightest window around the points, or the whole map when they are spread out. */
+function fitView(points: [number, number][]): View {
+	if (points.length === 0) return FULL;
+	const xs = points.map((p) => p[0]);
+	const ys = points.map((p) => p[1]);
+	const pad = 110;
+	const w = Math.max(Math.max(...xs) - Math.min(...xs) + pad * 2, ((Math.max(...ys) - Math.min(...ys) + pad * 2) * WIDTH) / HEIGHT);
+	if (w > WIDTH * 0.8) return FULL;
+	return centeredView((Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + Math.max(...ys)) / 2, w);
+}
+
+/** A view that glides to each new goal; dragging and pinching set it instantly. */
+function useGlide(initial: View): [View, (goal: View, instant?: boolean) => void] {
+	const [goal, setGoal] = useState({ view: initial, instant: true });
+	const [view, setView] = useState(initial);
+	const current = useRef(initial);
+	useEffect(() => {
+		const to = goal.view;
+		if (goal.instant || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+			current.current = to;
+			setView(to);
+			return;
+		}
+		const from = current.current;
+		const start = performance.now();
+		let frame = 0;
+		const step = (now: number) => {
+			const k = Math.min(1, (now - start) / 220);
+			const e = 1 - (1 - k) ** 3;
+			current.current = { x: from.x + (to.x - from.x) * e, y: from.y + (to.y - from.y) * e, w: from.w + (to.w - from.w) * e };
+			setView(current.current);
+			if (k < 1) frame = requestAnimationFrame(step);
+		};
+		frame = requestAnimationFrame(step);
+		return () => cancelAnimationFrame(frame);
+	}, [goal]);
+	return [view, (next, instant = false) => setGoal({ view: clampView(next), instant })];
+}
+
 export interface MapPin {
 	id: string;
 	at: [number, number];
@@ -71,6 +136,8 @@ export interface SwissMapProps {
 	labels?: boolean;
 	/** Draw the borders between language regions (by each canton's main official language). */
 	languageBorders?: boolean;
+	/** Let a phone player zoom, pan and pinch; small cantons zoom in before they can be picked by touch. */
+	zoomable?: boolean;
 	className?: string;
 	ariaLabel: string;
 }
@@ -106,17 +173,108 @@ export function SwissMap({
 	links = [],
 	labels = false,
 	languageBorders = false,
+	zoomable = false,
 	className,
 	ariaLabel,
 }: SwissMapProps) {
+	const t = useT();
 	const cantonName = useCantonName();
 	const s = useMemo(shapes, []);
+	const bounds = useMemo(() => new Map(s.cantons.map((c) => [c.code, s.path.bounds(c)])), [s]);
 	const [hover, setHover] = useState<{ code: CantonCode; x: number; y: number } | null>(null);
+
+	const [glided, glideTo] = useGlide(zoomable ? fitView([...pins.map((p) => p.at), ...links.flatMap((l) => [l.from, l.to])]) : FULL);
+	const view = zoomable ? glided : FULL;
+	const zoomed = view.w < WIDTH - 1;
+	const rootRef = useRef<HTMLDivElement>(null);
+	const [width, setWidth] = useState(320);
+	useEffect(() => {
+		const el = rootRef.current;
+		if (!zoomable || !el) return;
+		const observer = new ResizeObserver(() => setWidth(el.clientWidth));
+		observer.observe(el);
+		setWidth(el.clientWidth);
+		return () => observer.disconnect();
+	}, [zoomable]);
+	/** CSS pixels per map unit. */
+	const scale = width / view.w;
+	const height = viewHeight(view.w);
+
+	const zoomBy = (factor: number, at: [number, number] = [view.x + view.w / 2, view.y + height / 2]) => {
+		const w = Math.min(WIDTH, Math.max(WIDTH / MAX_ZOOM, view.w / factor));
+		glideTo(centeredView(at[0], at[1], w));
+	};
+
+	// One finger pans a zoomed map and two fingers pinch; a gesture never ends in a pick.
+	const touches = useRef(new Map<number, { x: number; y: number }>());
+	const gesture = useRef({ moved: false, distance: 0, w: 0 });
+	const pinchDistance = () => {
+		const [a, b] = [...touches.current.values()];
+		return a && b ? Math.hypot(a.x - b.x, a.y - b.y) : 1;
+	};
+	const down = (e: PointerEvent) => {
+		if (!zoomable || e.pointerType === "mouse") return;
+		touches.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+		gesture.current = { moved: false, distance: touches.current.size === 2 ? pinchDistance() : 0, w: view.w };
+	};
+	const move = (e: PointerEvent) => {
+		const last = touches.current.get(e.pointerId);
+		if (!last) return;
+		const here = { x: e.clientX, y: e.clientY };
+		touches.current.set(e.pointerId, here);
+		if (touches.current.size === 2) {
+			gesture.current.moved = true;
+			const [a, b] = [...touches.current.values()];
+			if (!a || !b) return;
+			const box = (e.currentTarget as HTMLElement).getBoundingClientRect();
+			const mid: [number, number] = [
+				view.x + (((a.x + b.x) / 2 - box.left) / box.width) * view.w,
+				view.y + (((a.y + b.y) / 2 - box.top) / box.height) * height,
+			];
+			const w = gesture.current.w * (gesture.current.distance / pinchDistance());
+			glideTo(centeredView(mid[0], mid[1], w), true);
+		} else if (zoomed) {
+			const travelled = Math.hypot(here.x - last.x, here.y - last.y);
+			if (!gesture.current.moved && travelled < 4) return;
+			gesture.current.moved = true;
+			glideTo({ ...view, x: view.x - (here.x - last.x) / scale, y: view.y - (here.y - last.y) / scale }, true);
+		}
+	};
+	const up = (e: PointerEvent) => {
+		touches.current.delete(e.pointerId);
+	};
+
+	/** A touch on a canton too small to hit zooms in on it first; every other touch picks it. */
+	const choose = (code: CantonCode) => {
+		const [[x0, y0], [x1, y1]] = bounds.get(code) as [[number, number], [number, number]];
+		const small = Math.min(x1 - x0, y1 - y0) * scale < TAP;
+		if (zoomable && small && view.w > WIDTH / MAX_ZOOM + 1 && window.matchMedia("(pointer: coarse)").matches) {
+			zoomBy(2.5, [(x0 + x1) / 2, (y0 + y1) / 2]);
+			return;
+		}
+		onSelect?.(code);
+	};
+
+	const inView = (x: number, y: number) => x >= view.x && x <= view.x + view.w && y >= view.y && y <= view.y + height;
 	return (
-		<div className={cx("relative", className)}>
+		<div
+			ref={rootRef}
+			className={cx("relative", className)}
+			style={zoomable && zoomed ? { touchAction: "none" } : undefined}
+			onPointerDown={down}
+			onPointerMove={move}
+			onPointerUp={up}
+			onPointerCancel={up}
+			onClickCapture={(e) => {
+				if (gesture.current.moved) {
+					e.stopPropagation();
+					gesture.current.moved = false;
+				}
+			}}
+		>
 			<svg
-				viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
-				className="h-auto w-full overflow-visible"
+				viewBox={`${view.x} ${view.y} ${view.w} ${height}`}
+				className={cx("h-auto w-full", zoomed ? "overflow-hidden" : "overflow-visible")}
 				role={onSelect ? "group" : "img"}
 				aria-label={ariaLabel}
 			>
@@ -143,7 +301,12 @@ export function SwissMap({
 									setHover({ code: c.code, x: e.clientX - box.left, y: e.clientY - box.top });
 								}}
 								onPointerLeave={() => setHover(null)}
-								onClick={() => onSelect?.(c.code)}
+								onClick={() => choose(c.code)}
+								onFocus={() => {
+									if (!zoomable) return;
+									const [[x0, y0], [x1, y1]] = bounds.get(c.code) as [[number, number], [number, number]];
+									if (!inView((x0 + x1) / 2, (y0 + y1) / 2)) glideTo(centeredView((x0 + x1) / 2, (y0 + y1) / 2, view.w));
+								}}
 								onKeyDown={(e) => {
 									if (onSelect && (e.key === "Enter" || e.key === " ")) {
 										e.preventDefault();
@@ -184,11 +347,21 @@ export function SwissMap({
 					/>
 				)}
 				{labels && (
-					<g pointerEvents="none" className="font-mono" fontSize={15} fontWeight={700}>
+					<g pointerEvents="none" className="font-mono" fontSize={zoomable ? LABEL_PX / scale : 15} fontWeight={700}>
 						{s.cantons.map((c) => {
+							const [[x0, y0], [x1, y1]] = bounds.get(c.code) as [[number, number], [number, number]];
+							// Zoomed out, a label only shows where its canton is wide enough to hold it.
+							if (zoomable && ((x1 - x0) * scale < 26 || (y1 - y0) * scale < 15 || !inView((x0 + x1) / 2, (y0 + y1) / 2))) return null;
 							const [x, y] = s.path.centroid(c);
 							return (
-								<text key={c.code} x={x} y={y + 5} textAnchor="middle" fill="var(--s-ink)" opacity={0.75}>
+								<text
+									key={c.code}
+									x={x}
+									y={y + (zoomable ? LABEL_PX / scale / 3 : 5)}
+									textAnchor="middle"
+									fill="var(--s-ink)"
+									opacity={0.8}
+								>
 									{c.code}
 								</text>
 							);
@@ -220,18 +393,26 @@ export function SwissMap({
 						transition={{ type: "spring", stiffness: 300, damping: 16, delay: i * 0.12 }}
 						pointerEvents="none"
 					>
-						<circle cx={p.at[0]} cy={p.at[1]} r={p.size ?? 14} fill={TONES[p.tone]} stroke="var(--s-bg)" strokeWidth={4} />
+						<circle
+							cx={p.at[0]}
+							cy={p.at[1]}
+							r={zoomable ? Math.max(p.size ?? 14, 7 / scale) : (p.size ?? 14)}
+							fill={TONES[p.tone]}
+							stroke="var(--s-bg)"
+							strokeWidth={4}
+						/>
 					</motion.g>
 				))}
 			</svg>
 			{/* Labels live outside the SVG so they keep a readable size however small the map is drawn. */}
 			{pins.map(
 				(p, i) =>
-					p.label && (
+					p.label &&
+					inView(p.at[0], p.at[1]) && (
 						<motion.div
 							key={p.id}
 							className="pointer-events-none absolute"
-							style={{ left: `${(p.at[0] / WIDTH) * 100}%`, top: `${(p.at[1] / HEIGHT) * 100}%` }}
+							style={{ left: `${((p.at[0] - view.x) / view.w) * 100}%`, top: `${((p.at[1] - view.y) / height) * 100}%` }}
 							initial={{ opacity: 0 }}
 							animate={{ opacity: 1 }}
 							transition={{ delay: i * 0.12 + 0.3 }}
@@ -246,6 +427,22 @@ export function SwissMap({
 							</span>
 						</motion.div>
 					),
+			)}
+			{zoomable && (
+				<div className="absolute right-1 bottom-1 flex gap-1">
+					<Button variant="plain" className="size-11 p-0" aria-label={t.common.zoomOut} disabled={!zoomed} onClick={() => zoomBy(1 / 2.5)}>
+						<Icon name="minus" />
+					</Button>
+					<Button
+						variant="plain"
+						className="size-11 p-0"
+						aria-label={t.common.zoomIn}
+						disabled={view.w <= WIDTH / MAX_ZOOM + 1}
+						onClick={() => zoomBy(2.5)}
+					>
+						<Icon name="plus" />
+					</Button>
+				</div>
 			)}
 			{hover && tooltip && (
 				<div

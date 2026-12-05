@@ -108,7 +108,7 @@ function Guess({ view, room, stage, party, screen, me }: GameViewProps<Extract<W
 			{screen || subject ? (
 				<>
 					{subject && <Waiting title={null}>{t.games.wherefrom.yourTurn}</Waiting>}
-					<SwissMap ariaLabel={t.games.wherefrom.guessHelp} className={cx(screen && "mx-auto max-w-2xl")} />
+					<SwissMap ariaLabel={t.games.wherefrom.guessHelp} zoomable={!screen} className={cx(screen && "mx-auto max-w-2xl")} />
 				</>
 			) : (
 				<>
@@ -120,6 +120,7 @@ function Guess({ view, room, stage, party, screen, me }: GameViewProps<Extract<W
 							selected={choice}
 							fill={(c) => (c === choice ? "var(--s-accent)" : null)}
 							labels
+							zoomable
 							className="short:order-2"
 						/>
 						<div className="space-y-4 short:order-1">
@@ -218,6 +219,7 @@ function RevealPhase({ view, room, stage, party, screen, me }: GameViewProps<Ext
 					pins={pins}
 					links={links}
 					fill={(c) => (c === view.canton ? "var(--s-good)" : null)}
+					zoomable={!screen}
 				/>
 				<div className="mt-4 space-y-2">
 					{view.apertus && (

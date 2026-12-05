@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from "motion/react";
-import { type ReactNode, useEffect, useState } from "react";
+import { type ReactNode, type RefObject, useEffect, useRef, useState } from "react";
 import type { GameId } from "../../shared/games";
 import type { PlayerView, Reaction, RoomView, StageView } from "../../shared/protocol";
 import { REACTIONS, skipToken } from "../../shared/protocol";
@@ -109,7 +109,7 @@ export function Progress({ room, done, ids }: { room: RoomView; done: string[]; 
 	const t = useT();
 	const players = room.players.filter((p) => (ids ? ids.includes(p.id) : p.connected));
 	return (
-		<div className="flex flex-wrap items-center gap-2">
+		<div className="flex flex-wrap items-center gap-2 screen:[zoom:1.4]">
 			{players.map((p) => {
 				const finished = done.includes(p.id);
 				return (
@@ -139,8 +139,8 @@ export function Waiting({ children, title }: { children?: ReactNode; title?: Rea
 	const t = useT();
 	return (
 		<motion.div className="py-8 text-center short:py-3" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }}>
-			{title !== null && <div className="display text-3xl">{title ?? t.party.submitted}</div>}
-			<p className="mt-2 flex items-center justify-center gap-2 text-lg text-muted">
+			{title !== null && <div className="display text-3xl screen:text-5xl">{title ?? t.party.submitted}</div>}
+			<p className="mt-2 flex items-center justify-center gap-2 text-lg text-muted screen:text-3xl">
 				{children ?? t.party.waitingOthers} <TypingDots />
 			</p>
 		</motion.div>
@@ -285,7 +285,7 @@ export function ApertusSays({
 }) {
 	const t = useT();
 	return (
-		<div className={cx("flex items-end gap-3", className)}>
+		<div className={cx("flex items-end gap-3 screen:[zoom:1.4]", className)}>
 			<Avatar id="apertus" name={t.party.apertus} size={52} bot />
 			<motion.div className="card max-w-md px-4 py-3" initial={{ opacity: 0, scale: 0.8, x: -10 }} animate={{ opacity: 1, scale: 1, x: 0 }}>
 				<div className="label mb-1 flex items-baseline gap-2 text-bot">
@@ -296,6 +296,27 @@ export function ApertusSays({
 			</motion.div>
 		</div>
 	);
+}
+
+/**
+ * On a phone lying on its side the prompt fills the screen and the answer box sits below it.
+ * Bring the form into view when it appears and again whenever the on-screen keyboard changes the visible
+ * height, since iOS neither honours autofocus nor scrolls a focused field clear of the keyboard.
+ */
+function useFormInView(ref: RefObject<HTMLFormElement | null>) {
+	useEffect(() => {
+		const short = window.matchMedia("(max-height: 30rem)");
+		const show = () => {
+			if (short.matches) ref.current?.scrollIntoView({ block: "end", behavior: "smooth" });
+		};
+		const timer = window.setTimeout(show, 350);
+		const viewport = window.visualViewport;
+		viewport?.addEventListener("resize", show);
+		return () => {
+			window.clearTimeout(timer);
+			viewport?.removeEventListener("resize", show);
+		};
+	}, [ref]);
 }
 
 /** Free-text answer box: Enter sends, Shift+Enter breaks the line. */
@@ -313,6 +334,8 @@ export function AnswerForm({
 }) {
 	const t = useT();
 	const [text, setText] = useState("");
+	const form = useRef<HTMLFormElement>(null);
+	useFormInView(form);
 	const send = () => {
 		const value = text.trim();
 		if (!value) return;
@@ -321,7 +344,8 @@ export function AnswerForm({
 	};
 	return (
 		<form
-			className="space-y-3 short:flex short:flex-wrap short:items-end short:gap-3 short:space-y-0"
+			ref={form}
+			className="scroll-mb-3 space-y-3 short:flex short:flex-wrap short:items-end short:gap-3 short:space-y-0"
 			onSubmit={(e) => {
 				e.preventDefault();
 				send();
@@ -373,7 +397,7 @@ export function VoteOptions({
 	const t = useT();
 	const spec = useStyle();
 	return (
-		<div className={optionGrid(options.length, screen)}>
+		<div className={optionGrid(screen)}>
 			{options.map((o, i) => {
 				const isOwn = o.key === own;
 				const chosen = o.key === mine;
@@ -411,10 +435,9 @@ export function VoteOptions({
 	);
 }
 
-/** Options as a grid; the big screen goes to three columns for many, and shrinks to fit beyond that. */
-export function optionGrid(count: number, screen: boolean): string {
-	if (!screen) return "grid gap-3";
-	return count > 4 ? "grid grid-cols-3 gap-4" : "grid grid-cols-2 gap-5";
+/** Options as a grid; the big screen sets them two across so every answer keeps a readable line length. */
+export function optionGrid(screen: boolean): string {
+	return screen ? "grid grid-cols-2 gap-5" : "grid gap-3";
 }
 
 export function OptionKey({ letter, active = false }: { letter: string; active?: boolean }) {
