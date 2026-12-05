@@ -169,7 +169,7 @@ function analyse(round: Round, caught: boolean, ctx: Ctx) {
 					{
 						role: "user",
 						content: `In a party game, players pretended to be locals from ${round.place.town}, Switzerland (locals text in ${languageName(round.place.language)}), and texted about: "${round.situation.prompt.en}". An AI wrote: "${round.bot}". Humans wrote: ${humans.map((h) => `"${h}"`).join(", ")}. The AI was ${caught ? "caught" : "not caught"} by the players.
-Reply with JSON only: {"reason": one of ${REASONS.map((r) => `"${r}"`).join(", ")} (the main thing that gives the AI away, "none" if nothing), "comment": {"en": "...", "fr": "...", "de": "...", "it": "..."} (one short, funny, self-deprecating line from the AI about this round, max 15 words)}`,
+Reply with JSON only: {"reason": one of ${REASONS.map((r) => `"${r}"`).join(", ")} (the main thing that gives the AI away, "none" if nothing), "comment": {"en": "...", "fr": "...", "de": "...", "it": "..."} (one short, funny line from the AI about this round, max 15 words: ${caught ? "self-deprecating, since it was caught" : "a little smug, since nobody caught it"})}`,
 					},
 				],
 				{ purpose: "impostor.analyse", maxTokens: 220, temperature: 0.7 },
