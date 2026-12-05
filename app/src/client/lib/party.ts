@@ -141,6 +141,16 @@ export function useParty(code: string, role: "player" | "screen"): PartyState {
 	}, []);
 	const act = useCallback((action: unknown) => send({ t: "act", action }), [send]);
 
+	// The host's look travels to the big screen, and follows the host's settings live.
+	const style = useSettings((s) => s.style);
+	const scheme = useSettings((s) => s.scheme);
+	const hosting = room?.players.some((p) => p.id === room.you && p.host) ?? false;
+	const shown = room?.look;
+	useEffect(() => {
+		if (!hosting || (shown?.style === style && shown?.scheme === scheme)) return;
+		send({ t: "look", look: { style, scheme } });
+	}, [hosting, shown?.style, shown?.scheme, style, scheme, send]);
+
 	const party = useMemo(() => ({ skew, send, act }), [skew, send, act]);
 	return { room, connection, error, reactions, party };
 }

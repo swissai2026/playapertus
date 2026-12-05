@@ -17,7 +17,7 @@ import { useMedia } from "../lib/media";
 import { type PartyHandle, useParty } from "../lib/party";
 import { getSettings, updateSettings } from "../lib/settings";
 import { sound } from "../sound/engine";
-import { useStyle } from "../styles/StyleProvider";
+import { useBorrowedLook, useStyle } from "../styles/StyleProvider";
 import { Avatar, AvatarHues } from "../ui/Avatar";
 import { GROUND } from "../ui/Backdrop";
 import { Button, Card, Chip, cx, DOT, FitHeight, Label, Segmented, Spinner, Swap } from "../ui/core";
@@ -95,6 +95,7 @@ function Party({ code, screen }: { code: string; screen: boolean }) {
 	const { room, connection, error, reactions, party } = useParty(code, screen ? "screen" : "player");
 	const me = room?.players.find((p) => p.id === room.you) ?? null;
 	usePlayerSounds(room);
+	useBorrowedLook(screen ? (room?.look ?? null) : null);
 
 	useEffect(() => {
 		document.documentElement.dataset.view = screen ? "screen" : "phone";

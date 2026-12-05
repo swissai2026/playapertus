@@ -4,6 +4,7 @@ import { GAMES, type GameId } from "./games";
 import type { Spoken } from "./languages";
 import type { Level } from "./levels";
 import type { Locale } from "./locale";
+import type { Look } from "./look";
 
 /** Profile a player chooses on their device. Sent on every connect. */
 export interface Profile {
@@ -32,7 +33,9 @@ export type ClientMessage =
 	/** "Not right?" on the reveal of `evidence`; sending it again changes the reason or note. */
 	| { t: "flag"; evidence: string; reason: FlagReason | null; note: string }
 	| { t: "unflag"; evidence: string }
-	| { t: "kick"; player: string };
+	| { t: "kick"; player: string }
+	/** The host's style and scheme, for the big screen. */
+	| { t: "look"; look: Look };
 
 export interface PlayerView {
 	id: string;
@@ -91,6 +94,8 @@ export interface RoomView {
 	locale: Locale;
 	/** What the host picked for the next game. */
 	level: Level;
+	/** The host's look, which the big screen takes on; null until the host sends it. */
+	look: Look | null;
 }
 
 export type ServerMessage =

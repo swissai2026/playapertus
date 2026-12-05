@@ -3,11 +3,11 @@ import type { CantonCode } from "../../shared/cantons";
 import type { GameId } from "../../shared/games";
 import type { Spoken } from "../../shared/languages";
 import { isLocale, type Locale } from "../../shared/locale";
+import { SCHEMES, type Scheme } from "../../shared/look";
 import type { Profile } from "../../shared/protocol";
 import { isStyleId, type StyleId } from "../styles/styles";
 
-export const SCHEMES = ["system", "light", "dark"] as const;
-export type Scheme = (typeof SCHEMES)[number];
+export { SCHEMES, type Scheme };
 
 /** Everything this device remembers. Nothing here leaves the device except the profile. */
 export interface Settings {

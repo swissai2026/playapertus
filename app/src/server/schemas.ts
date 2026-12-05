@@ -5,6 +5,7 @@ import { GAME_IDS } from "../shared/games";
 import { SPOKEN } from "../shared/languages";
 import { LEVELS } from "../shared/levels";
 import { LOCALES } from "../shared/locale";
+import { SCHEMES, STYLE_IDS } from "../shared/look";
 import { type ClientMessage, type Profile, REACTIONS } from "../shared/protocol";
 
 /** Checks for what clients send; the shared types say what it means. */
@@ -32,4 +33,5 @@ export const clientMessageSchema = z.discriminatedUnion("t", [
 	}),
 	z.object({ t: z.literal("unflag"), evidence: z.string() }),
 	z.object({ t: z.literal("kick"), player: z.string() }),
+	z.object({ t: z.literal("look"), look: z.object({ style: z.enum(STYLE_IDS), scheme: z.enum(SCHEMES) }) }),
 ]) satisfies z.ZodType<ClientMessage>;

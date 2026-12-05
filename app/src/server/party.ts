@@ -4,6 +4,7 @@ import type { GameId } from "../shared/games";
 import { defaultLanguages } from "../shared/languages";
 import { DEFAULT_LEVEL, type Level } from "../shared/levels";
 import { majorityLocale } from "../shared/locale";
+import type { Look } from "../shared/look";
 import {
 	type ClientMessage,
 	type ErrorCode,
@@ -48,6 +49,8 @@ interface RoomState {
 	stage: Stage;
 	/** What the host picked for the last game; "play again" keeps it. */
 	level?: Level;
+	/** The host's look, for the big screen. */
+	look?: Look;
 	/** "Not right?" flags on the reveal now on screen. */
 	flag?: FlagState;
 	/** When the last player left during an intro or game; the room closes it if nobody returns. */
@@ -212,6 +215,10 @@ export class Party extends Server<Env> {
 			}
 			case "lobby":
 				await this.toLobby();
+				return null;
+			case "look":
+				this.room.look = msg.look;
+				await this.commit();
 				return null;
 			case "kick": {
 				if (msg.player === player) return "bad-action";
@@ -494,6 +501,7 @@ export class Party extends Server<Env> {
 			model: this.apertus.model,
 			locale: majorityLocale(Object.values(this.room.players)),
 			level: this.room.level ?? DEFAULT_LEVEL,
+			look: this.room.look ?? null,
 		};
 	}
 

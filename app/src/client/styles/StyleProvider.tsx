@@ -1,4 +1,5 @@
 import { createContext, type ReactNode, useContext, useEffect, useSyncExternalStore } from "react";
+import type { Look } from "../../shared/look";
 import { useSettings } from "../lib/settings";
 import { sound } from "../sound/engine";
 import { STYLES, type StyleSpec } from "./styles";
@@ -12,15 +13,44 @@ function subscribeDark(listener: () => void) {
 	return () => DARK.removeEventListener("change", listener);
 }
 
+/** A look this page shows instead of its own settings: a big screen takes on its host's. */
+let borrowed: Look | null = null;
+const borrowers = new Set<() => void>();
+
+function subscribeBorrowed(listener: () => void) {
+	borrowers.add(listener);
+	return () => borrowers.delete(listener);
+}
+
+function useBorrowed(): Look | null {
+	return useSyncExternalStore(subscribeBorrowed, () => borrowed);
+}
+
+/** Show `look` instead of this device's own style and scheme while the caller is mounted. Its saved settings stay untouched. */
+export function useBorrowedLook(look: Look | null) {
+	const style = look?.style;
+	const scheme = look?.scheme;
+	useEffect(() => {
+		borrowed = style && scheme ? { style, scheme } : null;
+		for (const listener of borrowers) listener();
+		return () => {
+			borrowed = null;
+			for (const listener of borrowers) listener();
+		};
+	}, [style, scheme]);
+}
+
 /** The scheme in use: the player's choice, or the system's when they chose "system". */
 export function useScheme(): "light" | "dark" {
-	const choice = useSettings((s) => s.scheme);
+	const own = useSettings((s) => s.scheme);
+	const choice = useBorrowed()?.scheme ?? own;
 	const systemDark = useSyncExternalStore(subscribeDark, () => DARK.matches);
 	return choice === "system" ? (systemDark ? "dark" : "light") : choice;
 }
 
 export function StyleProvider({ children }: { children: ReactNode }) {
-	const id = useSettings((s) => s.style);
+	const own = useSettings((s) => s.style);
+	const id = useBorrowed()?.style ?? own;
 	const scheme = useScheme();
 	const soundOn = useSettings((s) => s.sound);
 	const musicOn = useSettings((s) => s.music);

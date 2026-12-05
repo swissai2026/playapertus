@@ -1,7 +1,8 @@
 import type { Transition } from "motion/react";
 
-export const STYLE_IDS = ["fete", "swiss", "neon", "retro", "alpine", "kiosk", "chalet", "rave", "post", "riso"] as const;
-export type StyleId = (typeof STYLE_IDS)[number];
+import { STYLE_IDS, type StyleId } from "../../shared/look";
+
+export { STYLE_IDS, type StyleId };
 
 /**
  * What a site style changes beyond CSS tokens: layout shell, motion
