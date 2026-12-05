@@ -399,7 +399,7 @@ export const it: Messages = {
 			title: "Completa la frase",
 			writeHelp: "Una o due parole. Di' la verità, oppure fai ridere.",
 			answerIn: (language: string) => `Questo round si gioca in ${language}: rispondi in ${language}.`,
-			reveal: "Cosa si aspetta Apertus",
+			reveal: "Cosa pensa Apertus",
 			humans: "Cosa avete detto",
 			noApertus: "Apertus non ha trovato una risposta in questo round.",
 			match: "come Apertus",
@@ -737,7 +737,8 @@ export const it: Messages = {
 		role: { writer: "ha scritto", voter: "ha votato", guesser: "ha indovinato", author: "ha scritto" } as Record<string, string>,
 	},
 	legal: {
-		about: "Chi siamo",
+		about: "Perché questo gioco",
+		madeIn: "Fatto con ♥ in Svizzera",
 		yourData: "Consulta, esporta o cancella i tuoi dati sulla tua pagina.",
 		privacy: "Privacy",
 		terms: "Condizioni",

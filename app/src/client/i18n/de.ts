@@ -403,7 +403,7 @@ export const de: Messages = {
 			title: "Füll die Lücke",
 			writeHelp: "Ein oder zwei Wörter. Sei ehrlich oder lustig.",
 			answerIn: (language: string) => `Diese Runde ist auf ${language}, also antworte auf ${language}.`,
-			reveal: "Was Apertus erwartet",
+			reveal: "Was Apertus denkt",
 			humans: "Was ihr gesagt habt",
 			noApertus: "Apertus hatte diese Runde keine Antwort.",
 			match: "wie Apertus",
@@ -745,7 +745,8 @@ export const de: Messages = {
 		role: { writer: "geschrieben", voter: "abgestimmt", guesser: "geraten", author: "geschrieben" } as Record<string, string>,
 	},
 	legal: {
-		about: "Über uns",
+		about: "Warum dieses Spiel",
+		madeIn: "Mit ♥ in der Schweiz gemacht",
 		yourData: "Deine Daten einsehen, exportieren oder löschen: auf deiner Seite.",
 		privacy: "Datenschutz",
 		terms: "Nutzungsbedingungen",

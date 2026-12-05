@@ -396,7 +396,7 @@ export const en = {
 			title: "Fill the blank",
 			writeHelp: "One or two words. Be honest, or be funny.",
 			answerIn: (language: string) => `This round is in ${language}, so answer in ${language}.`,
-			reveal: "What Apertus expects",
+			reveal: "What Apertus thinks",
 			humans: "What you said",
 			noApertus: "Apertus had no answer this round.",
 			match: "matches Apertus",
@@ -723,7 +723,8 @@ export const en = {
 		role: { writer: "wrote", voter: "voted", guesser: "guessed", author: "wrote" } as Record<string, string>,
 	},
 	legal: {
-		about: "About",
+		about: "Why we built it",
+		madeIn: "Made with ♥ in Switzerland",
 		yourData: "See, export or delete your data on your page.",
 		privacy: "Privacy",
 		terms: "Terms",

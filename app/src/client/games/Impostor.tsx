@@ -3,13 +3,14 @@ import { useEffect, useState } from "react";
 import { canton } from "../../shared/cantons";
 import type { ImpostorAction, ImpostorView } from "../../shared/games/impostor";
 import { pick } from "../../shared/locale";
+import { modelLabel } from "../../shared/models";
 import { useCantonName, useLocale, useT } from "../i18n";
 import { sound } from "../sound/engine";
 import { useStyle } from "../styles/StyleProvider";
 import { Avatar } from "../ui/Avatar";
 import { Card, Chip, cx } from "../ui/core";
 import { celebrate, Reveal } from "../ui/feedback";
-import { Icon } from "../ui/icons";
+import { ApertusMark, Icon } from "../ui/icons";
 import {
 	AnswerForm,
 	ApertusSays,
@@ -191,7 +192,7 @@ function RevealPhase({ view, room, stage, party, screen, me }: GameViewProps<Ext
 								{unmasked ? (
 									bot ? (
 										<Chip className="bg-on-bot text-bot">
-											<Icon name="bot" className="size-4" /> {t.party.apertus}
+											<ApertusMark className="h-[0.75em]" /> {modelLabel(room.model)}
 										</Chip>
 									) : (
 										authors.map((author) => (

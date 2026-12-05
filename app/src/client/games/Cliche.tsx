@@ -4,7 +4,18 @@ import { languageLabel, useCantonName, useFormat, useLocale, useT } from "../i18
 import { useStyle } from "../styles/StyleProvider";
 import { Card, Chip, cx } from "../ui/core";
 import { Icon } from "../ui/icons";
-import { AnswerForm, ApertusSays, AvatarStack, FlagBar, type GameViewProps, PointsBadge, Progress, RoundBar, Waiting } from "./kit";
+import {
+	AnswerForm,
+	ApertusSays,
+	AvatarStack,
+	FlagBar,
+	type GameViewProps,
+	ModelTag,
+	PointsBadge,
+	Progress,
+	RoundBar,
+	Waiting,
+} from "./kit";
 
 export function Cliche(props: GameViewProps<ClicheView>) {
 	const { view } = props;
@@ -102,8 +113,9 @@ function RevealPhase({ view, room, stage, party, screen, me }: GameViewProps<Ext
 			)}
 			<div className={cx("grid gap-5", screen && "grid-cols-2")}>
 				<section className="space-y-2">
-					<h3 className="label flex items-center gap-2 text-bot">
-						<Icon name="bot" className="size-4 screen:size-6" /> {t.games.cliche.reveal}
+					<h3 className="label flex flex-wrap items-center gap-2 text-bot">
+						{t.games.cliche.reveal}
+						<ModelTag model={room.model} />
 					</h3>
 					{view.apertus.length === 0 && <p className="text-muted">{t.games.cliche.noApertus}</p>}
 					{view.apertus.map((c, i) => (

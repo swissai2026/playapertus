@@ -10,7 +10,7 @@ import { Avatar } from "../ui/Avatar";
 import { Card, Chip, cx } from "../ui/core";
 import { celebrate } from "../ui/feedback";
 import { Icon, type IconName } from "../ui/icons";
-import { ApertusSays, FlagBar, type GameViewProps, PointsBadge, Progress, playerById, RoundBar, TypingDots } from "./kit";
+import { ApertusSays, FlagBar, type GameViewProps, ModelTag, PointsBadge, Progress, playerById, RoundBar, TypingDots } from "./kit";
 
 export function Tour(props: GameViewProps<TourView>) {
 	const { view } = props;
@@ -28,7 +28,7 @@ export function Tour(props: GameViewProps<TourView>) {
 		case "waiting":
 			return (
 				<div className="space-y-6">
-					<CardView card={view.card} text={view.text} screen={props.screen} />
+					<CardView card={view.card} text={view.text} model={props.room.model} screen={props.screen} />
 					<ApertusSays thinking model={props.room.model} />
 				</div>
 			);
@@ -43,10 +43,13 @@ function CardView({
 	text,
 	screen,
 	compact = false,
+	model,
 	children,
 }: {
 	card: TourCard;
 	text?: string;
+	/** The model that wrote the text, shown under it. */
+	model?: string;
 	screen: boolean;
 	compact?: boolean;
 	children?: ReactNode;
@@ -58,6 +61,7 @@ function CardView({
 		<Card tiltKey={card.title} className={cx("space-y-3 p-5", screen && "space-y-5 p-10")} title="CARD">
 			<p className={cx("display break-words leading-none", screen ? big : "text-4xl sm:text-5xl")}>{card.title}</p>
 			{text && <p className={cx("text-balance leading-snug", screen ? (compact ? "text-3xl" : "text-5xl") : "text-xl")}>{text}</p>}
+			{text && model && <ModelTag model={model} />}
 			{children}
 		</Card>
 	);
@@ -75,7 +79,7 @@ function Verdicts({ view, room, stage, party, screen, me }: GameViewProps<Extrac
 	if (screen) {
 		return (
 			<div className="space-y-10">
-				<CardView card={view.card} text={view.text} screen />
+				<CardView card={view.card} text={view.text} model={room.model} screen />
 				<div className="flex flex-wrap items-center justify-between gap-x-10 gap-y-6">
 					<div className="space-y-3">
 						<h2 className="text-balance text-5xl">{t.games.tour.title}</h2>
@@ -91,7 +95,7 @@ function Verdicts({ view, room, stage, party, screen, me }: GameViewProps<Extrac
 	return (
 		<div className="space-y-4">
 			<RoundBar stage={stage} party={party} me={me} title={t.games.tour.title} />
-			<CardView card={view.card} text={view.text} screen={screen} />
+			<CardView card={view.card} text={view.text} model={room.model} screen={screen} />
 			{me ? (
 				<>
 					<p className="text-muted">{t.games.tour.help}</p>
@@ -282,7 +286,7 @@ function Reveal({ view, room, stage, party, screen, me }: GameViewProps<Extract<
 								{headline}
 							</motion.h2>
 						)}
-						<CardView card={view.card} text={view.text} screen compact />
+						<CardView card={view.card} text={view.text} model={view.trap ? undefined : room.model} screen compact />
 						{view.trap && <p className="text-balance font-bold text-3xl">{t.games.tour.trapHelp}</p>}
 					</div>
 					{answer}
@@ -296,7 +300,7 @@ function Reveal({ view, room, stage, party, screen, me }: GameViewProps<Extract<
 	return (
 		<div className="space-y-5">
 			{!screen && <RoundBar stage={stage} party={party} me={me} />}
-			<CardView card={view.card} text={view.text} screen={screen}>
+			<CardView card={view.card} text={view.text} model={view.trap ? undefined : room.model} screen={screen}>
 				{headline && (
 					<Chip tone={view.trap ? "bad" : view.check === "match" ? "bot" : view.check === "wrong" ? "good" : undefined}>
 						<Icon name={view.trap ? "flag" : "bot"} className="size-4" /> {headline}

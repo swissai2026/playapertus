@@ -395,7 +395,7 @@ export const fr: Messages = {
 			title: "Complète la phrase",
 			writeHelp: "Un ou deux mots. Sois honnête, ou drôle.",
 			answerIn: (language: string) => `Cette manche se joue en ${language} : réponds en ${language}.`,
-			reveal: "Ce qu'Apertus attend",
+			reveal: "Ce que pense Apertus",
 			humans: "Ce que vous avez dit",
 			noApertus: "Apertus n'a pas trouvé de réponse cette manche.",
 			match: "comme Apertus",
@@ -737,7 +737,8 @@ export const fr: Messages = {
 		role: { writer: "écrit", voter: "voté", guesser: "deviné", author: "écrit" } as Record<string, string>,
 	},
 	legal: {
-		about: "À propos",
+		about: "Pourquoi ce jeu",
+		madeIn: "Fait avec ♥ en Suisse",
 		yourData: "Consultez, exportez ou effacez vos données sur votre page.",
 		privacy: "Confidentialité",
 		terms: "Conditions",
