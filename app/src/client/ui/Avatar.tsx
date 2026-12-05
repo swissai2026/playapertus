@@ -258,6 +258,7 @@ function PixelRobot() {
 		<g shapeRendering="crispEdges">
 			{PIXEL_ROBOT.flatMap((row, y) =>
 				[...row].map((cell, x) =>
+					// biome-ignore lint/suspicious/noArrayIndexKey: each cell is a fixed position in the drawing
 					cell === "." ? null : <rect key={`${x}-${y}`} x={x * 4} y={y * 4 + 2} width="4" height="4" fill={PIXEL_INKS[cell]} />,
 				),
 			)}
