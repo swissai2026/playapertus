@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import type { EvidenceStory } from "../../shared/api";
-import { type CantonCode, canton, isCantonCode } from "../../shared/cantons";
+import { canton } from "../../shared/cantons";
 import { APERTUS_WON } from "../../shared/evidence";
 import { GAMES } from "../../shared/games";
 import { pick } from "../../shared/locale";
@@ -9,13 +9,9 @@ import { useLocale, useT } from "../i18n";
 import { Card, Chip, cx } from "../ui/core";
 import { Icon } from "../ui/icons";
 
-const text = (value: unknown) => (typeof value === "string" ? value : null);
-const num = (value: unknown) => (typeof value === "number" ? value : null);
-
 /** One round told the way its game sees it: a fake answer, a guessed canton, a translation chain... */
 export function StoryBody({ story }: { story: EvidenceStory }) {
 	const t = useT();
-	const d = story.detail;
 	switch (story.game) {
 		case "bluff":
 			return (
@@ -26,27 +22,24 @@ export function StoryBody({ story }: { story: EvidenceStory }) {
 					<Line label={t.story.thought} tone={toneOf(story)}>
 						{story.modelOutput}
 					</Line>
-					{APERTUS_WON[story.outcome] === false && text(d.meaning) && <Line label={t.story.really}>{text(d.meaning)}</Line>}
+					{APERTUS_WON[story.outcome] === false && <Line label={t.story.really}>{story.detail.meaning}</Line>}
 				</div>
 			);
 		case "wherefrom": {
-			const guess = text(d.guess);
-			const km = num(d.km);
+			const { guess, km } = story.detail;
 			return (
 				<div className="space-y-2">
 					<Quote>{story.prompt}</Quote>
-					{guess && isCantonCode(guess) && (
-						<Line label={t.story.guessed} tone={toneOf(story)}>
-							{canton(guess).name}
-							{km !== null && km > 0 && <span className="text-muted"> · {t.games.wherefrom.distance(km)}</span>}
-						</Line>
-					)}
-					{story.canton && <Line label={t.story.from}>{canton(story.canton as CantonCode).name}</Line>}
+					<Line label={t.story.guessed} tone={toneOf(story)}>
+						{canton(guess).name}
+						{km > 0 && <span className="text-muted"> · {t.games.wherefrom.distance(km)}</span>}
+					</Line>
+					{story.canton && <Line label={t.story.from}>{canton(story.canton).name}</Line>}
 				</div>
 			);
 		}
 		case "cliche": {
-			const groups = Array.isArray(d.groups) ? (d.groups as { text: string; n: number; predicted?: boolean }[]).slice(0, 4) : [];
+			const groups = story.detail.groups.slice(0, 4);
 			const [before, after] = story.prompt.split("___");
 			return (
 				<div className="space-y-2">
@@ -73,7 +66,7 @@ export function StoryBody({ story }: { story: EvidenceStory }) {
 			);
 		}
 		case "telephone": {
-			const route = Array.isArray(d.route) ? (d.route as string[]) : [];
+			const { route } = story.detail;
 			return (
 				<div className="space-y-2">
 					<p className="text-muted">{story.prompt}</p>

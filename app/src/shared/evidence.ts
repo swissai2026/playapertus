@@ -1,5 +1,6 @@
 import type { CantonCode } from "./cantons";
 import type { GameId } from "./games";
+import type { LocalizedText } from "./locale";
 
 /** Knowledge areas the Atlas groups evidence by. */
 export const TOPICS = [
@@ -91,4 +92,46 @@ export interface Evidence {
 	detail: Record<string, unknown>;
 	contributions: Contribution[];
 	answers: HumanAnswer[];
+}
+
+/** What each game records about a round in `Evidence.detail`, beyond the shared fields. */
+export interface EvidenceDetails {
+	impostor: {
+		situation: string;
+		town: string;
+		options: number;
+		voters: number;
+		/** Apertus' own line about the round, added once its analysis is back. */
+		comment?: LocalizedText | null;
+	};
+	bluff: {
+		expression: string;
+		meaning: string;
+		variety: string;
+		cantons: CantonCode[];
+		locale: string;
+		options: number;
+		/** Author of the fake meaning Apertus picked, when it was fooled. */
+		fooledBy: string | null;
+		humansRight: number | null;
+	};
+	wherefrom: {
+		situation: string;
+		guess: CantonCode;
+		km: number;
+		clues: string | null;
+		humans: { canton: CantonCode; km: number }[];
+	};
+	cliche: {
+		cliche: string;
+		apertus: { word: string; p: number }[];
+		/** The players' answers grouped, and whether Apertus had each among its top guesses. */
+		groups: { text: string; n: number; predicted: boolean }[];
+	};
+	telephone: {
+		route: string[];
+		chain: string[];
+		proverb: string | null;
+		options: number;
+	};
 }

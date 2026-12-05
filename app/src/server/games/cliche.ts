@@ -1,4 +1,4 @@
-import type { Topic } from "../../shared/evidence";
+import type { EvidenceDetails, Topic } from "../../shared/evidence";
 import { GAMES } from "../../shared/games";
 import { type ClicheAction, type ClicheView, clicheActions } from "../../shared/games/cliche";
 import type { Locale } from "../../shared/locale";
@@ -155,7 +155,7 @@ function record(state: State, apertus: Candidate[], predicted: number, ctx: Ctx)
 				n: g.players.length,
 				predicted: top.some((c) => sameWord(c.word, g.text)),
 			})),
-		},
+		} satisfies EvidenceDetails["cliche"],
 		contributions: Object.keys(round.answers).map((playerId) => ({
 			playerId,
 			role: "author" as const,

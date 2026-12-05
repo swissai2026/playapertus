@@ -1,3 +1,4 @@
+import type { EvidenceDetails } from "../../shared/evidence";
 import { GAMES } from "../../shared/games";
 import { SAYING, type TelephoneAction, type TelephoneView, telephoneActions } from "../../shared/games/telephone";
 import type { Locale } from "../../shared/locale";
@@ -222,7 +223,7 @@ function record(state: State, right: string[], ctx: Ctx) {
 		score: right.length / voters.length,
 		outcome: survived(state) ? "survived" : "lost",
 		reason: survived(state) ? "none" : "meaning",
-		detail: { route, chain, proverb: original.proverb, options: state.order.length },
+		detail: { route, chain, proverb: original.proverb, options: state.order.length } satisfies EvidenceDetails["telephone"],
 		contributions: [
 			...(original.author === SAYING ? [] : [{ playerId: original.author, role: "author" as const, points: 0, correct: null }]),
 			...voters.map((playerId) => ({

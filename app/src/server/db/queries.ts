@@ -26,8 +26,9 @@ const STORY = `id, game, canton, language, topic, prompt, model_output AS modelO
 
 type StoryRow = Omit<EvidenceStory, "detail"> & { detail: string };
 
+/** Rows hold the detail their game wrote, as JSON. */
 function story(row: StoryRow): EvidenceStory {
-	return { ...row, detail: JSON.parse(row.detail) as Record<string, unknown> };
+	return { ...row, detail: JSON.parse(row.detail) } as EvidenceStory;
 }
 
 /** SQL list of the sources a scope counts. */

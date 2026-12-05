@@ -1,4 +1,4 @@
-import { REASONS, type Reason } from "../../shared/evidence";
+import { type EvidenceDetails, REASONS, type Reason } from "../../shared/evidence";
 import { GAMES } from "../../shared/games";
 import { APERTUS, type ImpostorAction, type ImpostorView, impostorActions } from "../../shared/games/impostor";
 import type { LocalizedText } from "../../shared/locale";
@@ -204,7 +204,12 @@ function record(state: State, finders: string[], caught: boolean, ctx: Ctx): str
 		score: voteCount === 0 ? 1 : 1 - finders.length / voteCount,
 		outcome: caught ? "caught" : "passed",
 		reason: round.reason,
-		detail: { situation: round.situation.id, town: round.place.town, options: round.order.length, voters: voteCount },
+		detail: {
+			situation: round.situation.id,
+			town: round.place.town,
+			options: round.order.length,
+			voters: voteCount,
+		} satisfies EvidenceDetails["impostor"],
 		contributions: [
 			...Object.keys(round.answers).map((playerId) => ({
 				playerId,

@@ -1,5 +1,5 @@
 import type { CantonCode } from "./cantons";
-import type { Outcome, Reason, Topic } from "./evidence";
+import type { EvidenceDetails, Outcome, Reason, Topic } from "./evidence";
 import type { GameId } from "./games";
 
 interface Aggregate {
@@ -23,7 +23,7 @@ export interface EvidenceCard {
 }
 
 /** An evidence card with the game specific detail needed to tell its story. */
-export type EvidenceStory = EvidenceCard & { detail: Record<string, unknown> };
+export type EvidenceStory = { [G in GameId]: EvidenceCard & { game: G; detail: EvidenceDetails[G] } }[GameId];
 
 /** One game seen as a way of testing Apertus. */
 export interface Lens extends Aggregate {

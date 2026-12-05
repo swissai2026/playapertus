@@ -1,4 +1,5 @@
 import { CANTON_CODES, type CantonCode, distanceKm, isCantonCode } from "../../shared/cantons";
+import type { EvidenceDetails } from "../../shared/evidence";
 import { GAMES } from "../../shared/games";
 import { type WherefromAction, type WherefromGuess, type WherefromView, wherefromActions } from "../../shared/games/wherefrom";
 import type { Locale } from "../../shared/locale";
@@ -154,7 +155,7 @@ function record(state: State, apertus: WherefromGuess, results: (readonly [strin
 			km: Math.round(apertus.km),
 			clues: round.apertus?.clues ?? null,
 			humans: results.map(([, r]) => ({ canton: r.canton, km: Math.round(r.km) })),
-		},
+		} satisfies EvidenceDetails["wherefrom"],
 		contributions: [
 			{ playerId: round.subject, role: "author", points: round.points[round.subject] ?? 0, correct: null },
 			...results.map(([playerId, r]) => ({ playerId, role: "guesser" as const, points: r.points, correct: r.km === 0 })),

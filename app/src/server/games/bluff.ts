@@ -1,4 +1,4 @@
-import type { Topic } from "../../shared/evidence";
+import type { EvidenceDetails, Topic } from "../../shared/evidence";
 import { GAMES } from "../../shared/games";
 import { type BluffAction, type BluffView, bluffActions, TRUTH } from "../../shared/games/bluff";
 import type { Locale } from "../../shared/locale";
@@ -181,9 +181,9 @@ function record(state: State, truth: string, ctx: Ctx) {
 			cantons: word.cantons,
 			locale: state.locale,
 			options: round.order.length,
-			fooledBy: right ? null : round.keys[round.apertus as string],
+			fooledBy: right ? null : (round.keys[round.apertus as string] ?? null),
 			humansRight: humanVotes.length ? humanVotes.filter(([, o]) => o === truth).length / humanVotes.length : null,
-		},
+		} satisfies EvidenceDetails["bluff"],
 		contributions: [
 			...Object.keys(round.answers).map((playerId) => ({
 				playerId,
