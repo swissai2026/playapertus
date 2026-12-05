@@ -4,7 +4,10 @@
  * `source = "sim"` so the Atlas can show, hide or compare it.
  *
  *   bun scripts/simulate.ts [--games 40] [--players 80] [--days 42] [--parallel 3] [--calls 2]
- *                           [--consent 0.75] [--noise 0.1] [--seed 1] [--reset]
+ *                           [--consent 0.75] [--noise 0.1] [--seed 1] [--batch 1] [--reset]
+ *
+ * The population depends only on --seed; games depend on --batch too, so a
+ * later batch adds games for the same people without --reset.
  *
  * Players come from cantons in proportion to population. Each has a skill
  * that rises for content from their own canton and language region, so the
@@ -34,7 +37,10 @@ const PARALLEL = Number(args.get("parallel") ?? 3);
 const CALLS = Number(args.get("calls") ?? 2);
 const CONSENT = Number(args.get("consent") ?? 0.75);
 const NOISE = Number(args.get("noise") ?? 0.1);
-const random = mulberry32(Number(args.get("seed") ?? 1));
+const SEED = Number(args.get("seed") ?? 1);
+const BATCH = Number(args.get("batch") ?? 1);
+/** Drawn from the population stream first, then switched to the batch's game stream. */
+let random = mulberry32(SEED);
 
 const pick = <T>(items: readonly T[]): T => items[Math.floor(random() * items.length)] as T;
 const chance = (p: number) => random() < p;
@@ -157,6 +163,8 @@ interface SimPlayer extends GamePlayer {
 	canton: CantonCode;
 	region: Region;
 	skill: number;
+	/** How often they play, heavy-tailed: most play now and then, a few are regulars. */
+	activity: number;
 	handle: string | null;
 	credit: boolean;
 }
@@ -192,6 +200,7 @@ function population(): SimPlayer[] {
 			share: chance(CONSENT),
 			connected: true,
 			skill: 0.35 + random() * 0.45,
+			activity: Math.min(25, (1 - mulberry32(SEED * 100_003 + i)()) ** -1.3),
 			handle,
 			credit: handle !== null && chance(0.8),
 		};
@@ -287,12 +296,21 @@ function startTime(): number {
 }
 
 /** A table of friends: mostly from one region, sometimes a mixed group. */
+function byActivity(pool: SimPlayer[]): SimPlayer {
+	let r = random() * pool.reduce((n, p) => n + p.activity, 0);
+	for (const p of pool) {
+		r -= p.activity;
+		if (r <= 0) return p;
+	}
+	return pool[pool.length - 1] as SimPlayer;
+}
+
 function table(people: SimPlayer[]): SimPlayer[] {
 	const size = 3 + Math.floor(random() * 4);
-	const home = pick(people).region;
+	const home = byActivity(people).region;
 	const pool = chance(0.7) ? people.filter((p) => p.region === home) : people;
 	const chosen = new Set<SimPlayer>();
-	while (chosen.size < Math.min(size, pool.length)) chosen.add(pick(pool));
+	while (chosen.size < Math.min(size, pool.length)) chosen.add(byActivity(pool));
 	return [...chosen];
 }
 
@@ -354,6 +372,7 @@ if (args.has("reset")) {
 }
 
 const people = population();
+random = mulberry32(SEED * 7919 + BATCH);
 for (const p of people) {
 	await upsertPlayer(DB, p);
 	if (p.handle)
@@ -366,7 +385,7 @@ async function simulate(n: number) {
 	const game = GAME_IDS[n % GAME_IDS.length] as GameId;
 	const players = table(people);
 	const byId = new Map(players.map((p) => [p.id, p]));
-	const party = `SIM${n.toString(36).toUpperCase().padStart(2, "0")}`;
+	const party = `S${BATCH.toString(36).toUpperCase()}${n.toString(36).toUpperCase().padStart(2, "0")}`;
 	const gameId = `sim-${party}-${game}`;
 	const start = startTime();
 	let now = start;

@@ -91,7 +91,7 @@ function Mountains() {
 
 function SwissCross() {
 	return (
-		<div className="pointer-events-none fixed -right-24 -bottom-24 -z-10 size-96 opacity-[0.06]" aria-hidden>
+		<div className="pointer-events-none fixed -right-24 -bottom-24 -z-10 size-96 opacity-[0.06] max-sm:hidden" aria-hidden>
 			<svg viewBox="0 0 32 32">
 				<path d="M13 6h6v7h7v6h-7v7h-6v-7H6v-6h7z" fill="var(--s-accent)" />
 			</svg>
