@@ -7,6 +7,7 @@ import type { GeometryCollection, Topology } from "topojson-specification";
 import { type CantonCode, cantonByBfs } from "../../shared/cantons";
 import { useCantonName } from "../i18n";
 import { cx } from "../ui/core";
+// swisstopo generalized boundaries, simplified to 30% of their points and quantized to a 4000-step grid.
 import topology from "./data/switzerland.json";
 
 /** Fill for cantons without data: a faint tint of the ink, visible on any surface. */
