@@ -1,7 +1,6 @@
-import confetti from "canvas-confetti";
+import type confetti from "canvas-confetti";
 import { AnimatePresence, animate, motion, useMotionValue, useTransform } from "motion/react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
-import { renderSVG } from "uqr";
 import { sound } from "../sound/engine";
 import { useStyle } from "../styles/StyleProvider";
 import { cx } from "./core";
@@ -61,8 +60,18 @@ export function Timer({ deadline, skew, total, size = 56 }: { deadline: number |
 	);
 }
 
+/** The QR encoder loads with the first code shown; the white square holds its place meanwhile. */
 export function QrCode({ value, className }: { value: string; className?: string }) {
-	const svg = renderSVG(value, { border: 1, whiteColor: "#ffffff", blackColor: "#000000" });
+	const [svg, setSvg] = useState("");
+	useEffect(() => {
+		let live = true;
+		void import("uqr").then(({ renderSVG }) => {
+			if (live) setSvg(renderSVG(value, { border: 1, whiteColor: "#ffffff", blackColor: "#000000" }));
+		});
+		return () => {
+			live = false;
+		};
+	}, [value]);
 	return (
 		<div
 			className={cx("aspect-square overflow-hidden rounded-lg bg-white p-2 [&>svg]:h-full [&>svg]:w-full", className)}
@@ -122,8 +131,9 @@ export function Reveal({ text, className, speed = 28 }: { text: string; classNam
 	);
 }
 
-/** Celebration burst in the style's colours. */
-export function celebrate(intensity: "small" | "big" = "small") {
+/** Celebration burst in the style's colours; the confetti code loads with the first one. */
+export async function celebrate(intensity: "small" | "big" = "small") {
+	const { default: confetti } = await import("canvas-confetti");
 	const css = getComputedStyle(document.documentElement);
 	const colors = ["--s-accent", "--s-pop", "--s-sun", "--s-bot", "--s-good"].map((v) => css.getPropertyValue(v).trim()).filter(Boolean);
 	const shapes: confetti.Shape[] = document.documentElement.dataset.style === "retro" ? ["square"] : ["circle", "square"];
