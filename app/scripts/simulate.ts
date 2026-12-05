@@ -26,7 +26,9 @@ import { GAME_IDS, type GameId } from "../src/shared/games";
 import { TRUTH } from "../src/shared/games/bluff";
 import { APERTUS } from "../src/shared/games/impostor";
 import { defaultLanguages } from "../src/shared/languages";
+import { LEVELS } from "../src/shared/levels";
 import type { Locale } from "../src/shared/locale";
+import { hasLogprobs, MODEL_IDS } from "../src/shared/models";
 import { parseArgs } from "./args";
 
 const args = parseArgs();
@@ -394,6 +396,10 @@ for (const p of people) {
 
 async function simulate(n: number) {
 	const game = GAME_IDS[n % GAME_IDS.length] as GameId;
+	// Every game meets every level and model in turn, so the Atlas can compare them like for like.
+	const level = LEVELS[Math.floor(n / GAME_IDS.length) % LEVELS.length];
+	const models = MODEL_IDS.filter((m) => game !== "cliche" || hasLogprobs(m));
+	const model = models[Math.floor(n / (GAME_IDS.length * LEVELS.length)) % models.length];
 	const players = table(people);
 	const byId = new Map(players.map((p) => [p.id, p]));
 	const party = `S${BATCH.toString(36).toUpperCase()}${n.toString(36).toUpperCase().padStart(2, "0")}`;
@@ -405,7 +411,7 @@ async function simulate(n: number) {
 		writes = writes.then(work).catch((e) => console.error(party, e));
 	};
 	const apertus = throttled(
-		createApertus(env, (call: CallRecord) => write(() => recordCall(DB, { ...call, at: now }, { party, game }, "sim"))),
+		createApertus(env, (call: CallRecord) => write(() => recordCall(DB, { ...call, at: now }, { party, game }, "sim")), model),
 	);
 	const jobs: [number, () => Promise<unknown>][] = [];
 	const runner = new GameRunner(gameId, game, GAME_SERVERS[game], apertus, {
@@ -426,7 +432,7 @@ async function simulate(n: number) {
 		amend: (id, patch) => write(() => amendEvidence(DB, id, patch)),
 	});
 	const moved = new Set<string>();
-	runner.start(players, now, Math.floor(random() * 2 ** 31));
+	runner.start(players, now, Math.floor(random() * 2 ** 31), level);
 	for (let step = 0; step < 600 && !runner.finished; step++) {
 		now += 2000 + Math.floor(random() * 3000);
 		for (let job = jobs.shift(); job; job = jobs.shift()) {
@@ -455,7 +461,7 @@ async function simulate(n: number) {
 	);
 	await writes;
 	console.log(
-		`${n + 1}/${GAMES} ${game} ${players.map((p) => p.canton).join(",")} apertus=${runner.apertusScore} ${runner.finished ? "" : "UNFINISHED"}`,
+		`${n + 1}/${GAMES} ${game} ${players.map((p) => p.canton).join(",")} ${level} ${model} apertus=${runner.apertusScore} ${runner.finished ? "" : "UNFINISHED"}`,
 	);
 }
 
