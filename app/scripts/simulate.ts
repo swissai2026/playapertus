@@ -45,6 +45,16 @@ let random = mulberry32(SEED);
 const pick = <T>(items: readonly T[]): T => items[Math.floor(random() * items.length)] as T;
 const chance = (p: number) => random() < p;
 
+/** A pick in proportion to `weight`. */
+function weighted<T>(items: readonly T[], weight: (item: T) => number): T {
+	let r = random() * items.reduce((n, item) => n + weight(item), 0);
+	for (const item of items) {
+		r -= weight(item);
+		if (r <= 0) return item;
+	}
+	return items[items.length - 1] as T;
+}
+
 type Region = "gsw" | "fr" | "it" | "rm";
 
 function regionOf(code: CantonCode): Region {
@@ -144,14 +154,6 @@ const FAKE_MEANINGS: Record<Locale, string[]> = {
 	],
 };
 
-/** Fill-ins for Cliché when a player does not side with the crowd. */
-const WORDS: Record<Locale, string[]> = {
-	en: ["slow", "punctual", "rich", "polite", "quiet", "cheese", "late", "expensive"],
-	fr: ["lents", "ponctuels", "riches", "polis", "calmes", "fromage", "chers", "fiers"],
-	de: ["langsam", "pünktlich", "reich", "höflich", "ruhig", "Käse", "teuer", "stur"],
-	it: ["lenti", "puntuali", "ricchi", "gentili", "tranquilli", "formaggio", "cari", "testardi"],
-};
-
 const NAMES: Record<Region, string[]> = {
 	gsw: ["Heidi", "Ueli", "Reto", "Jonas", "Lea", "Nina", "Fabian", "Seraina", "Marco", "Anja", "Beat", "Corinne"],
 	fr: ["Noémie", "Léa", "Julien", "Maxime", "Chloé", "Loïc", "Camille", "Yannick", "Mathilde", "Bastien"],
@@ -170,13 +172,7 @@ interface SimPlayer extends GamePlayer {
 }
 
 function weightedCanton(): CantonCode {
-	const total = CANTONS.reduce((n, c) => n + c.population, 0);
-	let r = random() * total;
-	for (const c of CANTONS) {
-		r -= c.population;
-		if (r <= 0) return c.code;
-	}
-	return "ZH";
+	return weighted(CANTONS, (c) => c.population).code;
 }
 
 function population(): SimPlayer[] {
@@ -235,7 +231,7 @@ interface Hidden {
 		place: { canton: CantonCode; language: string };
 		word: { cantons?: CantonCode[] };
 		canton: CantonCode;
-		apertus: { word: string }[] | null | undefined;
+		apertus: { word: string; probability: number }[] | null | undefined;
 	};
 }
 
@@ -248,8 +244,9 @@ function move(game: GameId, view: View, state: Hidden, p: SimPlayer): unknown {
 			if (!writers.includes(p.id) || view.mine) return null;
 			if (game === "bluff") return { type: "write", text: pick(FAKE_MEANINGS[state.locale]) };
 			if (game === "cliche") {
-				const crowd = state.round.apertus ?? [];
-				return { type: "write", text: crowd.length && chance(0.55) ? pick(crowd.slice(0, 4)).word : pick(WORDS[state.locale]) };
+				// The words that fit the blank, as Apertus weighs them but flatter: people agree less than a model's top pick.
+				const words = state.round.apertus;
+				return words?.length ? { type: "write", text: weighted(words, (w) => Math.sqrt(w.probability)).word } : null;
 			}
 			const region = game === "impostor" ? (state.round.place.language as Region) : p.region;
 			return { type: "write", text: pick(LINES[region] ?? LINES[p.region]) };
