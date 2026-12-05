@@ -32,11 +32,10 @@ const GUTTER = "calc((100vw - 72rem) / 4 - 2.5rem)";
 function Doodles({ quiet }: { quiet: boolean }) {
 	if (quiet) return null;
 	const items = [
-		{ d: "M10 30 q10 -25 20 0 t20 0", side: "left", y: "52%", r: -12, c: "var(--s-accent)" },
+		{ d: "M10 30 q10 -25 20 0 t20 0", side: "left", y: "30%", r: -12, c: "var(--s-accent)" },
 		{ d: "M25 5 l6 14 15 1 -12 9 4 15 -13 -8 -13 8 4 -15 -12 -9 15 -1z", side: "right", y: "14%", r: 10, c: "var(--s-sun)" },
 		{ d: "M5 25 a20 20 0 1 0 40 0 a20 20 0 1 0 -40 0", side: "right", y: "62%", r: 0, c: "var(--s-pop)" },
-		{ d: "M5 40 L25 5 L45 40 Z", side: "left", y: "80%", r: 18, c: "var(--s-bot)" },
-		{ d: "M5 15 h40 M5 25 h40 M5 35 h40", side: "left", y: "22%", r: -6, c: "var(--s-good)" },
+		{ d: "M5 40 L25 5 L45 40 Z", side: "left", y: "74%", r: 18, c: "var(--s-bot)" },
 	] as const;
 	return (
 		<div className="pointer-events-none fixed inset-0 -z-10 hidden overflow-hidden min-[1400px]:block" aria-hidden>

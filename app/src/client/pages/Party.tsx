@@ -330,7 +330,7 @@ function ScreenSound() {
 				type="button"
 				aria-label={t.nav.music}
 				onClick={() => setOpen(true)}
-				className={cx("btn btn-plain -my-3 self-end p-2 hover:opacity-100", !music && "opacity-50")}
+				className={cx("btn btn-plain self-end p-2.5 hover:opacity-100", !music && "opacity-60")}
 			>
 				<Icon name="music" />
 			</button>
