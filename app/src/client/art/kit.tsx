@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import type { StyleSpec } from "../styles/styles";
 
-export type Tone = "accent" | "sun" | "pop" | "bot" | "good" | "raised";
+export type Tone = "accent" | "sun" | "pop" | "bot" | "good" | "raised" | "ink";
 
 const TONE: Record<Tone, string> = {
 	accent: "var(--s-accent)",
@@ -10,6 +10,7 @@ const TONE: Record<Tone, string> = {
 	bot: "var(--s-bot)",
 	good: "var(--s-good)",
 	raised: "var(--s-raised)",
+	ink: "var(--s-ink)",
 };
 
 /** How one style draws a shape: outlined and filled, or flat. */

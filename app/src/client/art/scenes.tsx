@@ -33,25 +33,35 @@ function person(k: Kit, x: number, y: number, s = 1) {
 	);
 }
 
+/** The Play Apertus robot in the style's own hand: ear pads, a screen face and a party hat. Stands on y + 34. */
 function bot(k: Kit, x: number, y: number, s = 1, mood: "awake" | "asleep" | "lost" = "awake") {
 	return k.g(
 		at(x, y, s),
 		<>
-			{k.line("M0 -24v-12")}
-			{k.disc(0, -40, 5, "sun")}
-			{k.rect(-20, 18, 40, 16, "bot")}
-			{k.rect(-26, -24, 52, 44, "bot")}
+			{k.path("M-12 -10L3 -32L11 -10Z", "sun")}
+			{k.line("M-7 -18L7 -20", { tone: "pop" })}
+			{k.disc(3, -33, 4, "accent")}
+			{k.rect(-32, 2, 10, 20, "pop")}
+			{k.rect(22, 2, 10, 20, "pop")}
+			{k.rect(-26, -10, 52, 44, "bot")}
+			{k.rect(-19, -3, 38, 30, "raised")}
 			{mood === "asleep" ? (
-				k.line("M-16 -4h10M6 -4h10")
+				<>
+					{k.line("M-13 9h8M5 9h8")}
+					{k.line("M-5 19h10")}
+				</>
 			) : mood === "lost" ? (
-				k.line("M-15 -9l8 8M-7 -9l-8 8M7 -9l8 8M15 -9l-8 8")
+				<>
+					{k.line("M-13 6l6 6M-7 6l-6 6M7 6l6 6M13 6l-6 6")}
+					{k.line("M-5 20h10")}
+				</>
 			) : (
 				<>
-					{k.disc(-11, -4, 6, "raised")}
-					{k.disc(11, -4, 6, "raised")}
+					{k.disc(-8, 9, 4, "ink")}
+					{k.line("M4 10q4 -5 8 0")}
+					{k.path("M-7 16q7 8 14 0z", "accent")}
 				</>
 			)}
-			{k.line(mood === "awake" ? "M-9 9q9 6 18 0" : "M-8 10h16")}
 		</>,
 	);
 }
