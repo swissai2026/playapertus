@@ -557,18 +557,19 @@ function Lenses({ lenses }: { lenses: Lens[] }) {
 			title={s ? t.atlas.finding.game.text(name(s.high), name(s.low)) : t.atlas.lensesTitle}
 			help={t.atlas.lensesHelp}
 		>
-			<ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+			{/* Four across when three would leave one card alone on the last row. */}
+			<ul className={cx("grid grid-cols-1 gap-3 sm:grid-cols-2", ordered.length % 3 === 1 ? "lg:grid-cols-4" : "lg:grid-cols-3")}>
 				{ordered.map((l) => {
 					const solid = l.n >= MIN_SAMPLE;
 					return (
 						<li key={l.game} className="flex gap-3 rounded-card bg-raised p-4">
 							<GameIcon game={l.game} className="size-10 shrink-0" />
 							<div className="min-w-0 flex-1 space-y-1.5">
-								<div className="flex items-baseline justify-between gap-2">
-									<span className="font-semibold leading-tight">{name(l)}</span>
+								<div className="font-semibold leading-tight">{name(l)}</div>
+								<div className="flex items-center gap-3">
 									<span className={cx("display text-3xl tabular-nums", !solid && "text-muted")}>{f.percent(l.score)}</span>
+									<Meter value={l.score} label={`${name(l)}: ${f.percent(l.score)} ${t.atlas.lens[l.game]}`} className="flex-1" />
 								</div>
-								<Meter value={l.score} label={`${name(l)}: ${f.percent(l.score)} ${t.atlas.lens[l.game]}`} />
 								<div className="text-muted text-sm">{t.atlas.lens[l.game]}</div>
 								<div className="text-muted text-xs">
 									{solid ? `${l.n} ${t.atlas.rounds}` : `${t.atlas.compare.notEnough} (${l.n})`}

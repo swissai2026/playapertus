@@ -306,9 +306,9 @@ export function HeatGrid({
 }
 
 /** One share from 0 to 1 as a filled track, coloured by how well Apertus did. */
-export function Meter({ value, label }: { value: number; label: string }) {
+export function Meter({ value, label, className }: { value: number; label: string; className?: string }) {
 	return (
-		<div className="h-2.5 rounded-pill bg-line/15" role="img" aria-label={label}>
+		<div className={cx("h-2.5 rounded-pill bg-line/15", className)} role="img" aria-label={label}>
 			<motion.div
 				className="h-full rounded-pill"
 				style={{ background: knowledge(value), boxShadow: EDGE }}
