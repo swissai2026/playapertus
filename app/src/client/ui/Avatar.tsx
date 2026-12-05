@@ -2,6 +2,7 @@ import { motion } from "motion/react";
 import { createContext, memo, type ReactNode, useContext, useMemo } from "react";
 import { useStyle } from "../styles/StyleProvider";
 import { cx } from "./core";
+import { Robot } from "./Robot";
 
 /** Deterministic pseudo-random numbers from a string seed. */
 function seeded(seed: string) {
@@ -63,114 +64,108 @@ export const Avatar = memo(function Avatar({ id, name, size = 48, bot = false, d
 	const mouth = Math.floor(r() * 4);
 	const shape = Math.floor(r() * 3);
 	const initial = (name.trim()[0] ?? "?").toUpperCase();
-	const fill = bot ? "var(--s-bot)" : `oklch(0.78 0.15 ${hue})`;
+	const fill = `oklch(0.78 0.15 ${hue})`;
 
 	let body: React.ReactNode;
-	switch (spec.avatar) {
-		case "geometric":
-			body = (
-				<>
-					<rect width="48" height="48" fill={bot ? "var(--s-bot)" : "var(--s-ink)"} />
-					{shape === 0 && <circle cx="24" cy="24" r="14" fill="var(--s-accent)" />}
-					{shape === 1 && <rect x="12" y="12" width="24" height="24" fill="var(--s-bg)" />}
-					{shape === 2 && <path d="M24 9 L39 37 L9 37 Z" fill="var(--s-accent)" />}
-					<text
-						x="24"
-						y="30"
-						textAnchor="middle"
-						fontSize="16"
-						fontWeight="800"
-						fill={shape === 1 ? "var(--s-ink)" : "var(--s-bg)"}
-						fontFamily="var(--s-font-display)"
-					>
-						{bot ? "AI" : initial}
-					</text>
-				</>
-			);
-			break;
-		case "pixel": {
-			const cells: React.ReactNode[] = [];
-			for (let y = 0; y < 6; y++) {
-				for (let x = 0; x < 3; x++) {
-					if (r() > 0.5) {
-						for (const xx of [x, 5 - x])
-							cells.push(
-								<rect key={`${xx}-${y}`} x={6 + xx * 6} y={6 + y * 6} width="6" height="6" fill={bot ? "var(--s-bot)" : "var(--s-ink)"} />,
-							);
+	if (bot) body = <Robot x={-2} y={-6} width={52} height={56} weight={26} />;
+	else
+		switch (spec.avatar) {
+			case "geometric":
+				body = (
+					<>
+						<rect width="48" height="48" fill={"var(--s-ink)"} />
+						{shape === 0 && <circle cx="24" cy="24" r="14" fill="var(--s-accent)" />}
+						{shape === 1 && <rect x="12" y="12" width="24" height="24" fill="var(--s-bg)" />}
+						{shape === 2 && <path d="M24 9 L39 37 L9 37 Z" fill="var(--s-accent)" />}
+						<text
+							x="24"
+							y="30"
+							textAnchor="middle"
+							fontSize="16"
+							fontWeight="800"
+							fill={shape === 1 ? "var(--s-ink)" : "var(--s-bg)"}
+							fontFamily="var(--s-font-display)"
+						>
+							{initial}
+						</text>
+					</>
+				);
+				break;
+			case "pixel": {
+				const cells: React.ReactNode[] = [];
+				for (let y = 0; y < 6; y++) {
+					for (let x = 0; x < 3; x++) {
+						if (r() > 0.5) {
+							for (const xx of [x, 5 - x])
+								cells.push(<rect key={`${xx}-${y}`} x={6 + xx * 6} y={6 + y * 6} width="6" height="6" fill={"var(--s-ink)"} />);
+						}
 					}
 				}
+				body = (
+					<>
+						<rect width="48" height="48" fill="var(--s-bg)" stroke={"var(--s-ink)"} strokeWidth="3" />
+						{cells}
+					</>
+				);
+				break;
 			}
-			body = (
-				<>
-					<rect width="48" height="48" fill="var(--s-bg)" stroke={bot ? "var(--s-bot)" : "var(--s-ink)"} strokeWidth="3" />
-					{cells}
-				</>
-			);
-			break;
-		}
-		case "cutout": {
-			const bumps = [10, 7, 14][shape] as number;
-			const zig = shape === 2;
-			const edge = scallops(24, 24, 21, bumps, zig);
-			body = (
-				<>
-					<path d={edge} transform="translate(2.5 2.5)" fill={fill} />
-					<path d={edge} fill={bot ? "var(--s-bot)" : "var(--s-ink)"} />
-					<Face eyes={eyes} mouth={mouth} color="var(--s-surface)" />
-					{bot && <path d="M24 3 V-3" stroke="var(--s-ink)" strokeWidth="2.5" strokeLinecap="round" />}
-				</>
-			);
-			break;
-		}
-		case "bauble": {
-			const paint = "var(--s-raised)";
-			body = (
-				<>
-					{bot ? (
-						<path d="M24 -5L27.5 6H20.5z" fill="var(--s-sun)" stroke="var(--s-ink)" strokeWidth="1.2" strokeLinejoin="round" />
-					) : (
+			case "cutout": {
+				const bumps = [10, 7, 14][shape] as number;
+				const zig = shape === 2;
+				const edge = scallops(24, 24, 21, bumps, zig);
+				body = (
+					<>
+						<path d={edge} transform="translate(2.5 2.5)" fill={fill} />
+						<path d={edge} fill={"var(--s-ink)"} />
+						<Face eyes={eyes} mouth={mouth} color="var(--s-surface)" />
+					</>
+				);
+				break;
+			}
+			case "bauble": {
+				const paint = "var(--s-raised)";
+				body = (
+					<>
 						<circle cx="24" cy="1" r="3" fill="none" stroke="var(--s-sun)" strokeWidth="1.6" />
-					)}
-					<circle cx="24" cy="27" r="19.5" fill={fill} stroke="var(--s-ink)" strokeWidth="1.5" />
-					<rect x="18.5" y="4" width="11" height="5.5" rx="1.5" fill="var(--s-sun)" stroke="var(--s-ink)" strokeWidth="1.2" />
-					{shape === 0 && (
-						<path
-							d="M10 39l3.5 -3 3.5 3 3.5 -3 3.5 3 3.5 -3 3.5 3 3.5 -3 3.5 3"
-							fill="none"
-							stroke={paint}
-							strokeWidth="2"
-							opacity="0.85"
-						/>
-					)}
-					{shape === 1 && (
-						<g fill={paint} opacity="0.85">
-							<circle cx="16" cy="39" r="1.8" />
-							<circle cx="24" cy="41" r="1.8" />
-							<circle cx="32" cy="39" r="1.8" />
-						</g>
-					)}
-					{shape === 2 && <path d="M9.5 15q14.5 -6 29 0" fill="none" stroke={paint} strokeWidth="2.5" opacity="0.85" />}
-					<path d="M8.5 23q1 -6.5 6 -10" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" opacity="0.5" />
-					<Face eyes={eyes} mouth={mouth} color="var(--s-ink)" />
-				</>
-			);
-			break;
+						<circle cx="24" cy="27" r="19.5" fill={fill} stroke="var(--s-ink)" strokeWidth="1.5" />
+						<rect x="18.5" y="4" width="11" height="5.5" rx="1.5" fill="var(--s-sun)" stroke="var(--s-ink)" strokeWidth="1.2" />
+						{shape === 0 && (
+							<path
+								d="M10 39l3.5 -3 3.5 3 3.5 -3 3.5 3 3.5 -3 3.5 3 3.5 -3 3.5 3"
+								fill="none"
+								stroke={paint}
+								strokeWidth="2"
+								opacity="0.85"
+							/>
+						)}
+						{shape === 1 && (
+							<g fill={paint} opacity="0.85">
+								<circle cx="16" cy="39" r="1.8" />
+								<circle cx="24" cy="41" r="1.8" />
+								<circle cx="32" cy="39" r="1.8" />
+							</g>
+						)}
+						{shape === 2 && <path d="M9.5 15q14.5 -6 29 0" fill="none" stroke={paint} strokeWidth="2.5" opacity="0.85" />}
+						<path d="M8.5 23q1 -6.5 6 -10" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" opacity="0.5" />
+						<Face eyes={eyes} mouth={mouth} color="var(--s-ink)" />
+					</>
+				);
+				break;
+			}
+			case "doodle": {
+				const blobs = [
+					"M24 3 C37 3 45 12 45 24 C45 37 36 45 24 45 C11 45 3 36 3 24 C3 11 12 3 24 3Z",
+					"M22 2 C35 1 46 10 45 25 C44 39 34 46 22 45 C9 44 2 35 3 22 C4 10 11 3 22 2Z",
+					"M25 3 C39 5 46 14 44 27 C42 40 31 46 20 44 C8 42 2 32 4 20 C6 9 14 2 25 3Z",
+				];
+				body = (
+					<>
+						<path d={blobs[shape]} fill={fill} stroke="var(--s-ink)" strokeWidth="3" />
+						<Face eyes={eyes} mouth={mouth} color="var(--s-ink)" />
+					</>
+				);
+			}
 		}
-		case "doodle": {
-			const blobs = [
-				"M24 3 C37 3 45 12 45 24 C45 37 36 45 24 45 C11 45 3 36 3 24 C3 11 12 3 24 3Z",
-				"M22 2 C35 1 46 10 45 25 C44 39 34 46 22 45 C9 44 2 35 3 22 C4 10 11 3 22 2Z",
-				"M25 3 C39 5 46 14 44 27 C42 40 31 46 20 44 C8 42 2 32 4 20 C6 9 14 2 25 3Z",
-			];
-			body = (
-				<>
-					<path d={blobs[shape]} fill={fill} stroke="var(--s-ink)" strokeWidth="3" />
-					<Face eyes={eyes} mouth={mouth} color="var(--s-ink)" />
-					{bot && <path d="M24 3 V-3 M24 -4 a2 2 0 1 0 0.1 0" stroke="var(--s-ink)" strokeWidth="2.5" fill="var(--s-accent)" />}
-				</>
-			);
-		}
-	}
 
 	return (
 		<motion.svg
