@@ -255,6 +255,7 @@ export const en = {
 			fewer: "fewer speakers",
 			more: "more speakers",
 			guess: "Cantons Apertus named, with the number of times",
+			border: "Language border between cantons (by main official language)",
 			misses: "Most common mix-ups",
 		},
 		lensesTitle: "Five ways to test it",

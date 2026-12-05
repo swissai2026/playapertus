@@ -60,11 +60,18 @@ export function Placements({ placements }: { placements: AtlasData["placements"]
 						tooltip={(code) => t.atlas.placements.tooltip(canton(code).name, from.get(code) ?? 0, named.get(code) ?? 0)}
 						pins={pins}
 						links={links}
+						languageBorders
 					/>
 					<ScaleLegend stops={[seq(0, FILL), seq(1, FILL)]} left={t.atlas.placements.fewer} right={t.atlas.placements.more} />
 					<p className="mt-2 flex items-center gap-2 text-muted text-xs">
 						<span className="inline-block size-3 rounded-full bg-bot" aria-hidden />
 						{t.atlas.placements.guess}
+					</p>
+					<p className="mt-1 flex items-center gap-2 text-muted text-xs">
+						<svg className="h-3 w-6 shrink-0" viewBox="0 0 24 12" aria-hidden>
+							<line x1="2" y1="6" x2="22" y2="6" stroke="var(--s-ink)" strokeWidth="3" strokeDasharray="2 6" strokeLinecap="round" />
+						</svg>
+						{t.atlas.placements.border}
 					</p>
 				</div>
 				<div>

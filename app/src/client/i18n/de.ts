@@ -257,6 +257,7 @@ export const de: Messages = {
 			fewer: "weniger Leute",
 			more: "mehr Leute",
 			guess: "Von Apertus genannte Kantone, mit Anzahl",
+			border: "Sprachgrenze zwischen Kantonen (nach wichtigster Amtssprache)",
 			misses: "Häufigste Verwechslungen",
 		},
 		lensesTitle: "Fünf Arten, sie zu testen",

@@ -257,6 +257,7 @@ export const fr: Messages = {
 			fewer: "moins de personnes",
 			more: "plus de personnes",
 			guess: "Cantons cités par Apertus, avec le nombre de fois",
+			border: "Frontière linguistique entre cantons (selon la langue officielle principale)",
 			misses: "Confusions les plus fréquentes",
 		},
 		lensesTitle: "Cinq façons de la tester",

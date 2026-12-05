@@ -2,7 +2,7 @@ import { geoMercator, geoPath } from "d3";
 import type { Feature, FeatureCollection, Geometry } from "geojson";
 import { motion } from "motion/react";
 import { type ReactNode, useMemo, useState } from "react";
-import { feature } from "topojson-client";
+import { feature, mesh } from "topojson-client";
 import type { GeometryCollection, Topology } from "topojson-specification";
 import { type CantonCode, canton, cantonByBfs } from "../../shared/cantons";
 import { cx } from "../ui/core";
@@ -17,6 +17,8 @@ const HEIGHT = 610;
 interface Shapes {
 	cantons: (Feature<Geometry> & { code: CantonCode })[];
 	lakes: Feature<Geometry>[];
+	/** Canton borders where the main official language changes. */
+	languageBorders: Geometry;
 	path: ReturnType<typeof geoPath>;
 	project: (lonLat: [number, number]) => [number, number];
 }
@@ -31,10 +33,13 @@ function shapes(): Shapes {
 		code: cantonByBfs(Number(f.id))?.code as CantonCode,
 	}));
 	const lakes = (feature(topo, topo.objects.lakes) as FeatureCollection).features;
+	const language = (g: { id?: string | number }) => cantonByBfs(Number(g.id))?.languages[0];
+	const languageBorders = mesh(topo, topo.objects.cantons, (a, b) => a !== b && language(a) !== language(b));
 	const projection = geoMercator().fitSize([WIDTH, HEIGHT], { type: "FeatureCollection", features: cantons });
 	cached = {
 		cantons,
 		lakes,
+		languageBorders,
 		path: geoPath(projection),
 		project: (p) => projection(p) as [number, number],
 	};
@@ -60,6 +65,8 @@ export interface SwissMapProps {
 	/** Lines between two points, e.g. a guess and the truth. */
 	links?: { from: [number, number]; to: [number, number]; tone: MapPin["tone"]; width?: number }[];
 	labels?: boolean;
+	/** Draw the borders between language regions (by each canton's main official language). */
+	languageBorders?: boolean;
 	className?: string;
 	ariaLabel: string;
 }
@@ -94,6 +101,7 @@ export function SwissMap({
 	pins = [],
 	links = [],
 	labels = false,
+	languageBorders = false,
 	className,
 	ariaLabel,
 }: SwissMapProps) {
@@ -144,6 +152,17 @@ export function SwissMap({
 						<path key={String(l.id)} d={s.path(l) ?? ""} fill="var(--s-surface)" opacity={0.9} />
 					))}
 				</g>
+				{languageBorders && (
+					<path
+						d={s.path(s.languageBorders) ?? ""}
+						fill="none"
+						stroke="var(--s-ink)"
+						strokeWidth={3}
+						strokeDasharray="2 6"
+						strokeLinecap="round"
+						pointerEvents="none"
+					/>
+				)}
 				{selected && (
 					<path
 						d={s.path(s.cantons.find((c) => c.code === selected) as Feature<Geometry>) ?? ""}
