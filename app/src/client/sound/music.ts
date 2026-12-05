@@ -316,7 +316,8 @@ export interface Countdown {
 
 const STEPS = 16;
 const BARS = 8;
-const LOOKAHEAD = 0.3;
+/** Seconds of music queued ahead of the clock. A hidden tab runs its timers about once a second, so it queues more. */
+const lookahead = () => (typeof document !== "undefined" && document.hidden ? 1.5 : 0.3);
 const LAYERS: Layer[] = ["pad", "lead", "bass", "drums"];
 
 export class Music {
@@ -394,7 +395,7 @@ export class Music {
 	}
 
 	/** Schedule every step that starts before `horizon` (context seconds). */
-	schedule(horizon = this.ctx.currentTime + LOOKAHEAD) {
+	schedule(horizon = this.ctx.currentTime + lookahead()) {
 		const s = this.song;
 		while (this.next < horizon) {
 			const pending = this.pending;
