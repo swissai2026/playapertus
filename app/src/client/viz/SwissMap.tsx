@@ -415,7 +415,11 @@ export function SwissMap({
 									y={y + (zoomable ? LABEL_PX / scale / 3 : 5)}
 									textAnchor="middle"
 									fill="var(--s-ink)"
-									opacity={0.8}
+									stroke="var(--s-surface)"
+									strokeWidth={zoomable ? 3 / scale : 3}
+									strokeOpacity={0.7}
+									strokeLinejoin="round"
+									paintOrder="stroke"
 								>
 									{c.code}
 								</text>
