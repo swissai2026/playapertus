@@ -124,6 +124,11 @@ async function main() {
 				if (writers.includes(me.id) && !view.mine) act({ type: "write", text: pick(game === "cliche" ? WORDS : LINES) });
 				break;
 			}
+			case "match": {
+				const options = (view.options as { key: string }[]).filter((o) => o.key !== view.own);
+				if (view.author !== me.id && options.length && view.mine === null) act({ type: "match", option: pick(options).key });
+				break;
+			}
 			case "guess": {
 				if (view.subject !== me.id && view.mine === null) act({ type: "guess", canton: pick(CANTONS) });
 				break;

@@ -85,11 +85,11 @@ export const en = {
 			},
 			telephone: {
 				rules: [
-					"A Swiss saying starts in one language.",
-					"Apertus translates it around the country, language by language.",
-					"Spot the step where the meaning got lost.",
+					"Write a sentence: a saying, a joke, something your grandmother says.",
+					"Apertus passes each one through the Swiss languages, one translation at a time.",
+					"Read what came out. Which sentence was it?",
 				],
-				score: "Points for finding where it broke.",
+				score: "+100 for each sentence you recognise. Apertus scores when its translations keep the meaning.",
 			},
 		},
 	},
@@ -200,8 +200,8 @@ export const en = {
 		},
 		telephone: {
 			writeTitle: "Write a sentence",
-			writeHelp: "A saying, a joke, something your grandmother says. Apertus will pass it through five languages.",
-			travelling: "Your sentences are travelling…",
+			writeHelp: "A saying, a joke, something your grandmother says. Apertus will pass it through the Swiss languages.",
+			travelling: (arrived: number, total: number) => `Your sentences are travelling… ${arrived}/${total} arrived`,
 			matchTitle: "Which sentence did this become?",
 			original: "Original",
 			result: "After the trip",
@@ -209,6 +209,10 @@ export const en = {
 			survived: "Meaning survived",
 			lost: "Lost in translation",
 			chain: "Route",
+			placeholder: "Something only a Swiss would say…",
+			yours: "That's yours! Can they still recognise it?",
+			saying: "Swiss saying",
+			by: (name: string) => `by ${name}`,
 		},
 	},
 	atlas: {

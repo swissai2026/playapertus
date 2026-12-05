@@ -81,14 +81,15 @@ export const GAMES: Record<GameId, GameMeta> = {
 			it: "Perso nella traduzione",
 		},
 		tagline: {
-			en: "Your sentence travels through five languages. Can you still recognise it?",
-			fr: "Ta phrase voyage à travers cinq langues. La reconnais-tu encore ?",
-			de: "Dein Satz reist durch fünf Sprachen. Erkennst du ihn noch?",
-			it: "La tua frase viaggia attraverso cinque lingue. La riconosci ancora?",
+			en: "Your sentence travels through the Swiss languages. Can you still recognise it?",
+			fr: "Ta phrase voyage à travers les langues suisses. La reconnais-tu encore ?",
+			de: "Dein Satz reist durch die Schweizer Sprachen. Erkennst du ihn noch?",
+			it: "La tua frase viaggia attraverso le lingue svizzere. La riconosci ancora?",
 		},
 		minPlayers: 2,
-		rounds: 1,
-		minutes: 5,
+		/** At most; one round per sentence that arrives. */
+		rounds: 4,
+		minutes: 7,
 	},
 };
 

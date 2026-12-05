@@ -15,7 +15,7 @@ const RULE_ICONS: Record<GameId, [IconName, IconName, IconName]> = {
 	bluff: ["word", "pen", "eye"],
 	wherefrom: ["pen", "map", "star"],
 	cliche: ["word", "pen", "bot"],
-	telephone: ["word", "swap", "eye"],
+	telephone: ["pen", "swap", "eye"],
 };
 
 /** Name, three rules and what scores. The same shape for every game. */

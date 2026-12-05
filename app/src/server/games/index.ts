@@ -3,6 +3,7 @@ import type { AnyGameServer } from "../engine";
 import { bluff } from "./bluff";
 import { cliche } from "./cliche";
 import { impostor } from "./impostor";
+import { telephone } from "./telephone";
 import { wherefrom } from "./wherefrom";
 
 export const GAME_SERVERS: Record<GameId, AnyGameServer> = {
@@ -10,5 +11,5 @@ export const GAME_SERVERS: Record<GameId, AnyGameServer> = {
 	bluff,
 	wherefrom,
 	cliche,
-	telephone: impostor,
+	telephone,
 };

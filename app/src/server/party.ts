@@ -404,7 +404,7 @@ export class Party extends Server<Env> {
 			kind: "game",
 			game: stage.game,
 			round: runner.round,
-			rounds: GAMES[stage.game].rounds,
+			rounds: runner.rounds,
 			phase: runner.phase,
 			deadline: runner.deadline,
 			duration: runner.phaseMs,

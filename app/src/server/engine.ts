@@ -68,6 +68,8 @@ export interface GameServer<S, A> {
 	/** Someone connected or dropped; a phase may now be complete. */
 	roster?(state: S, ctx: GameContext<S>): S;
 	round(state: S): number;
+	/** Rounds in this game, when it depends on the players (defaults to the game's metadata). */
+	rounds?(state: S): number;
 	/** Name of the current phase, for clients (transitions, sounds). */
 	phase(state: S): string;
 	finished(state: S): boolean;

@@ -1,4 +1,4 @@
-import type { GameId } from "../shared/games";
+import { GAMES, type GameId } from "../shared/games";
 import type { Apertus } from "./apertus";
 import { type AnyGameServer, type EvidenceDraft, type EvidencePatch, type GameContext, type GamePlayer, mulberry32 } from "./engine";
 
@@ -76,6 +76,10 @@ export class GameRunner {
 
 	get round(): number {
 		return this.game.round(this.state);
+	}
+
+	get rounds(): number {
+		return this.game.rounds?.(this.state) ?? GAMES[this.id].rounds;
 	}
 
 	get phase(): string {
