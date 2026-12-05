@@ -323,9 +323,9 @@ export const de: Messages = {
 			lead: (name: string) => `${name} übernimmt die Führung!`,
 			pass: (name: string, other: string) => `${name} überholt ${other}!`,
 			jump: (name: string, from: number, to: number) => `${name} springt von ${ordinal(from)} auf ${ordinal(to)}!`,
-			streakCall: (name: string, n: number) => `${name} punktet seit ${n} Runden in Folge`,
+			streakCall: (name: string, n: number) => `${name}: ${n} starke Runden in Folge`,
 			best: (name: string, gain: number) => `${name} holt die meisten Punkte: +${gain}`,
-			streak: (n: number) => `${n} Runden in Folge`,
+			streak: (n: number) => `${n} starke Runden in Folge`,
 			youAre: (place: number) => `Du bist auf ${ordinal(place)}`,
 			up: (n: number) => (n === 1 ? "1 Platz gewonnen" : `${n} Plätze gewonnen`),
 			down: (n: number) => (n === 1 ? "1 Platz verloren" : `${n} Plätze verloren`),
@@ -334,7 +334,7 @@ export const de: Messages = {
 			ahead: (n: number, name: string) => `${pts(n)} vor ${name}`,
 			leadBy: (n: number, name: string) => `Du liegst ${pts(n)} vor ${name}`,
 			announce: (place: number, was: number, score: number) =>
-				`Du bist auf ${ordinal(place)} mit ${pts(score)}${place === was ? "" : ` (vorher ${ordinal(was)})`}.`,
+				`Du bist auf ${ordinal(place)}, ${pts(score)}${place === was ? "" : ` (vorher ${ordinal(was)})`}.`,
 			gained: (n: number) => `Gewinn: ${pts(n)}`,
 		},
 		finale: {
@@ -344,7 +344,8 @@ export const de: Messages = {
 			caught: "Apertus erwischt",
 			fooled: "Apertus ausgetrickst",
 			tied: "punktgleich",
-			finished: (place: number, score: number) => `Du hast ${ordinal(place)} mit ${pts(score)} belegt.`,
+			drumroll: "Und auf Platz 1…",
+			finished: (place: number, score: number) => `Du landest auf ${ordinal(place)}: ${pts(score)}.`,
 		},
 	},
 	games: {

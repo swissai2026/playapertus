@@ -6,24 +6,25 @@ import { LEVELS, type Level } from "../../shared/levels";
 import { pick } from "../../shared/locale";
 import { knownModel, MODEL_SIZES, MODEL_VERSIONS, type ModelSize, type ModelVersion, modelOf, parseModel } from "../../shared/models";
 import type { PlayerView, RoomView } from "../../shared/protocol";
-import { isRoomCode, startProblem } from "../../shared/protocol";
-import { encodeResult } from "../../shared/result";
+import { BOARD_PHASE, isRoomCode, startProblem } from "../../shared/protocol";
 import { Art, GameArt } from "../art/scenes";
 import { GAME_VIEWS } from "../games";
 import { ExampleRound } from "../games/ExampleRound";
 import { Intro } from "../games/Intro";
 import { DOCK_CLEARANCE, ModelTag, PhaseHint, ReactionDock, ReactionLayer, ScreenContext } from "../games/kit";
+import { Podium } from "../games/Podium";
+import { Scoreboard } from "../games/Scoreboard";
 import { LocaleScope, useLocale, useT } from "../i18n";
 import { useMedia } from "../lib/media";
 import { type PartyHandle, useParty } from "../lib/party";
-import { getSettings, setAutoMusic, updateSettings } from "../lib/settings";
+import { getSettings, setAutoMusic } from "../lib/settings";
 import { sound } from "../sound/engine";
 import { type Moment, moodFor, nextMoodChange, tensionWindow, timeLeft } from "../sound/schedule";
 import { useBorrowedLook, useStyle } from "../styles/StyleProvider";
 import { Avatar, AvatarHues } from "../ui/Avatar";
 import { GROUND } from "../ui/Backdrop";
 import { Button, Card, Chip, cx, DOT, FitHeight, Label, Segmented, Spinner, Swap } from "../ui/core";
-import { CountUp, celebrate, QrCode, Toast, useFlash } from "../ui/feedback";
+import { CountUp, QrCode, Toast } from "../ui/feedback";
 import { Icon } from "../ui/icons";
 import { ProfileSheet } from "../ui/ProfileSheet";
 import { SettingsSheet, Shell } from "../ui/Shell";
@@ -183,13 +184,15 @@ function usePhaseSound(room: RoomView, skew: number, musicByDefault: boolean) {
 	const duration = game?.duration ?? null;
 	const deadline = game?.deadline ?? null;
 
+	// The reveal and the scoreboard bring their own sounds.
+	const quiet = phase === "reveal" || phase === BOARD_PHASE;
+	// biome-ignore lint/correctness/useExhaustiveDependencies: `key` marks the moment the phase begins
 	useEffect(() => {
-		if (phase && phase !== "reveal") sound.play("phase");
+		if (phase && !quiet) sound.play("phase");
 	}, [key]);
 
 	const entered = useRef({ key, at: Date.now() });
 	const kind = stage.kind;
-	// biome-ignore lint/correctness/useExhaustiveDependencies: `key` marks the moment the phase begins
 	useEffect(() => {
 		if (entered.current.key !== key) entered.current = { key, at: Date.now() };
 		const moment: Moment =
@@ -204,9 +207,9 @@ function usePhaseSound(room: RoomView, skew: number, musicByDefault: boolean) {
 		const update = () => {
 			const left = timeLeft(moment.kind === "game" ? deadline : null, Date.now(), skew);
 			const since = Date.now() - entered.current.at;
-			const mood = moodFor(moment, left, since);
+			const mood = phase === BOARD_PHASE ? "scoreboard" : moodFor(moment, left, since);
 			sound.setMood(mood, mood === "tension" && left !== null ? { msLeft: left, windowMs: tensionWindow(duration) } : undefined);
-			const wait = nextMoodChange(moment, left, since);
+			const wait = phase === BOARD_PHASE ? null : nextMoodChange(moment, left, since);
 			if (wait !== null) timer = window.setTimeout(update, wait + 20);
 		};
 		update();
@@ -214,19 +217,20 @@ function usePhaseSound(room: RoomView, skew: number, musicByDefault: boolean) {
 	}, [key, kind, phase, duration, deadline, skew]);
 
 	useEffect(() => {
-		const left = timeLeft(phase && phase !== "reveal" ? deadline : null, Date.now(), skew);
+		const left = timeLeft(phase && !quiet ? deadline : null, Date.now(), skew);
 		if (left === null || left <= 0) return;
 		const timer = window.setTimeout(() => sound.play("timeup"), left);
 		return () => window.clearTimeout(timer);
-	}, [phase, deadline, skew]);
+	}, [phase, quiet, deadline, skew]);
 }
 
 function StageContent({ room, party, me, screen }: { room: RoomView; party: PartyHandle; me: PlayerView | null; screen: boolean }) {
 	const stage = room.stage;
 	usePhaseSound(room, party.skew, screen || me?.host === true);
 	if (stage.kind === "lobby") return screen ? <ScreenLobby room={room} /> : <Lobby room={room} party={party} me={me} />;
-	if (stage.kind === "podium") return <Podium room={room} party={party} me={me} screen={screen} />;
+	if (stage.kind === "podium") return <Podium room={room} stage={stage} party={party} me={me} screen={screen} />;
 	if (stage.kind === "intro") return <Intro room={room} stage={stage} party={party} me={me} screen={screen} />;
+	if (stage.board) return <Scoreboard room={room} stage={stage} board={stage.board} party={party} me={me} screen={screen} />;
 	const View = GAME_VIEWS[stage.game];
 	if (!stage.view) return <Spinner />;
 	return (
@@ -628,150 +632,6 @@ function ScreenLobby({ room }: { room: RoomView }) {
 				</div>
 			) : (
 				<PlayerGrid room={room} me={null} big />
-			)}
-		</div>
-	);
-}
-
-/** One line to send to friends: the game, your place and whether you beat Apertus, with the way to play. */
-function ShareResult({
-	game,
-	rows,
-	me,
-}: {
-	game: GameId;
-	rows: { id: string; score: number; bot: boolean; place: number }[];
-	me: PlayerView;
-}) {
-	const t = useT();
-	const locale = useLocale();
-	const [toast, setToast] = useFlash();
-	const place = rows.find((r) => r.id === me.id)?.place ?? rows.length;
-	const apertus = rows.find((r) => r.bot)?.score ?? 0;
-	const mine = rows.find((r) => r.id === me.id)?.score ?? 0;
-	const share = async () => {
-		const text = t.party.shareText(pick(GAMES[game].name, locale), place, rows.length, mine > apertus);
-		const url = `${window.location.origin}/r/${encodeResult({ game, place, of: rows.length, beat: mine > apertus, locale, name: me.name })}`;
-		if (navigator.share) {
-			await navigator.share({ text, url }).catch(() => {});
-			return;
-		}
-		await navigator.clipboard?.writeText(`${text} ${url}`);
-		setToast(t.party.copied);
-	};
-	return (
-		<>
-			<Button variant="ghost" className="w-full" onClick={share}>
-				<Icon name="share" /> {t.party.share}
-			</Button>
-			<Toast message={toast} />
-		</>
-	);
-}
-
-function Podium({ room, party, me, screen }: { room: RoomView; party: PartyHandle; me: PlayerView | null; screen: boolean }) {
-	const t = useT();
-	const locale = useLocale();
-	const spec = useStyle();
-	const stage = room.stage;
-	const standings = stage.kind === "podium" ? stage.standings : [];
-	const apertus = stage.kind === "podium" ? stage.apertusScore : 0;
-	const best = standings[0]?.score;
-	const winners = standings.filter((s) => s.score === best);
-	const apertusWins = best === undefined || apertus > best;
-	const max = Math.max(apertus, ...standings.map((s) => s.score), 1);
-	const sorted = [
-		...standings.map((s) => ({ ...s, bot: false })),
-		{ id: "apertus", name: t.party.apertus, score: apertus, bot: true },
-	].sort((a, b) => b.score - a.score);
-	// Equal scores share a place: 1, 2, 2, 4.
-	const rows = sorted.map((r) => ({ ...r, place: 1 + sorted.filter((o) => o.score > r.score).length }));
-
-	const game = stage.kind === "podium" ? stage.game : null;
-	useEffect(() => {
-		const known = getSettings().known;
-		if (game && !known.includes(game)) updateSettings({ known: [...known, game] });
-	}, [game]);
-
-	useEffect(() => {
-		const timer = window.setTimeout(() => {
-			sound.play(apertusWins ? "lose" : "win");
-			if (!apertusWins) celebrate("big");
-		}, 600);
-		return () => window.clearTimeout(timer);
-	}, [apertusWins]);
-
-	return (
-		<div className="space-y-6">
-			<div className="text-center">
-				<div className="label">{stage.kind === "podium" && pick(GAMES[stage.game].name, locale)}</div>
-				<ModelTag model={room.model} className="mt-2" />
-				{screen && (
-					<div className="my-6 flex justify-center gap-8">
-						{(apertusWins ? [{ id: "apertus", name: t.party.apertus, bot: true }] : winners.map((w) => ({ ...w, bot: false }))).map(
-							(w, i) => (
-								<motion.div
-									key={w.id}
-									className="relative"
-									initial={{ scale: 0, rotate: -25, y: 60 }}
-									animate={{ scale: 1, rotate: 0, y: 0 }}
-									transition={{ ...spec.motion.snap, delay: 0.5 + i * 0.2 }}
-								>
-									<Avatar id={w.id} name={w.name} size={176} bot={w.bot} />
-									{!w.bot && (
-										<span className="absolute -top-3 -right-3 grid size-16 place-items-center rounded-pill bg-sun text-on-sun shadow-glow">
-											<Icon name="medal" className="size-9" />
-										</span>
-									)}
-								</motion.div>
-							),
-						)}
-					</div>
-				)}
-				<h2 className={cx("text-5xl", screen && "text-balance text-8xl")}>
-					{apertusWins ? t.party.apertusWins : t.party.winner(winners.map((w) => w.name))}
-				</h2>
-			</div>
-			<ul className={cx("space-y-3", screen && "space-y-5")}>
-				{rows.map((r, i) => (
-					<motion.li
-						key={r.id}
-						className="flex items-center gap-3"
-						initial={{ opacity: 0, x: -40 }}
-						animate={{ opacity: 1, x: 0 }}
-						transition={{ ...spec.motion.enter, delay: 0.15 * (rows.length - i) }}
-					>
-						<span className={cx("display w-8 text-right text-2xl", screen && "w-12 text-4xl")}>{r.place}</span>
-						<Avatar id={r.id} name={r.name} size={screen ? 72 : 44} bot={r.bot} />
-						<div className="flex-1">
-							<div className={cx("font-bold", screen && "text-3xl", r.id === me?.id && "text-accent-ink")}>{r.name}</div>
-							<motion.div
-								className={cx("mt-1 h-3 rounded-pill", screen && "h-5", r.bot ? "bg-bot" : r.place === 1 ? "bg-accent" : "bg-pop")}
-								initial={{ width: 0 }}
-								animate={{ width: `${Math.max(4, (r.score / max) * 100)}%` }}
-								transition={{ duration: 1, delay: 0.2 + 0.15 * (rows.length - i), ease: [0.2, 0.8, 0.2, 1] }}
-							/>
-						</div>
-						<span className={cx("display text-2xl tabular-nums", screen && "text-5xl")}>
-							<CountUp value={r.score} />
-						</span>
-					</motion.li>
-				))}
-			</ul>
-			{me && !screen && stage.kind === "podium" && <ShareResult game={stage.game} rows={rows} me={me} />}
-			{me?.host && stage.kind === "podium" && (
-				<div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-					<Button
-						size="lg"
-						cue="phase"
-						onClick={() => party.send({ t: "start", game: stage.game, level: room.level, model: knownModel(room.model) })}
-					>
-						{t.party.playAgain}
-					</Button>
-					<Button size="lg" variant="plain" onClick={() => party.send({ t: "lobby" })}>
-						{t.party.otherGame}
-					</Button>
-				</div>
 			)}
 		</div>
 	);

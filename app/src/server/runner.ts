@@ -1,8 +1,8 @@
 import { GAMES, type GameId } from "../shared/games";
 import { DEFAULT_LEVEL, type Level } from "../shared/levels";
+import { BOARD_MS, BOARD_PHASE, type Board, type PlayerCard } from "../shared/protocol";
 import type { Apertus } from "./apertus";
 import { scaled } from "./clock";
-import { BOARD_MS, BOARD_PHASE, type Board, type PlayerCard } from "../shared/protocol";
 import {
 	type AnyGameServer,
 	type EvidenceDraft,
@@ -43,6 +43,12 @@ interface PendingJob {
 interface RoundResult {
 	gains: Record<string, number>;
 	apertus: number;
+}
+
+/** A round counts towards a streak when the player scored at least half of the best human score of that round. */
+function goodRound(result: RoundResult, id: string): boolean {
+	const gain = result.gains[id] ?? 0;
+	return gain > 0 && gain * 2 >= Math.max(...Object.values(result.gains));
 }
 
 /** Runs one game from its events. Pure apart from the effects it is given. */
@@ -115,10 +121,10 @@ export class GameRunner {
 		return this.phase === "reveal" ? this.banked : this.scores;
 	}
 
-	/** Rounds in a row, up to the last scoreboard, in which the player scored. */
+	/** Good rounds in a row, up to the last scoreboard: rounds in which the player scored at least half of the round's best. */
 	streak(id: string): number {
 		let n = 0;
-		for (let i = this.results.length - 1; i >= 0 && (this.results[i]?.gains[id] ?? 0) > 0; i--) n += 1;
+		for (let i = this.results.length - 1; i >= 0 && goodRound(this.results[i] as RoundResult, id); i--) n += 1;
 		return n;
 	}
 
@@ -199,7 +205,10 @@ export class GameRunner {
 		}
 	}
 
-	/** After a reveal: bank the round's points and show the scoreboard. False when the round scored nothing. */
+	/**
+	 * After a reveal: bank the round's points and show the scoreboard. False when the round scored
+	 * nothing, and after the last round, whose points the podium reveals.
+	 */
 	private openBoard(at: number): boolean {
 		const gains: Record<string, number> = {};
 		for (const [id, score] of Object.entries(this.scores)) {
@@ -211,6 +220,7 @@ export class GameRunner {
 		this.banked = { ...this.scores };
 		this.bankedApertus = this.apertusScore;
 		if (Object.keys(gains).length === 0 && apertus === 0) return false;
+		if (this.round >= this.rounds) return false;
 		this.scoring = true;
 		this.phaseMs = scaled(BOARD_MS);
 		this.deadline = at + this.phaseMs;
@@ -251,8 +261,9 @@ export class GameRunner {
 				this.apertusScore += points;
 			},
 			versus: (id, outcome) => {
-				const own = (this.tally[id] ??= { caught: 0, fooled: 0 });
+				const own = this.tally[id] ?? { caught: 0, fooled: 0 };
 				own[outcome] += 1;
+				this.tally[id] = own;
 			},
 			emit: (draft) => {
 				this.emitted += 1;

@@ -228,6 +228,8 @@ function maybeReveal(state: State, ctx: Ctx, force = false): State {
 	for (const id of right) state.points[id] = MATCH_POINTS;
 	for (const [id, n] of Object.entries(state.points)) ctx.award(id, n);
 	ctx.awardApertus(right.length * KEPT_POINTS);
+	const author = current(state).author;
+	if (author !== SAYING && Object.keys(state.votes).length > 0 && !survived(state)) ctx.versus(author, "fooled");
 	record(state, right, ctx);
 	state.phase = "reveal";
 	ctx.deadline(REVEAL_MS);

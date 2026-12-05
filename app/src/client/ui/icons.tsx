@@ -40,6 +40,7 @@ const PATHS = {
 	swap: "M4 8h13l-3-3 M20 16H7l3 3",
 	flag: "M5 21V4 M5 4h13l-3 4.5 3 4.5H5",
 	info: "M12 21a9 9 0 1 1 0-18a9 9 0 1 1 0 18 M12 11v6 M12 7.5h.01",
+	up: "M12 19V6 M6 11.5 12 5.5l6 6",
 } as const;
 
 export type IconName = keyof typeof PATHS;

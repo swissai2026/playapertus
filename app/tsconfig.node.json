@@ -16,6 +16,7 @@
 		"src/shared",
 		"src/client/i18n/??.ts",
 		"src/client/sound/schedule.ts",
+		"src/client/games/ranking.ts",
 		"data"
 	]
 }

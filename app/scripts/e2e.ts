@@ -17,6 +17,7 @@
  * FAKE_APERTUS=0 and TIME_SCALE=1 in the environment play against the real model in real time.
  */
 import { type ChildProcess, spawn } from "node:child_process";
+import { rmSync } from "node:fs";
 import { type Browser, chromium, type Page } from "playwright";
 import { de } from "../src/client/i18n/de";
 import { en } from "../src/client/i18n/en";
@@ -201,6 +202,7 @@ export async function playGame(browser: Browser, game: GameId, options: Options)
 		host.on("framenavigated", (f) => f === host.mainFrame() && log("  page navigated:", new URL(f.url()).pathname));
 
 		const seen = new Set<string>();
+		let boards = 0;
 		const deadline = Date.now() + 4 * 60_000;
 		let finished = false;
 		/** One look at the screen: do whatever the current phase asks of the host. Returns true at the podium. */
@@ -273,6 +275,24 @@ export async function playGame(browser: Browser, game: GameId, options: Options)
 						if (flagged) await audit_("flagged");
 					} else await shoot("reveal");
 					await audit_("reveal");
+				}
+			}
+			// The scoreboard lasts a second or two on the test server: both views are shot at once, without waiting
+			// for animations, and a shot only counts if the board was still up. Two boards are kept and audited.
+			if (current.endsWith("-scores") && !seen.has(current) && boards < 2) {
+				seen.add(current);
+				const file = `${out}/${String(shot + 1).padStart(2, "0")}-scores.png`;
+				const tv = file.replace(".png", "-tv.png");
+				await Promise.all([host.screenshot({ path: file }), screen?.screenshot({ path: tv })]);
+				if ((await stageOf()) === current) {
+					shot += 1;
+					boards += 1;
+					log(`${((Date.now() - started) / 1000).toFixed(1)}s`, file);
+					await audit_("scores");
+				} else {
+					rmSync(file, { force: true });
+					rmSync(tv, { force: true });
+					log("  the scoreboard ended before its screenshot");
 				}
 			}
 			if (await host.getByRole("button", { name: t.party.playAgain }).count()) {
