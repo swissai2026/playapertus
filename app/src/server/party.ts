@@ -1,0 +1,380 @@
+import { type Connection, type ConnectionContext, Server, type WSMessage } from "partyserver";
+import type { Evidence } from "../shared/evidence";
+import { GAMES, type GameId } from "../shared/games";
+import {
+	type ClientMessage,
+	clientMessageSchema,
+	type ErrorCode,
+	type PlayerView,
+	type Profile,
+	type RoomView,
+	type ServerMessage,
+	type StageView,
+	type Standing,
+} from "../shared/protocol";
+import { type Apertus, createApertus } from "./apertus";
+import { amendEvidence, recordCall, recordEvidence, recordGame, upsertPlayer } from "./db/store";
+import type { EvidenceDraft, EvidencePatch, GamePlayer, Viewer } from "./engine";
+import { GAME_SERVERS } from "./games";
+import { playerIdFromSecret } from "./identity";
+import { type GameEvent, GameRunner } from "./runner";
+
+interface PlayerRecord extends Profile {
+	id: string;
+	joinedAt: number;
+	/** Total points across games in this party. */
+	total: number;
+}
+
+type Stage =
+	| { kind: "lobby" }
+	/** The running game lives in memory as a GameRunner, rebuilt from its log. */
+	| { kind: "game"; game: GameId; id: string; startedAt: number }
+	| { kind: "podium"; game: GameId; standings: Standing[]; apertus: number };
+
+interface RoomState {
+	createdAt: number;
+	players: Record<string, PlayerRecord>;
+	kicked: string[];
+	stage: Stage;
+}
+
+interface ConnState {
+	player: string | null;
+}
+
+const EMPTY = (): RoomState => ({ createdAt: Date.now(), players: {}, kicked: [], stage: { kind: "lobby" } });
+
+const ROOM_KEY = "room";
+/** Game events are stored one per key (`log:000042`) so recording one is O(1). */
+const LOG_PREFIX = "log:";
+const logKey = (n: number) => `${LOG_PREFIX}${String(n).padStart(6, "0")}`;
+
+/** One party: its players, the running game and its timers. */
+export class Party extends Server<Env> {
+	static override options = { hibernate: true };
+
+	private room: RoomState = EMPTY();
+	private apertus!: Apertus;
+	private runner: GameRunner | null = null;
+	/** Evidence writes in order, so an amendment never lands before its insert. */
+	private writes: Promise<unknown> = Promise.resolve();
+
+	override onStart() {
+		this.apertus = createApertus(this.env, (call) => {
+			const game = this.room.stage.kind === "lobby" ? null : this.room.stage.game;
+			this.ctx.waitUntil(recordCall(this.env.DB, call, { party: this.name, game }).catch(console.error));
+		});
+		this.room = this.ctx.storage.kv.get<RoomState>(ROOM_KEY) ?? EMPTY();
+		const stage = this.room.stage;
+		if (stage.kind === "game") {
+			const log = [...this.ctx.storage.kv.list<GameEvent>({ prefix: LOG_PREFIX })].map(([, event]) => event);
+			this.runner = GameRunner.replay(
+				stage.id,
+				stage.game,
+				GAME_SERVERS[stage.game],
+				this.apertus,
+				this.effects(stage.id, log.length),
+				log,
+			);
+			this.runner.resumePending();
+		}
+	}
+
+	override async onConnect(connection: Connection<ConnState>, { request }: ConnectionContext) {
+		const url = new URL(request.url);
+		const secret = url.searchParams.get("secret");
+		const player = secret && url.searchParams.get("role") !== "screen" ? await playerIdFromSecret(secret) : null;
+		if (player && this.room.kicked.includes(player)) {
+			this.send(connection, { t: "error", code: "kicked" });
+			connection.close(4003, "kicked");
+			return;
+		}
+		connection.setState({ player });
+		if (player && this.runner && this.room.players[player]) await this.step((r) => r.roster(this.gamePlayers()));
+		else this.sendRoom(connection);
+	}
+
+	override async onClose(connection: Connection<ConnState>) {
+		const player = connection.state?.player;
+		if (player && this.runner) await this.step((r) => r.roster(this.gamePlayers(connection)));
+		else this.broadcastRoom();
+	}
+
+	override async onMessage(connection: Connection<ConnState>, raw: WSMessage) {
+		if (typeof raw !== "string") return;
+		let parsed: ClientMessage;
+		try {
+			parsed = clientMessageSchema.parse(JSON.parse(raw));
+		} catch {
+			return this.send(connection, { t: "error", code: "bad-action" });
+		}
+		const error = await this.handle(connection.state?.player ?? null, parsed);
+		if (error) this.send(connection, { t: "error", code: error });
+	}
+
+	override async onAlarm() {
+		const deadline = this.runner?.deadline;
+		if (deadline === null || deadline === undefined) return;
+		if (deadline > Date.now() + 50) {
+			await this.ctx.storage.setAlarm(deadline);
+			return;
+		}
+		await this.step((r) => r.timeout());
+	}
+
+	private async handle(player: string | null, msg: ClientMessage): Promise<ErrorCode | null> {
+		if (msg.t === "react") {
+			if (player) this.broadcast(JSON.stringify({ t: "react", from: player, reaction: msg.reaction } satisfies ServerMessage));
+			return null;
+		}
+		if (!player) return "bad-action";
+
+		if (msg.t === "profile") {
+			const existing = this.room.players[player];
+			const record: PlayerRecord = { ...msg.profile, id: player, joinedAt: existing?.joinedAt ?? Date.now(), total: existing?.total ?? 0 };
+			this.room.players[player] = record;
+			this.ctx.waitUntil(upsertPlayer(this.env.DB, record).catch(console.error));
+			if (this.runner) {
+				await this.step((r) => {
+					r.roster(this.gamePlayers());
+					if (!existing) r.join(player);
+				});
+			} else await this.commit();
+			return null;
+		}
+
+		if (msg.t === "act") {
+			const runner = this.runner;
+			if (!runner) return "bad-action";
+			const action = GAME_SERVERS[runner.id].actions.safeParse(msg.action);
+			if (!action.success) return "bad-action";
+			await this.step((r) => r.act(player, action.data));
+			return null;
+		}
+
+		if (this.hostId() !== player) return "not-host";
+
+		switch (msg.t) {
+			case "start":
+				return this.startGame(msg.game);
+			case "skip":
+				await this.step((r) => r.timeout());
+				return null;
+			case "lobby":
+				this.endGame();
+				this.room.stage = { kind: "lobby" };
+				await this.commit();
+				return null;
+			case "kick": {
+				if (msg.player === player) return "bad-action";
+				delete this.room.players[msg.player];
+				this.room.kicked.push(msg.player);
+				for (const c of this.getConnections<ConnState>()) {
+					if (c.state?.player === msg.player) {
+						this.send(c, { t: "error", code: "kicked" });
+						c.close(4003, "kicked");
+					}
+				}
+				if (this.runner) await this.step((r) => r.roster(this.gamePlayers()));
+				else await this.commit();
+				return null;
+			}
+		}
+	}
+
+	private async startGame(game: GameId): Promise<ErrorCode | null> {
+		if (this.activePlayers().length < GAMES[game].minPlayers) return "not-enough-players";
+		this.endGame();
+		const stage = { kind: "game" as const, game, id: crypto.randomUUID(), startedAt: Date.now() };
+		this.room.stage = stage;
+		this.runner = new GameRunner(stage.id, game, GAME_SERVERS[game], this.apertus, this.effects(stage.id));
+		await this.step((r) => r.start(this.gamePlayers()));
+		return null;
+	}
+
+	/** Drop the running game; late async results then have nowhere to land. */
+	private endGame() {
+		this.runner = null;
+		for (const [key] of this.ctx.storage.kv.list({ prefix: LOG_PREFIX })) this.ctx.storage.kv.delete(key);
+	}
+
+	private effects(gameId: string, recorded = 0) {
+		return {
+			record: (event: GameEvent) => {
+				this.ctx.storage.kv.put(logKey(recorded), event);
+				recorded += 1;
+			},
+			run: (job: number, work: () => Promise<unknown>) => {
+				this.ctx.waitUntil(
+					work().then(
+						(value) => this.settle(gameId, job, true, value),
+						(error) => {
+							console.error("game job failed", error);
+							return this.settle(gameId, job, false, String(error));
+						},
+					),
+				);
+			},
+			emit: (id: string, draft: EvidenceDraft) => this.emit(id, draft),
+			amend: (id: string, patch: EvidencePatch) => this.write(() => amendEvidence(this.env.DB, id, patch)),
+		};
+	}
+
+	private async settle(gameId: string, job: number, ok: boolean, value: unknown) {
+		const stage = this.room.stage;
+		if (stage.kind !== "game" || stage.id !== gameId) return;
+		await this.step((r) => r.settle(job, ok, value));
+	}
+
+	/** Apply inputs to the running game, then handle its end, timers and broadcast. */
+	private async step(fn: (runner: GameRunner) => void) {
+		const runner = this.runner;
+		const stage = this.room.stage;
+		if (!runner || stage.kind !== "game") return;
+		try {
+			fn(runner);
+		} catch (error) {
+			console.error("game transition failed", error);
+		}
+		if (runner.finished) {
+			await this.finish(runner, stage);
+		} else if (runner.deadline !== null) {
+			await this.ctx.storage.setAlarm(runner.deadline);
+		} else {
+			await this.ctx.storage.deleteAlarm();
+		}
+		await this.commit();
+	}
+
+	private async finish(runner: GameRunner, stage: Extract<Stage, { kind: "game" }>) {
+		for (const [id, points] of Object.entries(runner.scores)) {
+			const p = this.room.players[id];
+			if (p) p.total += points;
+		}
+		this.ctx.waitUntil(
+			recordGame(this.env.DB, {
+				id: stage.id,
+				party: this.name,
+				game: stage.game,
+				startedAt: stage.startedAt,
+				endedAt: Date.now(),
+				model: this.apertus.model,
+				log: runner.log,
+			}).catch(console.error),
+		);
+		this.room.stage = {
+			kind: "podium",
+			game: stage.game,
+			apertus: runner.apertusScore,
+			standings: Object.values(this.room.players)
+				.map((p) => ({ id: p.id, name: p.name, score: runner.scores[p.id] ?? 0 }))
+				.sort((a, b) => b.score - a.score),
+		};
+		this.endGame();
+		await this.ctx.storage.deleteAlarm();
+	}
+
+	private emit(id: string, draft: EvidenceDraft) {
+		const stage = this.room.stage;
+		if (stage.kind !== "game") return;
+		const evidence: Evidence = {
+			...draft,
+			id,
+			game: stage.game,
+			party: this.name,
+			createdAt: Date.now(),
+			model: this.apertus.model,
+			answers: draft.answers.filter((a) => this.room.players[a.playerId]?.share),
+		};
+		this.write(async () => {
+			await recordEvidence(this.env.DB, evidence, stage.id, (p) => this.room.players[p]);
+			await this.env.Pulse.getByName("atlas").announce(evidence);
+		});
+	}
+
+	private write(work: () => Promise<unknown>) {
+		this.writes = this.writes.then(work).catch(console.error);
+		this.ctx.waitUntil(this.writes);
+	}
+
+	/** Players with an open connection; `closing` is one that is going away right now. */
+	private connectedIds(closing?: Connection): Set<string> {
+		const ids = new Set<string>();
+		for (const c of this.getConnections<ConnState>()) {
+			if (c.state?.player && c.id !== closing?.id) ids.add(c.state.player);
+		}
+		return ids;
+	}
+
+	private activePlayers(): PlayerRecord[] {
+		const connected = this.connectedIds();
+		return Object.values(this.room.players).filter((p) => connected.has(p.id));
+	}
+
+	private gamePlayers(closing?: Connection): GamePlayer[] {
+		const connected = this.connectedIds(closing);
+		return Object.values(this.room.players)
+			.sort((a, b) => a.joinedAt - b.joinedAt)
+			.map(({ id, name, canton, locale, share }) => ({ id, name, canton, locale, share, connected: connected.has(id) }));
+	}
+
+	/** The host is the earliest-joined player who is connected right now. */
+	private hostId(): string | null {
+		return this.activePlayers().sort((a, b) => a.joinedAt - b.joinedAt)[0]?.id ?? null;
+	}
+
+	private async commit() {
+		this.ctx.storage.kv.put(ROOM_KEY, this.room);
+		this.broadcastRoom();
+	}
+
+	private broadcastRoom() {
+		for (const c of this.getConnections<ConnState>()) this.sendRoom(c);
+	}
+
+	private sendRoom(connection: Connection<ConnState>) {
+		this.send(connection, { t: "room", room: this.view(connection.state?.player ?? null) });
+	}
+
+	private send(connection: Connection, message: ServerMessage) {
+		connection.send(JSON.stringify(message));
+	}
+
+	private view(viewer: Viewer): RoomView {
+		const connected = this.connectedIds();
+		const host = this.hostId();
+		const scores = this.runner?.scores;
+		const players: PlayerView[] = Object.values(this.room.players)
+			.sort((a, b) => a.joinedAt - b.joinedAt)
+			.map((p) => ({
+				id: p.id,
+				name: p.name,
+				canton: p.canton,
+				connected: connected.has(p.id),
+				host: p.id === host,
+				score: scores ? (scores[p.id] ?? 0) : p.total,
+			}));
+		return { code: this.name, you: viewer, players, stage: this.stageView(viewer), now: Date.now(), model: this.apertus.model };
+	}
+
+	private stageView(viewer: Viewer): StageView {
+		const stage = this.room.stage;
+		if (stage.kind === "lobby") return stage;
+		if (stage.kind === "podium") {
+			return { kind: "podium", game: stage.game, standings: stage.standings, apertusScore: stage.apertus };
+		}
+		const runner = this.runner;
+		if (!runner) return { kind: "lobby" };
+		return {
+			kind: "game",
+			game: stage.game,
+			round: runner.round,
+			rounds: GAMES[stage.game].rounds,
+			phase: runner.phase,
+			deadline: runner.deadline,
+			duration: runner.phaseMs,
+			view: runner.view(viewer, Date.now()),
+		};
+	}
+}

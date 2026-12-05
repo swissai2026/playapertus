@@ -1,0 +1,107 @@
+import { index, integer, primaryKey, real, sqliteTable, text } from "drizzle-orm/sqlite-core";
+
+export const players = sqliteTable("players", {
+	id: text("id").primaryKey(),
+	name: text("name").notNull(),
+	canton: text("canton"),
+	locale: text("locale").notNull(),
+	share: integer("share", { mode: "boolean" }).notNull().default(false),
+	createdAt: integer("created_at").notNull(),
+	lastSeen: integer("last_seen").notNull(),
+});
+
+/** One played game with its full event log, enough to replay it exactly. */
+export const games = sqliteTable("games", {
+	id: text("id").primaryKey(),
+	party: text("party").notNull(),
+	game: text("game").notNull(),
+	model: text("model").notNull(),
+	startedAt: integer("started_at").notNull(),
+	endedAt: integer("ended_at").notNull(),
+	log: text("log", { mode: "json" }).$type<unknown[]>().notNull(),
+	source: text("source").notNull().default("play"),
+});
+
+export const evidence = sqliteTable(
+	"evidence",
+	{
+		id: text("id").primaryKey(),
+		/** The game this round belongs to; its log may arrive after the evidence. */
+		gameId: text("game_id").notNull(),
+		game: text("game").notNull(),
+		party: text("party").notNull(),
+		round: integer("round").notNull(),
+		createdAt: integer("created_at").notNull(),
+		model: text("model").notNull(),
+		language: text("language").notNull(),
+		canton: text("canton"),
+		topic: text("topic").notNull(),
+		prompt: text("prompt").notNull(),
+		modelOutput: text("model_output").notNull(),
+		score: real("score").notNull(),
+		outcome: text("outcome").notNull(),
+		reason: text("reason"),
+		detail: text("detail", { mode: "json" }).$type<Record<string, unknown>>().notNull(),
+		reactions: integer("reactions").notNull().default(0),
+		/** "play" for real rounds, "sim" for the simulated seed. */
+		source: text("source").notNull().default("play"),
+	},
+	(t) => [index("evidence_created").on(t.createdAt), index("evidence_canton").on(t.canton)],
+);
+
+export const contributions = sqliteTable(
+	"contributions",
+	{
+		evidenceId: text("evidence_id")
+			.notNull()
+			.references(() => evidence.id),
+		playerId: text("player_id").notNull(),
+		role: text("role").notNull(),
+		points: integer("points").notNull(),
+		correct: integer("correct", { mode: "boolean" }),
+		createdAt: integer("created_at").notNull(),
+	},
+	(t) => [primaryKey({ columns: [t.evidenceId, t.playerId, t.role] }), index("contributions_player").on(t.playerId)],
+);
+
+/** Human answers, stored only for players who opted in to share. */
+export const answers = sqliteTable(
+	"answers",
+	{
+		id: text("id").primaryKey(),
+		evidenceId: text("evidence_id")
+			.notNull()
+			.references(() => evidence.id),
+		playerId: text("player_id").notNull(),
+		text: text("text").notNull(),
+		language: text("language").notNull(),
+		canton: text("canton"),
+		votes: integer("votes").notNull(),
+		createdAt: integer("created_at").notNull(),
+	},
+	(t) => [index("answers_player").on(t.playerId)],
+);
+
+/** Every model request, for inference statistics and transparency. */
+export const calls = sqliteTable(
+	"calls",
+	{
+		id: text("id").primaryKey(),
+		at: integer("at").notNull(),
+		party: text("party"),
+		game: text("game"),
+		purpose: text("purpose").notNull(),
+		model: text("model").notNull(),
+		promptTokens: integer("prompt_tokens").notNull(),
+		completionTokens: integer("completion_tokens").notNull(),
+		reasoningTokens: integer("reasoning_tokens").notNull(),
+		cachedTokens: integer("cached_tokens").notNull(),
+		latencyMs: integer("latency_ms").notNull(),
+		attempts: integer("attempts").notNull(),
+		ok: integer("ok", { mode: "boolean" }).notNull(),
+		status: integer("status"),
+		error: text("error"),
+		source: text("source").notNull().default("play"),
+	},
+	(t) => [index("calls_at").on(t.at)],
+);
