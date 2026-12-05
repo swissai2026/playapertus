@@ -1,6 +1,7 @@
 import PartySocket from "partysocket";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { ClientMessage, ErrorCode, Reaction, RoomView, ServerMessage } from "../../shared/protocol";
+import { sound } from "../sound/engine";
 import { usePlayerId } from "./identity";
 import { getSettings, profileOf, useSettings } from "./settings";
 
@@ -73,7 +74,10 @@ export function useParty(code: string, role: "player" | "screen"): PartyHandle {
 				setTimeout(() => setReactions((list) => list.filter((r) => r.id !== id)), 2600);
 			} else if (message.t === "error") {
 				setError(message.code);
-				if (message.code !== "kicked") setTimeout(() => setError((e) => (e === message.code ? null : e)), 3000);
+				if (message.code !== "kicked") {
+					sound.play("error");
+					setTimeout(() => setError((e) => (e === message.code ? null : e)), 3000);
+				}
 			}
 		});
 		const offline = () => setConnection("offline");

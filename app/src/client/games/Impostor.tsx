@@ -145,9 +145,9 @@ function RevealPhase({ view, room, screen, me }: GameViewProps<Extract<ImpostorV
 				<h2 className={cx("text-5xl", screen && "text-8xl", view.caught ? "text-good" : "text-bot")}>
 					{view.caught ? t.games.impostor.caught : t.games.impostor.escaped}
 				</h2>
-				{myPoints > 0 && (
+				{unmasked && myPoints > 0 && (
 					<div className="mt-2">
-						<PointsBadge points={myPoints} />
+						<PointsBadge points={myPoints} delay={1.2} />
 					</div>
 				)}
 			</motion.div>

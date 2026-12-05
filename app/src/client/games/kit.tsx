@@ -209,8 +209,8 @@ export function ReactionLayer({ reactions, room }: { reactions: ReactionEvent[];
 	);
 }
 
-/** Animated "+points" badge. */
-export function PointsBadge({ points }: { points: number }) {
+/** Animated "+points" badge that chimes as it lands. */
+export function PointsBadge({ points, delay = 0.6 }: { points: number; delay?: number }) {
 	const t = useT();
 	const spec = useStyle();
 	if (!points) return null;
@@ -219,7 +219,8 @@ export function PointsBadge({ points }: { points: number }) {
 			className="chip bg-sun font-bold text-ink"
 			initial={{ scale: 0, rotate: -20 }}
 			animate={{ scale: 1, rotate: spec.motion.tilt ? -4 : 0 }}
-			transition={{ ...spec.motion.snap, delay: 0.6 }}
+			transition={{ ...spec.motion.snap, delay }}
+			onAnimationStart={() => window.setTimeout(() => sound.play("point"), delay * 1000)}
 		>
 			{t.party.points(points)}
 		</motion.span>
