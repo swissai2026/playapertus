@@ -146,8 +146,9 @@ class SoundEngine {
 	private music: Music | null = null;
 	private musicWanted = false;
 
-	/** Must be called from a user gesture once, to unlock audio on mobile. */
+	/** Must be called from a user gesture once, to unlock audio on mobile. Muted, no audio context is created at all. */
 	unlock() {
+		if (!this.enabled) return;
 		if (this.ctx) {
 			if (this.ctx.state === "suspended") void this.ctx.resume();
 			return;
@@ -171,6 +172,9 @@ class SoundEngine {
 		const packChanged = pack !== this.pack;
 		this.pack = pack;
 		this.enabled = enabled;
+		// A muted context is paused, so it costs no battery; the next gesture resumes it.
+		if (this.ctx && !enabled) void this.ctx.suspend();
+		else if (this.ctx?.state === "suspended") void this.ctx.resume();
 		this.musicWanted = enabled && music;
 		if (!this.musicWanted) this.stopMusic();
 		else if (packChanged) {
