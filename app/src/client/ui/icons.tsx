@@ -78,3 +78,13 @@ export function ApertusMark({ className = "h-5", ...rest }: SVGProps<SVGSVGEleme
 		</svg>
 	);
 }
+
+/** The Swiss flag: a white cross on a red square. */
+export function SwissFlag({ className = "size-4", ...rest }: SVGProps<SVGSVGElement>) {
+	return (
+		<svg viewBox="0 0 32 32" className={className} aria-hidden {...rest}>
+			<rect width="32" height="32" fill="#da291c" />
+			<path d="M13 6h6v7h7v6h-7v7h-6v-7H6v-6h7z" fill="#fff" />
+		</svg>
+	);
+}

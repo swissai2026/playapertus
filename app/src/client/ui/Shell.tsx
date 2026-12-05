@@ -11,7 +11,7 @@ import { STYLE_IDS, type StyleId } from "../styles/styles";
 import { Backdrop } from "./Backdrop";
 import { Button, cx, DOT, Segmented, Toggle as Switch } from "./core";
 import { Sheet } from "./feedback";
-import { ApertusMark, Icon, type IconName } from "./icons";
+import { ApertusMark, Icon, type IconName, SwissFlag } from "./icons";
 
 const NAV = [
 	{ to: "/", key: "play" },
@@ -452,6 +452,10 @@ function Footer() {
 				<a href="https://publicai.co" className="hover:text-accent-ink" target="_blank" rel="noreferrer">
 					Public AI
 				</a>
+			</span>
+			<span className="flex items-center gap-2">
+				<SwissFlag className="size-4 shrink-0" />
+				{t.legal.madeIn}
 			</span>
 		</footer>
 	);

@@ -98,7 +98,12 @@ export function HomePage() {
 					>
 						{t.app.headline}
 					</motion.h1>
-					<p className="mt-4 max-w-xl text-lg sm:text-xl">{t.app.lede}</p>
+					<p className="mt-4 max-w-xl text-lg sm:text-xl">
+						{t.app.lede}{" "}
+						<Link to="/about" className="whitespace-nowrap text-muted underline underline-offset-4 hover:text-accent-ink">
+							{t.legal.about} →
+						</Link>
+					</p>
 					{live.data && live.data.rounds > 0 && (
 						<Link to="/atlas" className="chip mt-4 hover:bg-ink hover:text-bg">
 							<span className="relative flex size-2.5">
