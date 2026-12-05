@@ -195,6 +195,7 @@ export const it: Messages = {
 		cliche: {
 			title: "Completa la frase",
 			writeHelp: "Una o due parole. Sii sincero, o divertente.",
+			answerIn: (language: string) => `Questo round si gioca in ${language}: rispondi in ${language}.`,
 			reveal: "Cosa si aspetta Apertus",
 			humans: "Cosa avete detto",
 			noApertus: "Apertus non ha trovato una risposta in questo turno.",

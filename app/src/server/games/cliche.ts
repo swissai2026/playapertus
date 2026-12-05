@@ -222,7 +222,7 @@ export const cliche: GameServer<State, ClicheAction> = {
 
 	view(state, viewer): ClicheView | null {
 		const round = state.round;
-		const base = { prompt: round.cliche.prompt, canton: round.cliche.canton };
+		const base = { sentence: sentence(state), lang: state.locale, canton: round.cliche.canton };
 		switch (state.phase) {
 			case "write":
 				return {

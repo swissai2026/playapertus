@@ -193,6 +193,7 @@ export const en = {
 		cliche: {
 			title: "Fill the blank",
 			writeHelp: "One or two words. Be honest, or be funny.",
+			answerIn: (language: string) => `This round is in ${language}, so answer in ${language}.`,
 			reveal: "What Apertus expects",
 			humans: "What you said",
 			noApertus: "Apertus had no answer this round.",

@@ -195,6 +195,7 @@ export const de: Messages = {
 		cliche: {
 			title: "Füll die Lücke",
 			writeHelp: "Ein oder zwei Wörter. Sei ehrlich oder lustig.",
+			answerIn: (language: string) => `Diese Runde ist auf ${language}, also antworte auf ${language}.`,
 			reveal: "Was Apertus erwartet",
 			humans: "Was ihr gesagt habt",
 			noApertus: "Apertus hatte diese Runde keine Antwort.",
