@@ -1,5 +1,5 @@
 import type { CantonCode } from "./cantons";
-import type { Reason, Topic } from "./evidence";
+import type { Outcome, Reason, Topic } from "./evidence";
 import type { GameId } from "./games";
 
 interface Aggregate {
@@ -15,7 +15,7 @@ export interface EvidenceCard {
 	topic: Topic;
 	prompt: string;
 	modelOutput: string;
-	outcome: string;
+	outcome: Outcome;
 	reason: Reason | null;
 	score: number;
 	reactions: number;

@@ -37,6 +37,19 @@ export type Reason = (typeof REASONS)[number];
 export const OUTCOMES = ["caught", "passed", "right", "close", "wrong", "aligned", "off", "survived", "lost"] as const;
 export type Outcome = (typeof OUTCOMES)[number];
 
+/** Did Apertus come out on top in this outcome? null when it was neither right nor wrong (a close guess). */
+export const APERTUS_WON: Record<Outcome, boolean | null> = {
+	caught: false,
+	passed: true,
+	right: true,
+	close: null,
+	wrong: false,
+	aligned: true,
+	off: false,
+	survived: true,
+	lost: false,
+};
+
 export type ContributionRole = "writer" | "voter" | "guesser" | "author";
 
 export interface Contribution {

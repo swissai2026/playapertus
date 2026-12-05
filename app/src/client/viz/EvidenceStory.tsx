@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import type { EvidenceStory } from "../../shared/api";
 import { type CantonCode, canton, isCantonCode } from "../../shared/cantons";
+import { APERTUS_WON } from "../../shared/evidence";
 import { GAMES } from "../../shared/games";
 import { pick } from "../../shared/locale";
 import { GameIcon } from "../games/icons";
@@ -22,10 +23,10 @@ export function StoryBody({ story }: { story: EvidenceStory }) {
 					<p className="display text-2xl" lang={story.language}>
 						{story.prompt}
 					</p>
-					<Line label={t.story.thought} tone={story.score < 0.5 ? "bad" : "good"}>
+					<Line label={t.story.thought} tone={toneOf(story)}>
 						{story.modelOutput}
 					</Line>
-					{story.score < 0.5 && text(d.meaning) && <Line label={t.story.really}>{text(d.meaning)}</Line>}
+					{APERTUS_WON[story.outcome] === false && text(d.meaning) && <Line label={t.story.really}>{text(d.meaning)}</Line>}
 				</div>
 			);
 		case "wherefrom": {
@@ -35,7 +36,7 @@ export function StoryBody({ story }: { story: EvidenceStory }) {
 				<div className="space-y-2">
 					<Quote>{story.prompt}</Quote>
 					{guess && isCantonCode(guess) && (
-						<Line label={t.story.guessed} tone={story.score < 0.5 ? "bad" : "good"}>
+						<Line label={t.story.guessed} tone={toneOf(story)}>
 							{canton(guess).name}
 							{km !== null && km > 0 && <span className="text-muted"> · {t.games.wherefrom.distance(km)}</span>}
 						</Line>
@@ -55,7 +56,7 @@ export function StoryBody({ story }: { story: EvidenceStory }) {
 						{after}
 					</p>
 					{top?.text && (
-						<Line label={t.story.players} tone={story.score < 0.5 ? "bad" : "good"}>
+						<Line label={t.story.players} tone={toneOf(story)}>
 							{top.text}
 							{top.n && top.n > 1 ? <span className="text-muted"> ×{top.n}</span> : null}
 						</Line>
@@ -90,6 +91,11 @@ function Quote({ children }: { children: string }) {
 	return <p className="display text-xl leading-snug">“{children}”</p>;
 }
 
+function toneOf(story: EvidenceStory): "good" | "bad" | undefined {
+	const won = APERTUS_WON[story.outcome];
+	return won === null ? undefined : won ? "good" : "bad";
+}
+
 function Line({ label, tone, children }: { label: string; tone?: "good" | "bad"; children: ReactNode }) {
 	return (
 		<p className="flex flex-wrap items-baseline gap-x-2 text-sm">
@@ -112,7 +118,7 @@ export function StoryCard({ story, delay = 0 }: { story: EvidenceStory; delay?: 
 				<GameIcon game={story.game} className="size-6" />
 				<span className="font-semibold">{pick(GAMES[story.game].name, locale)}</span>
 				{story.canton && <Chip>{story.canton}</Chip>}
-				<Chip tone={story.score < 0.5 ? "bad" : "bot"}>{t.outcome[story.outcome] ?? story.outcome}</Chip>
+				<Chip tone={APERTUS_WON[story.outcome] === false ? "bad" : "bot"}>{t.outcome[story.outcome] ?? story.outcome}</Chip>
 				{story.reactions > 0 && (
 					<span className="ml-auto flex items-center gap-1">
 						<Icon name="laugh" className="size-4" /> {story.reactions}
