@@ -100,6 +100,11 @@ export function setAutoMusic(on: boolean) {
 	for (const l of listeners) l();
 }
 
+/** The player's choice; choosing what the device would do anyway hands the music back to the automatic default. */
+export function setMusic(on: boolean) {
+	updateSettings({ musicOn: on === autoMusic ? null : on });
+}
+
 export function musicEnabled(s: Settings): boolean {
 	return s.musicOn ?? autoMusic;
 }

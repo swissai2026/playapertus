@@ -3,7 +3,7 @@ import { motion } from "motion/react";
 import { type ReactNode, useEffect, useState } from "react";
 import { LOCALES } from "../../shared/locale";
 import { LOCALE_NAMES, useT } from "../i18n";
-import { SCHEMES, updateSettings, useMusicOn, useSettings } from "../lib/settings";
+import { SCHEMES, setMusic, updateSettings, useMusicOn, useSettings } from "../lib/settings";
 import { sound } from "../sound/engine";
 import { useStyle } from "../styles/StyleProvider";
 import { STYLE_IDS, type StyleId } from "../styles/styles";
@@ -284,7 +284,7 @@ export function SettingsSheet({ open, onClose }: { open: boolean; onClose: () =>
 						onChange={(soundVolume) => updateSettings({ soundVolume })}
 						onCommit={() => sound.play("pop")}
 					/>
-					<Toggle on={musicOn} icon="music" label={t.nav.music} onChange={(on) => updateSettings({ musicOn: on })} />
+					<Toggle on={musicOn} icon="music" label={t.nav.music} onChange={setMusic} />
 					<Volume
 						label={t.nav.musicVolume}
 						value={settings.musicVolume}
