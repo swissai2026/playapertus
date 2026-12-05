@@ -164,7 +164,7 @@ function Claim({ fresh, supported, mail, flash, refresh }: Props & { profile: Pr
 				</ChartCard>
 				{(supported || mail) && (
 					<ChartCard title={t.account.signInTitle}>
-						<div className="space-y-4">
+						<div className="flex flex-wrap items-center gap-3">
 							{supported && <SignIn flash={flash} refresh={refresh} />}
 							{mail && <EmailSignIn flash={flash} />}
 						</div>

@@ -126,18 +126,20 @@ export function EmailSignIn({ flash }: { flash: (m: string) => void }) {
 			</Button>
 		);
 	return (
-		<EmailForm
-			submit={t.account.email.signInSend}
-			onSubmit={(address) =>
-				api.emailLink(address).then(
-					() => {
-						flash(t.account.email.signInSent);
-						return null;
-					},
-					() => t.account.email.failed,
-				)
-			}
-			onDone={() => setOpen(false)}
-		/>
+		<div className="w-full">
+			<EmailForm
+				submit={t.account.email.signInSend}
+				onSubmit={(address) =>
+					api.emailLink(address).then(
+						() => {
+							flash(t.account.email.signInSent);
+							return null;
+						},
+						() => t.account.email.failed,
+					)
+				}
+				onDone={() => setOpen(false)}
+			/>
+		</div>
 	);
 }
