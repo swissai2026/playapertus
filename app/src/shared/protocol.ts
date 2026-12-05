@@ -73,6 +73,8 @@ export interface RoomView {
 	now: number;
 	/** The Apertus model playing in this party, shown for transparency. */
 	model: string;
+	/** The language most players use; the big screen shows the party in it. */
+	locale: Locale;
 }
 
 export type ServerMessage =

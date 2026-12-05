@@ -65,7 +65,7 @@ export function QrCode({ value, className }: { value: string; className?: string
 	const svg = renderSVG(value, { border: 1, whiteColor: "#ffffff", blackColor: "#000000" });
 	return (
 		<div
-			className={cx("aspect-square overflow-hidden rounded-control bg-white p-2 [&>svg]:h-full [&>svg]:w-full", className)}
+			className={cx("aspect-square overflow-hidden rounded-lg bg-white p-2 [&>svg]:h-full [&>svg]:w-full", className)}
 			// biome-ignore lint/security/noDangerouslySetInnerHtml: uqr renders a trusted SVG string
 			dangerouslySetInnerHTML={{ __html: svg }}
 		/>

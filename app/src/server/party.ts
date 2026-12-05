@@ -16,6 +16,7 @@ import { type Apertus, createApertus } from "./apertus";
 import { amendEvidence, recordCall, recordEvidence, recordGame, upsertPlayer } from "./db/store";
 import type { EvidenceDraft, EvidencePatch, GamePlayer, Viewer } from "./engine";
 import { GAME_SERVERS } from "./games";
+import { tableLocale } from "./games/common";
 import { type GameEvent, GameRunner } from "./runner";
 import { PLAYER_HEADER } from "./session";
 
@@ -387,7 +388,15 @@ export class Party extends Server<Env> {
 				host: p.id === host,
 				score: scores ? (scores[p.id] ?? 0) : p.total,
 			}));
-		return { code: this.name, you: viewer, players, stage: this.stageView(viewer), now: Date.now(), model: this.apertus.model };
+		return {
+			code: this.name,
+			you: viewer,
+			players,
+			stage: this.stageView(viewer),
+			now: Date.now(),
+			model: this.apertus.model,
+			locale: tableLocale(Object.values(this.room.players)),
+		};
 	}
 
 	private stageView(viewer: Viewer): StageView {

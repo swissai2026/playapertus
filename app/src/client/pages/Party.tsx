@@ -8,7 +8,7 @@ import { GAME_VIEWS } from "../games";
 import { Intro } from "../games/Intro";
 import { GameIcon } from "../games/icons";
 import { ReactionBar, ReactionLayer } from "../games/kit";
-import { useLocale, useT } from "../i18n";
+import { LocaleScope, useLocale, useT } from "../i18n";
 import { type PartyHandle, useParty } from "../lib/party";
 import { getSettings } from "../lib/settings";
 import { sound } from "../sound/engine";
@@ -73,7 +73,9 @@ function Party({ code, screen }: { code: string; screen: boolean }) {
 					<Spinner />
 				</div>
 			) : screen ? (
-				<ScreenLayout room={room} party={party} />
+				<LocaleScope locale={room.locale}>
+					<ScreenLayout room={room} party={party} />
+				</LocaleScope>
 			) : (
 				<PhoneLayout room={room} party={party} me={me} />
 			)}
@@ -173,7 +175,7 @@ function ScreenLayout({ room, party }: { room: RoomView; party: PartyHandle }) {
 	const spec = useStyle();
 	const playing = room.stage.kind === "game";
 	return (
-		<div className="grid min-h-dvh grid-cols-[1fr_22rem] gap-8 p-8 tv:grid-cols-[1fr_28rem] tv:p-12">
+		<div lang={room.locale} className="grid min-h-dvh grid-cols-[1fr_22rem] gap-8 p-8 tv:grid-cols-[1fr_28rem] tv:p-12">
 			<main className="min-w-0">
 				<Swap id={stageKey(room)}>
 					<StageContent room={room} party={party} me={null} screen />

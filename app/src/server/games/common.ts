@@ -85,7 +85,7 @@ export function votersOf(votes: Record<string, string>, key: string): string[] {
 }
 
 /** The language most players use, so a round shared by everyone reads in one language. */
-export function tableLocale(players: GamePlayer[]): Locale {
+export function tableLocale(players: { locale: Locale }[]): Locale {
 	const counts = new Map<Locale, number>();
 	for (const p of players) counts.set(p.locale, (counts.get(p.locale) ?? 0) + 1);
 	return [...counts].sort((a, b) => b[1] - a[1])[0]?.[0] ?? "en";

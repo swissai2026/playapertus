@@ -25,6 +25,11 @@ export function I18nProvider({ children }: { children: ReactNode }) {
 	return <I18n.Provider value={{ t: MESSAGES[locale], locale }}>{children}</I18n.Provider>;
 }
 
+/** Show a part of the page in another language, e.g. the big screen in the table's language. */
+export function LocaleScope({ locale, children }: { locale: Locale; children: ReactNode }) {
+	return <I18n.Provider value={{ t: MESSAGES[locale], locale }}>{children}</I18n.Provider>;
+}
+
 export function useT(): Messages {
 	return useContext(I18n).t;
 }
