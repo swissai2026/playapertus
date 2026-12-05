@@ -2,6 +2,7 @@ import { z } from "zod";
 import type { EvidenceDetails, Topic } from "../../shared/evidence";
 import { GAMES } from "../../shared/games";
 import { type BluffAction, type BluffView, TRUTH } from "../../shared/games/bluff";
+import { type RoundLevel, roundLevels } from "../../shared/levels";
 import type { Locale } from "../../shared/locale";
 import { majorityLocale } from "../../shared/locale";
 import { parseJsonObject } from "../apertus";
@@ -48,6 +49,7 @@ interface State {
 	/** Every option is shown in this language, so no option stands out by language. */
 	locale: Locale;
 	words: Expression[];
+	levels: RoundLevel[];
 	round: Round;
 }
 
@@ -173,6 +175,8 @@ function record(state: State, truth: string, ctx: Ctx) {
 		language: word.language,
 		// A word used in many cantons belongs to a region, not to one of them.
 		canton: word.cantons.length <= 2 ? (word.cantons[0] ?? null) : null,
+		item: word.id,
+		level: state.levels[state.index] as RoundLevel,
 		topic: topicOf(word),
 		prompt: word.term,
 		modelOutput: textOf(state, round.apertus as string),
@@ -234,11 +238,13 @@ export const bluff: GameServer<State, BluffAction> = {
 	actions: bluffActions,
 
 	start(ctx) {
+		const levels = roundLevels(ctx.level, GAMES.bluff.rounds);
 		const state = {
 			phase: "write",
 			index: 0,
 			locale: majorityLocale(ctx.players()),
-			words: fairExpressions(PLAYABLE, ctx.players(), GAMES.bluff.rounds, ctx.random),
+			levels,
+			words: fairExpressions(PLAYABLE, ctx.players(), levels, ctx.random),
 		} as State;
 		return startRound(state, ctx);
 	},

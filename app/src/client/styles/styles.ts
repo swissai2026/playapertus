@@ -167,7 +167,7 @@ export const STYLES: Record<StyleId, StyleSpec> = {
 		counter: "roll",
 		headline: "name",
 		motion: {
-			enter: { type: "spring", stiffness: 300, damping: 9, mass: 0.8 },
+			enter: { type: "spring", stiffness: 320, damping: 12, mass: 0.8 },
 			snap: { type: "spring", stiffness: 800, damping: 12 },
 			distance: 56,
 			tilt: 3.5,

@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { defaultLanguages, SPOKEN, SPOKEN_NAMES, type Spoken } from "../../shared/languages";
 import { LOCALES } from "../../shared/locale";
 import { LOCALE_NAMES, useT } from "../i18n";
 import { usePlayerId } from "../lib/identity";
@@ -6,7 +7,7 @@ import { getSettings, updateSettings, useSettings } from "../lib/settings";
 import { sound } from "../sound/engine";
 import { Avatar } from "./Avatar";
 import { CantonPicker } from "./CantonPicker";
-import { Button, Input, Label, Segmented, Toggle } from "./core";
+import { Button, Input, Label, MultiSelect, Segmented, Toggle } from "./core";
 import { Sheet } from "./feedback";
 
 /** Name, canton, language and consent. `code` names the party the player is about to join. */
@@ -16,11 +17,14 @@ export function ProfileSheet({ open, onClose, code }: { open: boolean; onClose: 
 	const locale = useSettings((s) => s.locale);
 	const [name, setName] = useState(initial.name);
 	const [canton, setCanton] = useState(initial.canton);
+	const [chosen, setChosen] = useState<Spoken[] | null>(initial.languages.length ? initial.languages : null);
 	const [share, setShare] = useState(initial.share);
 	const [missing, setMissing] = useState(false);
 	const input = useRef<HTMLInputElement>(null);
 	const id = usePlayerId();
 	const valid = name.trim().length > 0;
+	// Until the player picks, the chips follow their canton and app language.
+	const languages = chosen ?? defaultLanguages(canton, locale);
 
 	const save = () => {
 		if (!valid) {
@@ -29,7 +33,7 @@ export function ProfileSheet({ open, onClose, code }: { open: boolean; onClose: 
 			sound.play("error");
 			return;
 		}
-		updateSettings({ name: name.trim().slice(0, 24), canton, share, onboarded: true });
+		updateSettings({ name: name.trim().slice(0, 24), canton, languages, share, onboarded: true });
 		sound.play("join");
 		onClose();
 	};
@@ -81,6 +85,16 @@ export function ProfileSheet({ open, onClose, code }: { open: boolean; onClose: 
 						value={locale}
 						onChange={(next) => updateSettings({ locale: next })}
 						options={LOCALES.map((value) => ({ value, label: LOCALE_NAMES[value] }))}
+					/>
+				</div>
+				<div>
+					<Label className="mb-1">{t.profile.languages}</Label>
+					<p className="mb-2 text-muted text-sm">{t.profile.languagesHelp}</p>
+					<MultiSelect
+						label={t.profile.languages}
+						value={languages}
+						onChange={setChosen}
+						options={SPOKEN.map((value) => ({ value, label: SPOKEN_NAMES[value] }))}
 					/>
 				</div>
 				<div className="rounded-card border-2 border-line p-4">

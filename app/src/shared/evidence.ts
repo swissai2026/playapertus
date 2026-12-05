@@ -1,5 +1,6 @@
 import type { CantonCode } from "./cantons";
 import type { GameId } from "./games";
+import type { RoundLevel } from "./levels";
 import type { LocalizedText } from "./locale";
 
 /** Knowledge areas the Atlas groups evidence by. */
@@ -33,6 +34,13 @@ export const REASONS = [
 	"none",
 ] as const;
 export type Reason = (typeof REASONS)[number];
+
+/** Why a player says what Apertus (or the reference answer) showed on a reveal is not right. */
+export const FLAG_REASONS = ["meaning", "vocabulary", "grammar", "tone", "region", "outdated", "offensive"] as const;
+export type FlagReason = (typeof FLAG_REASONS)[number];
+
+/** Longest note a player may add to a flag. */
+export const FLAG_NOTE_MAX = 60;
 
 /** What happened in a round, in the terms of its game. */
 export const OUTCOMES = ["caught", "passed", "right", "close", "wrong", "aligned", "off", "survived", "lost"] as const;
@@ -82,6 +90,10 @@ export interface Evidence {
 	/** Language or variety of the content, e.g. "fr", "gsw", "it", "rm". */
 	language: string;
 	canton: CantonCode | null;
+	/** The seed entry the round is about (an expression, situation, cliché or proverb id), if it has one. */
+	item: string | null;
+	/** How hard the round was for the room that played it. */
+	level: RoundLevel;
 	topic: Topic;
 	prompt: string;
 	modelOutput: string;

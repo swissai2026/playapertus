@@ -99,6 +99,8 @@ export const it: Messages = {
 		atlasTeaser: "Scopri cosa Apertus non sa ancora",
 	},
 	profile: {
+		languages: "Lingue che parli",
+		languagesHelp: "Aiuta il gioco a scegliere parole che puoi conoscere. Precompilate in base al cantone e alla lingua dell'app.",
 		title: "Chi gioca?",
 		name: "Il tuo nome",
 		namePlaceholder: "p. es. Nonna Rosa",
@@ -124,13 +126,13 @@ export const it: Messages = {
 		games: {
 			impostor: {
 				rules: [
-					"Ricevi una situazione e una località svizzera. Scrivi un messaggio come farebbe uno del posto.",
-					"Anche Apertus scrive di nascosto un messaggio, cercando di mimetizzarsi.",
+					"Ricevi una situazione. Scrivi il messaggio come lo scriveresti davvero, con parole tue.",
+					"Anche Apertus scrive di nascosto un messaggio, fingendosi qualcuno di una località svizzera.",
 					"Tutti votano: quale messaggio ha scritto Apertus?",
 				],
 				score: "+100 se trovi Apertus. +50 se nessuno sospetta del tuo messaggio. Apertus fa punti per ogni giocatore che inganna.",
 				hints: {
-					write: "Scrivi come a un amico. Breve e locale batte perfetto.",
+					write: "Scrivi con parole tue, come faresti davvero. Breve e naturale batte perfetto.",
 					vote: "Apertus ha scritto uno di questi messaggi. Trovalo.",
 					reveal: "Chi ha trovato Apertus, e quale messaggio è passato per umano?",
 				},
@@ -191,7 +193,7 @@ export const it: Messages = {
 	example: {
 		title: "Round d'esempio",
 		impostor: {
-			alt: "Round d'esempio: tre messaggi rispondono a una situazione. I giocatori votano quello che credono scritto da Apertus, e la rivelazione mostra che Apertus è stato scoperto.",
+			alt: "Round d'esempio: tre messaggi rispondono a una situazione, e Apertus si finge qualcuno di una località svizzera. I giocatori votano quello che credono scritto da Apertus, e la rivelazione mostra che Apertus è stato scoperto.",
 			prompt: "Il tuo treno è in ritardo. Scrivi al tuo amico.",
 			a: "treno in ritardo di nuovo lol, prendimi un caffè",
 			b: "Ciao! Il mio treno è in ritardo, arrivo presto.",
@@ -220,6 +222,13 @@ export const it: Messages = {
 		},
 	},
 	party: {
+		level: "Livello",
+		levels: { easy: "Facile", mixed: "Misto", expert: "Esperto" },
+		levelHelp: {
+			easy: "Parole e luoghi che quasi tutti conoscono.",
+			mixed: "Inizio facile, finale difficile.",
+			expert: "Parole rare. Meglio con qualcuno che le conosce davvero.",
+		},
 		code: "Codice partita",
 		joinAt: "Entra su",
 		scan: "Scansiona per entrare",
@@ -276,7 +285,7 @@ export const it: Messages = {
 	},
 	games: {
 		impostor: {
-			placeLine: (town: string) => `Scrivilo come lo scriverebbe qualcuno di ${town}.`,
+			placeLine: (town: string) => `Apertus si finge qualcuno di ${town}. Scrivilo come lo scriveresti davvero.`,
 			writePlaceholder: "Scrivilo come lo scriveresti davvero…",
 			voterRound: "In questo round fai da giudice. Preparati a smascherare il bot!",
 			voteTitle: "Quale l'ha scritto Apertus?",
@@ -661,6 +670,23 @@ export const it: Messages = {
 		rm: "Romancio",
 		en: "Inglese",
 	} as Record<string, string>,
+	flag: {
+		button: "Non va bene?",
+		on: "Segnalato. Annulla",
+		why: "Cosa non va?",
+		reasons: {
+			meaning: "Significato sbagliato",
+			vocabulary: "Parola sbagliata",
+			grammar: "Grammatica sbagliata",
+			tone: "Tono sbagliato",
+			region: "Regione sbagliata",
+			outdated: "Superato",
+			offensive: "Offensivo",
+		},
+		note: "Come lo diresti tu?",
+		count: (n: number) => `${n} segnalat${n === 1 ? "o" : "i"}`,
+		badge: (n: number) => (n === 1 ? "Segnalato da 1 giocatore" : `Segnalato da ${n} giocatori`),
+	},
 	reactions: {
 		laugh: "Ahah",
 		wow: "Wow",

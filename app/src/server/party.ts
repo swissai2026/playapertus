@@ -1,6 +1,8 @@
 import { type Connection, type ConnectionContext, Server, type WSMessage } from "partyserver";
 import type { Evidence } from "../shared/evidence";
 import type { GameId } from "../shared/games";
+import { defaultLanguages } from "../shared/languages";
+import { DEFAULT_LEVEL, type Level } from "../shared/levels";
 import { majorityLocale } from "../shared/locale";
 import {
 	type ClientMessage,
@@ -19,6 +21,7 @@ import { type Apertus, createApertus } from "./apertus";
 import { scaled } from "./clock";
 import { amendEvidence, recordCall, recordEvidence, recordGame, upsertPlayer } from "./db/store";
 import type { EvidenceDraft, EvidencePatch, GamePlayer, Viewer } from "./engine";
+import { clearMark, dropFlag, type FlagState, flagView, openFlags, saveFlag, setMark } from "./flags";
 import { GAME_SERVERS } from "./games";
 import { type GameEvent, GameRunner } from "./runner";
 import { clientMessageSchema } from "./schemas";
@@ -43,6 +46,10 @@ interface RoomState {
 	players: Record<string, PlayerRecord>;
 	kicked: string[];
 	stage: Stage;
+	/** What the host picked for the last game; "play again" keeps it. */
+	level?: Level;
+	/** "Not right?" flags on the reveal now on screen. */
+	flag?: FlagState;
 	/** When the last player left during an intro or game; the room closes it if nobody returns. */
 	emptySince?: number;
 }
@@ -158,6 +165,8 @@ export class Party extends Server<Env> {
 		}
 		if (!player) return "bad-action";
 
+		if (msg.t === "flag" || msg.t === "unflag") return this.flagReveal(player, msg);
+
 		if (msg.t === "profile") {
 			const existing = this.room.players[player];
 			const record: PlayerRecord = { ...msg.profile, id: player, joinedAt: existing?.joinedAt ?? Date.now(), total: existing?.total ?? 0 };
@@ -191,6 +200,7 @@ export class Party extends Server<Env> {
 
 		switch (msg.t) {
 			case "start":
+				this.room.level = msg.level;
 				return this.introduce(msg.game);
 			case "skip": {
 				const stage = this.room.stage;
@@ -218,6 +228,22 @@ export class Party extends Server<Env> {
 				return null;
 			}
 		}
+	}
+
+	/** A player says the reveal on screen is not right, or takes it back. Never blocks the game. */
+	private async flagReveal(player: string, msg: Extract<ClientMessage, { t: "flag" | "unflag" }>): Promise<ErrorCode | null> {
+		const flag = this.room.flag;
+		const record = this.room.players[player];
+		if (!record || !flag || flag.evidence !== msg.evidence || this.runner?.phase !== "reveal") return "bad-action";
+		if (msg.t === "flag") {
+			const mark = setMark(flag, player, msg, record.share);
+			this.write(() => saveFlag(this.env.DB, flag.evidence, player, mark, Date.now()));
+		} else {
+			clearMark(flag, player);
+			this.write(() => dropFlag(this.env.DB, flag.evidence, player));
+		}
+		await this.commit();
+		return null;
 	}
 
 	private async toLobby() {
@@ -285,13 +311,14 @@ export class Party extends Server<Env> {
 		const stage = { kind: "game" as const, game, id: crypto.randomUUID(), startedAt: Date.now() };
 		this.room.stage = stage;
 		this.runner = new GameRunner(stage.id, game, GAME_SERVERS[game], this.apertus, this.effects(stage.id));
-		await this.step((r) => r.start(this.gamePlayers(closing)));
+		await this.step((r) => r.start(this.gamePlayers(closing), undefined, undefined, this.room.level ?? DEFAULT_LEVEL));
 		return null;
 	}
 
 	/** Drop the running game; late async results then have nowhere to land. */
 	private endGame() {
 		this.runner = null;
+		delete this.room.flag;
 		for (const [key] of this.ctx.storage.kv.list({ prefix: LOG_PREFIX })) this.ctx.storage.kv.delete(key);
 	}
 
@@ -333,6 +360,7 @@ export class Party extends Server<Env> {
 		} catch (error) {
 			console.error("game transition failed", error);
 		}
+		if (runner.phase !== "reveal") delete this.room.flag;
 		if (runner.finished) {
 			await this.finish(runner, stage);
 		} else await this.arm();
@@ -371,6 +399,7 @@ export class Party extends Server<Env> {
 	private emit(id: string, draft: EvidenceDraft) {
 		const stage = this.room.stage;
 		if (stage.kind !== "game") return;
+		this.room.flag = openFlags(id);
 		const evidence: Evidence = {
 			...draft,
 			id,
@@ -409,7 +438,15 @@ export class Party extends Server<Env> {
 		const connected = this.connectedIds(closing);
 		return Object.values(this.room.players)
 			.sort((a, b) => a.joinedAt - b.joinedAt)
-			.map(({ id, name, canton, locale, share }) => ({ id, name, canton, locale, share, connected: connected.has(id) }));
+			.map(({ id, name, canton, locale, languages, share }) => ({
+				id,
+				name,
+				canton,
+				locale,
+				languages: languages.length ? languages : defaultLanguages(canton, locale),
+				share,
+				connected: connected.has(id),
+			}));
 	}
 
 	/** The host is the earliest-joined player who is connected right now. */
@@ -456,6 +493,7 @@ export class Party extends Server<Env> {
 			now: Date.now(),
 			model: this.apertus.model,
 			locale: majorityLocale(Object.values(this.room.players)),
+			level: this.room.level ?? DEFAULT_LEVEL,
 		};
 	}
 
@@ -477,6 +515,7 @@ export class Party extends Server<Env> {
 			deadline: runner.deadline,
 			duration: runner.phaseMs,
 			view: runner.view(viewer, Date.now()),
+			flag: runner.phase === "reveal" ? flagView(this.room.flag, viewer) : null,
 		};
 	}
 }

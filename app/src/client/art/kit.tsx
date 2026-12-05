@@ -1,6 +1,9 @@
 import type { CSSProperties, ReactNode } from "react";
 import type { StyleSpec } from "../styles/styles";
 
+/** How inks overlap in the riso style: set by the theme, since ink darkens white paper and lightens black. */
+export const BLEND = "var(--s-blend)" as CSSProperties["mixBlendMode"];
+
 export type Tone = "accent" | "sun" | "pop" | "bot" | "good" | "raised";
 
 const TONE: Record<Tone, string> = {
@@ -100,7 +103,7 @@ export function makeKit(avatar: StyleSpec["avatar"]): Kit {
 			const c = tone === "raised" ? INK : TONE[tone];
 			return { ...base, fill: `color-mix(in srgb, ${c} 16%, transparent)`, stroke: c, strokeWidth: look.width };
 		}
-		return { ...base, fill: TONE[tone], stroke: "none", style: look.blend ? { mixBlendMode: "multiply" as const } : undefined };
+		return { ...base, fill: TONE[tone], stroke: "none", style: look.blend ? { mixBlendMode: BLEND } : undefined };
 	};
 
 	const stroke = (faint?: boolean, tone?: Tone) => ({
@@ -281,8 +284,8 @@ function RisoStage({ w, h }: { w: number; h: number }) {
 					<feColorMatrix values="0 0 0 0 0.1  0 0 0 0 0.15  0 0 0 0 0.4  0 0 0 0.22 0" />
 				</filter>
 			</defs>
-			<circle cx={w * 0.84} cy={h * 0.28} r={h * 0.3} fill="var(--s-accent)" opacity={0.28} style={{ mixBlendMode: "multiply" }} />
-			<circle cx={w * 0.78} cy={h * 0.34} r={h * 0.3} fill="var(--s-pop)" opacity={0.22} style={{ mixBlendMode: "multiply" }} />
+			<circle cx={w * 0.84} cy={h * 0.28} r={h * 0.3} fill="var(--s-accent)" opacity={0.28} style={{ mixBlendMode: BLEND }} />
+			<circle cx={w * 0.78} cy={h * 0.34} r={h * 0.3} fill="var(--s-pop)" opacity={0.22} style={{ mixBlendMode: BLEND }} />
 			<rect width={w} height={h} filter="url(#riso-grain)" />
 		</g>
 	);

@@ -4,7 +4,7 @@ import { languageLabel, useCantonName, useFormat, useLocale, useT } from "../i18
 import { useStyle } from "../styles/StyleProvider";
 import { Card, Chip, cx } from "../ui/core";
 import { Icon } from "../ui/icons";
-import { AnswerForm, ApertusSays, AvatarStack, type GameViewProps, PointsBadge, Progress, RoundBar, Waiting } from "./kit";
+import { AnswerForm, ApertusSays, AvatarStack, FlagBar, type GameViewProps, PointsBadge, Progress, RoundBar, Waiting } from "./kit";
 
 export function Cliche(props: GameViewProps<ClicheView>) {
 	const { view } = props;
@@ -141,6 +141,7 @@ function RevealPhase({ view, room, stage, party, screen, me }: GameViewProps<Ext
 					})}
 				</section>
 			</div>
+			<FlagBar stage={stage} party={party} me={me} screen={screen} />
 		</div>
 	);
 }

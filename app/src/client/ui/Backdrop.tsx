@@ -1,5 +1,6 @@
 import { motion } from "motion/react";
 import type { ReactNode } from "react";
+import { BLEND } from "../art/kit";
 import { useStyle } from "../styles/StyleProvider";
 import type { StyleSpec } from "../styles/styles";
 import { cx } from "./core";
@@ -340,15 +341,19 @@ function Misprint() {
 	return (
 		<Gutters>
 			<div className="absolute size-24" style={{ left: "5.5rem", top: "24%" }}>
-				<motion.div className="absolute inset-0 rounded-full bg-accent opacity-60 mix-blend-multiply" animate={jitter} transition={loop(7)} />
 				<motion.div
-					className="absolute inset-0 rounded-full bg-pop mix-blend-multiply opacity-70"
+					className="absolute inset-0 rounded-full bg-accent opacity-60 [mix-blend-mode:var(--s-blend)]"
+					animate={jitter}
+					transition={loop(7)}
+				/>
+				<motion.div
+					className="absolute inset-0 rounded-full bg-pop [mix-blend-mode:var(--s-blend)] opacity-70"
 					animate={{ x: [0, -5, 3, 0], y: [0, 4, -3, 0] }}
 					transition={loop(7)}
 				/>
 			</div>
 			<svg viewBox="0 0 100 100" className="absolute size-24" style={{ right: GUTTER, top: "18%" }}>
-				<path d="M50 8L94 88H6z" fill="var(--s-sun)" style={{ mixBlendMode: "multiply" }} />
+				<path d="M50 8L94 88H6z" fill="var(--s-sun)" style={{ mixBlendMode: BLEND }} />
 				<path d="M50 8L94 88H6z" fill="none" stroke="var(--s-pop)" strokeWidth="3" transform="translate(5 4)" />
 			</svg>
 			<svg viewBox="0 0 100 40" className="absolute w-24" style={{ left: "5.5rem", top: "62%" }}>
@@ -360,7 +365,7 @@ function Misprint() {
 					strokeWidth="7"
 					strokeLinecap="round"
 					transform="translate(3 3)"
-					style={{ mixBlendMode: "multiply" }}
+					style={{ mixBlendMode: BLEND }}
 				/>
 			</svg>
 			<svg viewBox="0 0 100 100" className="absolute size-20" style={{ right: GUTTER, top: "60%" }}>

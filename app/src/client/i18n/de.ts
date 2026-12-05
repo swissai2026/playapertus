@@ -100,6 +100,8 @@ export const de: Messages = {
 		atlasTeaser: "Schau, was Apertus noch nicht weiss",
 	},
 	profile: {
+		languages: "Sprachen, die du sprichst",
+		languagesHelp: "Hilft dem Spiel, Wörter zu wählen, die du kennen kannst. Vorausgefüllt nach Kanton und App-Sprache.",
 		title: "Wer spielt?",
 		name: "Dein Name",
 		namePlaceholder: "z. B. Grosi Heidi",
@@ -125,13 +127,13 @@ export const de: Messages = {
 		games: {
 			impostor: {
 				rules: [
-					"Du bekommst eine Situation und einen Schweizer Ort. Schreib eine Nachricht wie jemand von dort.",
-					"Apertus schreibt heimlich auch eine Nachricht und versucht, nicht aufzufallen.",
+					"Du bekommst eine Situation. Schreib die Nachricht so, wie du sie wirklich schreiben würdest.",
+					"Apertus schreibt heimlich auch eine Nachricht und gibt sich als jemand aus einem Schweizer Ort aus.",
 					"Alle stimmen ab: Welche Nachricht ist von Apertus?",
 				],
 				score: "+100, wenn du Apertus findest. +50, wenn niemand deine Nachricht verdächtigt. Apertus punktet für alle, die sie reinlegt.",
 				hints: {
-					write: "Schreib so, wie du einem Freund schreibst. Kurz und lokal schlägt perfekt.",
+					write: "Schreib in deinen eigenen Worten, wie du es wirklich tippen würdest. Kurz und natürlich schlägt perfekt.",
 					vote: "Eine dieser Nachrichten stammt von Apertus. Finde sie.",
 					reveal: "Wer hat Apertus gefunden, und welche Nachricht ging als menschlich durch?",
 				},
@@ -192,7 +194,7 @@ export const de: Messages = {
 	example: {
 		title: "Beispielrunde",
 		impostor: {
-			alt: "Beispielrunde: Drei Nachrichten antworten auf eine Situation. Die Spieler stimmen für die, die sie Apertus zutrauen, und die Auflösung zeigt, dass Apertus erwischt wurde.",
+			alt: "Beispielrunde: Drei Nachrichten antworten auf eine Situation, und Apertus gibt sich als jemand aus einem Schweizer Ort aus. Die Spieler stimmen für die, die sie Apertus zutrauen, und die Auflösung zeigt, dass Apertus erwischt wurde.",
 			prompt: "Dein Zug hat Verspätung. Schreib deinem Freund.",
 			a: "zug wieder zu spät lol, bring mir en kafi mit",
 			b: "Hallo! Mein Zug hat Verspätung, ich komme bald an.",
@@ -221,6 +223,13 @@ export const de: Messages = {
 		},
 	},
 	party: {
+		level: "Stufe",
+		levels: { easy: "Leicht", mixed: "Gemischt", expert: "Profi" },
+		levelHelp: {
+			easy: "Wörter und Orte, die fast alle kennen.",
+			mixed: "Leichter Start, schwieriges Ende.",
+			expert: "Seltene Wörter. Am besten mit jemandem, der sie wirklich kennt.",
+		},
 		code: "Party-Code",
 		joinAt: "Mitmachen auf",
 		scan: "Scannen zum Mitmachen",
@@ -279,7 +288,7 @@ export const de: Messages = {
 	},
 	games: {
 		impostor: {
-			placeLine: (town: string) => `Schreib es so, wie jemand aus ${town} es tippen würde.`,
+			placeLine: (town: string) => `Apertus gibt sich als jemand aus ${town} aus. Schreib es so, wie du es wirklich tippen würdest.`,
 			writePlaceholder: "Tipp es so, wie du es wirklich schreiben würdest…",
 			voterRound: "Du bist diese Runde in der Jury. Mach dich bereit, den Bot zu entlarven!",
 			voteTitle: "Welche ist von Apertus?",
@@ -664,6 +673,23 @@ export const de: Messages = {
 		rm: "Rätoromanisch",
 		en: "Englisch",
 	} as Record<string, string>,
+	flag: {
+		button: "Stimmt nicht?",
+		on: "Gemeldet. Rückgängig",
+		why: "Was stimmt nicht?",
+		reasons: {
+			meaning: "Falsche Bedeutung",
+			vocabulary: "Falsches Wort",
+			grammar: "Falsche Grammatik",
+			tone: "Falscher Ton",
+			region: "Falsche Region",
+			outdated: "Veraltet",
+			offensive: "Anstössig",
+		},
+		note: "Wie würdest du es sagen?",
+		count: (n: number) => `${n} gemeldet`,
+		badge: (n: number) => (n === 1 ? "Von 1 Person gemeldet" : `Von ${n} Personen gemeldet`),
+	},
 	reactions: {
 		laugh: "Haha",
 		wow: "Wow",

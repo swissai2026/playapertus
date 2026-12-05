@@ -1,18 +1,11 @@
-import { canton } from "../../shared/cantons";
-import type { Cliche, Expression } from "../content";
+import { CANTONS, type CantonCode } from "../../shared/cantons";
+import type { RoundLevel } from "../../shared/levels";
+import type { Cliche, Expression, Situation, Tier } from "../content";
 import type { GamePlayer } from "../engine";
-import { shuffle } from "../engine";
-import { MAX_WRITERS, type Place, pickWriters } from "./common";
+import { sample, shuffle } from "../engine";
+import { type Place, placeOf } from "./common";
 
-type Who = Pick<GamePlayer, "canton" | "locale">;
-
-/** Language codes a player can speak: their canton's languages and their app language. German includes Swiss German. */
-export function languagesOf(player: Who): Set<string> {
-	const languages = new Set<string>(player.canton ? canton(player.canton).languages : []);
-	if (player.locale !== "en") languages.add(player.locale);
-	if (languages.has("de")) languages.add("gsw");
-	return languages;
-}
+type Who = Pick<GamePlayer, "canton"> & { languages: readonly string[] };
 
 /**
  * Could this player know the expression? Tier 0 is guessable by anyone. Tiers 1
@@ -20,50 +13,131 @@ export function languagesOf(player: Who): Set<string> {
  */
 export function canKnow(player: Who, expression: Pick<Expression, "language" | "cantons" | "tier">): boolean {
 	if (expression.tier === 0) return true;
-	if (!languagesOf(player).has(expression.language)) return false;
+	if (!player.languages.includes(expression.language)) return false;
 	return expression.tier < 3 || (player.canton !== null && expression.cantons.includes(player.canton));
 }
 
-/**
- * Expressions for a game: each one has a player who can know it, so a vote
- * always has someone to anchor it. Easiest first, hardest last. A room that
- * tells us little gets the easiest of the rest.
- */
-export function fairExpressions(pool: Expression[], players: Who[], rounds: number, random: () => number): Expression[] {
-	const fair = shuffle(pool, random).filter((e) => players.some((p) => canKnow(p, e)));
-	const rest = shuffle(pool, random)
-		.filter((e) => !fair.includes(e))
-		.sort((a, b) => a.tier - b.tier);
-	return [...fair, ...rest].slice(0, rounds).sort((a, b) => a.tier - b.tier);
-}
+/** The tiers a round of each level draws from. */
+const TIERS: Record<RoundLevel, Tier[]> = { easy: [0, 1], medium: [1, 2], hard: [2, 3] };
 
-/** Clichés for a game: about the players' cantons first, then those anyone can answer, then the rest. */
-export function orderCliches(cliches: Cliche[], players: Who[], random: () => number): Cliche[] {
-	const home = new Set(players.map((p) => p.canton).filter((c) => c !== null));
-	const rank = (c: Cliche) => (c.canton && home.has(c.canton) ? 0 : c.outsider ? 1 : 2);
-	return shuffle(cliches, random).sort((a, b) => rank(a) - rank(b));
+/** Draw the first of several candidate lists that has something left. */
+function firstOf<T>(...lists: T[][]): T {
+	const found = lists.find((list) => list.length > 0)?.[0];
+	if (found === undefined) throw new Error("nothing to draw from");
+	return found;
 }
-
-/** From the place (0), speaks its language (1), or neither (2). */
-export function placeFit(player: Who, place: Place): 0 | 1 | 2 {
-	if (player.canton === place.canton) return 0;
-	return languagesOf(player).has(place.language) ? 1 : 2;
-}
-
-/** A vote needs two options besides Apertus's. */
-export const MIN_WRITERS = 2;
 
 /**
- * Writers for a place: locals first, then speakers of its language. The others
- * vote, unless too few are left to make a vote.
+ * Expressions for a game, one per round level. Each has a player who can know
+ * it, so a vote always has someone to anchor it. An easy round also needs
+ * two in five of the room to know it, unless anyone can guess it. A room that
+ * tells us little gets the closest tier that anyone can guess.
  */
-export function writersFor(players: GamePlayer[], place: Place, round: number): string[] {
-	const writers: string[] = [];
-	for (const fit of [0, 1]) {
-		const group = players.filter((p) => placeFit(p, place) === fit);
-		writers.push(...pickWriters(group, round, MAX_WRITERS - writers.length));
+export function fairExpressions(pool: Expression[], players: Who[], levels: RoundLevel[], random: () => number): Expression[] {
+	const shuffled = shuffle(pool, random);
+	const fair = shuffled.filter((e) => players.some((p) => canKnow(p, e)));
+	const known = (e: Expression) => players.filter((p) => canKnow(p, e)).length;
+	const chosen: Expression[] = [];
+	for (const level of levels) {
+		const band = TIERS[level];
+		const free = (list: Expression[]) => list.filter((e) => !chosen.includes(e));
+		const gap = (e: Expression) => Math.min(...band.map((t) => Math.abs(t - e.tier)));
+		const inBand = free(fair).filter((e) => band.includes(e.tier));
+		chosen.push(
+			firstOf(
+				level === "easy" ? inBand.filter((e) => e.tier === 0 || known(e) * 5 >= players.length * 2) : [],
+				inBand,
+				free(fair).sort((a, b) => gap(a) - gap(b)),
+				free(shuffled).sort((a, b) => gap(a) - gap(b)),
+			),
+		);
 	}
-	const others = players.filter((p) => placeFit(p, place) === 2);
-	writers.push(...pickWriters(others, round, Math.min(others.length, Math.max(0, MIN_WRITERS - writers.length))));
-	return writers;
+	return chosen;
+}
+
+/**
+ * Clichés for a game, one per round level. Easy rounds are about what anyone
+ * can answer. Harder rounds are about a canton someone in the room is from.
+ */
+export function clichesFor(cliches: Cliche[], players: Who[], levels: RoundLevel[], random: () => number): Cliche[] {
+	const home = new Set(players.map((p) => p.canton).filter((c) => c !== null));
+	const shuffled = shuffle(cliches, random);
+	const chosen: Cliche[] = [];
+	for (const level of levels) {
+		const free = shuffled.filter((c) => !chosen.includes(c));
+		const atHome = free.filter((c) => c.canton !== null && home.has(c.canton));
+		chosen.push(
+			firstOf(
+				level === "easy" ? free.filter((c) => c.outsider) : [],
+				atHome.filter((c) => !c.outsider),
+				atHome,
+				free.filter((c) => c.outsider),
+				free,
+			),
+		);
+	}
+	return chosen;
+}
+
+/** How demanding a situation is to answer: everyday ones first, wordplay and paperwork last. */
+const SITUATION_LEVELS: Record<string, RoundLevel> = {
+	everyday: "easy",
+	weather: "easy",
+	food: "easy",
+	family: "easy",
+	transport: "easy",
+	neighbours: "easy",
+	sport: "easy",
+	work: "medium",
+	tone: "medium",
+	festivals: "medium",
+	humour: "hard",
+	bureaucracy: "hard",
+};
+
+/** Situations for a game, one per round level. */
+export function situationsFor(situations: Situation[], levels: RoundLevel[], random: () => number): Situation[] {
+	const shuffled = shuffle(situations, random);
+	const chosen: Situation[] = [];
+	for (const level of levels) {
+		const free = shuffled.filter((s) => !chosen.includes(s));
+		chosen.push(
+			firstOf(
+				free.filter((s) => (SITUATION_LEVELS[s.topic] ?? "medium") === level),
+				free,
+			),
+		);
+	}
+	return chosen;
+}
+
+/** Whose way of writing Apertus poses as in a round, and the player it is borrowed from. */
+export interface Persona {
+	player: string;
+	place: Place;
+}
+
+/** Where people who write a language, but name no canton, come from. */
+const HOME_OF: Record<string, CantonCode> = { gsw: "ZH", de: "ZH", fr: "VD", it: "TI", rm: "GR" };
+
+/** A place for a player: their canton, else one that speaks their language, else any large canton. */
+function placeFor(player: Who, random: () => number): Place {
+	if (player.canton) return placeOf(player.canton);
+	const language = player.languages.find((l) => l in HOME_OF);
+	if (language) return placeOf(HOME_OF[language] as CantonCode);
+	return placeOf(
+		sample(
+			CANTONS.filter((c) => c.population > 150_000),
+			random,
+		).code,
+	);
+}
+
+/** Apertus poses as a different player in each round, in turn. */
+export function personasFor(players: GamePlayer[], rounds: number, random: () => number): Persona[] {
+	const order = shuffle(players, random);
+	return Array.from({ length: rounds }, (_, i) => {
+		const player = order[i % order.length] as GamePlayer;
+		return { player: player.id, place: placeFor(player, random) };
+	});
 }

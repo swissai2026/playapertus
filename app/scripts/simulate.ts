@@ -25,6 +25,7 @@ import type { Evidence } from "../src/shared/evidence";
 import { GAME_IDS, type GameId } from "../src/shared/games";
 import { TRUTH } from "../src/shared/games/bluff";
 import { APERTUS } from "../src/shared/games/impostor";
+import { defaultLanguages } from "../src/shared/languages";
 import type { Locale } from "../src/shared/locale";
 import { parseArgs } from "./args";
 
@@ -193,6 +194,7 @@ function population(): SimPlayer[] {
 			canton: code,
 			region,
 			locale,
+			languages: defaultLanguages(code, locale),
 			share: chance(CONSENT),
 			connected: true,
 			skill: 0.35 + random() * 0.45,

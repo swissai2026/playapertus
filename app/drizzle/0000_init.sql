@@ -89,6 +89,8 @@ CREATE TABLE `evidence` (
 	`model` text NOT NULL,
 	`language` text NOT NULL,
 	`canton` text,
+	`item` text,
+	`level` text DEFAULT 'medium' NOT NULL,
 	`topic` text NOT NULL,
 	`prompt` text NOT NULL,
 	`model_output` text NOT NULL,
@@ -102,6 +104,19 @@ CREATE TABLE `evidence` (
 --> statement-breakpoint
 CREATE INDEX `evidence_created` ON `evidence` (`created_at`);--> statement-breakpoint
 CREATE INDEX `evidence_canton` ON `evidence` (`canton`);--> statement-breakpoint
+CREATE INDEX `evidence_item` ON `evidence` (`game`,`item`);--> statement-breakpoint
+CREATE TABLE `flags` (
+	`evidence_id` text NOT NULL,
+	`player_id` text NOT NULL,
+	`verdict` text DEFAULT 'wrong' NOT NULL,
+	`reason` text,
+	`note` text,
+	`created_at` integer NOT NULL,
+	PRIMARY KEY(`evidence_id`, `player_id`),
+	FOREIGN KEY (`evidence_id`) REFERENCES `evidence`(`id`) ON UPDATE no action ON DELETE no action
+);
+--> statement-breakpoint
+CREATE INDEX `flags_player` ON `flags` (`player_id`);--> statement-breakpoint
 CREATE TABLE `games` (
 	`id` text PRIMARY KEY NOT NULL,
 	`party` text NOT NULL,
@@ -134,6 +149,7 @@ CREATE TABLE `players` (
 	`name` text NOT NULL,
 	`canton` text,
 	`locale` text NOT NULL,
+	`languages` text DEFAULT '[]' NOT NULL,
 	`share` integer DEFAULT false NOT NULL,
 	`handle` text,
 	`credit` integer DEFAULT false NOT NULL,

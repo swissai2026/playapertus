@@ -1,10 +1,14 @@
 import { index, integer, primaryKey, real, sqliteTable, text } from "drizzle-orm/sqlite-core";
+import type { Spoken } from "../../shared/languages";
+import type { RoundLevel } from "../../shared/levels";
 
 export const players = sqliteTable("players", {
 	id: text("id").primaryKey(),
 	name: text("name").notNull(),
 	canton: text("canton"),
 	locale: text("locale").notNull(),
+	/** Languages the player says they speak; empty until chosen. */
+	languages: text("languages", { mode: "json" }).$type<Spoken[]>().notNull().default([]),
 	share: integer("share", { mode: "boolean" }).notNull().default(false),
 	/** Public handle (`leo` for @leo), claimed optionally; unique, lower case. */
 	handle: text("handle").unique(),
@@ -55,6 +59,9 @@ export const evidence = sqliteTable(
 		model: text("model").notNull(),
 		language: text("language").notNull(),
 		canton: text("canton"),
+		/** The seed entry the round is about, if it has one. */
+		item: text("item"),
+		level: text("level").$type<RoundLevel>().notNull().default("medium"),
 		topic: text("topic").notNull(),
 		prompt: text("prompt").notNull(),
 		modelOutput: text("model_output").notNull(),
@@ -66,7 +73,7 @@ export const evidence = sqliteTable(
 		/** "play" for real rounds, "sim" for the simulated seed. */
 		source: text("source").notNull().default("play"),
 	},
-	(t) => [index("evidence_created").on(t.createdAt), index("evidence_canton").on(t.canton)],
+	(t) => [index("evidence_created").on(t.createdAt), index("evidence_canton").on(t.canton), index("evidence_item").on(t.game, t.item)],
 );
 
 export const contributions = sqliteTable(
@@ -100,6 +107,22 @@ export const answers = sqliteTable(
 		createdAt: integer("created_at").notNull(),
 	},
 	(t) => [index("answers_player").on(t.playerId)],
+);
+
+/** "Not right?" on a reveal: one per player and round. The note is stored only while the player shares. */
+export const flags = sqliteTable(
+	"flags",
+	{
+		evidenceId: text("evidence_id")
+			.notNull()
+			.references(() => evidence.id),
+		playerId: text("player_id").notNull(),
+		verdict: text("verdict").notNull().default("wrong"),
+		reason: text("reason"),
+		note: text("note"),
+		createdAt: integer("created_at").notNull(),
+	},
+	(t) => [primaryKey({ columns: [t.evidenceId, t.playerId] }), index("flags_player").on(t.playerId)],
 );
 
 /** Every model request, for inference statistics and transparency. */

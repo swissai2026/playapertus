@@ -125,6 +125,7 @@ export function OutcomeChip({ outcome }: { outcome: Outcome }) {
 
 /** A story as a card: game, canton and outcome on top, the round below. */
 export function StoryCard({ story, delay = 0 }: { story: EvidenceStory; delay?: number }) {
+	const t = useT();
 	const locale = useLocale();
 	return (
 		<Card tiltKey={story.id} delay={delay} className="mb-4 break-inside-avoid p-4">
@@ -133,6 +134,11 @@ export function StoryCard({ story, delay = 0 }: { story: EvidenceStory; delay?: 
 				<span className="font-semibold">{pick(GAMES[story.game].name, locale)}</span>
 				{story.canton && <Chip>{story.canton}</Chip>}
 				<OutcomeChip outcome={story.outcome} />
+				{story.flags ? (
+					<Chip>
+						<Icon name="flag" className="size-3.5" /> {t.flag.badge(story.flags)}
+					</Chip>
+				) : null}
 				{story.reactions > 0 && (
 					<span className="ml-auto flex items-center gap-1">
 						<Icon name="laugh" className="size-4" /> {story.reactions}

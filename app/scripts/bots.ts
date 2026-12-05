@@ -11,6 +11,7 @@
 import PartySocket from "partysocket";
 import type { CantonCode } from "../src/shared/cantons";
 import type { GameId } from "../src/shared/games";
+import { defaultLanguages } from "../src/shared/languages";
 import type { ClientMessage, RoomView, ServerMessage } from "../src/shared/protocol";
 import { parseArgs } from "./args";
 import { BOT_CANTONS, botMove } from "./autoplay";
@@ -67,7 +68,7 @@ async function main() {
 		const ws = new PartySocket({ host, party: "party", room: code, query: { role: "player" }, WebSocket: socketWithCookie(cookie) });
 		const bot: Bot = { name, ws, room: null, acted: new Set() };
 		ws.addEventListener("open", () => {
-			const profile = { name, canton, locale: "en" as const, share: Math.random() < 0.5 };
+			const profile = { name, canton, locale: "en" as const, languages: defaultLanguages(canton, "en"), share: Math.random() < 0.5 };
 			ws.send(JSON.stringify({ t: "profile", profile } satisfies ClientMessage));
 		});
 		ws.addEventListener("message", (e) => {
@@ -103,7 +104,7 @@ async function main() {
 		const s = room.stage;
 		if (s.kind === "lobby" && me?.host && room.players.filter((p) => p.connected).length >= count && !bot.acted.has("start")) {
 			bot.acted.add("start");
-			setTimeout(() => bot.ws.send(JSON.stringify({ t: "start", game } satisfies ClientMessage)), 500 * pace);
+			setTimeout(() => bot.ws.send(JSON.stringify({ t: "start", game, level: "mixed" } satisfies ClientMessage)), 500 * pace);
 			return;
 		}
 		if (s.kind === "intro" && me && !s.ready.includes(me.id) && !bot.acted.has("ready")) {

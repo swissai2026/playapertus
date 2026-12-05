@@ -43,6 +43,8 @@
 	--s-space: 0.26rem;
 	--s-fast: 110ms;
 	--s-focus: 3px dashed var(--s-accent);
+	/* Inks print over the paper: they darken it on white stock and lighten it on black. */
+	--s-blend: multiply;
 }
 
 [data-scheme="dark"][data-style="riso"],
@@ -68,6 +70,7 @@
 	--s-shadow-card: 5px 4px 0 rgb(255 92 184 / 0.85), 9px 8px 0 -1px rgb(74 168 255 / 0.5);
 	--s-shadow-lift: 8px 7px 0 rgb(74 168 255 / 0.9);
 	--s-shadow-control: 3px 3px 0 rgb(74 168 255 / 0.9);
+	--s-blend: screen;
 }
 
 /* Paper grain, over everything and under nothing: a fixed layer of fractal noise. */

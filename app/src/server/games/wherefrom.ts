@@ -3,12 +3,14 @@ import { CANTON_CODES, type CantonCode, distanceKm, isCantonCode } from "../../s
 import type { EvidenceDetails } from "../../shared/evidence";
 import { GAMES } from "../../shared/games";
 import type { WherefromAction, WherefromGuess, WherefromView } from "../../shared/games/wherefrom";
+import { type RoundLevel, roundLevels } from "../../shared/levels";
 import type { Locale } from "../../shared/locale";
 import { majorityLocale } from "../../shared/locale";
 import { cleanLine, parseJsonObject } from "../apertus";
 import { SITUATIONS, type Situation } from "../content";
 import { type GameContext, type GameServer, shuffle } from "../engine";
 import { allDone, humanAnswers, languageName, placeOf, SECOND } from "./common";
+import { situationsFor } from "./coverage";
 
 /** What a player may send, checked before the game sees it. */
 export const wherefromActions = z.discriminatedUnion("type", [
@@ -53,6 +55,7 @@ interface State {
 	/** Who is guessed about in each round: players with a canton, in turn. */
 	subjects: { id: string; canton: CantonCode }[];
 	situations: Situation[];
+	levels: RoundLevel[];
 	round: Round;
 }
 
@@ -154,6 +157,8 @@ function record(state: State, apertus: WherefromGuess, results: (readonly [strin
 		round: state.index + 1,
 		language: placeOf(round.canton).language,
 		canton: round.canton,
+		item: round.situation.id,
+		level: state.levels[state.index] as RoundLevel,
 		topic: "dialect",
 		prompt: round.answer ?? "",
 		modelOutput: `${apertus.canton}: ${round.apertus?.clues ?? ""}`,
@@ -193,6 +198,7 @@ export const wherefrom: GameServer<State, WherefromAction> = {
 
 	start(ctx) {
 		const rounds = GAMES.wherefrom.rounds;
+		const levels = roundLevels(ctx.level, rounds);
 		const located = shuffle(
 			ctx.players().flatMap((p) => (p.canton ? [{ id: p.id, canton: p.canton }] : [])),
 			ctx.random,
@@ -205,7 +211,8 @@ export const wherefrom: GameServer<State, WherefromAction> = {
 			index: 0,
 			locale: majorityLocale(ctx.players()),
 			subjects,
-			situations: shuffle(SITUATIONS, ctx.random).slice(0, rounds),
+			levels,
+			situations: situationsFor(SITUATIONS, levels, ctx.random),
 		} as State;
 		return subjects.length ? startRound(state, ctx) : state;
 	},

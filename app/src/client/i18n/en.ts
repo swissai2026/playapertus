@@ -92,6 +92,8 @@ export const en = {
 		atlasTeaser: "See what Apertus doesn't know yet",
 	},
 	profile: {
+		languages: "Languages you speak",
+		languagesHelp: "Helps the game pick words you can know. Pre-filled from your canton and app language.",
 		title: "Who's playing?",
 		name: "Your name",
 		namePlaceholder: "e.g. Grosi Heidi",
@@ -117,13 +119,13 @@ export const en = {
 		games: {
 			impostor: {
 				rules: [
-					"You get a situation and a Swiss town. Text it like a local would.",
-					"Apertus secretly writes a message too, trying to blend in.",
+					"You get a situation. Text it the way you really would, in your own words.",
+					"Apertus secretly writes a message too, posing as someone from a Swiss town.",
 					"Everyone votes: which message did Apertus write?",
 				],
 				score: "+100 for finding Apertus. +50 when nobody suspects your message. Apertus scores for every player it fools.",
 				hints: {
-					write: "Text it the way you would to a friend. Short and local beats perfect.",
+					write: "Text it the way you really would, in your own words. Short and natural beats perfect.",
 					vote: "Apertus wrote one of these. Find it.",
 					reveal: "See who found Apertus, and whose message passed as human.",
 				},
@@ -184,7 +186,7 @@ export const en = {
 	example: {
 		title: "Example round",
 		impostor: {
-			alt: "Example round: three messages answer one situation. The players vote for the one they think Apertus wrote, and the reveal shows that Apertus was caught.",
+			alt: "Example round: three messages answer one situation, and Apertus poses as someone from a Swiss town. The players vote for the one they think Apertus wrote, and the reveal shows that Apertus was caught.",
 			prompt: "Your train is late. Text your friend.",
 			a: "train late again lol, grab me a coffee",
 			b: "Hello! My train is delayed, I will arrive shortly.",
@@ -213,6 +215,13 @@ export const en = {
 		},
 	},
 	party: {
+		level: "Level",
+		levels: { easy: "Easy", mixed: "Mixed", expert: "Expert" },
+		levelHelp: {
+			easy: "Words and places most people know.",
+			mixed: "An easy start, a hard finish.",
+			expert: "Rare words. Best with someone who really knows them.",
+		},
 		code: "Party code",
 		joinAt: "Join at",
 		scan: "Scan to join",
@@ -269,7 +278,7 @@ export const en = {
 	},
 	games: {
 		impostor: {
-			placeLine: (town: string) => `Write it like someone from ${town} would text it.`,
+			placeLine: (town: string) => `Apertus is posing as someone from ${town}. Write it the way you really would.`,
 			writePlaceholder: "Type it the way you really would…",
 			voterRound: "You're a judge this round. Get ready to spot the bot!",
 			voteTitle: "Which one is Apertus?",
@@ -473,8 +482,7 @@ export const en = {
 		claimTitle: "Claim your name",
 		claimHelpFresh:
 			"Pick a public name to be credited for your future rounds in the open dataset and to appear on the leaderboards. No password.",
-		claimHelp:
-			"Get credit in the open dataset, appear on the leaderboards, and keep your history on every device. No password.",
+		claimHelp: "Get credit in the open dataset, appear on the leaderboards, and keep your history on every device. No password.",
 		handle: "Your public name",
 		credit: (handle: string) => `Credit me as @${handle} in the open dataset`,
 		creditPlain: "Credit me by name in the open dataset",
@@ -648,6 +656,23 @@ export const en = {
 		rm: "Romansh",
 		en: "English",
 	} as Record<string, string>,
+	flag: {
+		button: "Not right?",
+		on: "Flagged. Undo",
+		why: "What is wrong?",
+		reasons: {
+			meaning: "Wrong meaning",
+			vocabulary: "Wrong word",
+			grammar: "Bad grammar",
+			tone: "Wrong tone",
+			region: "Wrong region",
+			outdated: "Outdated",
+			offensive: "Offensive",
+		},
+		note: "How would you say it?",
+		count: (n: number) => `${n} flagged`,
+		badge: (n: number) => (n === 1 ? "Flagged by 1 player" : `Flagged by ${n} players`),
+	},
 	reactions: {
 		laugh: "Haha",
 		wow: "Wow",

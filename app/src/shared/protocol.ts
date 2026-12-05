@@ -1,5 +1,8 @@
 import type { CantonCode } from "./cantons";
+import type { FlagReason } from "./evidence";
 import { GAMES, type GameId } from "./games";
+import type { Spoken } from "./languages";
+import type { Level } from "./levels";
 import type { Locale } from "./locale";
 
 /** Profile a player chooses on their device. Sent on every connect. */
@@ -7,6 +10,8 @@ export interface Profile {
 	name: string;
 	canton: CantonCode | null;
 	locale: Locale;
+	/** Languages the player speaks; empty until they choose, then the guess from canton and app language applies. */
+	languages: Spoken[];
 	/** Consent to store this player's answers in the open commons. */
 	share: boolean;
 }
@@ -16,7 +21,7 @@ export type Reaction = (typeof REACTIONS)[number];
 
 export type ClientMessage =
 	| { t: "profile"; profile: Profile }
-	| { t: "start"; game: GameId }
+	| { t: "start"; game: GameId; level: Level }
 	| { t: "act"; action: unknown }
 	/** Skip what is on screen; `at` is its `skipToken`, so a skip that arrives late does nothing. */
 	| { t: "skip"; at: string }
@@ -24,6 +29,9 @@ export type ClientMessage =
 	| { t: "ready" }
 	| { t: "lobby" }
 	| { t: "react"; reaction: Reaction }
+	/** "Not right?" on the reveal of `evidence`; sending it again changes the reason or note. */
+	| { t: "flag"; evidence: string; reason: FlagReason | null; note: string }
+	| { t: "unflag"; evidence: string }
 	| { t: "kick"; player: string };
 
 export interface PlayerView {
@@ -39,6 +47,13 @@ export interface Standing {
 	id: string;
 	name: string;
 	score: number;
+}
+
+/** The "Not right?" state of a reveal: how many players flagged it, and the viewer's own flag. */
+export interface FlagView {
+	evidence: string;
+	count: number;
+	mine: { reason: FlagReason | null; note: string } | null;
 }
 
 export type StageView =
@@ -57,6 +72,8 @@ export type StageView =
 			/** Length of the current timed phase in ms. */
 			duration: number | null;
 			view: unknown;
+			/** Set on a reveal that recorded evidence. */
+			flag: FlagView | null;
 	  }
 	| { kind: "podium"; game: GameId; standings: Standing[]; apertusScore: number };
 
@@ -72,6 +89,8 @@ export interface RoomView {
 	model: string;
 	/** The language most players use; the big screen shows the party in it. */
 	locale: Locale;
+	/** What the host picked for the next game. */
+	level: Level;
 }
 
 export type ServerMessage =

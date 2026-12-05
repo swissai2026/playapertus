@@ -1,5 +1,6 @@
 import { motion } from "motion/react";
 import { createContext, memo, type ReactNode, useContext, useMemo } from "react";
+import { BLEND } from "../art/kit";
 import { useStyle } from "../styles/StyleProvider";
 import { cx } from "./core";
 
@@ -249,12 +250,14 @@ export const Avatar = memo(function Avatar({ id, name, size = 48, bot = false, d
 		}
 		case "riso": {
 			const pairs = [
-				["var(--s-accent)", "var(--s-pop)"],
+				["var(--s-accent)", "var(--s-sun)"],
+				["color-mix(in srgb, var(--s-pop) 55%, transparent)", "var(--s-sun)"],
+				["color-mix(in srgb, var(--s-bot) 55%, transparent)", "var(--s-sun)"],
 				["var(--s-sun)", "var(--s-accent)"],
-				["var(--s-pop)", "var(--s-sun)"],
-				["var(--s-bot)", "var(--s-accent)"],
 			] as const;
-			const [a, b] = bot ? (["var(--s-bot)", "var(--s-pop)"] as const) : (pairs[Math.floor(hue / 90) % 4] as readonly [string, string]);
+			const [a, b] = bot
+				? (["color-mix(in srgb, var(--s-pop) 60%, transparent)", "color-mix(in srgb, var(--s-pop) 60%, transparent)"] as const)
+				: (pairs[Math.floor(hue / 90) % 4] as readonly [string, string]);
 			const blobs = [
 				<circle key="c" cx="24" cy="24" r="19" />,
 				<rect key="r" x="5" y="5" width="38" height="38" rx="14" />,
@@ -262,10 +265,10 @@ export const Avatar = memo(function Avatar({ id, name, size = 48, bot = false, d
 			];
 			body = (
 				<>
-					<g fill={a} style={{ mixBlendMode: "multiply" }} transform="translate(-2.5 -1.5)">
+					<g fill={a} style={{ mixBlendMode: BLEND }} transform="translate(-2.5 -1.5)">
 						{blobs[shape]}
 					</g>
-					<g fill={b} style={{ mixBlendMode: "multiply" }} transform="translate(2.5 2)">
+					<g fill={b} style={{ mixBlendMode: BLEND }} transform="translate(2.5 2)">
 						{blobs[shape]}
 					</g>
 					<g transform="translate(1.4 1.4)" opacity="0.8">

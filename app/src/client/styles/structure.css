@@ -7,3 +7,8 @@
 [data-style="swiss"] .card {
 	padding-top: 0.25rem;
 }
+
+/* The retro frame draws a card's title across its top edge, so content starts below it. */
+[data-style="retro"] .card[data-title] {
+	padding-top: 1.75rem;
+}

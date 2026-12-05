@@ -1,5 +1,6 @@
 import { AnimatePresence, motion } from "motion/react";
 import { createContext, type ReactNode, type RefObject, useContext, useEffect, useRef, useState } from "react";
+import { FLAG_NOTE_MAX, FLAG_REASONS, type FlagReason } from "../../shared/evidence";
 import type { GameId } from "../../shared/games";
 import type { PlayerView, Reaction, RoomView, StageView } from "../../shared/protocol";
 import { REACTIONS, skipToken } from "../../shared/protocol";
@@ -9,7 +10,7 @@ import { getSettings, updateSettings, useSettings } from "../lib/settings";
 import { sound } from "../sound/engine";
 import { useStyle } from "../styles/StyleProvider";
 import { Avatar } from "../ui/Avatar";
-import { Button, Chip, cx, TextArea } from "../ui/core";
+import { Button, Chip, cx, Input, TextArea } from "../ui/core";
 import { Overlay, Sheet, Timer } from "../ui/feedback";
 import { Icon, type IconName } from "../ui/icons";
 import { HowToPlay } from "./HowTo";
@@ -517,6 +518,96 @@ export function PhaseHint({ game, phase, screen }: { game: GameId; phase: string
 				>
 					<Icon name="close" className="size-4" />
 				</button>
+			)}
+		</motion.div>
+	);
+}
+
+/**
+ * "Not right?" on a reveal. One tap flags it; a reason and a short note are optional, and the flag can be
+ * taken back until the next round. The big screen only shows how many players flagged, never who.
+ */
+export function FlagBar({ stage, party, me, screen }: { stage: GameStage; party: PartyHandle; me: PlayerView | null; screen: boolean }) {
+	const t = useT();
+	const flag = stage.flag;
+	if (!flag) return null;
+	if (screen || !me) {
+		if (flag.count === 0) return null;
+		return (
+			<div className="flex justify-center" role="status">
+				<Chip className="screen:px-5 screen:py-2 screen:text-3xl">
+					<Icon name="flag" className="size-4 screen:size-8" /> {t.flag.count(flag.count)}
+				</Chip>
+			</div>
+		);
+	}
+	return <FlagControls key={flag.evidence} evidence={flag.evidence} mine={flag.mine} party={party} />;
+}
+
+function FlagControls({
+	evidence,
+	mine,
+	party,
+}: {
+	evidence: string;
+	mine: { reason: FlagReason | null; note: string } | null;
+	party: PartyHandle;
+}) {
+	const t = useT();
+	const share = useSettings((s) => s.share);
+	const [note, setNote] = useState(mine?.note ?? "");
+	const send = (reason: FlagReason | null, text: string) => party.send({ t: "flag", evidence, reason, note: text.trim() });
+	if (!mine) {
+		return (
+			<div className="flex justify-center">
+				<Button variant="plain" size="sm" className="min-h-11" onClick={() => send(null, "")}>
+					<Icon name="flag" className="size-4" /> {t.flag.button}
+				</Button>
+			</div>
+		);
+	}
+	return (
+		<motion.div className="space-y-3" initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }}>
+			<div className="flex justify-center">
+				<Button
+					variant="plain"
+					size="sm"
+					className="min-h-11 bg-ink text-bg"
+					aria-pressed
+					cue="leave"
+					onClick={() => party.send({ t: "unflag", evidence })}
+				>
+					<Icon name="flag" className="size-4" /> {t.flag.on}
+				</Button>
+			</div>
+			<fieldset aria-label={t.flag.why} className="flex flex-wrap justify-center gap-2">
+				{FLAG_REASONS.map((r) => (
+					<button
+						key={r}
+						type="button"
+						aria-pressed={mine.reason === r}
+						className={cx("chip min-h-11 cursor-pointer", mine.reason === r && "bg-ink text-bg")}
+						onClick={() => {
+							sound.play("tap");
+							send(mine.reason === r ? null : r, note);
+						}}
+					>
+						{t.flag.reasons[r]}
+					</button>
+				))}
+			</fieldset>
+			{share && (
+				<Input
+					aria-label={t.flag.note}
+					placeholder={t.flag.note}
+					maxLength={FLAG_NOTE_MAX}
+					value={note}
+					onChange={(e) => setNote(e.target.value)}
+					onBlur={() => note.trim() !== mine.note && send(mine.reason, note)}
+					onKeyDown={(e) => {
+						if (e.key === "Enter") e.currentTarget.blur();
+					}}
+				/>
 			)}
 		</motion.div>
 	);

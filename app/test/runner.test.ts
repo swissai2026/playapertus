@@ -37,8 +37,8 @@ const dice: GameServer<State, { say: string }> = {
 
 const apertus = { model: "test", chat: async () => Promise.reject(new Error("unused")) } as unknown as Apertus;
 const players: GamePlayer[] = [
-	{ id: "a", name: "A", canton: "VD", locale: "fr", share: false, connected: true },
-	{ id: "b", name: "B", canton: "ZH", locale: "de", share: true, connected: true },
+	{ id: "a", name: "A", canton: "VD", locale: "fr", languages: ["fr"], share: false, connected: true },
+	{ id: "b", name: "B", canton: "ZH", locale: "de", languages: ["gsw", "de"], share: true, connected: true },
 ];
 
 function live() {

@@ -353,17 +353,18 @@ Only logic and content. No schema change, no client change. Built as follows.
 
 Two details that changed from the plan: the weighted coverage sum was dropped (the boolean "someone can know it" rule is enough until languages are asked at join), and the cap of one Romansh item per game is not needed, because the fair filter already removes Romansh when nobody can anchor it.
 
-### Phase 1: profile languages, tiers and the host level
+### Phase 1: profile languages, host level, item and level on evidence, write as yourself (done)
 
-| Area | Change |
+| Area | What was built |
 |---|---|
-| Schema | `players.languages` (text JSON); `evidence.item` (text), `evidence.level` (text: `easy|medium|hard`), index on `(game, item)` |
-| Shared | `Profile.languages`; `GameLevel = "easy" | "mixed" | "expert"`; `start` message gets `level`; `coverage(item, players)` pure function in `shared/` |
-| Server | `common.ts` `selectItems(pool, players, level, rounds, random)` used by Bluff, Cliché, Impostor situations. Evidence emits `item` and `level` |
-| Persona (impostor) | `personasFor`, bot prompt, rules text (3.7) |
-| Client | `ProfileSheet`: language chips (pre-filled); lobby: segmented control Easy / Mixed / Expert; "from here" chip on the big screen |
-| i18n | Strings in `en/fr/de/it`: language names, level labels, new rules text, persona line |
-| Tests | `coverage` unit tests (room of Valaisans, Zurich, mixed, empty); ramp test (Mixed gives easy to hard); e2e bot script with `level` |
+| Profile | `Profile.languages: Spoken[]` (`src/shared/languages.ts`: `gsw de fr it rm en`, `defaultLanguages(canton, locale)`). Empty means "not chosen"; the server then uses the same guess as the chips. `players.languages` (JSON text), sent in the room profile, `GamePlayer.languages` is always the effective list |
+| Join | `ProfileSheet`: a `MultiSelect` of chips, pre-filled from canton and app language, following them until the player touches a chip. Saved in the settings and sent with the profile |
+| Coverage | `canKnow` reads `player.languages` (no more canton or locale guess inside the games) |
+| Host level | `Level = easy / mixed / expert` (`src/shared/levels.ts`), `start` carries `level`, the room keeps it (`RoomView.level`, so "play again" and the lobby reuse it), `GameContext.level`, logged in the start event. Lobby control sits under the game list. `roundLevels`: easy is all easy; expert is medium then hard; mixed is easy, medium (any number), hard last |
+| What a level does | Bluff: tier band per round (easy 0-1, medium 1-2, hard 2-3), always someone in the room can know it, easy also needs 2 in 5 of the room. Cliché: easy is an `outsider` item, later rounds are about a canton someone is from. Not From Here and Where Are You From: situations by topic band (everyday first, humour and bureaucracy last). Lost in Translation: 1, 2 or 3 hops for easy, mixed, expert |
+| Evidence | `evidence.item` (seed id, null for player sentences in Lost in Translation) and `evidence.level` (`easy / medium / hard`) on every row, index `(game, item)`. Both in the dataset. The dataset also gets `speaks` on answers, only while the author shares |
+| Not From Here | `personasFor`: Apertus poses as a different player each round (their canton, or a canton that speaks their language, or any large canton for an English-only player). Everyone writes as themselves, and the persona's player is always among the writers. The Phase 0 `writersFor` and `placeFit` are gone. Rules, hints, place line, example alt and tagline are rewritten in 4 languages |
+| Tests | `roundLevels`, coverage by level and by chosen language, personas, clichés and situations by level, every game's evidence has `item` and `level` |
 
 ### Phase 2: flags on every reveal
 

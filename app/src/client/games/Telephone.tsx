@@ -11,6 +11,7 @@ import {
 	AnswerForm,
 	ApertusSays,
 	AvatarStack,
+	FlagBar,
 	type GameViewProps,
 	OptionKey,
 	PointsBadge,
@@ -236,6 +237,7 @@ function RevealPhase({ view, room, stage, party, screen, me }: GameViewProps<Ext
 					</div>
 				))}
 			</motion.div>
+			<FlagBar stage={stage} party={party} me={me} screen={screen} />
 		</div>
 	);
 }

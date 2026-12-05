@@ -10,7 +10,18 @@ import { Avatar } from "../ui/Avatar";
 import { Button, Card, cx, DOT } from "../ui/core";
 import { celebrate } from "../ui/feedback";
 import { cantonCentroid, type MapPin, SwissMap } from "../viz/SwissMap";
-import { AnswerForm, ApertusSays, type GameViewProps, PointsBadge, Progress, playerById, RoundBar, TypingDots, Waiting } from "./kit";
+import {
+	AnswerForm,
+	ApertusSays,
+	FlagBar,
+	type GameViewProps,
+	PointsBadge,
+	Progress,
+	playerById,
+	RoundBar,
+	TypingDots,
+	Waiting,
+} from "./kit";
 
 export function Wherefrom(props: GameViewProps<WherefromView>) {
 	const { view } = props;
@@ -271,6 +282,7 @@ function RevealPhase({ view, room, stage, party, screen, me }: GameViewProps<Ext
 					})}
 				</div>
 			</div>
+			<FlagBar stage={stage} party={party} me={me} screen={screen} />
 		</div>
 	);
 }

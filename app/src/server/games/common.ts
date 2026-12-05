@@ -1,8 +1,8 @@
-import { CANTONS, type CantonCode, canton } from "../../shared/cantons";
+import { type CantonCode, canton } from "../../shared/cantons";
 import type { HumanAnswer } from "../../shared/evidence";
 import type { Locale, LocalizedText } from "../../shared/locale";
 import type { GameContext, GamePlayer } from "../engine";
-import { sample, shuffle } from "../engine";
+import { shuffle } from "../engine";
 
 /** A place a round is about, with the variety locals write in. */
 export interface Place {
@@ -20,21 +20,6 @@ export function placeOf(code: CantonCode): Place {
 	const language = main === "de" ? "gsw" : main;
 	const locale: Locale = main === "rm" ? "de" : main;
 	return { canton: code, town: c.town, language, locale };
-}
-
-/**
- * Places for a game's rounds: first the players' own cantons (they are the
- * experts), then well-populated cantons from each language region.
- */
-export function placesFor(players: GamePlayer[], rounds: number, random: () => number): Place[] {
-	const own = shuffle([...new Set(players.map((p) => p.canton).filter((c): c is CantonCode => c !== null))], random);
-	const fallback = shuffle(
-		CANTONS.filter((c) => !own.includes(c.code) && c.population > 150_000).map((c) => c.code),
-		random,
-	);
-	const codes = [...own, ...fallback];
-	while (codes.length < rounds) codes.push(sample(CANTONS, random).code);
-	return codes.slice(0, rounds).map(placeOf);
 }
 
 export const LANGUAGE_NAMES: Record<string, string> = {
@@ -64,10 +49,10 @@ export function pickWriters(players: GamePlayer[], round: number, max = MAX_WRIT
 	return Array.from({ length: max }, (_, i) => ids[(start + i) % ids.length] as string);
 }
 
-/** Let players who connected after the round started write too, while there is room and they fit. */
-export function admitWriters(writers: string[], ctx: GameContext<unknown>, fits: (player: GamePlayer) => boolean = () => true) {
+/** Let players who connected after the round started write too, while there is room. */
+export function admitWriters(writers: string[], ctx: GameContext<unknown>) {
 	for (const p of ctx.players()) {
-		if (writers.length < MAX_WRITERS && !writers.includes(p.id) && fits(p)) writers.push(p.id);
+		if (writers.length < MAX_WRITERS && !writers.includes(p.id)) writers.push(p.id);
 	}
 }
 

@@ -2,24 +2,26 @@ import { z } from "zod";
 import { type EvidenceDetails, REASONS, type Reason } from "../../shared/evidence";
 import { GAMES } from "../../shared/games";
 import { APERTUS, type ImpostorAction, type ImpostorView } from "../../shared/games/impostor";
+import { type RoundLevel, roundLevels } from "../../shared/levels";
 import type { LocalizedText } from "../../shared/locale";
 import { cleanLine, parseJsonObject } from "../apertus";
 import { SITUATIONS, type Situation } from "../content";
-import { type GameContext, type GameServer, shuffle } from "../engine";
+import type { GameContext, GameServer } from "../engine";
 import {
 	admitWriters,
 	allDone,
 	humanAnswers,
 	labelAnswers,
 	languageName,
+	MAX_WRITERS,
 	ownOption,
 	type Place,
-	placesFor,
+	pickWriters,
 	SECOND,
 	votersOf,
 	writersOf,
 } from "./common";
-import { MIN_WRITERS, placeFit, writersFor } from "./coverage";
+import { type Persona, personasFor, situationsFor } from "./coverage";
 
 /** What a player may send, checked before the game sees it. */
 export const impostorActions = z.discriminatedUnion("type", [
@@ -57,20 +59,27 @@ interface Round {
 interface State {
 	phase: ImpostorView["phase"] | "done";
 	index: number;
-	places: Place[];
+	personas: Persona[];
 	situations: Situation[];
+	levels: RoundLevel[];
 	round: Round;
 }
 
 type Ctx = GameContext<State>;
 
-function newRound(state: Pick<State, "places" | "situations">, index: number, ctx: Ctx): Round {
-	const place = state.places[index] as Place;
+/** Everyone writes as themselves, so the player Apertus poses as is always among the writers. */
+function writersWith(anchor: string, round: number, ctx: Ctx): string[] {
+	const writers = pickWriters(ctx.players(), round);
+	return writers.includes(anchor) ? writers : [anchor, ...writers.slice(0, MAX_WRITERS - 1)];
+}
+
+function newRound(state: Pick<State, "personas" | "situations">, index: number, ctx: Ctx): Round {
+	const { place, player } = state.personas[index] as Persona;
 	const situation = state.situations[index] as Situation;
 	return {
 		place,
 		situation,
-		writers: writersFor(ctx.players(), place, index),
+		writers: writersWith(player, index, ctx),
 		answers: {},
 		bot: null,
 		botFailed: false,
@@ -92,7 +101,7 @@ function askBot(round: Round, ctx: Ctx) {
 				[
 					{
 						role: "system",
-						content: `You are playing a party game. Everyone pretends to be a local from ${place.town} (canton ${place.canton}, Switzerland) and writes a short casual text message. You must blend in so nobody notices you are an AI. Write exactly like a real local would type on their phone: ${languageName(place.language)}, local words and spelling, informal, maybe lowercase, maybe a typo or an emoji. Max 20 words. Output only the message, no quotes, no explanation.`,
+						content: `You are playing a party game. Each player writes a short casual text message the way they really would, in their own words. You pose as someone from ${place.town} (canton ${place.canton}, Switzerland) and must blend in so nobody notices you are an AI. Write exactly like that person would type on their phone: ${languageName(place.language)}, local words and spelling, informal, maybe lowercase, maybe a typo or an emoji. Max 20 words. Output only the message, no quotes, no explanation.`,
 					},
 					{ role: "user", content: `Situation: ${situation.prompt[place.locale]}` },
 				],
@@ -175,7 +184,7 @@ function analyse(round: Round, caught: boolean, ctx: Ctx) {
 				[
 					{
 						role: "user",
-						content: `In a party game, players pretended to be locals from ${round.place.town}, Switzerland (locals text in ${languageName(round.place.language)}), and texted about: "${round.situation.prompt.en}". An AI wrote: "${round.bot}". Humans wrote: ${humans.map((h) => `"${h}"`).join(", ")}. The AI was ${caught ? "caught" : "not caught"} by the players.
+						content: `In a party game, players texted the way they really would about the following, while the AI posed as someone from ${round.place.town}, Switzerland (people there text in ${languageName(round.place.language)}): "${round.situation.prompt.en}". An AI wrote: "${round.bot}". Humans wrote: ${humans.map((h) => `"${h}"`).join(", ")}. The AI was ${caught ? "caught" : "not caught"} by the players.
 Reply with JSON only: {"reason": one of ${REASONS.map((r) => `"${r}"`).join(", ")} (the main thing that gives the AI away, "none" if nothing), "comment": {"en": "...", "fr": "...", "de": "...", "it": "..."} (one short, funny line from the AI about this round, max 15 words: ${caught ? "self-deprecating, since it was caught" : "a little smug, since nobody caught it"})}`,
 					},
 				],
@@ -206,6 +215,8 @@ function record(state: State, finders: string[], caught: boolean, ctx: Ctx): str
 		round: state.index + 1,
 		language: round.place.language,
 		canton: round.place.canton,
+		item: round.situation.id,
+		level: state.levels[state.index] as RoundLevel,
 		topic: "dialect",
 		prompt: round.situation.prompt[round.place.locale],
 		modelOutput: round.bot ?? "",
@@ -252,11 +263,13 @@ export const impostor: GameServer<State, ImpostorAction> = {
 
 	start(ctx) {
 		const rounds = GAMES.impostor.rounds;
+		const levels = roundLevels(ctx.level, rounds);
 		const state = {
 			phase: "write",
 			index: 0,
-			places: placesFor(ctx.players(), rounds, ctx.random),
-			situations: shuffle(SITUATIONS, ctx.random).slice(0, rounds),
+			levels,
+			personas: personasFor(ctx.players(), rounds, ctx.random),
+			situations: situationsFor(SITUATIONS, levels, ctx.random),
 		} as State;
 		return startRound(state, ctx);
 	},
@@ -292,8 +305,7 @@ export const impostor: GameServer<State, ImpostorAction> = {
 
 	roster(state, ctx) {
 		if (state.phase === "write") {
-			const { writers, place } = state.round;
-			admitWriters(writers, ctx, (p) => placeFit(p, place) < 2 || writers.length < MIN_WRITERS);
+			admitWriters(state.round.writers, ctx);
 			return maybeStartVote(state, ctx);
 		}
 		if (state.phase === "vote" && allVoted(state, ctx)) return reveal(state, ctx);

@@ -2,13 +2,14 @@ import { describe, expect, it } from "vitest";
 import { BOT_CANTONS, botMove } from "../scripts/autoplay";
 import type { Apertus } from "../src/server/apertus";
 import { createFakeApertus } from "../src/server/apertus-fake";
-import { CLICHES, EXPRESSIONS } from "../src/server/content";
+import { CLICHES, EXPRESSIONS, SITUATIONS } from "../src/server/content";
 import { type GamePlayer, mulberry32 } from "../src/server/engine";
 import { GAME_SERVERS } from "../src/server/games";
-import { placeOf } from "../src/server/games/common";
-import { canKnow, fairExpressions, orderCliches, placeFit, writersFor } from "../src/server/games/coverage";
+import { canKnow, clichesFor, fairExpressions, personasFor, situationsFor } from "../src/server/games/coverage";
 import { GameRunner } from "../src/server/runner";
 import { GAME_IDS, type GameId } from "../src/shared/games";
+import { defaultLanguages } from "../src/shared/languages";
+import { ROUND_LEVELS, roundLevels } from "../src/shared/levels";
 
 const working = createFakeApertus();
 
@@ -23,6 +24,7 @@ const players: GamePlayer[] = ["Heidi", "Luca", "Noémie", "Ueli"].map((name, i)
 	name,
 	canton: BOT_CANTONS[i] ?? null,
 	locale: (["fr", "de", "it", "en"] as const)[i] ?? "en",
+	languages: defaultLanguages(BOT_CANTONS[i] ?? null, (["fr", "de", "it", "en"] as const)[i] ?? "en"),
 	share: true,
 	connected: true,
 }));
@@ -76,6 +78,10 @@ describe("every game", () => {
 		expect(runner.finished).toBe(true);
 		expect(phases.has("reveal")).toBe(true);
 		expect(evidence.length).toBeGreaterThan(0);
+		for (const e of evidence as { item: string | null; level: string }[]) {
+			expect(ROUND_LEVELS).toContain(e.level);
+			if (game !== "telephone") expect(e.item).toEqual(expect.any(String));
+		}
 		expect(Object.values(runner.scores).some((n) => n > 0)).toBe(true);
 	});
 
@@ -126,18 +132,30 @@ const person = (id: string, canton: GamePlayer["canton"], locale: GamePlayer["lo
 	name: id,
 	canton,
 	locale,
+	languages: defaultLanguages(canton, locale),
 	share: true,
 	connected: true,
 });
 
+describe("round levels", () => {
+	it("mixed opens easy and ends hard", () => {
+		expect(roundLevels("mixed", 4)).toEqual(["easy", "medium", "medium", "hard"]);
+		expect(roundLevels("mixed", 3)).toEqual(["easy", "medium", "hard"]);
+		expect(roundLevels("easy", 3)).toEqual(["easy", "easy", "easy"]);
+		expect(roundLevels("expert", 3)).toEqual(["medium", "hard", "hard"]);
+	});
+});
+
 describe("room coverage", () => {
 	const playable = EXPRESSIONS.filter((e) => e.confidence === "high" && e.category !== "number");
+	const mixed = roundLevels("mixed", 4);
 
 	it("a Zurich room never gets Romansh words it cannot guess", () => {
 		const room = [person("a", "ZH"), person("b", "ZH"), person("c", "AG")];
 		for (let seed = 1; seed <= 200; seed++) {
-			const words = fairExpressions(playable, room, 4, mulberry32(seed));
+			const words = fairExpressions(playable, room, mixed, mulberry32(seed));
 			expect(words).toHaveLength(4);
+			expect(new Set(words).size).toBe(4);
 			expect(words.filter((w) => w.language === "rm" && w.tier > 0)).toEqual([]);
 			expect(words.every((w) => room.some((p) => canKnow(p, w)))).toBe(true);
 		}
@@ -151,52 +169,71 @@ describe("room coverage", () => {
 		expect(rm.some((w) => canKnow(room[0] as GamePlayer, w))).toBe(false);
 	});
 
-	it("goes from easy to hard, and still fills a room that tells us nothing", () => {
+	it("the languages a player chose count, not the guess from their canton", () => {
+		const italian = { ...person("a", "ZH"), languages: ["it" as const] };
+		const word = playable.find((w) => w.language === "it" && w.tier === 1);
+		expect(word && canKnow(italian, word)).toBe(true);
+		expect(canKnow(person("b", "ZH"), word as (typeof playable)[number])).toBe(false);
+	});
+
+	it("follows the levels: easy words first, rare words last", () => {
+		const room = [person("a", "GR"), person("b", "ZH"), person("c", "VD", "fr")];
+		for (let seed = 1; seed <= 100; seed++) {
+			const words = fairExpressions(playable, room, mixed, mulberry32(seed));
+			expect(words[0]?.tier).toBeLessThanOrEqual(1);
+			expect(words[3]?.tier).toBeGreaterThanOrEqual(2);
+		}
+	});
+
+	it("still fills a room that tells us nothing, with words anyone can guess", () => {
 		const unknown = [person("a", null, "en"), person("b", null, "en")];
-		const words = fairExpressions(playable, unknown, 4, mulberry32(3));
+		const words = fairExpressions(playable, unknown, mixed, mulberry32(3));
 		expect(words).toHaveLength(4);
-		expect(words.map((w) => w.tier)).toEqual([...words.map((w) => w.tier)].sort());
-		expect(Math.max(...words.map((w) => w.tier))).toBeLessThanOrEqual(1);
+		expect(words.every((w) => w.tier === 0)).toBe(true);
 	});
 });
 
-describe("impostor writers", () => {
-	const room = [person("ge", "GE", "fr"), person("zh", "ZH"), person("sg", "SG"), person("ag", "AG")];
-	const geneva = placeOf("GE");
+describe("impostor personas", () => {
+	const room = [person("ge", "GE", "fr"), person("zh", "ZH"), person("nobody", null, "it"), person("en", null, "en")];
 
-	it("locals write and speakers of the language come next", () => {
-		expect(placeFit(room[0] as GamePlayer, geneva)).toBe(0);
-		expect(placeFit(room[1] as GamePlayer, geneva)).toBe(2);
-		const bern = person("bern-fr", "BE", "fr");
-		expect(placeFit(bern, geneva)).toBe(1);
-		expect(writersFor([...room, bern], geneva, 0).sort()).toEqual(["bern-fr", "ge"]);
+	it("Apertus poses as a different player each round", () => {
+		const personas = personasFor(room, 4, mulberry32(5));
+		expect(new Set(personas.map((p) => p.player)).size).toBe(4);
 	});
 
-	it("others only write when too few fit, and only as many as a vote needs", () => {
-		const writers = writersFor(room, geneva, 0);
-		expect(writers).toHaveLength(2);
-		expect(writers).toContain("ge");
-		const zurich = writersFor(room, placeOf("ZH"), 0);
-		expect(zurich.sort()).toEqual(["ag", "sg", "zh"]);
+	it("takes the canton of a player, or a canton that speaks their language", () => {
+		const byPlayer = Object.fromEntries(personasFor(room, 4, mulberry32(5)).map((p) => [p.player, p.place]));
+		expect(byPlayer.ge).toMatchObject({ canton: "GE", language: "fr" });
+		expect(byPlayer.zh).toMatchObject({ canton: "ZH", language: "gsw" });
+		expect(byPlayer.nobody).toMatchObject({ canton: "TI", language: "it" });
+		expect(byPlayer.en?.canton).toBeTruthy();
 	});
 });
 
-describe("cliché order", () => {
-	it("starts at home, then with what anyone can answer", () => {
+describe("clichés and situations by level", () => {
+	const mixed = roundLevels("mixed", 4);
+
+	it("start with what anyone can answer, then go home", () => {
 		const room = [person("a", "VD", "fr"), person("b", null)];
-		const home = CLICHES.filter((c) => c.canton === "VD").length;
 		for (let seed = 1; seed <= 50; seed++) {
-			const order = orderCliches(CLICHES, room, mulberry32(seed));
-			expect(order.slice(0, home).every((c) => c.canton === "VD")).toBe(true);
-			const outsiders = CLICHES.filter((c) => c.canton !== "VD" && c.outsider).length;
-			expect(order.slice(home, home + outsiders).every((c) => c.outsider)).toBe(true);
+			const order = clichesFor(CLICHES, room, mixed, mulberry32(seed));
+			expect(new Set(order).size).toBe(4);
+			expect(order[0]?.outsider).toBe(true);
+			expect(order.slice(1).every((c) => c.canton === "VD" || c.outsider)).toBe(true);
 		}
 	});
 
 	it("a player without a canton does not make every general cliché a home one", () => {
-		const order = orderCliches(CLICHES, [person("a", null)], mulberry32(1));
-		const generalFirst = order.slice(0, 4).filter((c) => c.canton === null).length;
-		expect(generalFirst).toBeLessThanOrEqual(4);
-		expect(order.slice(0, 4).every((c) => c.outsider)).toBe(true);
+		const order = clichesFor(CLICHES, [person("a", null)], roundLevels("expert", 4), mulberry32(1));
+		expect(order.every((c) => c.outsider)).toBe(true);
+	});
+
+	it("situations open with everyday ones", () => {
+		for (let seed = 1; seed <= 50; seed++) {
+			const situations = situationsFor(SITUATIONS, mixed, mulberry32(seed));
+			expect(new Set(situations).size).toBe(4);
+			expect(["bureaucracy", "humour"]).not.toContain(situations[0]?.topic);
+			expect(["bureaucracy", "humour"]).toContain(situations[3]?.topic);
+		}
 	});
 });

@@ -2,13 +2,14 @@ import { z } from "zod";
 import type { EvidenceDetails, Topic } from "../../shared/evidence";
 import { GAMES } from "../../shared/games";
 import type { ClicheAction, ClicheView } from "../../shared/games/cliche";
+import { type RoundLevel, roundLevels } from "../../shared/levels";
 import type { Locale } from "../../shared/locale";
 import { majorityLocale } from "../../shared/locale";
 import type { Apertus } from "../apertus";
 import { CLICHES, type Cliche } from "../content";
 import type { GameContext, GameServer } from "../engine";
 import { allDone, humanAnswers, SECOND } from "./common";
-import { orderCliches } from "./coverage";
+import { clichesFor } from "./coverage";
 import { type Candidate, candidates, groupAnswers, sameWord } from "./words";
 
 /** What a player may send, checked before the game sees it. */
@@ -39,6 +40,7 @@ interface State {
 	index: number;
 	locale: Locale;
 	cliches: Cliche[];
+	levels: RoundLevel[];
 	round: Round;
 }
 
@@ -161,6 +163,8 @@ function record(state: State, apertus: Candidate[], predicted: number, ctx: Ctx)
 		round: state.index + 1,
 		language: state.locale,
 		canton: round.cliche.canton,
+		item: round.cliche.id,
+		level: state.levels[state.index] as RoundLevel,
 		topic: topicOf(round.cliche),
 		prompt: sentence(state),
 		modelOutput: apertus[0]?.word ?? "",
@@ -202,11 +206,13 @@ export const cliche: GameServer<State, ClicheAction> = {
 
 	start(ctx) {
 		const players = ctx.players();
+		const levels = roundLevels(ctx.level, GAMES.cliche.rounds);
 		const state = {
 			phase: "write",
 			index: 0,
 			locale: majorityLocale(players),
-			cliches: orderCliches(CLICHES, players, ctx.random).slice(0, GAMES.cliche.rounds),
+			levels,
+			cliches: clichesFor(CLICHES, players, levels, ctx.random),
 		} as State;
 		return startRound(state, ctx);
 	},

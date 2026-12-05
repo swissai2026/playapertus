@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from "react";
 import type { CantonCode } from "../../shared/cantons";
 import type { GameId } from "../../shared/games";
+import type { Spoken } from "../../shared/languages";
 import { isLocale, type Locale } from "../../shared/locale";
 import type { Profile } from "../../shared/protocol";
 import { isStyleId, type StyleId } from "../styles/styles";
@@ -13,6 +14,8 @@ export interface Settings {
 	name: string;
 	canton: CantonCode | null;
 	locale: Locale;
+	/** Languages the player chose; empty until they do. */
+	languages: Spoken[];
 	share: boolean;
 	style: StyleId;
 	/** Light or dark palette, independent of the style. */
@@ -40,6 +43,7 @@ function load(): Settings {
 		name: "",
 		canton: null,
 		locale: browserLocale(),
+		languages: [],
 		share: true,
 		style: "fete",
 		scheme: "system",
@@ -55,6 +59,7 @@ function load(): Settings {
 		if (!isLocale(merged.locale)) merged.locale = defaults.locale;
 		if (!SCHEMES.includes(merged.scheme)) merged.scheme = defaults.scheme;
 		if (!Array.isArray(merged.known)) merged.known = [];
+		if (!Array.isArray(merged.languages)) merged.languages = [];
 		return merged;
 	} catch {
 		return defaults;
@@ -81,7 +86,7 @@ export function updateSettings(patch: Partial<Settings>) {
 
 /** Forget the profile this device remembers, for a fresh start. */
 export function resetProfile() {
-	updateSettings({ name: "", canton: null, share: true, onboarded: false });
+	updateSettings({ name: "", canton: null, languages: [], share: true, onboarded: false });
 }
 
 function subscribe(listener: () => void) {
@@ -96,7 +101,7 @@ export function useSettings<T>(select?: (s: Settings) => T) {
 }
 
 export function profileOf(s: Settings): Profile {
-	return { name: s.name.trim() || "?", canton: s.canton, locale: s.locale, share: s.share };
+	return { name: s.name.trim() || "?", canton: s.canton, locale: s.locale, languages: s.languages, share: s.share };
 }
 
 window.addEventListener("storage", (e) => {

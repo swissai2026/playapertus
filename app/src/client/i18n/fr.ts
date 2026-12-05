@@ -95,6 +95,8 @@ export const fr: Messages = {
 		atlasTeaser: "Découvre ce qu'Apertus ne sait pas encore",
 	},
 	profile: {
+		languages: "Langues que tu parles",
+		languagesHelp: "Aide le jeu à choisir des mots que tu peux connaître. Préremplies d'après ton canton et la langue de l'appli.",
 		title: "Qui joue ?",
 		name: "Ton prénom",
 		namePlaceholder: "p. ex. Grand-maman Odette",
@@ -120,13 +122,13 @@ export const fr: Messages = {
 		games: {
 			impostor: {
 				rules: [
-					"Tu reçois une situation et une ville suisse. Écris le message comme quelqu'un du coin.",
-					"Apertus écrit aussi un message en secret, en essayant de passer inaperçue.",
+					"Tu reçois une situation. Écris le message comme tu le ferais vraiment, avec tes mots.",
+					"Apertus écrit aussi un message en secret, en se faisant passer pour quelqu'un d'une ville suisse.",
 					"Tout le monde vote : quel message vient d'Apertus ?",
 				],
 				score: "+100 si tu démasques Apertus. +50 si personne ne soupçonne ton message. Apertus marque pour chaque joueur qu'elle piège.",
 				hints: {
-					write: "Écris comme à un ami. Court et local, c'est mieux que parfait.",
+					write: "Écris comme tu le ferais vraiment, avec tes mots. Court et naturel, c'est mieux que parfait.",
 					vote: "Apertus a écrit l'un de ces messages. Trouve-le.",
 					reveal: "Qui a démasqué Apertus, et quel message a passé pour humain ?",
 				},
@@ -187,7 +189,7 @@ export const fr: Messages = {
 	example: {
 		title: "Manche d'exemple",
 		impostor: {
-			alt: "Manche d'exemple : trois messages répondent à une situation. Les joueurs votent pour celui qu'ils croient écrit par Apertus, et la révélation montre qu'Apertus est démasqué.",
+			alt: "Manche d'exemple : trois messages répondent à une situation, et Apertus se fait passer pour quelqu'un d'une ville suisse. Les joueurs votent pour celui qu'ils croient écrit par Apertus, et la révélation montre qu'Apertus est démasqué.",
 			prompt: "Ton train est en retard. Écris à ton ami.",
 			a: "train en retard encore lol, prends-moi un café",
 			b: "Bonjour ! Mon train a du retard, j'arriverai bientôt.",
@@ -216,6 +218,13 @@ export const fr: Messages = {
 		},
 	},
 	party: {
+		level: "Niveau",
+		levels: { easy: "Facile", mixed: "Mixte", expert: "Expert" },
+		levelHelp: {
+			easy: "Des mots et des lieux que presque tout le monde connaît.",
+			mixed: "Un début facile, une fin difficile.",
+			expert: "Des mots rares. Idéal avec quelqu'un qui les connaît vraiment.",
+		},
 		code: "Code de la partie",
 		joinAt: "Rejoins sur",
 		scan: "Scanne pour rejoindre",
@@ -272,7 +281,7 @@ export const fr: Messages = {
 	},
 	games: {
 		impostor: {
-			placeLine: (town: string) => `Écris-le comme quelqu'un de ${town} l'écrirait.`,
+			placeLine: (town: string) => `Apertus se fait passer pour quelqu'un de ${town}. Écris comme tu le ferais vraiment.`,
 			writePlaceholder: "Écris comme tu le ferais vraiment…",
 			voterRound: "Tu es juge cette manche. Prépare-toi à repérer le robot !",
 			voteTitle: "Lequel vient d'Apertus ?",
@@ -657,6 +666,23 @@ export const fr: Messages = {
 		rm: "Romanche",
 		en: "Anglais",
 	} as Record<string, string>,
+	flag: {
+		button: "Pas juste ?",
+		on: "Signalé. Annuler",
+		why: "Qu'est-ce qui cloche ?",
+		reasons: {
+			meaning: "Mauvais sens",
+			vocabulary: "Mauvais mot",
+			grammar: "Grammaire fausse",
+			tone: "Mauvais ton",
+			region: "Mauvaise région",
+			outdated: "Dépassé",
+			offensive: "Choquant",
+		},
+		note: "Comment le dirais-tu ?",
+		count: (n: number) => `${n} signalé${n > 1 ? "s" : ""}`,
+		badge: (n: number) => (n === 1 ? "Signalé par 1 joueur" : `Signalé par ${n} joueurs`),
+	},
 	reactions: {
 		laugh: "Haha",
 		wow: "Waouh",

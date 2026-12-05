@@ -2,6 +2,7 @@ import { z } from "zod";
 import type { EvidenceDetails } from "../../shared/evidence";
 import { GAMES } from "../../shared/games";
 import { SAYING, type TelephoneAction, type TelephoneView } from "../../shared/games/telephone";
+import { gameLevel } from "../../shared/levels";
 import type { Locale } from "../../shared/locale";
 import { majorityLocale } from "../../shared/locale";
 import { cleanLine } from "../apertus";
@@ -73,13 +74,16 @@ interface State {
 
 type Ctx = GameContext<State>;
 
-/** From the original language through the other national languages, ending where the table can read it. */
-function routeFrom(start: string, end: Locale, random: () => number): string[] {
-	const stops = shuffle(
+/** Other languages a sentence passes through: one on easy, two on medium, three on hard. */
+const STOPS = { easy: 1, medium: 2, hard: 3 };
+
+/** From the original language through other national languages, ending where the table can read it. */
+function routeFrom(start: string, end: Locale, stops: number, random: () => number): string[] {
+	const through = shuffle(
 		NATIONAL.filter((l) => l !== start && l !== end),
 		random,
-	).slice(0, 3);
-	return [start, ...stops, end];
+	).slice(0, stops);
+	return [start, ...through, end];
 }
 
 function travel(state: State, ctx: Ctx) {
@@ -151,7 +155,7 @@ async function detectLanguage(ctx: Ctx, text: string): Promise<string> {
 /** One translation per hop, each from the previous result: a game of telephone. */
 async function translateAlong(ctx: Ctx, original: Original, end: Locale): Promise<Trip> {
 	const language = original.language ?? (await detectLanguage(ctx, original.text));
-	const route = routeFrom(language, end, mulberry32(original.seed));
+	const route = routeFrom(language, end, STOPS[gameLevel(ctx.level)], mulberry32(original.seed));
 	const chain = [original.text];
 	for (const language of route.slice(1)) {
 		const result = await ctx.apertus.chat(
@@ -244,6 +248,8 @@ function record(state: State, right: string[], ctx: Ctx) {
 		round: state.index + 1,
 		language,
 		canton: null,
+		item: original.proverb,
+		level: gameLevel(ctx.level),
 		topic: "translation",
 		prompt: original.text,
 		modelOutput: chain.at(-1) ?? "",

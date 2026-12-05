@@ -20,13 +20,21 @@ export async function upsertPlayer(d1: D1Database, player: Profile & { id: strin
 			name: player.name,
 			canton: player.canton,
 			locale: player.locale,
+			languages: player.languages,
 			share: player.share,
 			createdAt: now,
 			lastSeen: now,
 		})
 		.onConflictDoUpdate({
 			target: players.id,
-			set: { name: player.name, canton: player.canton, locale: player.locale, share: player.share, lastSeen: now },
+			set: {
+				name: player.name,
+				canton: player.canton,
+				locale: player.locale,
+				languages: player.languages,
+				share: player.share,
+				lastSeen: now,
+			},
 		});
 }
 
@@ -50,6 +58,8 @@ export async function recordEvidence(
 			model: e.model,
 			language: e.language,
 			canton: e.canton,
+			item: e.item,
+			level: e.level,
 			topic: e.topic,
 			prompt: e.prompt,
 			modelOutput: e.modelOutput,

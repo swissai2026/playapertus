@@ -1,4 +1,5 @@
 import { GAMES, type GameId } from "../shared/games";
+import { DEFAULT_LEVEL, type Level } from "../shared/levels";
 import type { Apertus } from "./apertus";
 import { scaled } from "./clock";
 import { type AnyGameServer, type EvidenceDraft, type EvidencePatch, type GameContext, type GamePlayer, mulberry32 } from "./engine";
@@ -8,7 +9,7 @@ import { type AnyGameServer, type EvidenceDraft, type EvidencePatch, type GameCo
  * same game, so a log is enough to persist, debug or publish a game.
  */
 export type GameEvent =
-	| { k: "start"; at: number; seed: number; players: GamePlayer[] }
+	| { k: "start"; at: number; seed: number; players: GamePlayer[]; level: Level }
 	| { k: "roster"; at: number; players: GamePlayer[] }
 	| { k: "act"; at: number; player: string; action: unknown }
 	| { k: "timeout"; at: number }
@@ -40,6 +41,7 @@ export class GameRunner {
 	readonly log: GameEvent[] = [];
 
 	private players: GamePlayer[] = [];
+	private level: Level = DEFAULT_LEVEL;
 	private rngState = 0;
 	private random = () => 0;
 	private jobs = 0;
@@ -90,8 +92,8 @@ export class GameRunner {
 		return this.game.view(this.state, viewer, this.context(now));
 	}
 
-	start(players: GamePlayer[], at = Date.now(), seed = Math.floor(Math.random() * 2 ** 31)) {
-		this.apply({ k: "start", at, seed, players });
+	start(players: GamePlayer[], at = Date.now(), seed = Math.floor(Math.random() * 2 ** 31), level = DEFAULT_LEVEL) {
+		this.apply({ k: "start", at, seed, players, level });
 	}
 
 	roster(players: GamePlayer[], at = Date.now()) {
@@ -120,6 +122,7 @@ export class GameRunner {
 		switch (event.k) {
 			case "start":
 				this.players = event.players;
+				this.level = event.level ?? DEFAULT_LEVEL;
 				this.rngState = event.seed;
 				this.random = this.seeded();
 				this.state = this.game.start(ctx);
@@ -157,6 +160,7 @@ export class GameRunner {
 		return {
 			now,
 			apertus: this.apertus,
+			level: this.level,
 			players: () => this.players.filter((p) => p.connected),
 			player: (id) => this.players.find((p) => p.id === id),
 			random: () => this.random(),

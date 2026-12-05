@@ -2,6 +2,8 @@ import type { z } from "zod";
 import type { CantonCode } from "../shared/cantons";
 import type { Evidence } from "../shared/evidence";
 import type { GameId } from "../shared/games";
+import type { Spoken } from "../shared/languages";
+import type { Level } from "../shared/levels";
 import type { Locale } from "../shared/locale";
 import type { Apertus } from "./apertus";
 
@@ -11,6 +13,8 @@ export interface GamePlayer {
 	name: string;
 	canton: CantonCode | null;
 	locale: Locale;
+	/** What the player speaks: their choice, or the guess from canton and app language. */
+	languages: Spoken[];
 	share: boolean;
 	/** Has a live connection right now. Away players keep their place and score. */
 	connected: boolean;
@@ -31,6 +35,8 @@ export type EvidencePatch = Partial<Pick<Evidence, "reason" | "detail">>;
 export interface GameContext<S> {
 	readonly now: number;
 	readonly apertus: Apertus;
+	/** What the host picked for this game. */
+	readonly level: Level;
 	/** Players connected right now. */
 	players(): GamePlayer[];
 	/** Any player of the party, including those briefly away. */

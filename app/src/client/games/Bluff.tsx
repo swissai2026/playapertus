@@ -13,6 +13,7 @@ import {
 	AnswerForm,
 	ApertusSays,
 	AvatarStack,
+	FlagBar,
 	type GameViewProps,
 	OptionKey,
 	optionGrid,
@@ -239,6 +240,7 @@ function RevealPhase({ view, room, stage, party, screen, me }: GameViewProps<Ext
 					);
 				})}
 			</div>
+			<FlagBar stage={stage} party={party} me={me} screen={screen} />
 		</div>
 	);
 }

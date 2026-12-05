@@ -12,6 +12,7 @@ const roster = (n: number, away: string[] = []): GamePlayer[] =>
 		name: `P${i}`,
 		canton: (["ZH", "VD", "TI", "BE"] as const)[i % 4] ?? null,
 		locale: "en",
+		languages: ["en"],
 		share: true,
 		connected: !away.includes(`p${i}`),
 	}));
@@ -141,24 +142,13 @@ describe("telephone when nobody is left to match", () => {
 });
 
 describe("a player who comes back during the writing phase", () => {
-	it.each(["bluff", "telephone"] as const)("%s lets them write", (game) => {
+	it.each(["impostor", "bluff", "telephone"] as const)("%s lets them write", (game) => {
 		const { runner } = room(game, roster(3, ["p2"]));
 		expect(viewOf(runner).writers).toEqual(["p0", "p1"]);
 		runner.roster(roster(3), 1);
 		expect(viewOf(runner).writers).toContain("p2");
 		runner.act("p2", { type: "write", text: "back again" }, 2);
 		expect(viewOf(runner).done).toContain("p2");
-	});
-});
-
-describe("impostor when a player comes back", () => {
-	it("a stranger to the place votes and does not write", () => {
-		const { runner } = room("impostor", roster(3, ["p2"]));
-		expect(viewOf(runner).writers).toEqual(["p0", "p1"]);
-		runner.roster(roster(3), 1);
-		expect(viewOf(runner).writers).toEqual(["p0", "p1"]);
-		runner.act("p2", { type: "write", text: "back again" }, 2);
-		expect(viewOf(runner).done).not.toContain("p2");
 	});
 });
 

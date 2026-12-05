@@ -23,7 +23,7 @@
 	--s-font-mono: "JetBrains Mono Variable", monospace;
 	--s-font-hand: "Unbounded Variable", sans-serif;
 	--s-font-size: 16px;
-	--s-display-tracking: -0.01em;
+	--s-display-tracking: -0.035em;
 	--s-button-weight: 800;
 	--s-font-button: "Unbounded Variable", "Rubik Variable", sans-serif;
 	--s-label-tracking: 0.1em;
@@ -114,5 +114,5 @@ html[data-scheme="dark"][data-style="rave"] {
 }
 [data-style="rave"] :is(h1, h2, h3),
 [data-style="rave"] .display {
-	font-weight: 900;
+	font-weight: 800;
 }

@@ -28,7 +28,8 @@ const REPORTS_TO_HIDE = 3;
 const UNREPORTED = `p.handle NOT IN (SELECT handle FROM reports GROUP BY handle HAVING COUNT(*) >= ${REPORTS_TO_HIDE})`;
 
 const STORY = `id, game, canton, language, topic, prompt, model_output AS modelOutput, outcome, reason, score, reactions,
-	created_at AS createdAt, detail`;
+	created_at AS createdAt, detail,
+	(SELECT COUNT(*) FROM flags WHERE flags.evidence_id = id) AS flags`;
 
 type StoryRow = Omit<EvidenceStory, "detail"> & { detail: string };
 
@@ -212,18 +213,20 @@ export async function evidencePage(d1: D1Database, q: EvidenceQuery): Promise<Ev
 
 /** The whole public dataset: evidence plus consented answers, without player ids. */
 export async function dataset(d1: D1Database) {
-	const [evidence, answers, contributors] = await Promise.all([
+	const [evidence, answers, flags, contributors] = await Promise.all([
 		all(
 			d1,
-			`SELECT id, game, round, created_at AS createdAt, model, language, canton, topic, prompt, model_output AS modelOutput,
+			`SELECT id, game, round, created_at AS createdAt, model, language, canton, item, level, topic, prompt, model_output AS modelOutput,
 			 score, outcome, reason, detail, reactions, source FROM evidence ORDER BY created_at`,
 		),
-		all(
+		all<{ speaks: string | null }>(
 			d1,
 			`SELECT a.evidence_id AS evidenceId, a.text, a.language, a.canton, a.votes, a.created_at AS createdAt,
+			 CASE WHEN p.share = 1 THEN p.languages END AS speaks,
 			 CASE WHEN p.credit = 1 THEN p.handle END AS author
 			 FROM answers a LEFT JOIN players p ON p.id = a.player_id ORDER BY a.created_at`,
 		),
+		all(d1, `SELECT evidence_id AS evidenceId, verdict, reason, note, created_at AS createdAt FROM flags ORDER BY created_at`),
 		all<{ handle: string }>(
 			d1,
 			`SELECT handle FROM players WHERE credit = 1 AND handle IS NOT NULL AND source = 'play'
@@ -240,16 +243,20 @@ export async function dataset(d1: D1Database) {
 		/** Where the game content comes from; ShareAlike sources set the dataset's licence. */
 		sources: SEED_SOURCES,
 		evidence,
-		answers,
+		/** `speaks`: the languages the author says they speak, while they share. */
+		answers: answers.map(({ speaks, ...answer }) => ({ ...answer, speaks: speaks ? JSON.parse(speaks) : null })),
+		/** Players saying a reveal was not right; no names, and notes only from players who share. */
+		flags,
 	};
 }
 
 /** Everything stored about one player, for export. */
 export async function exportPlayer(d1: D1Database, playerId: string) {
-	const [profile, contributions, answers, daily, sessions, passkeys, retiredHandles, reports, pendingEmail] = await Promise.all([
+	const [profile, contributions, answers, flags, daily, sessions, passkeys, retiredHandles, reports, pendingEmail] = await Promise.all([
 		all(d1, "SELECT * FROM players WHERE id = ?", playerId),
 		all(d1, "SELECT * FROM contributions WHERE player_id = ?", playerId),
 		all(d1, "SELECT * FROM answers WHERE player_id = ?", playerId),
+		all(d1, "SELECT * FROM flags WHERE player_id = ?", playerId),
 		all(d1, "SELECT * FROM daily_answers WHERE player_id = ?", playerId),
 		// Session secrets stay out: only when each browser signed in and was last seen.
 		all(d1, "SELECT created_at, last_seen FROM sessions WHERE player_id = ?", playerId),
@@ -263,6 +270,7 @@ export async function exportPlayer(d1: D1Database, playerId: string) {
 		profile: profile[0] ?? null,
 		contributions,
 		answers,
+		flags,
 		daily,
 		sessions,
 		passkeys,
@@ -276,6 +284,7 @@ export async function exportPlayer(d1: D1Database, playerId: string) {
 export async function deletePlayer(d1: D1Database, playerId: string) {
 	await d1.batch([
 		d1.prepare("DELETE FROM answers WHERE player_id = ?").bind(playerId),
+		d1.prepare("DELETE FROM flags WHERE player_id = ?").bind(playerId),
 		d1.prepare("DELETE FROM contributions WHERE player_id = ?").bind(playerId),
 		d1.prepare("DELETE FROM daily_answers WHERE player_id = ?").bind(playerId),
 		d1.prepare("DELETE FROM retired_handles WHERE player_id = ?").bind(playerId),
@@ -360,8 +369,12 @@ export async function me(d1: D1Database, playerId: string): Promise<MeData | nul
 	};
 }
 
+/** Delete shared answers and the notes on flags; the flags themselves hold no text and stay. */
 export async function forgetAnswers(d1: D1Database, playerId: string) {
-	await d1.prepare("DELETE FROM answers WHERE player_id = ?").bind(playerId).run();
+	await d1.batch([
+		d1.prepare("DELETE FROM answers WHERE player_id = ?").bind(playerId),
+		d1.prepare("UPDATE flags SET note = NULL WHERE player_id = ?").bind(playerId),
+	]);
 }
 
 /** Judgements where a player could see through Apertus: votes and guesses with a right answer. */

@@ -260,7 +260,18 @@ export async function playGame(browser: Browser, game: GameId, options: Options)
 				const key = `reveal-${current}`;
 				if (!seen.has(key)) {
 					seen.add(key);
-					await shoot("reveal");
+					// The first reveal of the game gets one flag with a reason, which the big screen counts.
+					if (!seen.has("flagged")) {
+						seen.add("flagged");
+						const flagged = await move("flag", current, async () => {
+							await host.getByRole("button", { name: t.flag.button }).click();
+							await host.getByRole("button", { name: t.flag.reasons.meaning }).click();
+							await host.getByRole("button", { name: t.flag.on }).waitFor();
+							if (screen) await screen.getByText(t.flag.count(1)).waitFor({ timeout: 3000 });
+						});
+						await shoot(flagged ? "flagged" : "reveal");
+						if (flagged) await audit_("flagged");
+					} else await shoot("reveal");
 					await audit_("reveal");
 				}
 			}

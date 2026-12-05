@@ -283,6 +283,41 @@ export function Segmented<T extends string>({
 	);
 }
 
+/** Several of a few options can be on at once. */
+export function MultiSelect<T extends string>({
+	options,
+	value,
+	onChange,
+	label,
+}: {
+	options: { value: T; label: ReactNode }[];
+	value: T[];
+	onChange: (value: T[]) => void;
+	label: string;
+}) {
+	return (
+		<fieldset aria-label={label} className="flex flex-wrap gap-2">
+			{options.map((o) => {
+				const on = value.includes(o.value);
+				return (
+					<button
+						key={o.value}
+						type="button"
+						aria-pressed={on}
+						onClick={() => {
+							sound.play("tap");
+							onChange(on ? value.filter((v) => v !== o.value) : [...value, o.value]);
+						}}
+						className={cx("chip min-h-11 cursor-pointer", on && "bg-ink text-bg")}
+					>
+						{o.label}
+					</button>
+				);
+			})}
+		</fieldset>
+	);
+}
+
 export function Toggle({
 	checked,
 	onChange,

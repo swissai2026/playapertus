@@ -2,6 +2,7 @@ import { getRouteApi, Link } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "motion/react";
 import { memo, useEffect, useRef, useState } from "react";
 import { GAME_IDS, GAMES, type GameId } from "../../shared/games";
+import { LEVELS, type Level } from "../../shared/levels";
 import { pick } from "../../shared/locale";
 import type { PlayerView, RoomView } from "../../shared/protocol";
 import { isRoomCode, startProblem } from "../../shared/protocol";
@@ -19,7 +20,7 @@ import { sound } from "../sound/engine";
 import { useStyle } from "../styles/StyleProvider";
 import { Avatar, AvatarHues } from "../ui/Avatar";
 import { GROUND } from "../ui/Backdrop";
-import { Button, Card, Chip, cx, DOT, FitHeight, Spinner, Swap } from "../ui/core";
+import { Button, Card, Chip, cx, DOT, FitHeight, Label, Segmented, Spinner, Swap } from "../ui/core";
 import { CountUp, celebrate, QrCode, Toast, useFlash } from "../ui/feedback";
 import { Icon } from "../ui/icons";
 import { ProfileSheet } from "../ui/ProfileSheet";
@@ -287,7 +288,7 @@ function RoundCard({ game, round, rounds }: { game: GameId; round: number; round
 	const t = useT();
 	const locale = useLocale();
 	return (
-		<Card className="flex min-h-0 flex-1 flex-col items-center justify-center gap-4 p-5 text-center retro:pt-8" title="ROUND">
+		<Card className="flex min-h-0 flex-1 flex-col items-center justify-center gap-4 p-5 text-center" title="ROUND">
 			<div className="label">{pick(GAMES[game].name, locale)}</div>
 			<div className="display text-balance text-4xl">{t.party.round(round, rounds)}</div>
 			<div className="flex gap-2" aria-hidden>
@@ -317,7 +318,7 @@ function InviteCard({ room, qr, big = false, className }: { room: RoomView; qr: 
 function Roster({ room, big = false, className }: { room: RoomView; big?: boolean; className?: string }) {
 	const t = useT();
 	return (
-		<Card className={cx(big ? "flex flex-col p-5 retro:pt-8" : "p-4", className)} title="ROSTER">
+		<Card className={cx(big ? "flex flex-col p-5" : "p-4", className)} title="ROSTER">
 			<div className="label mb-3">{t.party.players}</div>
 			<ul className={big ? "min-h-0 space-y-4 overflow-hidden" : "space-y-2"}>
 				<AnimatePresence>
@@ -411,6 +412,7 @@ function Lobby({ room, party, me }: { room: RoomView; party: PartyHandle; me: Pl
 	const t = useT();
 	const locale = useLocale();
 	const [picked, setChosen] = useState<GameId | null>(null);
+	const [level, setLevel] = useState<Level>(room.level);
 	const host = room.players.find((p) => p.host);
 	const present = room.players.filter((p) => p.connected);
 	const online = present.length;
@@ -502,13 +504,23 @@ function Lobby({ room, party, me }: { room: RoomView; party: PartyHandle; me: Pl
 							);
 						})}
 					</div>
+					<div>
+						<Label className="mb-2">{t.party.level}</Label>
+						<Segmented
+							label={t.party.level}
+							value={level}
+							onChange={setLevel}
+							options={LEVELS.map((value) => ({ value, label: t.party.levels[value] }))}
+						/>
+						<p className="mt-2 text-muted text-sm">{t.party.levelHelp[level]}</p>
+					</div>
 					<ExampleRound key={chosen} game={chosen} />
 					<Button
 						size="xl"
 						className="sticky bottom-3 w-full backdrop-blur-md"
 						cue="phase"
 						disabled={startProblem(chosen, present) !== null}
-						onClick={() => party.send({ t: "start", game: chosen })}
+						onClick={() => party.send({ t: "start", game: chosen, level })}
 					>
 						{t.party.start} {pick(GAMES[chosen].name, locale)}
 					</Button>
@@ -670,7 +682,7 @@ function Podium({ room, party, me, screen }: { room: RoomView; party: PartyHandl
 			{me && !screen && stage.kind === "podium" && <ShareResult game={stage.game} rows={rows} me={me} />}
 			{me?.host && stage.kind === "podium" && (
 				<div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-					<Button size="lg" cue="phase" onClick={() => party.send({ t: "start", game: stage.game })}>
+					<Button size="lg" cue="phase" onClick={() => party.send({ t: "start", game: stage.game, level: room.level })}>
 						{t.party.playAgain}
 					</Button>
 					<Button size="lg" variant="plain" onClick={() => party.send({ t: "lobby" })}>
