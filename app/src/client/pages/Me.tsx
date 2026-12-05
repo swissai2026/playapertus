@@ -16,7 +16,7 @@ import { CountUp, Sheet, Toast, useFlash } from "../ui/feedback";
 import { Icon } from "../ui/icons";
 import { Shell } from "../ui/Shell";
 import { ChartCard, KNOWLEDGE_STOPS, knowledge, ScaleLegend, StatTile, TimeBars } from "../viz/charts";
-import { StoryBody } from "../viz/EvidenceStory";
+import { OutcomeChip, StoryBody } from "../viz/EvidenceStory";
 import { SwissMap } from "../viz/SwissMap";
 
 export default function MePage() {
@@ -166,9 +166,10 @@ function MeBody({ data }: { data: MeData }) {
 								{r.roles.map((role) => (
 									<Chip key={role}>{t.me.role[role] ?? role}</Chip>
 								))}
+								<OutcomeChip outcome={r.outcome} />
 								{r.correct === 1 && (
 									<Chip tone="good">
-										<Icon name="check" className="size-3.5" />
+										<Icon name="check" className="size-3.5" aria-label={t.me.youRight} />
 									</Chip>
 								)}
 								{r.points > 0 && <span className="display ml-auto text-base">+{r.points}</span>}

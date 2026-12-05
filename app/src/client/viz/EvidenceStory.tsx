@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import type { EvidenceStory } from "../../shared/api";
-import { APERTUS_WON } from "../../shared/evidence";
+import { APERTUS_WON, type Outcome } from "../../shared/evidence";
 import { GAMES } from "../../shared/games";
 import { pick } from "../../shared/locale";
 import { GameIcon } from "../games/icons";
@@ -87,7 +87,9 @@ export function StoryBody({ story }: { story: EvidenceStory }) {
 				<div className="space-y-2">
 					<p className="text-muted text-sm">{story.prompt}</p>
 					<Quote>{story.modelOutput}</Quote>
-					{story.reason && story.reason !== "none" && <p className="text-muted text-xs">{t.reason[story.reason]}</p>}
+					{APERTUS_WON[story.outcome] === false && story.reason && story.reason !== "none" && (
+						<Line label={t.story.gaveAway}>{t.reason[story.reason]}</Line>
+					)}
 				</div>
 			);
 	}
@@ -114,9 +116,14 @@ function Line({ label, tone, children }: { label: string; tone?: "good" | "bad";
 	);
 }
 
+/** How the round went for Apertus, in the game's own terms. */
+export function OutcomeChip({ outcome }: { outcome: Outcome }) {
+	const t = useT();
+	return <Chip tone={APERTUS_WON[outcome] === false ? "bad" : "bot"}>{t.outcome[outcome] ?? outcome}</Chip>;
+}
+
 /** A story as a card: game, canton and outcome on top, the round below. */
 export function StoryCard({ story, delay = 0 }: { story: EvidenceStory; delay?: number }) {
-	const t = useT();
 	const locale = useLocale();
 	return (
 		<Card tiltKey={story.id} delay={delay} className="mb-4 break-inside-avoid p-4">
@@ -124,7 +131,7 @@ export function StoryCard({ story, delay = 0 }: { story: EvidenceStory; delay?: 
 				<GameIcon game={story.game} className="size-6" />
 				<span className="font-semibold">{pick(GAMES[story.game].name, locale)}</span>
 				{story.canton && <Chip>{story.canton}</Chip>}
-				<Chip tone={APERTUS_WON[story.outcome] === false ? "bad" : "bot"}>{t.outcome[story.outcome] ?? story.outcome}</Chip>
+				<OutcomeChip outcome={story.outcome} />
 				{story.reactions > 0 && (
 					<span className="ml-auto flex items-center gap-1">
 						<Icon name="laugh" className="size-4" /> {story.reactions}

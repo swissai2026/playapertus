@@ -389,6 +389,7 @@ export const fr: Messages = {
 		from: "Vient en fait de",
 		players: "Les joueurs ont dit",
 		predicted: "Apertus l’avait prévu",
+		gaveAway: "Ce qui l’a trahi",
 	},
 	me: {
 		title: "Toi",
@@ -408,6 +409,7 @@ export const fr: Messages = {
 		noCantons: (game: string) =>
 			`Tes manches ne portaient encore sur aucun canton. ${game} n'en a pas ; les autres jeux remplissent cette carte.`,
 		recent: "Tes manches récentes",
+		youRight: "Tu as vu juste",
 		answers: "Tes réponses partagées",
 		answersHelp: "Gardées uniquement parce que tu as choisi de les partager.",
 		votes: (n: number) => (n <= 1 ? `${n} vote` : `${n} votes`),

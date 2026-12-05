@@ -382,6 +382,7 @@ export const en = {
 		from: "Really from",
 		players: "Players said",
 		predicted: "Apertus saw this coming",
+		gaveAway: "What gave it away",
 	},
 	me: {
 		title: "You",
@@ -400,6 +401,7 @@ export const en = {
 		cantonsHelp: "Colour shows how well Apertus did in the rounds you played there.",
 		noCantons: (game: string) => `Your rounds so far were not about a canton. ${game} has none; the other games fill this map.`,
 		recent: "Your recent rounds",
+		youRight: "You got it right",
 		answers: "Your shared answers",
 		answersHelp: "Kept only because you chose to share them.",
 		votes: (n: number) => (n === 1 ? "1 vote" : `${n} votes`),

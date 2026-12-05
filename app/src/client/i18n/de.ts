@@ -389,6 +389,7 @@ export const de: Messages = {
 		from: "Eigentlich aus",
 		players: "Spielende sagten",
 		predicted: "Apertus hat es kommen sehen",
+		gaveAway: "Was es verraten hat",
 	},
 	me: {
 		title: "Du",
@@ -407,6 +408,7 @@ export const de: Messages = {
 		cantonsHelp: "Die Farbe zeigt, wie gut Apertus in deinen Runden dort war.",
 		noCantons: (game: string) => `Deine Runden hatten bisher keinen Kanton. ${game} hat keinen; die anderen Spiele füllen diese Karte.`,
 		recent: "Deine letzten Runden",
+		youRight: "Du lagst richtig",
 		answers: "Deine geteilten Antworten",
 		answersHelp: "Nur gespeichert, weil du sie teilen wolltest.",
 		votes: (n: number) => (n === 1 ? "1 Stimme" : `${n} Stimmen`),
