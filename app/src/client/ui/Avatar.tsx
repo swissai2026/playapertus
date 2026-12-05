@@ -67,7 +67,7 @@ export const Avatar = memo(function Avatar({ id, name, size = 48, bot = false, d
 	const fill = `oklch(0.78 0.15 ${hue})`;
 
 	let body: React.ReactNode;
-	if (bot) body = <Robot x={-2} y={-6} width={52} height={56} weight={26} />;
+	if (bot) body = spec.avatar === "pixel" ? <PixelRobot /> : <Robot x={-2} y={-6} width={52} height={56} weight={26} />;
 	else
 		switch (spec.avatar) {
 			case "geometric":
@@ -225,5 +225,42 @@ function Face({ eyes, mouth, color }: { eyes: number; mouth: number; color: stri
 			{eye}
 			<path d={mouths[mouth]} stroke={color} strokeWidth="3" fill="none" strokeLinecap="round" />
 		</>
+	);
+}
+
+/** The party robot in square cells, for styles that draw faces as pixel art. */
+const PIXEL_ROBOT = [
+	"......r.....",
+	".....yy.....",
+	"....yyyy....",
+	".hhhhhhhhhh.",
+	"ehvvvvvvvvhe",
+	"ehvkkvvvvvhe",
+	"ehvkkvvwwvhe",
+	"ehvvvvvvvvhe",
+	".hvvmmmmvvh.",
+	".hvvvmmvvvh.",
+	".hhhhhhhhhh.",
+];
+const PIXEL_INKS: Record<string, string> = {
+	r: "var(--s-bad)",
+	y: "var(--s-sun)",
+	h: "var(--s-bot)",
+	e: "var(--s-pop)",
+	v: "var(--s-raised)",
+	k: "var(--s-ink)",
+	w: "var(--s-ink)",
+	m: "var(--s-accent)",
+};
+
+function PixelRobot() {
+	return (
+		<g shapeRendering="crispEdges">
+			{PIXEL_ROBOT.flatMap((row, y) =>
+				[...row].map((cell, x) =>
+					cell === "." ? null : <rect key={`${x}-${y}`} x={x * 4} y={y * 4 + 2} width="4" height="4" fill={PIXEL_INKS[cell]} />,
+				),
+			)}
+		</g>
 	);
 }
