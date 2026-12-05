@@ -157,5 +157,17 @@ while (Date.now() < deadline) {
 }
 
 botProcess.kill();
+
+// The host's own page afterwards: their contributions should be there.
+await page.goto(`${base}/me`);
+await page.waitForTimeout(1500);
+// Cards animate in when scrolled into view; walk the page once so the full screenshot shows them.
+for (let y = 0; y < (await page.evaluate(() => document.body.scrollHeight)); y += 600) {
+	await page.evaluate((top) => window.scrollTo(0, top), y);
+	await page.waitForTimeout(150);
+}
+await page.waitForTimeout(800);
+await page.screenshot({ path: `${out}/${String(shot + 1).padStart(2, "0")}-me.png`, fullPage: true });
+console.log(`${out}/${String(shot + 1).padStart(2, "0")}-me.png`);
 await browser.close();
 process.exit(0);

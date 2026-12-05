@@ -22,20 +22,33 @@ export interface EvidenceCard {
 	createdAt: number;
 }
 
+/** An evidence card with the game specific detail needed to tell its story. */
+export type EvidenceStory = EvidenceCard & { detail: Record<string, unknown> };
+
+/** One game seen as a way of testing Apertus. */
+export interface Lens extends Aggregate {
+	game: GameId;
+	/** Where Are You From?: average distance of Apertus's guess. */
+	km: number | null;
+	/** The round that shows best where Apertus slips in this game. */
+	slip: EvidenceStory | null;
+}
+
 export interface AtlasData {
 	totals: { rounds: number; score: number; players: number; answers: number; cantons: number; languages: number };
 	byCanton: (Aggregate & { canton: CantonCode })[];
 	byTopic: (Aggregate & { topic: Topic })[];
-	byGame: (Aggregate & { game: GameId })[];
+	lenses: Lens[];
 	byReason: { reason: Reason; n: number }[];
 	byLanguage: (Aggregate & { language: string })[];
 	byModel: (Aggregate & { model: string; first: number })[];
 	timeline: (Aggregate & { t: number })[];
-	catches: EvidenceCard[];
-	passes: EvidenceCard[];
+	/** Rounds where Apertus got it wrong, most reacted first. */
+	slips: EvidenceStory[];
+	/** Rounds where Apertus got it right. */
+	nailed: EvidenceStory[];
 	contributors: { canton: CantonCode; n: number }[];
 	cantonTopic: (Aggregate & { canton: CantonCode; topic: Topic })[];
-	topicReason: { topic: Topic; reason: Reason; n: number }[];
 	inference: InferenceStats;
 }
 
@@ -80,7 +93,7 @@ export interface MeData {
 	byGame: { game: GameId; n: number; points: number; correct: number }[];
 	byDay: { t: number; n: number; points: number }[];
 	cantons: (Aggregate & { canton: CantonCode })[];
-	recent: (Omit<EvidenceCard, "reactions" | "language" | "topic"> & { role: string; points: number; correct: number | null })[];
+	recent: (EvidenceStory & { roles: string[]; points: number; correct: number | null })[];
 	answers: { id: string; text: string; votes: number; game: GameId; prompt: string; createdAt: number }[];
 	rank: { better: number; total: number };
 }

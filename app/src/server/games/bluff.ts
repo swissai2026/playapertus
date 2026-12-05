@@ -175,6 +175,7 @@ function record(state: State, truth: string, ctx: Ctx) {
 		reason: right ? "none" : "meaning",
 		detail: {
 			expression: word.id,
+			meaning: truthText(state),
 			variety: word.variety,
 			cantons: word.cantons,
 			locale: state.locale,

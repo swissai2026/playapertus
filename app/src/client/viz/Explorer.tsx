@@ -1,15 +1,16 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import type { EvidencePage, EvidenceQuery } from "../../shared/api";
-import { CANTON_CODES } from "../../shared/cantons";
+import { CANTONS } from "../../shared/cantons";
+import { OUTCOMES } from "../../shared/evidence";
 import { GAME_IDS, GAMES } from "../../shared/games";
 import { pick } from "../../shared/locale";
 import { useFormat, useLocale, useT } from "../i18n";
 import { Button, cx } from "../ui/core";
 import { Icon } from "../ui/icons";
-import { diverging } from "./charts";
+import { knowledge } from "./charts";
 
-const PAGE = 50;
+const PAGE = 20;
 
 async function fetchPage(q: EvidenceQuery): Promise<EvidencePage> {
 	const params = new URLSearchParams();
@@ -62,28 +63,28 @@ export function Explorer() {
 			<p className="text-muted text-sm">{t.atlas.explorerHelp}</p>
 			<div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
 				<Select
-					label="Game"
+					label={t.atlas.column.game}
 					value={q.game ?? ""}
 					onChange={(game) => set({ game })}
 					options={GAME_IDS.map((id) => ({ value: id, label: pick(GAMES[id].name, locale) }))}
 				/>
 				<Select
-					label="Canton"
+					label={t.atlas.column.canton}
 					value={q.canton ?? ""}
 					onChange={(canton) => set({ canton })}
-					options={CANTON_CODES.map((c) => ({ value: c, label: c }))}
+					options={[...CANTONS].sort((a, b) => a.name.localeCompare(b.name)).map((c) => ({ value: c.code, label: c.name }))}
 				/>
 				<Select
-					label="Language"
+					label={t.atlas.column.language}
 					value={q.language ?? ""}
 					onChange={(language) => set({ language })}
 					options={["gsw", "de", "fr", "it", "rm", "en"].map((l) => ({ value: l, label: t.language[l] ?? l }))}
 				/>
 				<Select
-					label="Outcome"
+					label={t.atlas.column.outcome}
 					value={q.outcome ?? ""}
 					onChange={(outcome) => set({ outcome })}
-					options={["caught", "passed", "right", "wrong", "close", "far", "matched", "lost"].map((o) => ({ value: o, label: o }))}
+					options={OUTCOMES.map((o) => ({ value: o, label: t.outcome[o] ?? o }))}
 				/>
 			</div>
 
@@ -91,20 +92,20 @@ export function Explorer() {
 				<table className={cx("w-full text-left text-sm", page.isFetching && "opacity-60")}>
 					<thead>
 						<tr className="label">
-							<th className="py-2 pr-3">{t.atlas.score}</th>
-							<th className="py-2 pr-3">Game</th>
-							<th className="py-2 pr-3">Canton</th>
-							<th className="py-2 pr-3">Prompt</th>
-							<th className="py-2 pr-3">Apertus</th>
-							<th className="py-2">When</th>
+							<th className="py-2 pr-3">{t.atlas.column.outcome}</th>
+							<th className="py-2 pr-3">{t.atlas.column.game}</th>
+							<th className="py-2 pr-3">{t.atlas.column.canton}</th>
+							<th className="py-2 pr-3">{t.atlas.column.prompt}</th>
+							<th className="py-2 pr-3">{t.party.apertus}</th>
+							<th className="py-2">{t.atlas.column.when}</th>
 						</tr>
 					</thead>
 					<tbody>
 						{page.data?.rows.map((r) => (
 							<tr key={r.id} className="border-line border-t align-top">
 								<td className="py-2 pr-3">
-									<span className="inline-block size-3 rounded-full" style={{ background: diverging(r.score) }} title={r.outcome} />{" "}
-									<span className="font-mono text-xs">{r.outcome}</span>
+									<span className="inline-block size-3 rounded-full" style={{ background: knowledge(r.score) }} />{" "}
+									<span className="text-xs">{t.outcome[r.outcome] ?? r.outcome}</span>
 								</td>
 								<td className="py-2 pr-3 whitespace-nowrap">{pick(GAMES[r.game].name, locale)}</td>
 								<td className="py-2 pr-3 font-mono">{r.canton ?? "-"}</td>

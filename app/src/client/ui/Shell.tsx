@@ -74,7 +74,7 @@ function Header() {
 				to={n.to}
 				onClick={() => sound.play("tap")}
 				className={cx(
-					"relative px-3 py-1.5 font-bold transition-colors",
+					"relative flex min-h-11 items-center px-3 font-bold transition-colors",
 					spec.shell === "grid" && "px-0 font-display text-lg",
 					spec.shell === "terminal" && "uppercase",
 					active ? "text-accent" : "text-ink hover:text-accent",
@@ -107,7 +107,7 @@ function Header() {
 		>
 			<div
 				className={cx(
-					"mx-auto flex max-w-6xl items-center gap-2 px-4 py-2",
+					"mx-auto flex max-w-6xl flex-wrap items-center gap-x-2 px-4 py-2",
 					(spec.shell === "float" || spec.shell === "scatter") && "card px-4",
 					spec.shell === "grid" && "py-4",
 				)}
@@ -124,8 +124,8 @@ function Header() {
 				>
 					<SettingsIcon />
 				</button>
+				<nav className="flex basis-full justify-center gap-1 sm:hidden">{navItems}</nav>
 			</div>
-			<nav className="flex justify-center gap-1 pb-1 sm:hidden">{navItems}</nav>
 			<SettingsSheet open={settingsOpen} onClose={() => setSettingsOpen(false)} />
 		</header>
 	);

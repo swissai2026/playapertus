@@ -33,6 +33,10 @@ export const REASONS = [
 ] as const;
 export type Reason = (typeof REASONS)[number];
 
+/** What happened in a round, in the terms of its game. */
+export const OUTCOMES = ["caught", "passed", "right", "close", "wrong", "aligned", "off", "survived", "lost"] as const;
+export type Outcome = (typeof OUTCOMES)[number];
+
 export type ContributionRole = "writer" | "voter" | "guesser" | "author";
 
 export interface Contribution {
@@ -69,8 +73,7 @@ export interface Evidence {
 	modelOutput: string;
 	/** How well Apertus did, 0 (fully exposed / wrong) to 1 (passed / right). */
 	score: number;
-	/** Game specific label, e.g. "caught", "passed", "right", "wrong". */
-	outcome: string;
+	outcome: Outcome;
 	reason: Reason | null;
 	detail: Record<string, unknown>;
 	contributions: Contribution[];

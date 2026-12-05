@@ -1,4 +1,4 @@
-import type { AtlasData, EvidencePage, EvidenceQuery, InferenceStats, MeData } from "../../shared/api";
+import type { AtlasData, EvidencePage, EvidenceQuery, EvidenceStory, InferenceStats, Lens, MeData } from "../../shared/api";
 
 async function all<T>(d1: D1Database, query: string, ...params: unknown[]): Promise<T[]> {
 	const { results } = await d1
@@ -8,21 +8,30 @@ async function all<T>(d1: D1Database, query: string, ...params: unknown[]): Prom
 	return results;
 }
 
+const STORY = `id, game, canton, language, topic, prompt, model_output AS modelOutput, outcome, reason, score, reactions,
+	created_at AS createdAt, detail`;
+
+type StoryRow = Omit<EvidenceStory, "detail"> & { detail: string };
+
+function story(row: StoryRow): EvidenceStory {
+	return { ...row, detail: JSON.parse(row.detail) as Record<string, unknown> };
+}
+
 export async function atlas(d1: D1Database): Promise<AtlasData> {
 	const [
 		totals,
 		byCanton,
 		byTopic,
-		byGame,
+		lenses,
+		lensSlips,
 		byReason,
 		byLanguage,
 		byModel,
 		timeline,
-		catches,
-		passes,
+		slips,
+		nailed,
 		contributors,
-		cantonGrid,
-		topicReason,
+		cantonTopic,
 		inference,
 	] = await Promise.all([
 		all<AtlasData["totals"]>(
@@ -38,7 +47,19 @@ export async function atlas(d1: D1Database): Promise<AtlasData> {
 			"SELECT canton, COUNT(*) AS n, AVG(score) AS score FROM evidence WHERE canton IS NOT NULL GROUP BY canton",
 		),
 		all<AtlasData["byTopic"][number]>(d1, "SELECT topic, COUNT(*) AS n, AVG(score) AS score FROM evidence GROUP BY topic"),
-		all<AtlasData["byGame"][number]>(d1, "SELECT game, COUNT(*) AS n, AVG(score) AS score FROM evidence GROUP BY game"),
+		all<Omit<Lens, "slip">>(
+			d1,
+			`SELECT game, COUNT(*) AS n, AVG(score) AS score,
+				 AVG(CASE WHEN game = 'wherefrom' THEN json_extract(detail, '$.km') END) AS km
+				 FROM evidence GROUP BY game`,
+		),
+		all<StoryRow>(
+			d1,
+			`SELECT ${STORY} FROM (
+				   SELECT *, ROW_NUMBER() OVER (PARTITION BY game ORDER BY score, reactions DESC, created_at DESC) AS rank
+				   FROM evidence WHERE score < 0.5
+				 ) WHERE rank = 1`,
+		),
 		all<AtlasData["byReason"][number]>(
 			d1,
 			"SELECT reason, COUNT(*) AS n FROM evidence WHERE reason IS NOT NULL AND reason != 'none' GROUP BY reason ORDER BY n DESC",
@@ -56,41 +77,29 @@ export async function atlas(d1: D1Database): Promise<AtlasData> {
 			`SELECT (created_at / 3600000) * 3600000 AS t, COUNT(*) AS n, AVG(score) AS score
 				 FROM evidence GROUP BY t ORDER BY t`,
 		),
-		all<AtlasData["catches"][number]>(
-			d1,
-			`SELECT id, game, canton, language, topic, prompt, model_output AS modelOutput, outcome, reason, score, reactions, created_at AS createdAt
-				 FROM evidence WHERE score < 0.5 ORDER BY reactions DESC, created_at DESC LIMIT 24`,
-		),
-		all<AtlasData["passes"][number]>(
-			d1,
-			`SELECT id, game, canton, language, topic, prompt, model_output AS modelOutput, outcome, reason, score, reactions, created_at AS createdAt
-				 FROM evidence WHERE score >= 0.5 ORDER BY created_at DESC LIMIT 12`,
-		),
+		all<StoryRow>(d1, `SELECT ${STORY} FROM evidence WHERE score < 0.5 ORDER BY reactions DESC, created_at DESC LIMIT 18`),
+		all<StoryRow>(d1, `SELECT ${STORY} FROM evidence WHERE score >= 0.8 ORDER BY reactions DESC, created_at DESC LIMIT 9`),
 		all<AtlasData["contributors"][number]>(d1, "SELECT canton, COUNT(*) AS n FROM players WHERE canton IS NOT NULL GROUP BY canton"),
 		all<AtlasData["cantonTopic"][number]>(
 			d1,
 			"SELECT canton, topic, COUNT(*) AS n, AVG(score) AS score FROM evidence WHERE canton IS NOT NULL GROUP BY canton, topic",
 		),
-		all<AtlasData["topicReason"][number]>(
-			d1,
-			"SELECT topic, reason, COUNT(*) AS n FROM evidence WHERE reason IS NOT NULL AND reason != 'none' GROUP BY topic, reason",
-		),
 		inferenceStats(d1),
 	]);
+	const slipOf = new Map(lensSlips.map((row) => [row.game, story(row)]));
 	return {
 		totals: totals[0] ?? { rounds: 0, score: 0, players: 0, answers: 0, cantons: 0, languages: 0 },
 		byCanton,
 		byTopic,
-		byGame,
+		lenses: lenses.map((l) => ({ ...l, slip: slipOf.get(l.game) ?? null })),
 		byReason,
 		byLanguage,
 		byModel,
 		timeline,
-		catches,
-		passes,
+		slips: slips.map(story),
+		nailed: nailed.map(story),
 		contributors,
-		cantonTopic: cantonGrid,
-		topicReason,
+		cantonTopic,
 		inference,
 	};
 }
@@ -126,7 +135,7 @@ async function inferenceStats(d1: D1Database): Promise<InferenceStats> {
 	return { ...base, p50Latency: quantile(0.5), p95Latency: quantile(0.95), byPurpose, byModel };
 }
 
-const PAGE = 50;
+const PAGE = 20;
 
 export async function evidencePage(d1: D1Database, q: EvidenceQuery): Promise<EvidencePage> {
 	const where: string[] = [];
@@ -229,12 +238,13 @@ export async function me(d1: D1Database, playerId: string): Promise<MeData | nul
 			 WHERE c.player_id = ? AND e.canton IS NOT NULL GROUP BY e.canton`,
 			playerId,
 		),
-		all<MeData["recent"][number]>(
+		all<StoryRow & { roles: string; points: number; correct: number | null }>(
 			d1,
-			`SELECT e.id, e.game, e.canton, e.prompt, e.model_output AS modelOutput, e.outcome, e.reason, e.score,
-			 c.role, c.points, c.correct, e.created_at AS createdAt
-			 FROM contributions c JOIN evidence e ON e.id = c.evidence_id
-			 WHERE c.player_id = ? ORDER BY e.created_at DESC LIMIT 30`,
+			`SELECT e.id, e.game, e.canton, e.language, e.topic, e.prompt, e.model_output AS modelOutput, e.outcome, e.reason,
+				 e.score, e.reactions, e.created_at AS createdAt, e.detail,
+				 GROUP_CONCAT(c.role) AS roles, SUM(c.points) AS points, MAX(c.correct) AS correct
+				 FROM contributions c JOIN evidence e ON e.id = c.evidence_id
+				 WHERE c.player_id = ? GROUP BY e.id ORDER BY e.created_at DESC LIMIT 12`,
 			playerId,
 		),
 		all<MeData["answers"][number]>(
@@ -257,7 +267,7 @@ export async function me(d1: D1Database, playerId: string): Promise<MeData | nul
 		byGame,
 		byDay,
 		cantons,
-		recent,
+		recent: recent.map((r) => ({ ...story(r), roles: r.roles.split(","), points: r.points, correct: r.correct })),
 		answers: sharedAnswers,
 		rank: rank[0] ?? { better: 0, total: 0 },
 	};

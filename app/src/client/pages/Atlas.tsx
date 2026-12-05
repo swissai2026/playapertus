@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { AnimatePresence, motion } from "motion/react";
-import { useMemo, useState } from "react";
-import type { AtlasData, EvidenceCard } from "../../shared/api";
+import { useState } from "react";
+import type { AtlasData, EvidenceStory, Lens } from "../../shared/api";
 import { CANTONS, type CantonCode, canton } from "../../shared/cantons";
 import { TOPICS } from "../../shared/evidence";
 import { GAMES } from "../../shared/games";
@@ -10,13 +10,13 @@ import { GameIcon } from "../games/icons";
 import { useFormat, useLocale, useT } from "../i18n";
 import { api } from "../lib/api";
 import { usePulse } from "../lib/pulse";
-import { Card, Chip, cx, Segmented, Spinner } from "../ui/core";
+import { Button, Card, Chip, Segmented, Spinner } from "../ui/core";
 import { CountUp } from "../ui/feedback";
 import { Icon } from "../ui/icons";
 import { Shell } from "../ui/Shell";
-import { Bars, ChartCard, diverging, HeatGrid, ScaleLegend, StatTile, seq, TimeArea } from "../viz/charts";
+import { Bars, ChartCard, HeatGrid, KNOWLEDGE_STOPS, knowledge, ScaleLegend, StatTile, seq, TimeBars } from "../viz/charts";
+import { StoryBody, StoryCard } from "../viz/EvidenceStory";
 import { Explorer } from "../viz/Explorer";
-import { type GraphLink, type GraphNode, KnowledgeGraph } from "../viz/KnowledgeGraph";
 import { SwissMap } from "../viz/SwissMap";
 
 export default function AtlasPage() {
@@ -42,6 +42,7 @@ export default function AtlasPage() {
 function AtlasBody({ data }: { data: AtlasData }) {
 	const t = useT();
 	const f = useFormat();
+	const [selected, setSelected] = useState<CantonCode | null>(null);
 	if (data.totals.rounds === 0) {
 		return (
 			<Card className="p-10 text-center">
@@ -53,33 +54,34 @@ function AtlasBody({ data }: { data: AtlasData }) {
 		<div className="space-y-6">
 			<div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
 				<StatTile label={t.atlas.rounds} value={<CountUp value={data.totals.rounds} />} />
-				<StatTile label={t.atlas.caughtRate} value={f.percent(1 - data.totals.score)} />
+				<StatTile label={t.atlas.knows} value={f.percent(data.totals.score)} />
 				<StatTile label={t.atlas.players} value={<CountUp value={data.totals.players} />} />
 				<StatTile label={t.atlas.cantons} value={`${data.totals.cantons}/26`} />
 				<StatTile label={t.atlas.languages} value={data.totals.languages} />
 				<StatTile label={t.atlas.answers} value={<CountUp value={data.totals.answers} />} />
 			</div>
 
-			<div className="grid gap-6 lg:grid-cols-[2fr_1fr]">
-				<CantonMap data={data} />
-				<LiveFeed />
+			<div className="grid gap-6 lg:grid-cols-[3fr_2fr]">
+				<CantonMap data={data} selected={selected} onSelect={setSelected} />
+				<div className="space-y-6">
+					<CantonPanel data={data} selected={selected} onSelect={setSelected} />
+					<LiveFeed />
+				</div>
 			</div>
 
-			<ChartCard title={t.atlas.graphTitle} help={t.atlas.graphHelp}>
-				<Graph data={data} />
-			</ChartCard>
+			<Lenses lenses={data.lenses} />
 
 			<div className="grid gap-6 lg:grid-cols-2">
-				<ChartCard title={t.atlas.topicsTitle} help={t.atlas.scoreHelp}>
+				<ChartCard title={t.atlas.topicsTitle} help={t.atlas.topicsHelp}>
 					<Bars
 						data={[...data.byTopic]
 							.sort((a, b) => a.score - b.score)
 							.map((d) => ({
 								key: d.topic,
 								label: t.topic[d.topic] ?? d.topic,
-								value: 1 - d.score,
-								display: f.percent(1 - d.score),
-								color: diverging(d.score),
+								value: d.score,
+								display: f.percent(d.score),
+								color: knowledge(d.score),
 								tooltip: `${d.n} ${t.atlas.rounds}`,
 							}))}
 						max={1}
@@ -87,59 +89,58 @@ function AtlasBody({ data }: { data: AtlasData }) {
 				</ChartCard>
 				<ChartCard title={t.atlas.reasonsTitle}>
 					<Bars
-						data={data.byReason.map((d) => ({ key: d.reason, label: t.reason[d.reason] ?? d.reason, value: d.n }))}
+						data={data.byReason.map((d) => ({
+							key: d.reason,
+							label: t.reason[d.reason] ?? d.reason,
+							value: d.n,
+							color: knowledge(0.1),
+						}))}
 						empty={t.atlas.noData}
 					/>
 				</ChartCard>
 			</div>
 
-			<ChartCard title={t.atlas.timelineTitle}>
-				<TimeArea
-					data={data.timeline.map((d) => ({ t: d.t, value: d.n }))}
-					format={(v) => `${f.date(v)} ${f.time(v)}`}
-					valueLabel={(v) => `${v} ${t.atlas.rounds}`}
+			<ChartCard title={t.atlas.timelineTitle} help={t.atlas.timelineHelp}>
+				<TimeBars
+					data={data.timeline}
+					format={(v, step) => (step < 86_400_000 ? `${f.date(v)} ${f.time(v)}` : f.date(v))}
+					tooltip={(d, step) => (
+						<>
+							<div className="label">{step < 86_400_000 ? `${f.date(d.t)} ${f.time(d.t)}` : f.date(d.t)}</div>
+							<div className="font-mono">
+								{d.n} {t.atlas.rounds} · {t.atlas.knowsShare(f.percent(d.score))}
+							</div>
+						</>
+					)}
 				/>
+				<ScaleLegend stops={KNOWLEDGE_STOPS} left={t.atlas.slipsEnd} right={t.atlas.knowsEnd} />
+			</ChartCard>
+
+			<ChartCard title={t.atlas.gridTitle} help={t.atlas.topicsHelp}>
+				<CantonTopicGrid data={data} />
 			</ChartCard>
 
 			<Representation data={data} />
 
-			<ChartCard title={t.atlas.gridTitle} help={t.atlas.scoreHelp}>
-				<CantonTopicGrid data={data} />
-			</ChartCard>
-
-			<div className="grid gap-6 lg:grid-cols-3">
+			<div className="grid gap-6 lg:grid-cols-[1fr_2fr]">
 				<ChartCard title={t.atlas.languagesTitle}>
 					<Bars
 						data={data.byLanguage.map((d) => ({
 							key: d.language,
 							label: t.language[d.language] ?? d.language,
-							value: 1 - d.score,
-							display: f.percent(1 - d.score),
-							color: diverging(d.score),
+							value: d.score,
+							display: f.percent(d.score),
+							color: knowledge(d.score),
 							tooltip: `${d.n} ${t.atlas.rounds}`,
 						}))}
 						max={1}
 					/>
 				</ChartCard>
-				<GamesCard data={data} />
-				<ChartCard title={t.atlas.modelsTitle}>
-					<ul className="space-y-3">
-						{data.byModel.map((m) => (
-							<li key={m.model}>
-								<div className="font-mono text-sm">{m.model}</div>
-								<div className="text-muted text-xs">
-									{m.n} {t.atlas.rounds} · {t.atlas.caughtRate} {f.percent(1 - m.score)} · {f.date(m.first)}
-								</div>
-							</li>
-						))}
-					</ul>
-				</ChartCard>
+				<Inference data={data} />
 			</div>
 
-			<Inference data={data} />
-
-			<EvidenceWall title={t.atlas.catchesTitle} items={data.catches} />
-			{data.passes.length > 0 && <EvidenceWall title={t.atlas.passesTitle} items={data.passes} />}
+			<StoryWall title={t.atlas.slipsTitle} items={data.slips} />
+			{data.nailed.length > 0 && <StoryWall title={t.atlas.nailedTitle} items={data.nailed} />}
 
 			<ChartCard title={t.atlas.explorer} help={t.atlas.licence}>
 				<Explorer />
@@ -150,15 +151,18 @@ function AtlasBody({ data }: { data: AtlasData }) {
 	);
 }
 
-function CantonMap({ data }: { data: AtlasData }) {
+interface Selection {
+	selected: CantonCode | null;
+	onSelect: (code: CantonCode | null) => void;
+}
+
+function CantonMap({ data, selected, onSelect }: { data: AtlasData } & Selection) {
 	const t = useT();
 	const f = useFormat();
 	const [metric, setMetric] = useState<"score" | "volume">("score");
-	const [selected, setSelected] = useState<CantonCode | null>(null);
 	const by = new Map(data.byCanton.map((d) => [d.canton, d]));
 	const perCapita = (code: CantonCode) => ((by.get(code)?.n ?? 0) / canton(code).population) * 100_000;
 	const maxPer = Math.max(0.0001, ...CANTONS.map((c) => perCapita(c.code)));
-	const detail = selected ? by.get(selected) : null;
 	return (
 		<ChartCard title={t.atlas.mapTitle} help={metric === "score" ? t.atlas.mapHelp : t.atlas.perCapita}>
 			<div className="mb-3">
@@ -167,7 +171,7 @@ function CantonMap({ data }: { data: AtlasData }) {
 					value={metric}
 					onChange={setMetric}
 					options={[
-						{ value: "score", label: t.atlas.caughtRate },
+						{ value: "score", label: t.atlas.knows },
 						{ value: "volume", label: t.atlas.perCapita },
 					]}
 				/>
@@ -176,52 +180,110 @@ function CantonMap({ data }: { data: AtlasData }) {
 				ariaLabel={t.atlas.mapTitle}
 				labels
 				selected={selected}
-				onSelect={(c) => setSelected(c === selected ? null : c)}
+				onSelect={(c) => onSelect(c === selected ? null : c)}
 				fill={(code) => {
 					const d = by.get(code);
 					if (!d) return null;
-					return metric === "score" ? diverging(d.score) : seq(perCapita(code) / maxPer);
+					return metric === "score" ? knowledge(d.score) : seq(perCapita(code) / maxPer);
 				}}
 				tooltip={(code) => {
 					const d = by.get(code);
 					return (
 						<>
 							<div className="font-bold">{canton(code).name}</div>
-							{d ? (
-								<div className="text-muted">
-									{d.n} {t.atlas.rounds} · {t.atlas.caughtRate} {f.percent(1 - d.score)}
-								</div>
-							) : (
-								<div className="text-muted">{t.atlas.noData}</div>
-							)}
-							<div className="text-muted text-xs">
-								{f.number(canton(code).population)} {t.atlas.population}
+							<div className="text-muted">
+								{d ? `${d.n} ${t.atlas.rounds} · ${t.atlas.knowsShare(f.percent(d.score))}` : t.atlas.noData}
 							</div>
 						</>
 					);
 				}}
 			/>
 			{metric === "score" ? (
-				<ScaleLegend stops={[diverging(0), diverging(0.5), diverging(1)]} left={t.games.impostor.caught} right={t.atlas.score} />
+				<ScaleLegend stops={KNOWLEDGE_STOPS} left={t.atlas.slipsEnd} right={t.atlas.knowsEnd} />
 			) : (
 				<ScaleLegend stops={[seq(0), seq(1)]} left="0" right={f.number(Math.round(maxPer * 10) / 10)} />
 			)}
-			<AnimatePresence>
-				{selected && (
-					<motion.div
-						className="mt-4 flex items-center gap-3 text-sm"
-						initial={{ opacity: 0, y: 8 }}
-						animate={{ opacity: 1, y: 0 }}
-						exit={{ opacity: 0 }}
-					>
-						<Chip tone="accent">{selected}</Chip>
-						<span className="font-bold">{canton(selected).name}</span>
-						<span className="text-muted">
-							{detail ? `${detail.n} ${t.atlas.rounds} · ${t.atlas.caughtRate} ${f.percent(1 - detail.score)}` : t.atlas.noData}
-						</span>
+		</ChartCard>
+	);
+}
+
+/** Beside the map: the selected canton up close, or the cantons where Apertus is weakest and strongest. */
+function CantonPanel({ data, selected, onSelect }: { data: AtlasData } & Selection) {
+	const t = useT();
+	const f = useFormat();
+	if (selected) {
+		const d = data.byCanton.find((c) => c.canton === selected);
+		const topics = data.cantonTopic.filter((c) => c.canton === selected).sort((a, b) => a.score - b.score);
+		return (
+			<ChartCard
+				title={
+					<span className="flex items-center gap-2">
+						<Chip tone="accent">{selected}</Chip> {canton(selected).name}
+					</span>
+				}
+				help={`${f.number(canton(selected).population)} ${t.atlas.population}`}
+			>
+				<AnimatePresence mode="wait">
+					<motion.div key={selected} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="space-y-4">
+						{d ? (
+							<>
+								<p className="display text-4xl" style={{ color: d.score < 0.5 ? "var(--s-bad)" : "var(--s-bot)" }}>
+									{t.atlas.knowsShare(f.percent(d.score))}
+									<span className="ml-2 align-middle font-body text-base text-muted">
+										{d.n} {t.atlas.rounds}
+									</span>
+								</p>
+								<Bars
+									data={topics.map((c) => ({
+										key: c.topic,
+										label: t.topic[c.topic] ?? c.topic,
+										value: c.score,
+										display: f.percent(c.score),
+										color: knowledge(c.score),
+										tooltip: `${c.n} ${t.atlas.rounds}`,
+									}))}
+									max={1}
+								/>
+							</>
+						) : (
+							<p className="text-muted">{t.atlas.noData}</p>
+						)}
+						<Button variant="ghost" size="sm" onClick={() => onSelect(null)}>
+							<Icon name="close" className="size-4" /> {t.common.close}
+						</Button>
 					</motion.div>
-				)}
-			</AnimatePresence>
+				</AnimatePresence>
+			</ChartCard>
+		);
+	}
+	const ranked = [...data.byCanton].sort((a, b) => a.score - b.score);
+	const row = (c: (typeof ranked)[number]) => (
+		<li key={c.canton}>
+			<button
+				type="button"
+				className="flex min-h-11 w-full items-center gap-3 rounded-control px-2 text-left hover:bg-raised"
+				onClick={() => onSelect(c.canton)}
+			>
+				<span className="size-4 shrink-0 rounded-[4px]" style={{ background: knowledge(c.score) }} />
+				<span className="flex-1 truncate">{canton(c.canton).name}</span>
+				<span className="font-mono text-sm tabular-nums">{f.percent(c.score)}</span>
+			</button>
+		</li>
+	);
+	return (
+		<ChartCard title={t.atlas.weakest}>
+			<ul>{ranked.slice(0, 4).map(row)}</ul>
+			{ranked.length > 4 && (
+				<>
+					<h3 className="mt-5 mb-1 text-lg">{t.atlas.strongest}</h3>
+					<ul>
+						{ranked
+							.slice(-Math.min(4, ranked.length - 4))
+							.reverse()
+							.map(row)}
+					</ul>
+				</>
+			)}
 		</ChartCard>
 	);
 }
@@ -230,9 +292,9 @@ function LiveFeed() {
 	const t = useT();
 	const f = useFormat();
 	const locale = useLocale();
-	const items = usePulse();
+	const items = usePulse().slice(0, 4);
 	return (
-		<ChartCard title={t.atlas.liveTitle} help={t.atlas.liveHelp}>
+		<ChartCard title={t.atlas.liveTitle}>
 			{items.length === 0 ? (
 				<p className="flex items-center gap-2 text-muted text-sm">
 					<span className="relative flex size-2.5">
@@ -256,7 +318,8 @@ function LiveFeed() {
 								<div className="min-w-0">
 									<div className="truncate font-semibold">“{e.modelOutput}”</div>
 									<div className="text-muted text-xs">
-										{pick(GAMES[e.game].name, locale)} · {e.canton ?? "CH"} · {e.outcome} · {f.relative(e.createdAt)}
+										{pick(GAMES[e.game].name, locale)} · {e.canton ?? "CH"} · {t.outcome[e.outcome] ?? e.outcome} ·{" "}
+										{f.relative(e.createdAt)}
 									</div>
 								</div>
 							</motion.li>
@@ -268,36 +331,49 @@ function LiveFeed() {
 	);
 }
 
-function Graph({ data }: { data: AtlasData }) {
+/** Every game as a lens on Apertus: its own success measure and the round where it slipped. */
+function Lenses({ lenses }: { lenses: Lens[] }) {
 	const t = useT();
 	const f = useFormat();
-	const { nodes, links } = useMemo(() => {
-		const nodes: GraphNode[] = [];
-		const links: GraphLink[] = [];
-		for (const d of data.byTopic)
-			nodes.push({ id: `t:${d.topic}`, label: t.topic[d.topic] ?? d.topic, kind: "topic", n: d.n, score: d.score });
-		for (const d of data.byCanton) nodes.push({ id: `c:${d.canton}`, label: d.canton, kind: "canton", n: d.n, score: d.score });
-		const reasons = new Map<string, number>();
-		for (const d of data.topicReason) reasons.set(d.reason, (reasons.get(d.reason) ?? 0) + d.n);
-		for (const [reason, n] of reasons) nodes.push({ id: `r:${reason}`, label: t.reason[reason] ?? reason, kind: "reason", n });
-		for (const d of data.cantonTopic) links.push({ source: `c:${d.canton}`, target: `t:${d.topic}`, n: d.n });
-		for (const d of data.topicReason) links.push({ source: `t:${d.topic}`, target: `r:${d.reason}`, n: d.n });
-		return { nodes, links };
-	}, [data, t]);
+	const locale = useLocale();
+	const ordered = Object.keys(GAMES).flatMap((id) => lenses.filter((l) => l.game === id));
 	return (
-		<KnowledgeGraph
-			nodes={nodes}
-			links={links}
-			tooltip={(n) => (
-				<>
-					<div className="font-bold">{n.kind === "canton" ? canton(n.label as CantonCode).name : n.label}</div>
-					<div className="text-muted">
-						{n.n} {t.atlas.rounds}
-						{n.score !== undefined && ` · ${t.atlas.caughtRate} ${f.percent(1 - n.score)}`}
-					</div>
-				</>
-			)}
-		/>
+		<ChartCard title={t.atlas.lensesTitle} help={t.atlas.lensesHelp}>
+			<ul className="divide-y divide-line/30">
+				{ordered.map((l) => (
+					<li key={l.game} className="grid gap-4 py-5 first:pt-0 last:pb-0 md:grid-cols-[16rem_1fr]">
+						<div className="flex items-start gap-3">
+							<GameIcon game={l.game} className="size-12 shrink-0" />
+							<div>
+								<div className="font-semibold">{pick(GAMES[l.game].name, locale)}</div>
+								<div className="display text-3xl" style={{ color: knowledge(l.score < 0.5 ? 0 : 1) }}>
+									{f.percent(l.score)}
+								</div>
+								<div className="text-muted text-sm">{t.atlas.lens[l.game]}</div>
+								<div className="mt-1 text-muted text-xs">
+									{l.n} {t.atlas.rounds}
+									{l.km !== null && ` · ${t.atlas.kmOff(l.km)}`}
+								</div>
+							</div>
+						</div>
+						{l.slip ? <SlipPreview story={l.slip} /> : <p className="self-center text-muted">{t.atlas.noSlip}</p>}
+					</li>
+				))}
+			</ul>
+		</ChartCard>
+	);
+}
+
+function SlipPreview({ story }: { story: EvidenceStory }) {
+	const t = useT();
+	return (
+		<div className="rounded-card bg-raised p-4">
+			<div className="mb-2 flex flex-wrap gap-2 text-xs">
+				{story.canton && <Chip>{story.canton}</Chip>}
+				<Chip tone="bad">{t.outcome[story.outcome] ?? story.outcome}</Chip>
+			</div>
+			<StoryBody story={story} />
+		</div>
 	);
 }
 
@@ -365,47 +441,22 @@ function CantonTopicGrid({ data }: { data: AtlasData }) {
 				rows={cantons}
 				cols={topics}
 				cells={data.cantonTopic.map((d) => ({ row: d.canton, col: d.topic, value: d.score, n: d.n }))}
-				color={diverging}
+				color={knowledge}
 				rowLabel={(r) => r}
 				colLabel={(c) => t.topic[c] ?? c}
 				tooltip={(c) => (
 					<>
 						<span className="font-bold">
-							{c.row} · {t.topic[c.col] ?? c.col}
+							{canton(c.row as CantonCode).name} · {t.topic[c.col] ?? c.col}
 						</span>{" "}
 						<span className="text-muted">
-							{c.value === null ? t.atlas.noData : `${c.n} ${t.atlas.rounds} · ${t.atlas.caughtRate} ${f.percent(1 - c.value)}`}
+							{c.value === null ? t.atlas.noData : `${c.n} ${t.atlas.rounds} · ${t.atlas.knowsShare(f.percent(c.value))}`}
 						</span>
 					</>
 				)}
 			/>
-			<ScaleLegend stops={[diverging(0), diverging(0.5), diverging(1)]} left={t.games.impostor.caught} right={t.atlas.score} />
+			<ScaleLegend stops={KNOWLEDGE_STOPS} left={t.atlas.slipsEnd} right={t.atlas.knowsEnd} />
 		</>
-	);
-}
-
-function GamesCard({ data }: { data: AtlasData }) {
-	const t = useT();
-	const f = useFormat();
-	const locale = useLocale();
-	return (
-		<ChartCard title={t.atlas.gamesTitle}>
-			<ul className="space-y-3">
-				{data.byGame.map((g) => (
-					<li key={g.game} className="flex items-center gap-3">
-						<GameIcon game={g.game} className="size-9" />
-						<span className="flex-1 font-semibold">{pick(GAMES[g.game].name, locale)}</span>
-						<span className="text-right text-xs">
-							<span className="font-mono">{g.n}</span> <span className="text-muted">{t.atlas.rounds}</span>
-							<br />
-							<span className="text-muted">
-								{t.atlas.caughtRate} {f.percent(1 - g.score)}
-							</span>
-						</span>
-					</li>
-				))}
-			</ul>
-		</ChartCard>
 	);
 }
 
@@ -444,34 +495,24 @@ function Inference({ data }: { data: AtlasData }) {
 					}))}
 				/>
 			</div>
-			<p className="mt-3 font-mono text-muted text-xs">{i.byModel.map((m) => `${m.model} (${m.n})`).join(" · ")}</p>
+			<ul className="mt-4 space-y-1 font-mono text-muted text-xs">
+				{data.byModel.map((m) => (
+					<li key={m.model}>
+						{m.model} · {m.n} {t.atlas.rounds} · {t.atlas.knowsShare(f.percent(m.score))} · {f.date(m.first)}
+					</li>
+				))}
+			</ul>
 		</ChartCard>
 	);
 }
 
-function EvidenceWall({ title, items }: { title: string; items: EvidenceCard[] }) {
-	const t = useT();
-	const locale = useLocale();
+function StoryWall({ title, items }: { title: string; items: EvidenceStory[] }) {
 	return (
 		<section>
 			<h2 className="mb-4 text-2xl">{title}</h2>
 			<div className="columns-1 gap-4 sm:columns-2 lg:columns-3">
 				{items.map((e, i) => (
-					<Card key={e.id} tiltKey={e.id} delay={i * 0.03} className="mb-4 break-inside-avoid p-4">
-						<div className="mb-2 flex flex-wrap items-center gap-2 text-xs">
-							<GameIcon game={e.game} className="size-6" />
-							<span className="font-semibold">{pick(GAMES[e.game].name, locale)}</span>
-							{e.canton && <Chip>{e.canton}</Chip>}
-							{e.reason && e.reason !== "none" && <Chip tone="bot">{t.reason[e.reason]}</Chip>}
-						</div>
-						<p className="text-muted text-sm">{e.prompt}</p>
-						<p className={cx("display mt-2 text-xl leading-snug")}>“{e.modelOutput}”</p>
-						{e.reactions > 0 && (
-							<div className="mt-2 flex items-center gap-1 text-sm">
-								<Icon name="laugh" className="size-4" /> {e.reactions}
-							</div>
-						)}
-					</Card>
+					<StoryCard key={e.id} story={e} delay={i * 0.03} />
 				))}
 			</div>
 		</section>

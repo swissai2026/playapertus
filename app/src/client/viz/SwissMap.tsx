@@ -115,7 +115,11 @@ export function SwissMap({
 								stroke="var(--s-surface)"
 								strokeWidth={isSelected ? 0 : 1.5}
 								strokeLinejoin="round"
-								className={cx("transition-[filter,opacity] duration-150", onSelect && "cursor-pointer", isHover && "brightness-110")}
+								className={cx(
+									"outline-none transition-[filter,opacity] duration-150 focus-visible:stroke-ink focus-visible:[stroke-width:3px]",
+									onSelect && "cursor-pointer",
+									isHover && "brightness-110",
+								)}
 								onPointerMove={(e) => {
 									const box = (e.currentTarget.ownerSVGElement as SVGSVGElement).getBoundingClientRect();
 									setHover({ code: c.code, x: e.clientX - box.left, y: e.clientY - box.top });

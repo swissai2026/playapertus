@@ -1,6 +1,5 @@
-import { area, curveMonotoneX, max as d3max, line, scaleLinear, scaleTime } from "d3";
 import { motion } from "motion/react";
-import { type ReactNode, useId, useMemo, useState } from "react";
+import { type ReactNode, useMemo, useState } from "react";
 import { useStyle } from "../styles/StyleProvider";
 import { cx } from "../ui/core";
 
@@ -14,15 +13,17 @@ export function seq(t: number, hue = "--s-accent"): string {
 }
 
 /**
- * Diverging colour for "how well Apertus did": caught (good) on one side,
- * passed as human (bot) on the other, neutral line colour at 0.5.
+ * Diverging colour for how well Apertus knows something: slips (bad) at 0,
+ * knows it (the Apertus colour) at 1, neutral surface at 0.5.
  */
-export function diverging(score: number): string {
+export function knowledge(score: number): string {
 	const d = Math.max(-1, Math.min(1, (score - 0.5) * 2));
-	const pole = d < 0 ? "--s-good" : "--s-bot";
+	const pole = d < 0 ? "--s-bad" : "--s-bot";
 	const pct = Math.round(Math.abs(d) * 85 + 10);
 	return `color-mix(in oklab, var(${pole}) ${pct}%, var(--s-raised))`;
 }
+
+export const KNOWLEDGE_STOPS = [knowledge(0), knowledge(0.5), knowledge(1)];
 
 export function ChartCard({
 	title,
@@ -109,110 +110,92 @@ export function Bars({ data, max, empty }: { data: BarDatum[]; max?: number; emp
 	);
 }
 
-export interface SeriesPoint {
+export interface TimeBucket {
 	t: number;
-	value: number;
+	n: number;
+	score: number;
 }
 
-const AREA_WIDTH = 640;
-const AREA_PAD = { l: 8, r: 8, t: 12, b: 22 };
+const HOUR = 3_600_000;
+const DAY = 24 * HOUR;
 
-/** Area over time with a hover crosshair. One series, one axis. */
-export function TimeArea({
+/** Hourly buckets merged into days once the span is long enough to read by day. */
+function rebucket(data: TimeBucket[], unit: "hour" | "day"): { buckets: TimeBucket[]; step: number } {
+	if (unit === "day") return { buckets: data, step: DAY };
+	const span = (data.at(-1)?.t ?? 0) - (data[0]?.t ?? 0);
+	if (span < 3 * DAY) return { buckets: data, step: HOUR };
+	const days = new Map<number, { n: number; sum: number }>();
+	for (const d of data) {
+		const t = Math.floor(d.t / DAY) * DAY;
+		const day = days.get(t) ?? { n: 0, sum: 0 };
+		day.n += d.n;
+		day.sum += d.score * d.n;
+		days.set(t, day);
+	}
+	return { buckets: [...days].map(([t, d]) => ({ t, n: d.n, score: d.sum / d.n })), step: DAY };
+}
+
+/** Fewest periods drawn, so a young dataset reads as a timeline rather than a few giant blocks. */
+const MIN_SLOTS = 24;
+
+/** Rounds per period as bars, each coloured by how well Apertus did in it. */
+export function TimeBars({
 	data,
 	format,
-	valueLabel,
-	height = 180,
+	tooltip,
+	unit = "hour",
+	color = (d) => knowledge(d.score),
+	height = 160,
 }: {
-	data: SeriesPoint[];
-	format: (t: number) => string;
-	valueLabel: (v: number) => ReactNode;
+	data: TimeBucket[];
+	format: (t: number, step: number) => string;
+	tooltip: (d: TimeBucket, step: number) => ReactNode;
+	/** Granularity of `data`; hourly data turns into days over long spans. */
+	unit?: "hour" | "day";
+	color?: (d: TimeBucket) => string;
 	height?: number;
 }) {
-	const id = useId();
-	const [hover, setHover] = useState<SeriesPoint | null>(null);
-	const geo = useMemo(() => {
-		if (data.length === 0) return null;
-		const first = data[0] as SeriesPoint;
-		const last = data[data.length - 1] as SeriesPoint;
-		const x = scaleTime()
-			.domain([first.t, last.t === first.t ? first.t + 3600_000 : last.t])
-			.range([AREA_PAD.l, AREA_WIDTH - AREA_PAD.r]);
-		const y = scaleLinear()
-			.domain([0, d3max(data, (d) => d.value) || 1])
-			.nice()
-			.range([height - AREA_PAD.b, AREA_PAD.t]);
-		const a = area<SeriesPoint>()
-			.x((d) => x(d.t))
-			.y0(y(0))
-			.y1((d) => y(d.value))
-			.curve(curveMonotoneX);
-		const l = line<SeriesPoint>()
-			.x((d) => x(d.t))
-			.y((d) => y(d.value))
-			.curve(curveMonotoneX);
-		return { x, y, area: a(data) ?? "", line: l(data) ?? "", ticks: x.ticks(4) };
-	}, [data, height]);
-	if (!geo) return null;
+	const [hover, setHover] = useState<TimeBucket | null>(null);
+	const { buckets, step } = useMemo(() => rebucket(data, unit), [data, unit]);
+	if (buckets.length === 0) return null;
+	const last = (buckets.at(-1) as TimeBucket).t;
+	const slots = Math.max(MIN_SLOTS, Math.round((last - (buckets[0] as TimeBucket).t) / step) + 1);
+	const start = last - (slots - 1) * step;
+	const top = Math.max(1, ...buckets.map((d) => d.n));
+	const labels = [start, start + Math.floor(slots / 2) * step, last];
 	return (
 		<div className="relative">
-			<svg
-				viewBox={`0 0 ${AREA_WIDTH} ${height}`}
-				className="h-auto w-full"
-				onPointerMove={(e) => {
-					const box = e.currentTarget.getBoundingClientRect();
-					const t = geo.x.invert(((e.clientX - box.left) / box.width) * AREA_WIDTH).getTime();
-					let best = data[0] as SeriesPoint;
-					for (const d of data) if (Math.abs(d.t - t) < Math.abs(best.t - t)) best = d;
-					setHover(best);
-				}}
-				onPointerLeave={() => setHover(null)}
-				role="img"
-			>
-				<defs>
-					<linearGradient id={id} x1="0" x2="0" y1="0" y2="1">
-						<stop offset="0%" stopColor="var(--s-accent)" stopOpacity={0.45} />
-						<stop offset="100%" stopColor="var(--s-accent)" stopOpacity={0.02} />
-					</linearGradient>
-				</defs>
-				<line x1={AREA_PAD.l} x2={AREA_WIDTH - AREA_PAD.r} y1={geo.y(0)} y2={geo.y(0)} stroke="var(--s-line)" opacity={0.5} />
-				<motion.path d={geo.area} fill={`url(#${id})`} initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} />
-				<motion.path
-					d={geo.line}
-					fill="none"
-					stroke="var(--s-accent)"
-					strokeWidth={2}
-					initial={{ pathLength: 0 }}
-					whileInView={{ pathLength: 1 }}
-					viewport={{ once: true }}
-					transition={{ duration: 1.2 }}
-				/>
-				{geo.ticks.map((t) => (
-					<text key={t.getTime()} x={geo.x(t)} y={height - 4} textAnchor="middle" fontSize={11} fill="var(--s-muted)">
-						{format(t.getTime())}
-					</text>
+			<div className="flex items-end gap-px" style={{ height }} role="img" aria-label={labels.map((t) => format(t, step)).join(" – ")}>
+				{Array.from({ length: slots }, (_, i) => {
+					const t = start + i * step;
+					const d = buckets.find((b) => b.t === t);
+					return (
+						<div
+							key={t}
+							className="relative h-full flex-1"
+							onPointerEnter={() => setHover(d ?? null)}
+							onPointerLeave={() => setHover(null)}
+						>
+							{d && (
+								<motion.div
+									className="absolute inset-x-0 bottom-0 rounded-t-[3px]"
+									style={{ background: color(d), outline: hover === d ? "2px solid var(--s-ink)" : undefined }}
+									initial={{ height: 0 }}
+									whileInView={{ height: `${Math.max(4, (d.n / top) * 100)}%` }}
+									viewport={{ once: true }}
+									transition={{ duration: 0.6, delay: Math.min(0.6, i * 0.01) }}
+								/>
+							)}
+						</div>
+					);
+				})}
+			</div>
+			<div className="mt-2 flex justify-between text-muted text-xs">
+				{labels.map((t) => (
+					<span key={t}>{format(t, step)}</span>
 				))}
-				{hover && (
-					<g pointerEvents="none">
-						<line
-							x1={geo.x(hover.t)}
-							x2={geo.x(hover.t)}
-							y1={AREA_PAD.t}
-							y2={height - AREA_PAD.b}
-							stroke="var(--s-ink)"
-							strokeDasharray="3 3"
-							opacity={0.5}
-						/>
-						<circle cx={geo.x(hover.t)} cy={geo.y(hover.value)} r={5} fill="var(--s-accent)" stroke="var(--s-surface)" strokeWidth={2} />
-					</g>
-				)}
-			</svg>
-			{hover && (
-				<div className="card pointer-events-none absolute top-0 right-0 px-3 py-1.5 text-xs">
-					<div className="label">{format(hover.t)}</div>
-					<div className="font-mono">{valueLabel(hover.value)}</div>
-				</div>
-			)}
+			</div>
+			{hover && <div className="card pointer-events-none absolute top-0 right-0 px-3 py-1.5 text-xs">{tooltip(hover, step)}</div>}
 		</div>
 	);
 }
@@ -246,7 +229,13 @@ export function HeatGrid({
 	const [hover, setHover] = useState<HeatCell | null>(null);
 	return (
 		<div className="relative overflow-x-auto">
-			<table className="w-full border-separate border-spacing-[2px] text-xs">
+			<table className="w-full table-fixed border-separate border-spacing-[2px] text-xs">
+				<colgroup>
+					<col style={{ width: "3rem" }} />
+					{cols.map((c) => (
+						<col key={c} />
+					))}
+				</colgroup>
 				<thead>
 					<tr>
 						<th />
