@@ -331,9 +331,7 @@ function Lenses({ lenses }: { lenses: Lens[] }) {
 									{l.km !== null && `${DOT}${t.data.kmOff(l.km)}`}
 								</div>
 							</div>
-							<span className={cx("display text-2xl tabular-nums sm:hidden", !solid && "text-muted")}>
-								{f.percent(l.score)}
-							</span>
+							<span className={cx("display text-2xl tabular-nums sm:hidden", !solid && "text-muted")}>{f.percent(l.score)}</span>
 						</li>
 					);
 				})}
