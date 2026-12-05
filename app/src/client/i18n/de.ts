@@ -581,7 +581,7 @@ export const de: Messages = {
 		playersPerCapita: "Spielende pro 100k",
 		more: {
 			title: "Mehr Zahlen",
-			help: "Aktivität über die Zeit, jeder Kanton nach Bereich, die Rangliste, die Modellaufrufe und alle Runden zum Herunterladen.",
+			help: "Aktivität über die Zeit, die Modelle im Vergleich, jeder Kanton nach Bereich, wer spielt, die Rangliste, die Modellaufrufe und alle Runden.",
 		},
 		bfsSource: "Bevölkerung: Bundesamt für Statistik (BFS), STATPOP 2025. Grenzen: swisstopo.",
 	},

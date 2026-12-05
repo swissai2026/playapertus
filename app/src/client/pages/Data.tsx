@@ -312,24 +312,28 @@ function Lenses({ lenses }: { lenses: Lens[] }) {
 	return (
 		<ChartCard eyebrow={t.data.lensesTitle} title={s ? t.data.finding.game(name(s.high), name(s.low)) : t.data.lensesTitle}>
 			{/* Four across when three would leave one card alone on the last row. */}
-			<ul className={cx("grid grid-cols-1 gap-3 sm:grid-cols-2", ordered.length % 3 === 1 ? "lg:grid-cols-4" : "lg:grid-cols-3")}>
+			<ul className={cx("grid grid-cols-1 gap-2 sm:grid-cols-2 sm:gap-3", ordered.length % 3 === 1 ? "lg:grid-cols-4" : "lg:grid-cols-3")}>
 				{ordered.map((l) => {
 					const solid = l.n >= MIN_SAMPLE;
 					return (
-						<li key={l.game} className="flex gap-3 rounded-card bg-raised p-4">
+						// On a phone each game is one row: icon, name and measure, then the share.
+						<li key={l.game} className="flex gap-3 rounded-card bg-raised p-4 max-sm:items-center max-sm:p-3">
 							<GameIcon game={l.game} className="size-10 shrink-0" />
-							<div className="min-w-0 flex-1 space-y-1.5">
+							<div className="min-w-0 flex-1 space-y-1.5 max-sm:space-y-0.5">
 								<div className="font-semibold leading-tight">{name(l)}</div>
-								<div className="flex items-center gap-3">
+								<div className="flex items-center gap-3 max-sm:hidden">
 									<span className={cx("display text-3xl tabular-nums", !solid && "text-muted")}>{f.percent(l.score)}</span>
 									<Meter value={l.score} label={`${name(l)}: ${f.percent(l.score)} ${t.data.lens[l.game]}`} className="flex-1" />
 								</div>
 								<div className="text-muted text-sm">{t.data.lens[l.game]}</div>
-								<div className="text-muted text-xs">
+								<div className="text-muted text-xs max-sm:hidden">
 									{solid ? `${l.n} ${t.data.rounds}` : `${t.data.compare.notEnough} (${l.n})`}
 									{l.km !== null && `${DOT}${t.data.kmOff(l.km)}`}
 								</div>
 							</div>
+							<span className={cx("display text-2xl tabular-nums sm:hidden", !solid && "text-muted")}>
+								{f.percent(l.score)}
+							</span>
 						</li>
 					);
 				})}

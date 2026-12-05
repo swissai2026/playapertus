@@ -572,7 +572,7 @@ export const fr: Messages = {
 		playersPerCapita: "joueurs pour 100k",
 		more: {
 			title: "Plus de chiffres",
-			help: "L'activité dans le temps, chaque canton par domaine, le classement, les appels au modèle et toutes les manches à télécharger.",
+			help: "L'activité dans le temps, les modèles comparés, chaque canton par domaine, qui joue, le classement, les appels au modèle et toutes les manches.",
 		},
 		bfsSource: "Population : Office fédéral de la statistique (OFS), STATPOP 2025. Frontières : swisstopo.",
 	},

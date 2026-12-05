@@ -566,7 +566,7 @@ export const en = {
 		playersPerCapita: "players per 100k",
 		more: {
 			title: "More numbers",
-			help: "Activity over time, every canton by area, the leaderboard, the model calls and every round to download.",
+			help: "Activity over time, the models compared, every canton by area, who plays, the leaderboard, the model calls and every round.",
 		},
 		bfsSource: "Population: Swiss Federal Statistical Office (BFS), STATPOP 2025. Boundaries: swisstopo.",
 	},

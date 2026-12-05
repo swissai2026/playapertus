@@ -574,7 +574,7 @@ export const it: Messages = {
 		playersPerCapita: "giocatori ogni 100k",
 		more: {
 			title: "Altri numeri",
-			help: "Attività nel tempo, ogni cantone per ambito, la classifica, le chiamate al modello e tutti i round da scaricare.",
+			help: "Attività nel tempo, i modelli a confronto, ogni cantone per ambito, chi gioca, la classifica, le chiamate al modello e tutti i round.",
 		},
 		bfsSource: "Popolazione: Ufficio federale di statistica (UST), STATPOP 2025. Confini: swisstopo.",
 	},
