@@ -8,7 +8,7 @@ import { sound } from "../sound/engine";
 import { useStyle } from "../styles/StyleProvider";
 import { STYLE_IDS, STYLES, type StyleId } from "../styles/styles";
 import { Backdrop } from "./Backdrop";
-import { cx, Segmented } from "./core";
+import { cx, DOT, Segmented } from "./core";
 import { Sheet } from "./feedback";
 import { Icon, type IconName } from "./icons";
 
@@ -271,7 +271,12 @@ function Footer() {
 				spec.shell === "terminal" && "justify-between border-ink border-t-2 py-2 uppercase",
 			)}
 		>
-			{spec.shell === "terminal" && <span>SYS OK · {clock.toLocaleTimeString("de-CH")}</span>}
+			{spec.shell === "terminal" && (
+				<span>
+					SYS OK{DOT}
+					{clock.toLocaleTimeString("de-CH")}
+				</span>
+			)}
 			<span className="flex gap-4">
 				<Link to="/privacy" className="hover:text-accent-ink">
 					{t.legal.privacy}

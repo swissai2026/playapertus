@@ -5,7 +5,7 @@ import { GAMES } from "../../shared/games";
 import { pick } from "../../shared/locale";
 import { GameIcon } from "../games/icons";
 import { useCantonName, useLocale, useT } from "../i18n";
-import { Card, Chip, cx } from "../ui/core";
+import { Card, Chip, cx, DOT } from "../ui/core";
 import { Icon } from "../ui/icons";
 
 /** One round told the way its game sees it: a fake answer, a guessed canton, a translation chain... */
@@ -32,7 +32,12 @@ export function StoryBody({ story }: { story: EvidenceStory }) {
 					<Quote>{story.prompt}</Quote>
 					<Line label={t.story.guessed} tone={toneOf(story)}>
 						{cantonName(guess)}
-						{km > 0 && <span className="text-muted"> · {t.games.wherefrom.distance(km)}</span>}
+						{km > 0 && (
+							<span className="text-muted">
+								{DOT}
+								{t.games.wherefrom.distance(km)}
+							</span>
+						)}
 					</Line>
 					{story.canton && <Line label={t.story.from}>{cantonName(story.canton)}</Line>}
 				</div>
@@ -52,7 +57,7 @@ export function StoryBody({ story }: { story: EvidenceStory }) {
 						<Line label={t.story.players} tone={toneOf(story)}>
 							{groups.map((g, i) => (
 								<span key={g.text}>
-									{i > 0 && <span className="text-muted"> · </span>}
+									{i > 0 && <span className="text-muted">{DOT}</span>}
 									<span className={cx(g.predicted && "font-bold")}>
 										{g.predicted && <Icon name="check" className="mr-0.5 inline size-3 align-[-1px]" aria-label={t.story.predicted} />}
 										{g.text}

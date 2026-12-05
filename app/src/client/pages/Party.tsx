@@ -14,7 +14,7 @@ import { getSettings } from "../lib/settings";
 import { sound } from "../sound/engine";
 import { useStyle } from "../styles/StyleProvider";
 import { Avatar } from "../ui/Avatar";
-import { Button, Card, Chip, cx, FitHeight, Spinner, Swap } from "../ui/core";
+import { Button, Card, Chip, cx, DOT, FitHeight, Spinner, Swap } from "../ui/core";
 import { CountUp, celebrate, QrCode, Toast } from "../ui/feedback";
 import { Icon } from "../ui/icons";
 import { ProfileSheet } from "../ui/ProfileSheet";
@@ -305,7 +305,9 @@ function Lobby({ room, party, me }: { room: RoomView; party: PartyHandle; me: Pl
 
 			<section>
 				<div className="label mb-3">
-					{t.party.players} · {online}
+					{t.party.players}
+					{DOT}
+					{online}
 				</div>
 				<PlayerGrid room={room} me={me} party={party} />
 			</section>

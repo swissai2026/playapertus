@@ -10,7 +10,7 @@ import { GameIcon } from "../games/icons";
 import { useCantonName, useFormat, useLocale, useT } from "../i18n";
 import { api } from "../lib/api";
 import { usePulse } from "../lib/pulse";
-import { Button, Card, Chip, Segmented, Spinner } from "../ui/core";
+import { Button, Card, Chip, DOT, Segmented, Spinner } from "../ui/core";
 import { CountUp } from "../ui/feedback";
 import { Icon } from "../ui/icons";
 import { Shell } from "../ui/Shell";
@@ -135,7 +135,9 @@ function AtlasBody({ data, scope }: { data: AtlasData; scope: Scope }) {
 						<>
 							<div className="label">{step < 86_400_000 ? `${f.date(d.t)} ${f.time(d.t)}` : f.date(d.t)}</div>
 							<div className="font-mono">
-								{d.n} {t.atlas.rounds} · {t.atlas.knowsShare(f.percent(d.score))}
+								{d.n} {t.atlas.rounds}
+								{DOT}
+								{t.atlas.knowsShare(f.percent(d.score))}
 							</div>
 						</>
 					)}
@@ -220,7 +222,7 @@ function CantonMap({ data, selected, onSelect }: { data: AtlasData } & Selection
 						<>
 							<div className="font-bold">{cantonName(code)}</div>
 							<div className="text-muted">
-								{d ? `${d.n} ${t.atlas.rounds} · ${t.atlas.knowsShare(f.percent(d.score))}` : t.atlas.noData}
+								{d ? `${d.n} ${t.atlas.rounds}${DOT}${t.atlas.knowsShare(f.percent(d.score))}` : t.atlas.noData}
 							</div>
 						</>
 					);
@@ -347,7 +349,12 @@ function LiveFeed() {
 								<div className="min-w-0">
 									<div className="truncate font-semibold">“{e.modelOutput}”</div>
 									<div className="text-muted text-xs">
-										{pick(GAMES[e.game].name, locale)} · {e.canton ?? "CH"} · {t.outcome[e.outcome] ?? e.outcome} ·{" "}
+										{pick(GAMES[e.game].name, locale)}
+										{DOT}
+										{e.canton ?? "CH"}
+										{DOT}
+										{t.outcome[e.outcome] ?? e.outcome}
+										{DOT}
 										{f.relative(e.createdAt)}
 									</div>
 								</div>
@@ -381,7 +388,7 @@ function Lenses({ lenses }: { lenses: Lens[] }) {
 								<div className="text-muted text-sm">{t.atlas.lens[l.game]}</div>
 								<div className="mt-1 text-muted text-xs">
 									{l.n} {t.atlas.rounds}
-									{l.km !== null && ` · ${t.atlas.kmOff(l.km)}`}
+									{l.km !== null && `${DOT}${t.atlas.kmOff(l.km)}`}
 								</div>
 							</div>
 						</div>
@@ -430,7 +437,9 @@ function Representation({ data }: { data: AtlasData }) {
 							<>
 								<div className="font-bold">{cantonName(code)}</div>
 								<div className="text-muted">
-									{r?.players ?? 0} {t.atlas.players} · {f.number(canton(code).population)} {t.atlas.population}
+									{r?.players ?? 0} {t.atlas.players}
+									{DOT}
+									{f.number(canton(code).population)} {t.atlas.population}
 								</div>
 							</>
 						);
@@ -479,10 +488,12 @@ function CantonTopicGrid({ data }: { data: AtlasData }) {
 				tooltip={(c) => (
 					<>
 						<span className="font-bold">
-							{cantonName(c.row as CantonCode)} · {t.topic[c.col] ?? c.col}
+							{cantonName(c.row as CantonCode)}
+							{DOT}
+							{t.topic[c.col] ?? c.col}
 						</span>{" "}
 						<span className="text-muted">
-							{c.value === null ? t.atlas.noData : `${c.n} ${t.atlas.rounds} · ${t.atlas.knowsShare(f.percent(c.value))}`}
+							{c.value === null ? t.atlas.noData : `${c.n} ${t.atlas.rounds}${DOT}${t.atlas.knowsShare(f.percent(c.value))}`}
 						</span>
 					</>
 				)}
@@ -503,7 +514,7 @@ function Inference({ data }: { data: AtlasData }) {
 				<StatTile
 					label={t.atlas.calls}
 					value={<CountUp value={i.calls} />}
-					sub={`${f.percent(i.failed / i.calls)} ${t.atlas.failed} · ${i.retries} ${t.atlas.retries}`}
+					sub={`${f.percent(i.failed / i.calls)} ${t.atlas.failed}${DOT}${i.retries} ${t.atlas.retries}`}
 				/>
 				<StatTile
 					label={t.atlas.tokensIn}
@@ -523,14 +534,20 @@ function Inference({ data }: { data: AtlasData }) {
 						key: p.purpose,
 						label: <span className="font-mono text-xs">{p.purpose}</span>,
 						value: p.n,
-						tooltip: `${(p.avgLatency / 1000).toFixed(1)}s · ${f.compact(p.completionTokens)} ${t.atlas.tokensOut}`,
+						tooltip: `${(p.avgLatency / 1000).toFixed(1)}s${DOT}${f.compact(p.completionTokens)} ${t.atlas.tokensOut}`,
 					}))}
 				/>
 			</div>
 			<ul className="mt-4 space-y-1 font-mono text-muted text-xs">
 				{data.byModel.map((m) => (
 					<li key={m.model}>
-						{m.model} · {m.n} {t.atlas.rounds} · {t.atlas.knowsShare(f.percent(m.score))} · {f.date(m.first)}
+						{m.model}
+						{DOT}
+						{m.n} {t.atlas.rounds}
+						{DOT}
+						{t.atlas.knowsShare(f.percent(m.score))}
+						{DOT}
+						{f.date(m.first)}
 					</li>
 				))}
 			</ul>

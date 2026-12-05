@@ -4,7 +4,7 @@ import { SAYING, type TelephoneAction, type TelephoneView } from "../../shared/g
 import { useT } from "../i18n";
 import { useStyle } from "../styles/StyleProvider";
 import { Avatar } from "../ui/Avatar";
-import { Card, Chip, cx } from "../ui/core";
+import { Card, Chip, cx, DOT } from "../ui/core";
 import { celebrate } from "../ui/feedback";
 import { Icon } from "../ui/icons";
 import {
@@ -190,7 +190,8 @@ function RevealPhase({ view, room, screen, me }: GameViewProps<Extract<Telephone
 								<span className="chip font-mono text-xs uppercase">{stopLabel(view.route[i])}</span>
 								{first && (
 									<span className="label flex items-center gap-1.5">
-										{t.games.telephone.original} ·{" "}
+										{t.games.telephone.original}
+										{DOT}
 										{author ? (
 											<>
 												<Avatar id={author.id} name={author.name} size={20} /> {author.name}

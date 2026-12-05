@@ -5,7 +5,7 @@ import type { Leaderboard as Board, Hunter, Scope } from "../../shared/api";
 import { useCantonName, useFormat, useT } from "../i18n";
 import { api } from "../lib/api";
 import { usePlayerId } from "../lib/identity";
-import { cx, Segmented } from "../ui/core";
+import { cx, DOT, Segmented } from "../ui/core";
 import { Bars, ChartCard } from "./charts";
 
 /** Bot hunters and cantons, each ranked by one rate that does not depend on who else was in the room. */
@@ -61,9 +61,9 @@ function Hunters({ board }: { board: Board }) {
 function youLine(board: Board, t: ReturnType<typeof useT>, f: ReturnType<typeof useFormat>): string {
 	const you = board.you as NonNullable<Board["you"]>;
 	const standing = t.leaders.you(f.percent(you.rate), you.votes);
-	if (!you.handle) return `${standing} · ${t.leaders.claimToAppear}`;
-	if (!you.credit) return `${standing} · ${t.leaders.anonymous}`;
-	if (you.votes < board.minVotes) return `${standing} · ${t.leaders.moreVotes(board.minVotes - you.votes)}`;
+	if (!you.handle) return `${standing}${DOT}${t.leaders.claimToAppear}`;
+	if (!you.credit) return `${standing}${DOT}${t.leaders.anonymous}`;
+	if (you.votes < board.minVotes) return `${standing}${DOT}${t.leaders.moreVotes(board.minVotes - you.votes)}`;
 	return standing;
 }
 
@@ -82,7 +82,7 @@ function Row({ hunter, place, you }: { hunter: Hunter; place: number; you: boole
 				<span className="min-w-0 flex-1">
 					<span className="block truncate font-semibold">@{hunter.handle}</span>
 					<span className="text-muted text-xs">
-						{hunter.canton ? `${cantonName(hunter.canton)} · ` : ""}
+						{hunter.canton ? `${cantonName(hunter.canton)}${DOT}` : ""}
 						{t.leaders.votes(hunter.votes)}
 					</span>
 				</span>

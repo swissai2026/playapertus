@@ -13,6 +13,9 @@ import {
 import { type Cue, sound } from "../sound/engine";
 import { useStyle } from "../styles/StyleProvider";
 
+/** Separator between facts on one line. The space before it does not break, so a line never starts with the dot. */
+export const DOT = "\u00a0· ";
+
 export function cx(...parts: (string | false | null | undefined)[]): string {
 	return parts.filter(Boolean).join(" ");
 }

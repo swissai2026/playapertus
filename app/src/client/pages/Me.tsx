@@ -11,7 +11,7 @@ import { renewSession, usePlayerId } from "../lib/identity";
 import { resetProfile } from "../lib/settings";
 import { Account } from "../ui/Account";
 import { Avatar } from "../ui/Avatar";
-import { Button, Card, Chip, Spinner } from "../ui/core";
+import { Button, Card, Chip, DOT, Spinner } from "../ui/core";
 import { CountUp, Sheet, Toast, useFlash } from "../ui/feedback";
 import { Icon } from "../ui/icons";
 import { Shell } from "../ui/Shell";
@@ -123,7 +123,9 @@ function MeBody({ data }: { data: MeData }) {
 											<div className="font-bold">{cantonName(code)}</div>
 											{c && (
 												<div className="text-muted">
-													{c.n} {t.atlas.rounds} · {t.atlas.knowsShare(f.percent(c.score))}
+													{c.n} {t.atlas.rounds}
+													{DOT}
+													{t.atlas.knowsShare(f.percent(c.score))}
 												</div>
 											)}
 										</>

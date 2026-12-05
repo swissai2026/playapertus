@@ -7,7 +7,7 @@ import { useCantonName, useLocale, useT } from "../i18n";
 import { sound } from "../sound/engine";
 import { useStyle } from "../styles/StyleProvider";
 import { Avatar } from "../ui/Avatar";
-import { Button, Card, cx } from "../ui/core";
+import { Button, Card, cx, DOT } from "../ui/core";
 import { celebrate } from "../ui/feedback";
 import { cantonCentroid, type MapPin, SwissMap } from "../viz/SwissMap";
 import { AnswerForm, ApertusSays, type GameViewProps, PointsBadge, Progress, playerById, RoundBar, TypingDots, Waiting } from "./kit";
@@ -213,7 +213,8 @@ function RevealPhase({ view, room, screen, me }: GameViewProps<Extract<Wherefrom
 					{view.apertus && (
 						<ApertusSays model={room.model}>
 							<p>
-								{t.games.wherefrom.apertusGuess} <strong>{cantonName(view.apertus.canton)}</strong> ·{" "}
+								{t.games.wherefrom.apertusGuess} <strong>{cantonName(view.apertus.canton)}</strong>
+								{DOT}
 								{view.apertus.km === 0 ? t.games.wherefrom.bullseye : t.games.wherefrom.distance(view.apertus.km)}
 							</p>
 							{view.apertus.clues && <p className="mt-1 text-muted text-sm">{view.apertus.clues}</p>}
@@ -233,7 +234,9 @@ function RevealPhase({ view, room, screen, me }: GameViewProps<Extract<Wherefrom
 								<span className="min-w-0 flex-1">
 									<span className="block truncate font-bold">{player?.name}</span>
 									<span className="block truncate text-muted text-sm">
-										{cantonName(g.canton)} · {g.km === 0 ? t.games.wherefrom.bullseye : t.games.wherefrom.distance(g.km)}
+										{cantonName(g.canton)}
+										{DOT}
+										{g.km === 0 ? t.games.wherefrom.bullseye : t.games.wherefrom.distance(g.km)}
 									</span>
 								</span>
 								<span className="display w-12 text-right">+{g.points}</span>
