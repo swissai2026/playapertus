@@ -1,21 +1,40 @@
 import { useQuery } from "@tanstack/react-query";
-import { Link, useNavigate } from "@tanstack/react-router";
+import { Link, useNavigate, useRouter } from "@tanstack/react-router";
 import { motion } from "motion/react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { GAME_IDS, GAMES } from "../../shared/games";
 import { pick } from "../../shared/locale";
 import { isRoomCode, ROOM_ALPHABET, ROOM_CODE_LENGTH } from "../../shared/protocol";
 import { Art, GameArt } from "../art/scenes";
 import { useLocale, useT } from "../i18n";
 import { api } from "../lib/api";
+import { ensureSession } from "../lib/identity";
+import { dailyQuery, roundsQuery } from "../lib/queries";
 import { getSettings } from "../lib/settings";
 import { sound } from "../sound/engine";
 import { useStyle } from "../styles/StyleProvider";
-import { Button, Card, Chip, cx } from "../ui/core";
+import { Button, Card, Chip, cx, Spinner } from "../ui/core";
 import { CountUp } from "../ui/feedback";
 import { Icon } from "../ui/icons";
 import { ProfileSheet } from "../ui/ProfileSheet";
 import { Shell } from "../ui/Shell";
+
+/**
+ * Warms the party screen while the visitor reads: its code once the page is idle, and at once on hover,
+ * focus or touch of a button that leads there. The guest session its socket needs is started too.
+ */
+function usePartyIntent() {
+	const router = useRouter();
+	useEffect(() => {
+		const id = window.setTimeout(() => {
+			void router.preloadRoute({ to: "/p/$code", params: { code: "AAAA" } });
+			void ensureSession().catch(() => {});
+		}, 1200);
+		return () => window.clearTimeout(id);
+	}, [router]);
+	const preload = () => void router.preloadRoute({ to: "/p/$code", params: { code: "AAAA" } });
+	return { onPointerEnter: preload, onFocus: preload, onTouchStart: preload };
+}
 
 export function HomePage() {
 	const t = useT();
@@ -25,8 +44,11 @@ export function HomePage() {
 	const [code, setCode] = useState("");
 	const [creating, setCreating] = useState(false);
 	const [pending, setPending] = useState<string | null>(null);
-	const live = useQuery({ queryKey: ["rounds"], queryFn: api.rounds });
-	const daily = useQuery({ queryKey: ["daily"], queryFn: api.daily, retry: false });
+	const [short, setShort] = useState(false);
+	const [problem, setProblem] = useState<string | null>(null);
+	const live = useQuery(roundsQuery);
+	const daily = useQuery(dailyQuery);
+	const intent = usePartyIntent();
 
 	const go = (room: string) => {
 		if (!getSettings().onboarded) {
@@ -39,9 +61,13 @@ export function HomePage() {
 
 	const create = async () => {
 		setCreating(true);
+		setProblem(null);
 		try {
 			const { code: room } = await api.createParty();
+			sessionStorage.setItem(`created:${room}`, "1");
 			go(room);
+		} catch {
+			setProblem(t.home.createFailed);
 		} finally {
 			setCreating(false);
 		}
@@ -57,8 +83,13 @@ export function HomePage() {
 
 	return (
 		<Shell>
-			<section className={cx("grid items-center gap-8 pt-4 lg:grid-cols-[1.2fr_1fr]", spec.shell === "grid" && "lg:grid-cols-[2fr_1fr]")}>
-				<div>
+			<section
+				className={cx(
+					"grid gap-x-8 gap-y-6 pt-4 lg:grid-cols-[1.2fr_1fr] lg:grid-rows-[auto_1fr]",
+					spec.shell === "grid" && "lg:grid-cols-[2fr_1fr]",
+				)}
+			>
+				<div className="lg:col-start-1 lg:row-start-1">
 					<motion.h1
 						className={cx("text-5xl sm:text-7xl", spec.shell === "grid" && "font-black sm:text-8xl")}
 						initial={{ opacity: 0, y: spec.motion.distance }}
@@ -77,13 +108,24 @@ export function HomePage() {
 							<CountUp value={live.data.rounds} /> {t.home.live}
 						</Link>
 					)}
-					<Art scene="home" className="mt-6 hidden w-full max-w-xl sm:block" />
 				</div>
 
-				<Card tiltKey="join" className="space-y-4 p-6" title="START">
-					<Button size="xl" className="w-full" onClick={create} disabled={creating} cue="submit">
-						{t.home.create}
+				<Card tiltKey="join" className="space-y-4 self-start p-6 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center" title="START">
+					<Button size="xl" className="w-full" onClick={create} disabled={creating} cue="submit" {...intent}>
+						{creating ? (
+							<>
+								<Spinner />
+								<span className="sr-only">{t.common.loading}</span>
+							</>
+						) : (
+							t.home.create
+						)}
 					</Button>
+					{problem && (
+						<p role="alert" className="font-semibold text-bad">
+							{problem}
+						</p>
+					)}
 					<div className="flex items-center gap-3 text-muted">
 						<hr className="rule flex-1" />
 						<span className="label">{t.home.or}</span>
@@ -94,6 +136,7 @@ export function HomePage() {
 						onSubmit={(e) => {
 							e.preventDefault();
 							if (isRoomCode(code)) go(code);
+							else setShort(true);
 						}}
 					>
 						<input
@@ -104,17 +147,22 @@ export function HomePage() {
 							inputMode="text"
 							autoCapitalize="characters"
 							autoComplete="off"
+							onFocus={intent.onFocus}
 							onChange={(e) => {
+								setShort(false);
 								setCode(clean(e.target.value));
 								sound.play("type");
 							}}
 						/>
-						<Button type="submit" variant="pop" size="lg" disabled={!isRoomCode(code)}>
+						<Button type="submit" variant="pop" size="lg" {...intent}>
 							{t.home.join}
 						</Button>
 					</form>
-					<p className="text-muted text-sm">{t.home.codeHelp}</p>
+					<p className={cx("text-sm", short ? "font-semibold text-bad" : "text-muted")} role={short ? "alert" : undefined}>
+						{short ? t.home.codeShort : t.home.codeHelp}
+					</p>
 				</Card>
+				<Art scene="home" className="w-full max-w-xl lg:col-start-1 lg:row-start-2" />
 			</section>
 
 			{daily.data && (
@@ -183,6 +231,7 @@ export function HomePage() {
 
 			<ProfileSheet
 				open={pending !== null}
+				code={pending ?? undefined}
 				onClose={() => {
 					const room = pending;
 					setPending(null);

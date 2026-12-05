@@ -45,8 +45,8 @@ function Route({ route, active }: { route: string[]; active?: number }) {
 			{route.map((language, i) => (
 				// biome-ignore lint/suspicious/noArrayIndexKey: stops are positional; a language can appear twice
 				<Fragment key={i}>
-					{i > 0 && <Icon name="back" className="size-3 rotate-180 text-muted" />}
-					<span className={cx("chip px-2 font-mono text-xs uppercase", active === i && "bg-accent text-on-accent")}>
+					{i > 0 && <Icon name="back" className="size-3 rotate-180 text-muted screen:size-5" />}
+					<span className={cx("chip px-2 font-mono text-xs uppercase screen:text-lg", active === i && "bg-accent text-on-accent")}>
 						{stopLabel(language)}
 					</span>
 				</Fragment>
@@ -184,20 +184,20 @@ function RevealPhase({ view, room, stage, party, screen, me }: GameViewProps<Ext
 						<motion.li
 							// biome-ignore lint/suspicious/noArrayIndexKey: stops are positional; a language can appear twice
 							key={i}
-							className={cx("card p-4", first && "ring-4 ring-good", last && "bg-raised")}
+							className={cx("card p-4 screen:p-6", first && "ring-4 ring-good", last && "bg-raised")}
 							initial={{ opacity: 0, x: -spec.motion.distance }}
 							animate={{ opacity: 1, x: 0 }}
 							transition={{ ...spec.motion.enter, delay: i * stepDelay }}
 						>
 							<div className="mb-1 flex flex-wrap items-center gap-2">
-								<span className="chip font-mono text-xs uppercase">{stopLabel(view.route[i])}</span>
+								<span className="chip font-mono text-xs uppercase screen:text-lg">{stopLabel(view.route[i])}</span>
 								{first && (
-									<span className="label flex items-center gap-1.5">
+									<span className="label flex items-center gap-1.5 screen:gap-2">
 										{t.games.telephone.original}
 										{DOT}
 										{author ? (
 											<>
-												<Avatar id={author.id} name={author.name} size={20} /> {author.name}
+												<Avatar id={author.id} name={author.name} size={screen ? 32 : 20} /> {author.name}
 											</>
 										) : (
 											t.games.telephone.saying
@@ -214,7 +214,7 @@ function RevealPhase({ view, room, stage, party, screen, me }: GameViewProps<Ext
 				})}
 			</ol>
 			<motion.div
-				className="space-y-2"
+				className="space-y-2 screen:[zoom:1.4]"
 				initial={{ opacity: 0 }}
 				animate={{ opacity: 1 }}
 				transition={{ delay: view.chain.length * stepDelay }}

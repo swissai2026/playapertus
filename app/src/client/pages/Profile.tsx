@@ -1,5 +1,5 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { useNavigate } from "@tanstack/react-router";
+import { getRouteApi, useNavigate } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { GAMES } from "../../shared/games";
 import { pick } from "../../shared/locale";
@@ -11,8 +11,11 @@ import { Shell } from "../ui/Shell";
 import { StatTile } from "../viz/charts";
 import { StoryCard } from "../viz/EvidenceStory";
 
+const route = getRouteApi("/u/$handle");
+
 /** A credited contributor's public page: what they found out about Apertus. */
-export default function ProfilePage({ handle }: { handle: string }) {
+export default function ProfilePage() {
+	const handle = route.useParams({ select: (p) => p.handle.toLowerCase() });
 	const cantonName = useCantonName();
 	const t = useT();
 	const f = useFormat();

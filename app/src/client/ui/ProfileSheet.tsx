@@ -1,24 +1,34 @@
-import { useState } from "react";
-import { useT } from "../i18n";
+import { useRef, useState } from "react";
+import { LOCALES } from "../../shared/locale";
+import { LOCALE_NAMES, useT } from "../i18n";
 import { usePlayerId } from "../lib/identity";
-import { getSettings, updateSettings } from "../lib/settings";
+import { getSettings, updateSettings, useSettings } from "../lib/settings";
 import { sound } from "../sound/engine";
 import { Avatar } from "./Avatar";
 import { CantonPicker } from "./CantonPicker";
-import { Button, Input, Label, Toggle } from "./core";
+import { Button, Input, Label, Segmented, Toggle } from "./core";
 import { Sheet } from "./feedback";
 
-export function ProfileSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
+/** Name, canton, language and consent. `code` names the party the player is about to join. */
+export function ProfileSheet({ open, onClose, code }: { open: boolean; onClose: () => void; code?: string }) {
 	const t = useT();
 	const initial = getSettings();
+	const locale = useSettings((s) => s.locale);
 	const [name, setName] = useState(initial.name);
 	const [canton, setCanton] = useState(initial.canton);
 	const [share, setShare] = useState(initial.share);
+	const [missing, setMissing] = useState(false);
+	const input = useRef<HTMLInputElement>(null);
 	const id = usePlayerId();
 	const valid = name.trim().length > 0;
 
 	const save = () => {
-		if (!valid) return;
+		if (!valid) {
+			setMissing(true);
+			input.current?.focus();
+			sound.play("error");
+			return;
+		}
 		updateSettings({ name: name.trim().slice(0, 24), canton, share, onboarded: true });
 		sound.play("join");
 		onClose();
@@ -28,37 +38,62 @@ export function ProfileSheet({ open, onClose }: { open: boolean; onClose: () => 
 		<Sheet open={open} onClose={() => valid && save()} title={t.profile.title}>
 			<form
 				className="space-y-5"
+				noValidate
 				onSubmit={(e) => {
 					e.preventDefault();
 					save();
 				}}
 			>
-				<h2 className="text-3xl">{t.profile.title}</h2>
+				<div>
+					<h2 className="text-3xl">{t.profile.title}</h2>
+					{code && <p className="mt-1 text-muted">{t.profile.joining(code)}</p>}
+				</div>
 				<div className="flex items-center gap-3">
 					<Avatar id={id ?? "?"} name={name || "?"} size={64} />
-					<div className="flex-1">
+					<div className="min-w-0 flex-1">
 						<label htmlFor="profile-name" className="label mb-1 block">
 							{t.profile.name}
 						</label>
 						<Input
 							id="profile-name"
+							ref={input}
 							autoFocus
 							value={name}
 							maxLength={24}
+							autoComplete="nickname"
+							enterKeyHint="go"
+							aria-invalid={missing && !valid}
+							aria-describedby={missing && !valid ? "profile-name-error" : undefined}
 							placeholder={t.profile.namePlaceholder}
 							onChange={(e) => setName(e.target.value)}
 						/>
 					</div>
 				</div>
+				{missing && !valid && (
+					<p id="profile-name-error" role="alert" className="-mt-2 font-semibold text-bad">
+						{t.profile.nameRequired}
+					</p>
+				)}
 				<div>
 					<Label className="mb-1">{t.profile.canton}</Label>
 					<p className="mb-2 text-muted text-sm">{t.profile.cantonHelp}</p>
 					<CantonPicker value={canton} onChange={setCanton} noneLabel={t.profile.noCanton} />
 				</div>
+				<div>
+					<Label className="mb-2">{t.profile.language}</Label>
+					<Segmented
+						label={t.profile.language}
+						value={locale}
+						onChange={(next) => updateSettings({ locale: next })}
+						options={LOCALES.map((value) => ({ value, label: LOCALE_NAMES[value] }))}
+					/>
+				</div>
 				<Toggle checked={share} onChange={setShare} label={t.profile.share} help={t.profile.shareHelp} />
-				<Button type="submit" size="lg" className="w-full" disabled={!valid} cue={null}>
-					{t.profile.save}
-				</Button>
+				<div className="sticky -bottom-6 z-10 -mx-6 -mb-6 bg-surface px-6 pt-3 pb-6">
+					<Button type="submit" size="lg" className="w-full" cue={null}>
+						{t.profile.save}
+					</Button>
+				</div>
 			</form>
 		</Sheet>
 	);

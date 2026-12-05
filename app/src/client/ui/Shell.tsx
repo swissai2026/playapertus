@@ -8,7 +8,7 @@ import { sound } from "../sound/engine";
 import { useStyle } from "../styles/StyleProvider";
 import { STYLE_IDS, STYLES, type StyleId } from "../styles/styles";
 import { Backdrop } from "./Backdrop";
-import { cx, DOT, Segmented } from "./core";
+import { Button, cx, DOT, Segmented } from "./core";
 import { Sheet } from "./feedback";
 import { Icon, type IconName } from "./icons";
 
@@ -148,6 +148,7 @@ export function SettingsSheet({ open, onClose }: { open: boolean; onClose: () =>
 	return (
 		<Sheet open={open} onClose={onClose} title={t.nav.settings}>
 			<div className="space-y-6">
+				<h2 className="text-3xl">{t.nav.settings}</h2>
 				<section>
 					<div className="label mb-3">{t.nav.style}</div>
 					<StylePicker value={settings.style} onChange={(style) => updateSettings({ style })} />
@@ -192,6 +193,11 @@ export function SettingsSheet({ open, onClose }: { open: boolean; onClose: () =>
 						onChange={(music) => updateSettings({ music })}
 					/>
 				</section>
+				<div className="sticky -bottom-6 z-10 -mx-6 -mb-6 bg-surface px-6 pt-3 pb-6">
+					<Button size="lg" className="w-full" cue={null} onClick={onClose}>
+						{t.common.done}
+					</Button>
+				</div>
 			</div>
 		</Sheet>
 	);
@@ -278,7 +284,10 @@ function Footer() {
 					{clock.toLocaleTimeString("de-CH")}
 				</span>
 			)}
-			<span className="flex gap-4">
+			<span className="flex flex-wrap justify-center gap-4">
+				<Link to="/about" className="hover:text-accent-ink">
+					{t.legal.about}
+				</Link>
 				<Link to="/privacy" className="hover:text-accent-ink">
 					{t.legal.privacy}
 				</Link>

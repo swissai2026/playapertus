@@ -52,6 +52,7 @@ export const en = {
 		homeDoneCta: "See results",
 	},
 	home: {
+		why: "Why we do this",
 		create: "Start a party",
 		join: "Join",
 		codePlaceholder: "CODE",
@@ -417,6 +418,14 @@ export const en = {
 		cached: "cached",
 		reasoning: "reasoning",
 		latency: "median latency",
+		headline: (rounds: string) => `of ${rounds} rounds, Apertus got it right.`,
+		headlineArea: (area: string, share: string) => `Weakest area: ${area}, ${share} right.`,
+		headlineCanton: (name: string, share: string) => `Hardest canton: ${name}, ${share} right.`,
+		chapterSlips: "Why and where it slips",
+		chapterWho: "Who is mapping it",
+		chapterRaw: "Under the hood and the evidence",
+		representationBars: "Bars: players per 100,000 inhabitants. Number: players.",
+		gridHelp: "One square per canton and knowledge area, with the share of right answers. Dashed squares have no rounds yet.",
 		bfsSource: "Population: Swiss Federal Statistical Office (BFS), STATPOP 2025. Boundaries: swisstopo.",
 	},
 	leaders: {
@@ -429,6 +438,7 @@ export const en = {
 		cantonsTitle: "Cantons this week",
 		cantonsHelp: "Share of right answers this week, by the players' canton.",
 		you: (rate: string, votes: number) => `You: ${rate} of ${votes} votes`,
+		youChip: "You",
 		claimToAppear: "Claim your name to appear here.",
 		moreVotes: (n: number) => `${n} more votes to appear here.`,
 		anonymous: "You are anonymous, so you do not appear here.",
@@ -472,6 +482,12 @@ export const en = {
 		signInFailed: "No matching passkey on this device.",
 		signOut: "Sign out of this device",
 		signedOut: "Signed out. You are a guest again.",
+		guest: "Guest",
+		guestHelp: "You are playing as a guest. Your rounds stay on this device until you claim a name.",
+		member: "Contributor",
+		recoverable: "Safe on other devices",
+		atRisk: "Not safe yet",
+		atRiskHelp: "If you lose this device you lose your name. Add a passkey or a recovery email.",
 		noPasskeys: "This browser cannot use passkeys.",
 		email: {
 			title: "Recovery email",
@@ -557,9 +573,15 @@ export const en = {
 		deleteAccount: "Delete everything",
 		deleteConfirm: "This deletes your profile, contributions and answers from our database. This cannot be undone.",
 		deleted: "Done. Everything is deleted.",
+		proud: (rounds: number, cantons: number) =>
+			cantons === 0
+				? `Your ${rounds} rounds are part of the open dataset about Apertus.`
+				: `Your ${rounds} rounds are part of the open dataset about Apertus, and tested it in ${cantons} ${cantons === 1 ? "canton" : "cantons"}.`,
 		role: { writer: "wrote", voter: "voted", guesser: "guessed", author: "wrote" } as Record<string, string>,
 	},
 	legal: {
+		about: "About",
+		yourData: "See, export or delete your data on your page.",
 		privacy: "Privacy",
 		terms: "Terms",
 		updated: "Last updated",
@@ -619,6 +641,7 @@ export const en = {
 		loading: "Loading…",
 		error: "Something went wrong.",
 		retry: "Try again",
+		showAll: (n: number) => `Show all ${n}`,
 		done: "Done",
 		copy: "Copy link",
 		copied: "Copied!",

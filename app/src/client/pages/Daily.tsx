@@ -8,6 +8,7 @@ import { pick } from "../../shared/locale";
 import { OptionKey, VoteOptions } from "../games/kit";
 import { useCantonName, useLocale, useT } from "../i18n";
 import { api } from "../lib/api";
+import { dailyQuery } from "../lib/queries";
 import { sound } from "../sound/engine";
 import { useStyle } from "../styles/StyleProvider";
 import { Button, Card, Chip, cx, Spinner } from "../ui/core";
@@ -18,7 +19,7 @@ import { Shell } from "../ui/Shell";
 export default function DailyPage() {
 	const t = useT();
 	const client = useQueryClient();
-	const daily = useQuery({ queryKey: ["daily"], queryFn: api.daily, retry: false });
+	const daily = useQuery(dailyQuery);
 	const answer = useMutation({
 		mutationFn: api.answerDaily,
 		onSuccess: (state) => {

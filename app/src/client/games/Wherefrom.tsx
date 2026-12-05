@@ -101,14 +101,28 @@ function Guess({ view, room, stage, party, screen, me }: GameViewProps<Extract<W
 		sound.play("tap");
 		setChoice(code);
 	};
+	if (screen) {
+		return (
+			<div className="space-y-4">
+				<RoundBar stage={stage} party={party} me={me} title={t.games.wherefrom.guessTitle(name)} />
+				<div className="grid grid-cols-[minmax(0,3fr)_minmax(0,2fr)] items-center gap-10">
+					<SwissMap ariaLabel={t.games.wherefrom.guessHelp} zoomable={false} />
+					<div className="space-y-10">
+						<Said room={room} subject={view.subject} answer={view.answer} screen />
+						<Progress room={room} done={view.done} ids={guessers} />
+					</div>
+				</div>
+			</div>
+		);
+	}
 	return (
 		<div className="space-y-4">
 			<RoundBar stage={stage} party={party} me={me} title={t.games.wherefrom.guessTitle(name)} />
-			<Said room={room} subject={view.subject} answer={view.answer} screen={screen} />
-			{screen || subject ? (
+			<Said room={room} subject={view.subject} answer={view.answer} screen={false} />
+			{subject ? (
 				<>
-					{subject && <Waiting title={null}>{t.games.wherefrom.yourTurn}</Waiting>}
-					<SwissMap ariaLabel={t.games.wherefrom.guessHelp} zoomable={!screen} className={cx(screen && "mx-auto max-w-2xl")} />
+					<Waiting title={null}>{t.games.wherefrom.yourTurn}</Waiting>
+					<SwissMap ariaLabel={t.games.wherefrom.guessHelp} zoomable />
 				</>
 			) : (
 				<>
@@ -213,7 +227,7 @@ function RevealPhase({ view, room, stage, party, screen, me }: GameViewProps<Ext
 				{myPoints > 0 && <PointsBadge points={myPoints} />}{" "}
 				{beatApertus && <span className="chip bg-good text-on-good">{t.games.wherefrom.beatApertus}</span>}
 			</div>
-			<div className={cx(screen && "grid grid-cols-[3fr_2fr] items-start gap-6")}>
+			<div className={cx(screen && "grid grid-cols-2 items-start gap-8")}>
 				<SwissMap
 					ariaLabel={t.games.wherefrom.from(name, cantonName(view.canton))}
 					pins={pins}
@@ -221,7 +235,7 @@ function RevealPhase({ view, room, stage, party, screen, me }: GameViewProps<Ext
 					fill={(c) => (c === view.canton ? "var(--s-good)" : null)}
 					zoomable={!screen}
 				/>
-				<div className="mt-4 space-y-2">
+				<div className="mt-4 space-y-3">
 					{view.apertus && (
 						<ApertusSays model={room.model}>
 							<p>
@@ -229,7 +243,7 @@ function RevealPhase({ view, room, stage, party, screen, me }: GameViewProps<Ext
 								{DOT}
 								{view.apertus.km === 0 ? t.games.wherefrom.bullseye : t.games.wherefrom.distance(view.apertus.km)}
 							</p>
-							{view.apertus.clues && <p className="mt-1 text-muted text-sm">{view.apertus.clues}</p>}
+							{view.apertus.clues && <p className="mt-1 text-muted text-sm screen:text-lg">{view.apertus.clues}</p>}
 						</ApertusSays>
 					)}
 					{rows.map((g, i) => {
@@ -237,21 +251,21 @@ function RevealPhase({ view, room, stage, party, screen, me }: GameViewProps<Ext
 						return (
 							<motion.div
 								key={g.player}
-								className="card flex items-center gap-3 px-4 py-2"
+								className="card flex items-center gap-3 px-4 py-2 screen:px-5 screen:py-3"
 								initial={{ opacity: 0, x: -spec.motion.distance }}
 								animate={{ opacity: 1, x: 0 }}
 								transition={{ ...spec.motion.enter, delay: 0.4 + i * 0.1 }}
 							>
-								<Avatar id={g.player} name={player?.name ?? "?"} size={32} />
+								<Avatar id={g.player} name={player?.name ?? "?"} size={screen ? 48 : 32} />
 								<span className="min-w-0 flex-1">
-									<span className="block truncate font-bold">{player?.name}</span>
-									<span className="block truncate text-muted text-sm">
+									<span className="block truncate font-bold screen:text-2xl">{player?.name}</span>
+									<span className="block truncate text-muted text-sm screen:text-lg">
 										{cantonName(g.canton)}
 										{DOT}
 										{g.km === 0 ? t.games.wherefrom.bullseye : t.games.wherefrom.distance(g.km)}
 									</span>
 								</span>
-								<span className="display w-12 text-right">+{g.points}</span>
+								<span className="display w-12 text-right screen:w-20 screen:text-3xl">+{g.points}</span>
 							</motion.div>
 						);
 					})}

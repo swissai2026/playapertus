@@ -103,11 +103,11 @@ function RevealPhase({ view, room, stage, party, screen, me }: GameViewProps<Ext
 			<div className={cx("grid gap-5", screen && "grid-cols-2")}>
 				<section className="space-y-2">
 					<h3 className="label flex items-center gap-2 text-bot">
-						<Icon name="bot" className="size-4" /> {t.games.cliche.reveal}
+						<Icon name="bot" className="size-4 screen:size-6" /> {t.games.cliche.reveal}
 					</h3>
 					{view.apertus.length === 0 && <p className="text-muted">{t.games.cliche.noApertus}</p>}
 					{view.apertus.map((c, i) => (
-						<div key={c.word} className="card relative overflow-hidden px-4 py-3">
+						<div key={c.word} className="card relative overflow-hidden px-4 py-3 screen:px-6 screen:py-5">
 							<motion.div
 								className="absolute inset-y-0 left-0 bg-bot/20"
 								initial={{ width: 0 }}
@@ -117,8 +117,10 @@ function RevealPhase({ view, room, stage, party, screen, me }: GameViewProps<Ext
 							/>
 							<div className="relative flex items-center gap-3">
 								<span className={cx("flex-1 font-bold text-lg", screen && "text-2xl")}>{c.word}</span>
-								<AvatarStack size={24} room={room} ids={c.players} />
-								<span className="w-14 text-right font-mono text-sm tabular-nums">{f.probability(c.probability)}</span>
+								<AvatarStack size={screen ? 40 : 24} room={room} ids={c.players} />
+								<span className="w-14 text-right font-mono text-sm tabular-nums screen:w-24 screen:text-2xl">
+									{f.probability(c.probability)}
+								</span>
 							</div>
 						</div>
 					))}
@@ -128,10 +130,10 @@ function RevealPhase({ view, room, stage, party, screen, me }: GameViewProps<Ext
 					{view.groups.map((g) => {
 						const mine = me !== null && g.players.includes(me.id);
 						return (
-							<div key={g.text} className={cx("card flex items-center gap-3 px-4 py-3", mine && "ring-4 ring-pop")}>
+							<div key={g.text} className={cx("card flex items-center gap-3 px-4 py-3 screen:px-6 screen:py-5", mine && "ring-4 ring-pop")}>
 								<span className={cx("flex-1 text-lg", screen && "text-2xl")}>{g.text}</span>
-								<AvatarStack size={24} room={room} ids={g.players} />
-								<span className="text-muted text-sm">
+								<AvatarStack size={screen ? 40 : 24} room={room} ids={g.players} />
+								<span className="text-muted text-sm screen:text-xl">
 									{g.players.length > 1 ? t.games.cliche.sameAs(g.players.length - 1) : t.games.cliche.unique}
 								</span>
 							</div>

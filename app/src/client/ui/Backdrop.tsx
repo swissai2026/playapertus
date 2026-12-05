@@ -1,18 +1,23 @@
 import { motion } from "motion/react";
 import { useStyle } from "../styles/StyleProvider";
+import type { StyleSpec } from "../styles/styles";
+import { cx } from "./core";
 
-/** Ambient background art for each style, behind everything. It never sits under text: quiet mode (game screens that fill the width) drops the doodles. */
+/** Height of the strip along the bottom of the big screen that quiet scenery is confined to; the screen layout leaves it free. */
+export const GROUND: Partial<Record<StyleSpec["shell"], string>> = { cabinet: "8vh", float: "10vh" };
+
+/** Ambient background art for each style, behind everything. It never sits under text: quiet mode (the big screen, which fills the width) keeps only a ground strip along the bottom edge. */
 export function Backdrop({ quiet = false }: { quiet?: boolean }) {
 	const spec = useStyle();
 	switch (spec.shell) {
 		case "scatter":
 			return <Doodles quiet={quiet} />;
 		case "cabinet":
-			return <NeonFloor />;
+			return <NeonFloor quiet={quiet} />;
 		case "float":
-			return <Mountains />;
+			return <Mountains quiet={quiet} />;
 		case "grid":
-			return <SwissCross />;
+			return quiet ? null : <SwissCross />;
 		default:
 			return null;
 	}
@@ -49,15 +54,26 @@ function Doodles({ quiet }: { quiet: boolean }) {
 	);
 }
 
-function NeonFloor() {
+function NeonFloor({ quiet }: { quiet: boolean }) {
 	return (
 		<div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden>
-			{/* The sun sets into the horizon, low on the screen so text rarely crosses it. The tilted grid's far edge lands about 9% up. */}
-			<div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_45%_at_50%_91%,color-mix(in_srgb,var(--s-accent)_35%,transparent),transparent)]" />
-			<div className="absolute inset-x-0 top-0 bottom-[9%] overflow-hidden">
-				<div className="absolute bottom-0 left-1/2 size-[38vmin] -translate-x-1/2 translate-y-[45%] rounded-full bg-[linear-gradient(180deg,#fff35c,#ff2bd6_70%)] opacity-70 [mask:repeating-linear-gradient(180deg,#000_0_10px,transparent_10px_14px)]" />
-			</div>
-			<div className="absolute inset-x-[-50%] bottom-0 h-[30%] origin-bottom [mask-image:linear-gradient(to_top,#000_35%,transparent)] [transform:perspective(400px)_rotateX(62deg)]">
+			{quiet ? (
+				<div className="absolute inset-x-0 bottom-0 h-[8vh] bg-[radial-gradient(ellipse_60%_100%_at_50%_100%,color-mix(in_srgb,var(--s-accent)_30%,transparent),transparent)]" />
+			) : (
+				<>
+					{/* The sun sets into the horizon, low on the screen so text rarely crosses it. The tilted grid's far edge lands about 9% up. */}
+					<div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_45%_at_50%_91%,color-mix(in_srgb,var(--s-accent)_35%,transparent),transparent)]" />
+					<div className="absolute inset-x-0 top-0 bottom-[9%] overflow-hidden">
+						<div className="absolute bottom-0 left-1/2 size-[38vmin] -translate-x-1/2 translate-y-[45%] rounded-full bg-[linear-gradient(180deg,#fff35c,#ff2bd6_70%)] opacity-70 [mask:repeating-linear-gradient(180deg,#000_0_10px,transparent_10px_14px)]" />
+					</div>
+				</>
+			)}
+			<div
+				className={cx(
+					"absolute inset-x-[-50%] bottom-0 origin-bottom [mask-image:linear-gradient(to_top,#000_35%,transparent)] [transform:perspective(400px)_rotateX(62deg)]",
+					quiet ? "h-[16vh]" : "h-[30%]",
+				)}
+			>
 				<motion.div
 					className="absolute inset-0 bg-[linear-gradient(var(--grid)_2px,transparent_2px),linear-gradient(90deg,var(--grid)_2px,transparent_2px)] [--grid:color-mix(in_srgb,var(--s-pop)_55%,transparent)] bg-[size:60px_60px]"
 					animate={{ backgroundPositionY: ["0px", "60px"] }}
@@ -68,16 +84,18 @@ function NeonFloor() {
 	);
 }
 
-function Mountains() {
+function Mountains({ quiet }: { quiet: boolean }) {
 	return (
 		<div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden>
 			{/* Rising behind the far ridge: low on the screen, so titles and the room code never sit on it. */}
-			<motion.div
-				className="absolute right-[8%] bottom-[13vw] size-[max(5rem,8vw)] rounded-full bg-[radial-gradient(circle,#fff6d8,#f5b94a_60%,transparent_70%)] opacity-80 blur-[2px]"
-				animate={{ y: [0, -12, 0] }}
-				transition={{ duration: 14, repeat: Number.POSITIVE_INFINITY, ease: "easeInOut" }}
-			/>
-			<svg className="absolute bottom-0 w-full" viewBox="0 0 1440 420" preserveAspectRatio="none">
+			{!quiet && (
+				<motion.div
+					className="absolute right-[8%] bottom-[13vw] size-[max(5rem,8vw)] rounded-full bg-[radial-gradient(circle,#fff6d8,#f5b94a_60%,transparent_70%)] opacity-80 blur-[2px]"
+					animate={{ y: [0, -12, 0] }}
+					transition={{ duration: 14, repeat: Number.POSITIVE_INFINITY, ease: "easeInOut" }}
+				/>
+			)}
+			<svg className={cx("absolute bottom-0 w-full", quiet && "h-[10vh]")} viewBox="0 0 1440 420" preserveAspectRatio="none">
 				<path
 					d="M0 300 L180 170 L300 240 L470 90 L620 230 L760 140 L930 260 L1090 120 L1260 230 L1440 160 V420 H0Z"
 					fill="var(--s-range-far)"

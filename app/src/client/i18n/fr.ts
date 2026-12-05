@@ -55,6 +55,7 @@ export const fr: Messages = {
 		homeDoneCta: "Voir les résultats",
 	},
 	home: {
+		why: "Pourquoi on fait ça",
 		create: "Lancer une partie",
 		join: "Rejoindre",
 		codePlaceholder: "CODE",
@@ -420,6 +421,14 @@ export const fr: Messages = {
 		cached: "en cache",
 		reasoning: "raisonnement",
 		latency: "latence médiane",
+		headline: (rounds: string) => `sur ${rounds} manches, Apertus a eu juste.`,
+		headlineArea: (area: string, share: string) => `Domaine le plus faible : ${area}, ${share} juste.`,
+		headlineCanton: (name: string, share: string) => `Canton le plus difficile : ${name}, ${share} juste.`,
+		chapterSlips: "Pourquoi et où il dérape",
+		chapterWho: "Qui remplit la carte",
+		chapterRaw: "Sous le capot et les preuves",
+		representationBars: "Barres : joueurs pour 100 000 habitants. Nombre : joueurs.",
+		gridHelp: "Une case par canton et domaine, avec la part de bonnes réponses. Les cases en pointillés n'ont pas encore de manches.",
 		bfsSource: "Population : Office fédéral de la statistique (OFS), STATPOP 2025. Frontières : swisstopo.",
 	},
 	leaders: {
@@ -433,6 +442,7 @@ export const fr: Messages = {
 		cantonsTitle: "Cantons cette semaine",
 		cantonsHelp: "Part de bonnes réponses cette semaine, selon le canton des joueurs.",
 		you: (rate: string, votes: number) => `Toi : ${rate} sur ${votes} ${votes <= 1 ? "vote" : "votes"}`,
+		youChip: "Toi",
 		claimToAppear: "Réserve ton nom pour apparaître ici.",
 		moreVotes: (n: number) => (n <= 1 ? "Encore 1 vote pour apparaître ici." : `Encore ${n} votes pour apparaître ici.`),
 		anonymous: "Tu es anonyme, donc tu n'apparais pas ici.",
@@ -480,6 +490,12 @@ export const fr: Messages = {
 		signInFailed: "Aucune clé d'accès correspondante sur cet appareil.",
 		signOut: "Me déconnecter de cet appareil",
 		signedOut: "Déconnecté·e. Tu es de nouveau invité·e.",
+		guest: "Invité",
+		guestHelp: "Tu joues en invité. Tes manches restent sur cet appareil jusqu'à ce que tu réserves un nom.",
+		member: "Contributeur",
+		recoverable: "En sécurité sur d'autres appareils",
+		atRisk: "Pas encore en sécurité",
+		atRiskHelp: "Si tu perds cet appareil, tu perds ton nom. Ajoute une clé d'accès ou un e-mail de récupération.",
 		noPasskeys: "Ce navigateur ne gère pas les clés d'accès.",
 		email: {
 			title: "E-mail de récupération",
@@ -566,9 +582,15 @@ export const fr: Messages = {
 		deleteAccount: "Tout supprimer",
 		deleteConfirm: "Cela supprime ton profil, tes contributions et tes réponses de notre base de données. C'est irréversible.",
 		deleted: "C'est fait. Tout est supprimé.",
+		proud: (rounds: number, cantons: number) =>
+			cantons === 0
+				? `Tes ${rounds} manches font partie du jeu de données ouvert sur Apertus.`
+				: `Tes ${rounds} manches font partie du jeu de données ouvert sur Apertus et l'ont testé dans ${cantons} ${cantons === 1 ? "canton" : "cantons"}.`,
 		role: { writer: "écrit", voter: "voté", guesser: "deviné", author: "écrit" } as Record<string, string>,
 	},
 	legal: {
+		about: "À propos",
+		yourData: "Consultez, exportez ou effacez vos données sur votre page.",
 		privacy: "Confidentialité",
 		terms: "Conditions",
 		updated: "Dernière mise à jour",
@@ -628,6 +650,7 @@ export const fr: Messages = {
 		loading: "Chargement…",
 		error: "Oups, un problème est survenu.",
 		retry: "Réessayer",
+		showAll: (n: number) => `Tout afficher (${n})`,
 		done: "Terminé",
 		copy: "Copier le lien",
 		copied: "Copié !",

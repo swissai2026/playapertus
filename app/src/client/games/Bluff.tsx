@@ -176,7 +176,7 @@ function RevealPhase({ view, room, stage, party, screen, me }: GameViewProps<Ext
 					<PointsBadge points={myPoints} />
 				</div>
 			)}
-			<div className={optionGrid(options.length, screen)}>
+			<div className={optionGrid(screen)}>
 				{options.map((o, i) => {
 					const truth = o.key === view.truth;
 					const authors = o.authors.flatMap((id) => playerById(room, id) ?? []);
@@ -184,19 +184,24 @@ function RevealPhase({ view, room, stage, party, screen, me }: GameViewProps<Ext
 						<motion.div
 							key={o.key}
 							layout
-							className={cx("card p-4", screen && "p-6", shown && truth && "bg-good text-on-good")}
+							className={cx(
+								"card p-4",
+								screen && "p-6",
+								shown && truth && "bg-good text-on-good",
+								screen && shown && truth && "col-span-2",
+							)}
 							initial={{ opacity: 0, y: 20 }}
 							animate={shown && truth ? { opacity: 1, y: 0, scale: [1, 1.06, 1.02] } : { opacity: 1, y: 0, scale: 1 }}
 							transition={{ ...spec.motion.enter, delay: shown ? 0 : i * 0.06 }}
 						>
 							<div className="flex items-start gap-3">
 								<OptionKey letter={o.key} />
-								<p className={cx("min-w-0 flex-1 break-words pt-1.5 text-lg", screen && "text-2xl")}>
+								<p className={cx("min-w-0 flex-1 break-words pt-1.5 text-lg", screen && (shown && truth ? "text-5xl" : "text-3xl"))}>
 									{shown && truth ? pick(view.meaning, locale) : o.text}
 								</p>
 							</div>
 							{shown && truth && view.example && (
-								<p className="mt-3 border-white/40 border-t pt-3 italic">
+								<p className="mt-3 border-white/40 border-t pt-3 italic screen:text-xl">
 									<span className="label text-on-good not-italic">{t.games.bluff.example}</span> {view.example}
 								</p>
 							)}
@@ -208,8 +213,8 @@ function RevealPhase({ view, room, stage, party, screen, me }: GameViewProps<Ext
 										</Chip>
 									) : (
 										authors.map((author) => (
-											<span key={author.id} className="flex items-center gap-1.5 text-sm">
-												<Avatar id={author.id} name={author.name} size={24} /> {author.name}
+											<span key={author.id} className="flex items-center gap-1.5 text-sm screen:gap-2 screen:text-xl">
+												<Avatar id={author.id} name={author.name} size={screen ? 36 : 24} /> {author.name}
 											</span>
 										))
 									))}
@@ -218,7 +223,7 @@ function RevealPhase({ view, room, stage, party, screen, me }: GameViewProps<Ext
 										<Icon name="bot" className="size-4" /> {t.games.bluff.fooledApertus}
 									</Chip>
 								)}
-								<AvatarStack room={room} ids={o.voters} className="ml-auto" />
+								<AvatarStack room={room} ids={o.voters} size={screen ? 40 : 28} className="ml-auto" />
 							</div>
 						</motion.div>
 					);

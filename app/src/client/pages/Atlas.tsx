@@ -1,4 +1,4 @@
-import { keepPreviousData, useQuery } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 import type { AtlasData, EvidenceStory, Lens, Scope } from "../../shared/api";
@@ -9,8 +9,8 @@ import { pick } from "../../shared/locale";
 import { Art } from "../art/scenes";
 import { GameIcon } from "../games/icons";
 import { useCantonName, useFormat, useLocale, useT } from "../i18n";
-import { api } from "../lib/api";
 import { usePulse } from "../lib/pulse";
+import { atlasQuery } from "../lib/queries";
 import { Button, Card, Chip, DOT, Segmented, Spinner } from "../ui/core";
 import { CountUp } from "../ui/feedback";
 import { Icon } from "../ui/icons";
@@ -25,12 +25,7 @@ import { SwissMap } from "../viz/SwissMap";
 export default function AtlasPage() {
 	const t = useT();
 	const [scope, setScope] = useState<Scope>("all");
-	const atlas = useQuery({
-		queryKey: ["atlas", scope],
-		queryFn: () => api.atlas(scope),
-		refetchInterval: 30_000,
-		placeholderData: keepPreviousData,
-	});
+	const atlas = useQuery(atlasQuery(scope));
 	const simulated = atlas.data?.simulated ?? 0;
 	return (
 		<Shell>
@@ -53,11 +48,19 @@ export default function AtlasPage() {
 				)}
 			</header>
 			{atlas.isLoading && (
-				<div className="grid place-items-center py-20 text-accent-ink">
+				<div className="grid place-items-center gap-3 py-20 text-accent-ink" role="status">
 					<Spinner />
+					<span className="text-muted text-sm">{t.common.loading}</span>
 				</div>
 			)}
-			{atlas.error && <p className="text-bad">{t.common.error}</p>}
+			{atlas.error && (
+				<Card className="space-y-4 p-8 text-center" role="alert">
+					<p className="text-bad">{t.common.error}</p>
+					<Button variant="plain" onClick={() => atlas.refetch()}>
+						{t.common.retry}
+					</Button>
+				</Card>
+			)}
 			{atlas.data && <AtlasBody data={atlas.data} scope={scope} />}
 		</Shell>
 	);
@@ -77,14 +80,7 @@ function AtlasBody({ data, scope }: { data: AtlasData; scope: Scope }) {
 	}
 	return (
 		<div className="space-y-6">
-			<div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-				<StatTile label={t.atlas.rounds} value={<CountUp value={data.totals.rounds} />} />
-				<StatTile label={t.atlas.knows} value={f.percent(data.totals.score)} />
-				<StatTile label={t.atlas.players} value={<CountUp value={data.totals.players} />} />
-				<StatTile label={t.atlas.cantons} value={`${data.totals.cantons}/26`} />
-				<StatTile label={t.atlas.languages} value={data.totals.languages} />
-				<StatTile label={t.atlas.answers} value={<CountUp value={data.totals.answers} />} />
-			</div>
+			<Headline data={data} />
 
 			<div className="grid grid-cols-1 gap-6 lg:grid-cols-[3fr_2fr]">
 				<CantonMap data={data} selected={selected} onSelect={setSelected} />
@@ -98,7 +94,7 @@ function AtlasBody({ data, scope }: { data: AtlasData; scope: Scope }) {
 
 			<Placements placements={data.placements} />
 
-			<Leaderboard scope={scope} />
+			<Chapter>{t.atlas.chapterSlips}</Chapter>
 
 			<div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
 				<ChartCard title={t.atlas.topicsTitle} help={t.atlas.topicsHelp}>
@@ -129,6 +125,20 @@ function AtlasBody({ data, scope }: { data: AtlasData; scope: Scope }) {
 				</ChartCard>
 			</div>
 
+			<ChartCard title={t.atlas.languagesTitle}>
+				<Bars
+					data={data.byLanguage.map((d) => ({
+						key: d.language,
+						label: t.language[d.language] ?? d.language,
+						value: d.score,
+						display: f.percent(d.score),
+						color: knowledge(d.score),
+						tooltip: `${d.n} ${t.atlas.rounds}`,
+					}))}
+					max={1}
+				/>
+			</ChartCard>
+
 			<ChartCard title={t.atlas.timelineTitle} help={t.atlas.timelineHelp}>
 				<TimeBars
 					data={data.timeline}
@@ -147,30 +157,22 @@ function AtlasBody({ data, scope }: { data: AtlasData; scope: Scope }) {
 				<ScaleLegend stops={KNOWLEDGE_STOPS} left={t.atlas.slipsEnd} right={t.atlas.knowsEnd} />
 			</ChartCard>
 
-			<ChartCard title={t.atlas.gridTitle} help={t.atlas.topicsHelp}>
-				<CantonTopicGrid data={data} />
-			</ChartCard>
+			<StoryWall title={t.atlas.slipsTitle} items={data.slips} />
+
+			<Chapter>{t.atlas.chapterWho}</Chapter>
 
 			<Representation data={data} />
 
-			<div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_2fr]">
-				<ChartCard title={t.atlas.languagesTitle}>
-					<Bars
-						data={data.byLanguage.map((d) => ({
-							key: d.language,
-							label: t.language[d.language] ?? d.language,
-							value: d.score,
-							display: f.percent(d.score),
-							color: knowledge(d.score),
-							tooltip: `${d.n} ${t.atlas.rounds}`,
-						}))}
-						max={1}
-					/>
-				</ChartCard>
-				<Inference data={data} />
-			</div>
+			<Leaderboard scope={scope} />
 
-			<StoryWall title={t.atlas.slipsTitle} items={data.slips} />
+			<Chapter>{t.atlas.chapterRaw}</Chapter>
+
+			<ChartCard title={t.atlas.gridTitle} help={t.atlas.gridHelp}>
+				<CantonTopicGrid data={data} />
+			</ChartCard>
+
+			<Inference data={data} />
+
 			{data.nailed.length > 0 && <StoryWall title={t.atlas.nailedTitle} items={data.nailed} />}
 
 			<ChartCard title={t.atlas.explorer} help={t.atlas.licence}>
@@ -180,6 +182,41 @@ function AtlasBody({ data, scope }: { data: AtlasData; scope: Scope }) {
 			<p className="text-center text-muted text-xs">{t.atlas.bfsSource}</p>
 		</div>
 	);
+}
+
+/** The finding first: how often Apertus is right and where it is weakest, then the size of the dataset. */
+function Headline({ data }: { data: AtlasData }) {
+	const cantonName = useCantonName();
+	const t = useT();
+	const f = useFormat();
+	const area = [...data.byTopic].sort((a, b) => a.score - b.score)[0];
+	const place = [...data.byCanton].sort((a, b) => a.score - b.score)[0];
+	return (
+		<section className="space-y-4" aria-labelledby="atlas-finding">
+			<div className="card p-6 sm:p-8">
+				<p id="atlas-finding" className="flex flex-wrap items-baseline gap-x-5 gap-y-1">
+					<span className="display text-7xl tabular-nums sm:text-8xl" style={{ color: data.totals.score < 0.5 ? "var(--s-bad)" : "var(--s-bot)" }}>
+						{f.percent(data.totals.score)}
+					</span>
+					<span className="max-w-md text-xl sm:text-2xl">{t.atlas.headline(f.number(data.totals.rounds))}</span>
+				</p>
+				<ul className="mt-4 space-y-1 text-lg text-muted">
+					{area && <li>{t.atlas.headlineArea(t.topic[area.topic] ?? area.topic, f.percent(area.score))}</li>}
+					{place && <li>{t.atlas.headlineCanton(cantonName(place.canton), f.percent(place.score))}</li>}
+				</ul>
+			</div>
+			<div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+				<StatTile label={t.atlas.rounds} value={<CountUp value={data.totals.rounds} />} />
+				<StatTile label={t.atlas.players} value={<CountUp value={data.totals.players} />} />
+				<StatTile label={t.atlas.cantons} value={`${data.totals.cantons}/26`} />
+				<StatTile label={t.atlas.answers} value={<CountUp value={data.totals.answers} />} />
+			</div>
+		</section>
+	);
+}
+
+function Chapter({ children }: { children: string }) {
+	return <h2 className="display pt-6 text-3xl sm:text-4xl">{children}</h2>;
 }
 
 interface Selection {
@@ -211,6 +248,7 @@ function CantonMap({ data, selected, onSelect }: { data: AtlasData } & Selection
 			<SwissMap
 				ariaLabel={t.atlas.mapTitle}
 				labels
+				zoomable
 				selected={selected}
 				onSelect={(c) => onSelect(c === selected ? null : c)}
 				fill={(code) => {

@@ -1,10 +1,10 @@
-import { Link } from "@tanstack/react-router";
+import { getRouteApi, Link } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "motion/react";
 import { memo, useEffect, useRef, useState } from "react";
 import { GAME_IDS, GAMES, type GameId } from "../../shared/games";
 import { pick } from "../../shared/locale";
 import type { PlayerView, RoomView } from "../../shared/protocol";
-import { startProblem } from "../../shared/protocol";
+import { isRoomCode, startProblem } from "../../shared/protocol";
 import { encodeResult } from "../../shared/result";
 import { Art, GameArt } from "../art/scenes";
 import { GAME_VIEWS } from "../games";
@@ -18,23 +18,74 @@ import { getSettings, updateSettings } from "../lib/settings";
 import { sound } from "../sound/engine";
 import { useStyle } from "../styles/StyleProvider";
 import { Avatar, AvatarHues } from "../ui/Avatar";
+import { GROUND } from "../ui/Backdrop";
 import { Button, Card, Chip, cx, DOT, FitHeight, Spinner, Swap } from "../ui/core";
 import { CountUp, celebrate, QrCode, Toast, useFlash } from "../ui/feedback";
 import { Icon } from "../ui/icons";
 import { ProfileSheet } from "../ui/ProfileSheet";
 import { SettingsSheet, Shell } from "../ui/Shell";
 
-export default function PartyPage({ code, screen }: { code: string; screen: boolean }) {
+const route = getRouteApi("/p/$code");
+
+export default function PartyPage() {
+	const code = route.useParams({ select: (p) => p.code.toUpperCase() });
+	const screen = route.useSearch({ select: (s) => s.screen === true });
 	const [onboarded, setOnboarded] = useState(() => screen || getSettings().onboarded);
-	if (!onboarded) return <Onboard onDone={() => setOnboarded(true)} />;
+	if (!isRoomCode(code)) return <BadCode />;
+	if (!onboarded) return <Onboard code={code} onDone={() => setOnboarded(true)} />;
 	return <Party code={code} screen={screen} />;
 }
 
-function Onboard({ onDone }: { onDone: () => void }) {
+function Onboard({ code, onDone }: { code: string; onDone: () => void }) {
 	return (
 		<Shell bare>
-			<ProfileSheet open onClose={() => getSettings().onboarded && onDone()} />
+			<ProfileSheet open code={code} onClose={() => getSettings().onboarded && onDone()} />
 		</Shell>
+	);
+}
+
+/** A way out for a link or code that cannot be a party. */
+function Stuck({ title, help, retry = false }: { title: string; help: string; retry?: boolean }) {
+	const t = useT();
+	return (
+		<Shell>
+			<Card className="mx-auto mt-10 max-w-md space-y-4 p-8 text-center">
+				<h1 className="text-3xl">{title}</h1>
+				<p className="text-lg">{help}</p>
+				<div className="grid gap-2">
+					{retry && (
+						<Button size="lg" onClick={() => window.location.reload()}>
+							{t.common.retry}
+						</Button>
+					)}
+					<Link to="/" className={cx("btn", retry ? "btn-plain" : "btn-primary", "min-h-12")}>
+						{t.notFound.home}
+					</Link>
+				</div>
+			</Card>
+		</Shell>
+	);
+}
+
+function BadCode() {
+	const t = useT();
+	return <Stuck title={t.party.badCode} help={t.party.badCodeHelp} />;
+}
+
+/** The spinner while the first room view arrives; after a few seconds it says what to do instead. */
+function Connecting() {
+	const t = useT();
+	const [slow, setSlow] = useState(false);
+	useEffect(() => {
+		const id = window.setTimeout(() => setSlow(true), 8000);
+		return () => window.clearTimeout(id);
+	}, []);
+	if (slow) return <Stuck title={t.party.unreachable} help={t.party.unreachableHelp} retry />;
+	return (
+		<div className="grid min-h-dvh place-items-center text-accent-ink">
+			<Spinner />
+			<span className="sr-only">{t.common.loading}</span>
+		</div>
 	);
 }
 
@@ -72,9 +123,7 @@ function Party({ code, screen }: { code: string; screen: boolean }) {
 			<Toast message={toast} />
 			<ReactionLayer feed={reactions} room={room} />
 			{!room ? (
-				<div className="grid min-h-dvh place-items-center text-accent-ink">
-					<Spinner />
-				</div>
+				<Connecting />
 			) : screen ? (
 				<LocaleScope locale={room.locale}>
 					<AvatarHues ids={room.players.map((p) => p.id)}>
@@ -206,11 +255,13 @@ function joinUrl(code: string): string {
 }
 
 function ScreenLayout({ room, party }: { room: RoomView; party: PartyHandle }) {
+	const spec = useStyle();
 	const playing = room.stage.kind === "game";
 	return (
 		<div
 			lang={room.locale}
-			className="grid h-dvh grid-cols-[1fr_22rem] grid-rows-[minmax(0,1fr)] gap-8 p-8 tv:grid-cols-[1fr_28rem] tv:p-12"
+			style={{ paddingBottom: GROUND[spec.shell] }}
+			className="grid h-dvh grid-cols-[1fr_20rem] grid-rows-[minmax(0,1fr)] gap-8 p-8 tv:grid-cols-[1fr_24rem] tv:p-10"
 		>
 			<FitHeight className="min-w-0">
 				<main>
@@ -219,24 +270,24 @@ function ScreenLayout({ room, party }: { room: RoomView; party: PartyHandle }) {
 					</Swap>
 				</main>
 			</FitHeight>
-			<aside className="flex flex-col gap-6">
-				<InviteCard room={room} qr={!playing} big />
-				{/* Between games the main area already shows everyone; the side keeps the way in. */}
-				{playing && <Roster room={room} big className="flex-1" />}
+			<aside className="flex min-h-0 flex-col gap-6">
+				{/* Between games the main area already shows everyone; the side is the way in, as large as it can be. */}
+				<InviteCard room={room} qr={!playing} big className={cx(!playing && "flex-1")} />
+				{playing && <Roster room={room} big className="min-h-0 flex-1 overflow-hidden" />}
 			</aside>
 		</div>
 	);
 }
 
 /** The way into the party: address, code and, between games, a QR code to scan. */
-function InviteCard({ room, qr, big = false }: { room: RoomView; qr: boolean; big?: boolean }) {
+function InviteCard({ room, qr, big = false, className }: { room: RoomView; qr: boolean; big?: boolean; className?: string }) {
 	const t = useT();
 	return (
-		<Card className={cx("text-center", big ? "p-5" : "p-4")} title="LINK">
+		<Card className={cx("text-center", big ? "flex flex-col justify-center p-5" : "p-4", className)} title="LINK">
 			<div className="label">{t.party.joinAt}</div>
-			<div className={cx("font-mono", big && "text-lg")}>{window.location.host}</div>
-			<div className={cx("display my-2 tracking-[0.2em]", big ? "text-6xl tv:text-7xl" : "text-4xl")}>{room.code}</div>
-			{qr && <QrCode value={joinUrl(room.code)} className={cx("mx-auto", big ? "w-48 tv:w-64" : "w-36")} />}
+			<div className={cx("font-mono", big && "text-xl")}>{window.location.host}</div>
+			<div className={cx("display my-2 tracking-[0.2em]", big ? "text-6xl" : "text-4xl")}>{room.code}</div>
+			{qr && <QrCode value={joinUrl(room.code)} className={cx("mx-auto", big ? "w-full max-w-72" : "w-36")} />}
 		</Card>
 	);
 }
@@ -247,7 +298,7 @@ function Roster({ room, big = false, className }: { room: RoomView; big?: boolea
 	return (
 		<Card className={cx(big ? "p-5" : "p-4", className)} title="ROSTER">
 			<div className="label mb-3">{t.party.players}</div>
-			<ul className="space-y-2">
+			<ul className={big ? "space-y-4" : "space-y-2"}>
 				<AnimatePresence>
 					{[...room.players]
 						.sort((a, b) => b.score - a.score)
@@ -286,10 +337,10 @@ const RosterRow = memo(function RosterRow({
 			exit={{ opacity: 0 }}
 			transition={spec.motion.enter}
 		>
-			<Avatar id={id} name={name} size={big ? 40 : 32} dim={!connected} />
-			<span className={cx("flex-1 truncate font-bold", big && "text-lg", !connected && "text-muted")}>{name}</span>
-			{canton && <span className="font-mono text-muted text-sm">{canton}</span>}
-			<span className={cx("display tabular-nums", big ? "text-xl" : "text-lg")}>
+			<Avatar id={id} name={name} size={big ? 52 : 32} dim={!connected} />
+			<span className={cx("flex-1 truncate font-bold", big && "text-2xl", !connected && "text-muted")}>{name}</span>
+			{canton && <span className={cx("font-mono text-muted", big ? "text-base" : "text-sm")}>{canton}</span>}
+			<span className={cx("display tabular-nums", big ? "text-3xl" : "text-lg")}>
 				<CountUp value={score} />
 			</span>
 		</motion.li>
@@ -312,8 +363,8 @@ function PlayerGrid({ room, me, party, big = false }: { room: RoomView; me: Play
 						exit={{ scale: 0 }}
 						transition={{ ...spec.motion.enter, delay: i * 0.03 }}
 					>
-						<Avatar id={p.id} name={p.name} size={big ? 96 : 60} dim={!p.connected} />
-						<span className={cx("max-w-full truncate font-bold", big && "text-2xl", !p.connected && "text-muted")}>{p.name}</span>
+						<Avatar id={p.id} name={p.name} size={big ? 120 : 60} dim={!p.connected} />
+						<span className={cx("max-w-full truncate font-bold", big && "text-3xl", !p.connected && "text-muted")}>{p.name}</span>
 						<span className="flex gap-1">
 							{p.host && <Chip tone="accent">{t.party.host}</Chip>}
 							{p.id === me?.id && <Chip>{t.party.you}</Chip>}
@@ -385,6 +436,13 @@ function Lobby({ room, party, me }: { room: RoomView; party: PartyHandle; me: Pl
 				<PlayerGrid room={room} me={me} party={party} />
 			</section>
 
+			{me?.host && online === 1 && !sessionStorage.getItem(`created:${room.code}`) && (
+				<Card className="space-y-1 p-4" role="status">
+					<p className="font-bold text-lg">{t.party.lonely}</p>
+					<p className="text-muted">{t.party.lonelyHelp}</p>
+				</Card>
+			)}
+
 			{me?.host ? (
 				<section className="space-y-3">
 					<p className="text-muted">{t.party.youAreHost}</p>
@@ -404,7 +462,7 @@ function Lobby({ room, party, me }: { room: RoomView; party: PartyHandle; me: Pl
 									className={cx("card flex items-center gap-3 p-3 text-left", chosen === id && "ring-4 ring-accent")}
 								>
 									<span
-										className={cx("w-28 shrink-0 overflow-hidden sm:w-36 rounded-control transition", !enough && "opacity-40 grayscale")}
+										className={cx("w-20 shrink-0 overflow-hidden rounded-control transition sm:w-36", !enough && "opacity-40 grayscale")}
 									>
 										<GameArt game={id} bleed className="w-full" />
 									</span>
@@ -536,11 +594,33 @@ function Podium({ room, party, me, screen }: { room: RoomView; party: PartyHandl
 		<div className="space-y-6">
 			<div className="text-center">
 				<div className="label">{stage.kind === "podium" && pick(GAMES[stage.game].name, locale)}</div>
-				<h2 className={cx("text-5xl", screen && "text-8xl")}>
+				{screen && (
+					<div className="my-6 flex justify-center gap-8">
+						{(apertusWins ? [{ id: "apertus", name: t.party.apertus, bot: true }] : winners.map((w) => ({ ...w, bot: false }))).map(
+							(w, i) => (
+								<motion.div
+									key={w.id}
+									className="relative"
+									initial={{ scale: 0, rotate: -25, y: 60 }}
+									animate={{ scale: 1, rotate: 0, y: 0 }}
+									transition={{ ...spec.motion.snap, delay: 0.5 + i * 0.2 }}
+								>
+									<Avatar id={w.id} name={w.name} size={176} bot={w.bot} />
+									{!w.bot && (
+										<span className="absolute -top-3 -right-3 grid size-16 place-items-center rounded-pill bg-sun text-on-sun shadow-glow">
+											<Icon name="medal" className="size-9" />
+										</span>
+									)}
+								</motion.div>
+							),
+						)}
+					</div>
+				)}
+				<h2 className={cx("text-5xl", screen && "text-balance text-8xl")}>
 					{apertusWins ? t.party.apertusWins : t.party.winner(winners.map((w) => w.name))}
 				</h2>
 			</div>
-			<ul className="space-y-3">
+			<ul className={cx("space-y-3", screen && "space-y-5")}>
 				{rows.map((r, i) => (
 					<motion.li
 						key={r.id}
@@ -549,18 +629,18 @@ function Podium({ room, party, me, screen }: { room: RoomView; party: PartyHandl
 						animate={{ opacity: 1, x: 0 }}
 						transition={{ ...spec.motion.enter, delay: 0.15 * (rows.length - i) }}
 					>
-						<span className="display w-8 text-right text-2xl">{r.place}</span>
-						<Avatar id={r.id} name={r.name} size={screen ? 64 : 44} bot={r.bot} />
+						<span className={cx("display w-8 text-right text-2xl", screen && "w-12 text-4xl")}>{r.place}</span>
+						<Avatar id={r.id} name={r.name} size={screen ? 72 : 44} bot={r.bot} />
 						<div className="flex-1">
-							<div className={cx("font-bold", screen && "text-2xl", r.id === me?.id && "text-accent-ink")}>{r.name}</div>
+							<div className={cx("font-bold", screen && "text-3xl", r.id === me?.id && "text-accent-ink")}>{r.name}</div>
 							<motion.div
-								className={cx("mt-1 h-3 rounded-pill", r.bot ? "bg-bot" : r.place === 1 ? "bg-accent" : "bg-pop")}
+								className={cx("mt-1 h-3 rounded-pill", screen && "h-5", r.bot ? "bg-bot" : r.place === 1 ? "bg-accent" : "bg-pop")}
 								initial={{ width: 0 }}
 								animate={{ width: `${Math.max(4, (r.score / max) * 100)}%` }}
 								transition={{ duration: 1, delay: 0.2 + 0.15 * (rows.length - i), ease: [0.2, 0.8, 0.2, 1] }}
 							/>
 						</div>
-						<span className={cx("display text-2xl tabular-nums", screen && "text-4xl")}>
+						<span className={cx("display text-2xl tabular-nums", screen && "text-5xl")}>
 							<CountUp value={r.score} />
 						</span>
 					</motion.li>

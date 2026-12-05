@@ -1,16 +1,19 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { Link } from "@tanstack/react-router";
+import { getRouteApi, Link } from "@tanstack/react-router";
 import { Art } from "../art/scenes";
 import { useT } from "../i18n";
 import { api } from "../lib/api";
 import { Button, Card, Spinner } from "../ui/core";
 import { Shell } from "../ui/Shell";
 
+const route = getRouteApi("/email");
+
 /**
  * Where mailed links land. Opening the page changes nothing, so mail
  * scanners that fetch links cannot use them up; the button does.
  */
-export default function EmailLinkPage({ kind, token }: { kind: "confirm" | "signin"; token: string }) {
+export default function EmailLinkPage() {
+	const { do: kind, token } = route.useSearch();
 	const t = useT().account.email;
 	const link = useQuery({ queryKey: ["email-link", kind, token], queryFn: () => api.peekEmailLink(kind, token), retry: false });
 	const use = useMutation({

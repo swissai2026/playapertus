@@ -2,13 +2,52 @@ import { cloudflare } from "@cloudflare/vite-plugin";
 import babel from "@rolldown/plugin-babel";
 import tailwindcss from "@tailwindcss/vite";
 import react, { reactCompilerPreset } from "@vitejs/plugin-react";
-import { defineConfig } from "vite";
+import { defineConfig, type Plugin } from "vite";
+
+/** The latin faces each style paints its first screen with, as file name prefixes. */
+const FIRST_PAINT_FONTS: Record<string, string[]> = {
+	fete: ["bagel-fat-one-latin-400-normal-", "nunito-latin-wght-normal-"],
+	swiss: ["inter-tight-latin-wght-normal-", "instrument-sans-latin-wght-normal-"],
+	neon: ["chakra-petch-latin-400-normal-"],
+	retro: ["vt323-latin-400-normal-", "space-mono-latin-400-normal-"],
+	alpine: ["fraunces-latin-wght-normal-", "instrument-sans-latin-wght-normal-"],
+};
+
+/**
+ * Fonts are otherwise found only after the stylesheet is parsed, and swap in late,
+ * shifting the layout. The page asks for just the faces of the style the visitor saved.
+ */
+function preloadFirstPaintFonts(): Plugin {
+	return {
+		name: "preload-first-paint-fonts",
+		transformIndexHtml: {
+			order: "post",
+			handler(_html, ctx) {
+				if (!ctx.bundle) return;
+				const files = Object.keys(ctx.bundle);
+				const byStyle = Object.fromEntries(
+					Object.entries(FIRST_PAINT_FONTS).map(([style, prefixes]) => [
+						style,
+						prefixes.flatMap((prefix) => files.filter((f) => f.startsWith(`assets/${prefix}`) && f.endsWith(".woff2")).map((f) => `/${f}`)),
+					]),
+				);
+				const code = `for (const href of ${JSON.stringify(byStyle)}[document.documentElement.dataset.style] ?? []) {
+	const link = document.createElement("link");
+	Object.assign(link, { rel: "preload", as: "font", type: "font/woff2", crossOrigin: "anonymous", href });
+	document.head.append(link);
+}`;
+				return [{ tag: "script", children: code, injectTo: "head" }];
+			},
+		},
+	};
+}
 
 export default defineConfig({
 	plugins: [
 		react(),
 		babel({ presets: [reactCompilerPreset()] }),
 		tailwindcss(),
+		preloadFirstPaintFonts(),
 		cloudflare({ persistState: process.env.STATE_DIR ? { path: process.env.STATE_DIR } : true }),
 	],
 	server: { host: true },

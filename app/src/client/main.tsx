@@ -1,16 +1,16 @@
 import "./styles/app.css";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { QueryClientProvider } from "@tanstack/react-query";
 import { RouterProvider } from "@tanstack/react-router";
 import { MotionConfig } from "motion/react";
 import { StrictMode, Suspense } from "react";
 import { createRoot } from "react-dom/client";
 import { I18nProvider, loadMessages } from "./i18n";
+import { queries } from "./lib/queries";
 import { getSettings } from "./lib/settings";
+import { reportVitals } from "./lib/vitals";
 import { router } from "./router";
 import { StyleProvider } from "./styles/StyleProvider";
 import { Spinner } from "./ui/core";
-
-const queries = new QueryClient({ defaultOptions: { queries: { staleTime: 15_000, refetchOnWindowFocus: false } } });
 
 const root = document.getElementById("root");
 if (!root) throw new Error("missing #root");
@@ -39,3 +39,5 @@ createRoot(root).render(
 		</QueryClientProvider>
 	</StrictMode>,
 );
+
+void reportVitals();

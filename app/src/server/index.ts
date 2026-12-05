@@ -52,11 +52,25 @@ function scopeOf(request: Request): Scope {
 	return new URL(request.url).searchParams.get("scope") === "play" ? "play" : "all";
 }
 
+const vitalsSchema = z.object({
+	name: z.enum(["CLS", "FCP", "INP", "LCP", "TTFB"]),
+	value: z.number().int().min(0).max(600_000),
+	rating: z.enum(["good", "needs-improvement", "poor"]),
+	route: z.string().max(40),
+	wide: z.boolean(),
+});
+
 const clientIp = (request: Request) => request.headers.get("cf-connecting-ip") ?? "local";
 
 async function api(request: Request, env: Env, ctx: ExecutionContext, path: string): Promise<Response> {
 	if (path === "/api/party" && request.method === "POST") {
 		return Response.json({ code: newRoomCode() });
+	}
+	if (path === "/api/vitals" && request.method === "POST") {
+		// Aggregates only: one structured log line per metric, no identifier, queryable in Workers Logs.
+		const vital = await body(request, vitalsSchema);
+		if (vital) console.log(JSON.stringify({ vitals: vital }));
+		return new Response(null, { status: vital ? 204 : 400 });
 	}
 	if (path === "/api/daily" && (request.method === "GET" || request.method === "POST")) {
 		const s = await session(env.DB, request);

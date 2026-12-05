@@ -157,7 +157,7 @@ function RevealPhase({ view, room, stage, party, screen, me }: GameViewProps<Ext
 				)}
 			</motion.div>
 
-			<div className={optionGrid(options.length, screen)}>
+			<div className={optionGrid(screen)}>
 				{options.map((o, i) => {
 					const bot = o.key === view.bot;
 					const authors = o.authors.flatMap((id) => playerById(room, id) ?? []);
@@ -166,7 +166,12 @@ function RevealPhase({ view, room, stage, party, screen, me }: GameViewProps<Ext
 						<motion.div
 							key={o.key}
 							layout
-							className={cx("card p-4", screen && "p-6", unmasked && bot && "bg-bot text-on-bot")}
+							className={cx(
+								"card p-4",
+								screen && "p-6",
+								unmasked && bot && "bg-bot text-on-bot",
+								screen && unmasked && bot && "col-span-2",
+							)}
 							initial={{ opacity: 0, y: 20 }}
 							animate={
 								unmasked && bot
@@ -177,7 +182,9 @@ function RevealPhase({ view, room, stage, party, screen, me }: GameViewProps<Ext
 						>
 							<div className="flex items-start gap-3">
 								<OptionKey letter={o.key} />
-								<p className={cx("min-w-0 flex-1 break-words pt-1 text-lg", screen && "text-2xl")}>{o.text}</p>
+								<p className={cx("min-w-0 flex-1 break-words pt-1 text-lg", screen && (unmasked && bot ? "text-5xl" : "text-3xl"))}>
+									{o.text}
+								</p>
 							</div>
 							<div className="mt-3 flex flex-wrap items-center gap-2">
 								{unmasked ? (
@@ -187,8 +194,8 @@ function RevealPhase({ view, room, stage, party, screen, me }: GameViewProps<Ext
 										</Chip>
 									) : (
 										authors.map((author) => (
-											<span key={author.id} className="flex items-center gap-1.5 text-sm">
-												<Avatar id={author.id} name={author.name} size={24} /> {author.name}
+											<span key={author.id} className="flex items-center gap-1.5 text-sm screen:gap-2 screen:text-xl">
+												<Avatar id={author.id} name={author.name} size={screen ? 36 : 24} /> {author.name}
 											</span>
 										))
 									)
@@ -203,7 +210,7 @@ function RevealPhase({ view, room, stage, party, screen, me }: GameViewProps<Ext
 										<Icon name="medal" className="size-4" /> {t.games.impostor.robotAward}
 									</Chip>
 								)}
-								<AvatarStack room={room} ids={o.voters} drop className="ml-auto" />
+								<AvatarStack room={room} ids={o.voters} drop size={screen ? 40 : 28} className="ml-auto" />
 							</div>
 						</motion.div>
 					);
@@ -216,11 +223,11 @@ function RevealPhase({ view, room, stage, party, screen, me }: GameViewProps<Ext
 						{view.comment && <Reveal text={pick(view.comment, locale)} />}
 					</ApertusSays>
 					{view.reason && view.reason !== "none" && (
-						<p className="text-center text-muted text-sm">
+						<p className="text-center text-muted text-sm screen:text-xl">
 							<span className="label">{t.atlas.reasonsTitle}:</span> {t.reason[view.reason]}
 						</p>
 					)}
-					<p className="text-center text-muted text-xs">{t.party.contributed}</p>
+					<p className="text-center text-muted text-xs screen:text-base">{t.party.contributed}</p>
 				</div>
 			)}
 		</div>
