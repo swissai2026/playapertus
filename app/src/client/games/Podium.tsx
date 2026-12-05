@@ -93,7 +93,10 @@ export function Podium({
 					{mine && !screen && stage.cards[mine.id] && <EndCard mine={mine} card={stage.cards[mine.id] as PlayerCard} />}
 					{rest.length > 0 && (
 						<Card className={cx("p-2 sm:p-4", screen && "p-6")} title="SCORES" tiltKey="rest">
-							<ol className={cx(screen ? "grid grid-cols-[repeat(auto-fit,minmax(26rem,1fr))] gap-x-10 gap-y-2" : "space-y-1")} aria-label={t.party.podium}>
+							<ol
+								className={cx(screen ? "grid grid-cols-[repeat(auto-fit,minmax(26rem,1fr))] gap-x-10 gap-y-2" : "space-y-1")}
+								aria-label={t.party.podium}
+							>
 								{rest.map((r) => (
 									<RestRow key={r.id} row={r} mine={r.id === me?.id} screen={screen} />
 								))}
