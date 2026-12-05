@@ -111,46 +111,54 @@ function RevealPhase({ view, room, stage, party, screen, me }: GameViewProps<Ext
 					<PointsBadge points={myPoints} />
 				</div>
 			)}
-			<div className={cx("grid gap-5", screen && "grid-cols-2")}>
-				<section className="space-y-2">
+			{/* Side by side, each list is a subgrid: both headings share a row, so both lists start level. */}
+			<div className={cx("grid gap-5", screen && "grid-cols-2 gap-y-2")}>
+				<section className={cx("grid gap-2", screen && "row-span-2 grid-rows-subgrid")}>
 					<h3 className="label flex flex-wrap items-center gap-2 text-bot">
 						{t.games.cliche.reveal}
 						<ModelTag model={room.model} />
 					</h3>
-					{view.apertus.length === 0 && <p className="text-muted">{t.games.cliche.noApertus}</p>}
-					{view.apertus.map((c, i) => (
-						<div key={c.word} className="card relative overflow-hidden px-4 py-3 screen:px-6 screen:py-5">
-							<motion.div
-								className="absolute inset-y-0 left-0 bg-bot/20"
-								initial={{ width: 0 }}
-								animate={{ width: `${(c.probability / top) * 100}%` }}
-								transition={{ ...spec.motion.enter, delay: 0.2 + i * 0.12 }}
-								aria-hidden
-							/>
-							<div className="relative flex items-center gap-3">
-								<span className={cx("flex-1 font-bold", screen ? "text-2xl" : "text-lg")}>{c.word}</span>
-								<AvatarStack size={screen ? 40 : 24} room={room} ids={c.players} />
-								<span className="w-14 text-right font-mono text-sm tabular-nums screen:w-24 screen:text-2xl">
-									{f.probability(c.probability)}
-								</span>
+					<div className="space-y-2">
+						{view.apertus.length === 0 && <p className="text-muted">{t.games.cliche.noApertus}</p>}
+						{view.apertus.map((c, i) => (
+							<div key={c.word} className="card relative overflow-hidden px-4 py-3 screen:px-6 screen:py-5">
+								<motion.div
+									className="absolute inset-y-0 left-0 bg-bot/20"
+									initial={{ width: 0 }}
+									animate={{ width: `${(c.probability / top) * 100}%` }}
+									transition={{ ...spec.motion.enter, delay: 0.2 + i * 0.12 }}
+									aria-hidden
+								/>
+								<div className="relative flex items-center gap-3">
+									<span className={cx("flex-1 font-bold", screen ? "text-2xl" : "text-lg")}>{c.word}</span>
+									<AvatarStack size={screen ? 40 : 24} room={room} ids={c.players} />
+									<span className="w-14 text-right font-mono text-sm tabular-nums screen:w-24 screen:text-2xl">
+										{f.probability(c.probability)}
+									</span>
+								</div>
 							</div>
-						</div>
-					))}
+						))}
+					</div>
 				</section>
-				<section className="space-y-2">
-					<h3 className="label">{t.games.cliche.humans}</h3>
-					{view.groups.map((g) => {
-						const mine = me !== null && g.players.includes(me.id);
-						return (
-							<div key={g.text} className={cx("card flex items-center gap-3 px-4 py-3 screen:px-6 screen:py-5", mine && "ring-4 ring-pop")}>
-								<span className={cx("flex-1", screen ? "text-2xl" : "text-lg")}>{g.text}</span>
-								<AvatarStack size={screen ? 40 : 24} room={room} ids={g.players} />
-								<span className="text-muted text-sm screen:text-xl">
-									{g.players.length > 1 ? t.games.cliche.sameAs(g.players.length - 1) : t.games.cliche.unique}
-								</span>
-							</div>
-						);
-					})}
+				<section className={cx("grid gap-2", screen && "row-span-2 grid-rows-subgrid")}>
+					<h3 className="label flex items-center">{t.games.cliche.humans}</h3>
+					<div className="space-y-2">
+						{view.groups.map((g) => {
+							const mine = me !== null && g.players.includes(me.id);
+							return (
+								<div
+									key={g.text}
+									className={cx("card flex items-center gap-3 px-4 py-3 screen:px-6 screen:py-5", mine && "ring-4 ring-pop")}
+								>
+									<span className={cx("flex-1", screen ? "text-2xl" : "text-lg")}>{g.text}</span>
+									<AvatarStack size={screen ? 40 : 24} room={room} ids={g.players} />
+									<span className="text-muted text-sm screen:text-xl">
+										{g.players.length > 1 ? t.games.cliche.sameAs(g.players.length - 1) : t.games.cliche.unique}
+									</span>
+								</div>
+							);
+						})}
+					</div>
 				</section>
 			</div>
 			<FlagBar stage={stage} party={party} me={me} screen={screen} />
