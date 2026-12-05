@@ -6,7 +6,18 @@ import { majorityLocale } from "../../shared/locale";
 import { cleanLine } from "../apertus";
 import { PROVERBS } from "../content";
 import { type GameContext, type GameServer, mulberry32, sample, shuffle } from "../engine";
-import { allDone, humanAnswers, LANGUAGE_NAMES, labelOptions, languageName, MAX_WRITERS, pickWriters, SECOND, votersOf } from "./common";
+import {
+	allDone,
+	humanAnswers,
+	LANGUAGE_NAMES,
+	labelOptions,
+	languageName,
+	MAX_WRITERS,
+	normalizeWord,
+	pickWriters,
+	SECOND,
+	votersOf,
+} from "./common";
 
 const WRITE_MS = 75 * SECOND;
 const MATCH_MS = 35 * SECOND;
@@ -84,7 +95,15 @@ function travel(state: State, ctx: Ctx) {
 		seed: seed(),
 		trip: undefined,
 	};
-	state.originals = shuffle([...humans, saying], ctx.random);
+	// The same sentence twice would be two options nobody can tell apart: it travels once.
+	const seen = new Set<string>();
+	const distinct = [saying, ...humans].filter((o) => {
+		const key = normalizeWord(o.text).replace(/\s+/g, " ");
+		if (seen.has(key)) return false;
+		seen.add(key);
+		return true;
+	});
+	state.originals = shuffle(distinct, ctx.random);
 	state.phase = "travel";
 	ctx.deadline(null);
 	state.originals.forEach((original, i) => {
