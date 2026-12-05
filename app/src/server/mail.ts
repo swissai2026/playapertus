@@ -7,7 +7,7 @@ interface MailConfig {
 	SMTP_PASSWORD: string;
 	/** Defaults to mail.infomaniak.com. */
 	SMTP_HOST: string;
-	/** Sender shown to readers, e.g. "Apertus Party <hello@example.ch>". Defaults to the mailbox address. */
+	/** Sender shown to readers, e.g. "Play Apertus <hello@example.ch>". Defaults to the mailbox address. */
 	MAIL_FROM: string;
 }
 
@@ -68,16 +68,16 @@ export type MailKind = "confirm" | "signin";
 
 const TEXTS: Record<Locale, Record<MailKind, { subject: string; intro: string }> & { outro: string }> = {
 	en: {
-		confirm: { subject: "Confirm your recovery email", intro: "Confirm this address as the recovery email of your Apertus Party name:" },
-		signin: { subject: "Your sign-in link", intro: "Sign in to Apertus Party on this device:" },
+		confirm: { subject: "Confirm your recovery email", intro: "Confirm this address as the recovery email of your Play Apertus name:" },
+		signin: { subject: "Your sign-in link", intro: "Sign in to Play Apertus on this device:" },
 		outro: "The link works once and expires in 15 minutes. If you did not ask for it, ignore this mail.",
 	},
 	fr: {
 		confirm: {
 			subject: "Confirmez votre e-mail de récupération",
-			intro: "Confirmez cette adresse comme e-mail de récupération de votre nom Apertus Party :",
+			intro: "Confirmez cette adresse comme e-mail de récupération de votre nom Play Apertus :",
 		},
-		signin: { subject: "Votre lien de connexion", intro: "Connectez-vous à Apertus Party sur cet appareil :" },
+		signin: { subject: "Votre lien de connexion", intro: "Connectez-vous à Play Apertus sur cet appareil :" },
 		outro: "Le lien ne fonctionne qu'une fois et expire dans 15 minutes. Si vous n'en êtes pas à l'origine, ignorez ce message.",
 	},
 	de: {
@@ -85,15 +85,15 @@ const TEXTS: Record<Locale, Record<MailKind, { subject: string; intro: string }>
 			subject: "Bestätige deine Wiederherstellungs-E-Mail",
 			intro: "Bestätige diese Adresse als Wiederherstellungs-E-Mail für deinen Apertus-Party-Namen:",
 		},
-		signin: { subject: "Dein Anmeldelink", intro: "Melde dich auf diesem Gerät bei Apertus Party an:" },
+		signin: { subject: "Dein Anmeldelink", intro: "Melde dich auf diesem Gerät bei Play Apertus an:" },
 		outro: "Der Link funktioniert einmal und läuft in 15 Minuten ab. Falls du ihn nicht angefordert hast, ignoriere diese Mail.",
 	},
 	it: {
 		confirm: {
 			subject: "Conferma la tua e-mail di recupero",
-			intro: "Conferma questo indirizzo come e-mail di recupero del tuo nome Apertus Party:",
+			intro: "Conferma questo indirizzo come e-mail di recupero del tuo nome Play Apertus:",
 		},
-		signin: { subject: "Il tuo link di accesso", intro: "Accedi ad Apertus Party su questo dispositivo:" },
+		signin: { subject: "Il tuo link di accesso", intro: "Accedi a Play Apertus su questo dispositivo:" },
 		outro: "Il link funziona una sola volta e scade tra 15 minuti. Se non l'hai richiesto, ignora questo messaggio.",
 	},
 };

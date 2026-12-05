@@ -5,8 +5,9 @@ const pts = (n: number) => (n === 1 ? "1 Punkt" : `${n} Punkte`);
 
 export const de: Messages = {
 	app: {
-		name: "Apertus Party",
-		tagline: "Partyspiele, bei denen eine Person eine KI ist. Entlarvt sie und zeigt, was sie noch nicht weiss.",
+		name: "Play Apertus",
+		headline: "Partyspiele, bei denen eine Person eine KI ist.",
+		lede: "Entlarvt sie und zeigt, was sie noch nicht weiss.",
 	},
 	nav: {
 		play: "Spielen",
@@ -66,7 +67,7 @@ export const de: Messages = {
 		weekDay: { right: "gefunden", wrong: "reingefallen", none: "nicht gespielt" },
 		share: "Ergebnis teilen",
 		copied: "In die Zwischenablage kopiert",
-		shareTitle: (n: number) => `Apertus Party Täglich Nr. ${n}`,
+		shareTitle: (n: number) => `Play Apertus Täglich Nr. ${n}`,
 		friends: "Mit Freunden spielen",
 		empty: "Es wurden noch nicht genug Runden gespielt, um ein Tagesrätsel zu bauen. Starte eine Party.",
 		failed: "Das heutige Rätsel konnte nicht geladen werden.",
@@ -281,7 +282,7 @@ export const de: Messages = {
 		share: "Mein Ergebnis teilen",
 		copied: "Kopiert, füg es ein, wo du willst.",
 		shareText: (game: string, place: number, of: number, beat: boolean) =>
-			`${place === 1 ? "🥇" : place === 2 ? "🥈" : place === 3 ? "🥉" : "🎉"} Platz ${place} von ${of} bei ${game} auf Apertus Party. ${beat ? "Ich habe die KI geschlagen." : "Diesmal hat die KI gewonnen."}`,
+			`${place === 1 ? "🥇" : place === 2 ? "🥈" : place === 3 ? "🥉" : "🎉"} Platz ${place} von ${of} bei ${game} auf Play Apertus. ${beat ? "Ich habe die KI geschlagen." : "Diesmal hat die KI gewonnen."}`,
 		otherGame: "Anderes Spiel",
 		screenMode: "Grosser Bildschirm",
 		screenHelp: "Auf einem TV oder Beamer öffnen",

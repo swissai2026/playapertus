@@ -13,7 +13,7 @@ import { useStyle } from "../styles/StyleProvider";
 import { Avatar } from "../ui/Avatar";
 import { Button, Chip, cx, Input, TextArea } from "../ui/core";
 import { Overlay, Sheet, Timer } from "../ui/feedback";
-import { Icon, type IconName } from "../ui/icons";
+import { ApertusMark, Icon, type IconName } from "../ui/icons";
 import { HowToPlay } from "./HowTo";
 
 /** True beneath the big-screen layout, where avatars and bubbles are drawn larger. */
@@ -287,7 +287,12 @@ export function PointsBadge({ points, delay = 0.6 }: { points: number; delay?: n
 
 /** Which Apertus model spoke: a small chip, readable on any style. */
 export function ModelTag({ model, className }: { model: string; className?: string }) {
-	return <Chip className={cx("font-medium text-xs normal-case tracking-normal", className)}>{modelLabel(model)}</Chip>;
+	return (
+		<Chip className={cx("gap-1.5 font-medium text-xs normal-case tracking-normal", className)}>
+			<ApertusMark className="h-[0.75em]" />
+			{modelLabel(model)}
+		</Chip>
+	);
 }
 
 /** Apertus as a character, with a speech bubble. */

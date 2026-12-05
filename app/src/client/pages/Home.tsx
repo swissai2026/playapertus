@@ -91,17 +91,14 @@ export function HomePage() {
 			>
 				<div className="lg:col-start-1 lg:row-start-1">
 					<motion.h1
-						className={cx(
-							spec.headline === "tagline" ? "text-4xl sm:text-6xl" : "text-5xl sm:text-7xl",
-							spec.shell === "grid" && "font-black sm:text-8xl",
-						)}
+						className={cx("text-4xl sm:text-6xl", spec.shell === "grid" && "font-black")}
 						initial={{ opacity: 0, y: spec.motion.distance }}
 						animate={{ opacity: 1, y: 0 }}
 						transition={spec.motion.enter}
 					>
-						{spec.headline === "tagline" ? t.app.tagline : t.app.name}
+						{t.app.headline}
 					</motion.h1>
-					{spec.headline === "name" && <p className="mt-4 max-w-xl text-lg sm:text-xl">{t.app.tagline}</p>}
+					<p className="mt-4 max-w-xl text-lg sm:text-xl">{t.app.lede}</p>
 					{live.data && live.data.rounds > 0 && (
 						<Link to="/atlas" className="chip mt-4 hover:bg-ink hover:text-bg">
 							<span className="relative flex size-2.5">

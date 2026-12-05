@@ -36,7 +36,11 @@
 	margin: 0;
 }
 [data-style="kiosk"] .wordmark {
-	display: block;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	align-items: center;
+	gap: 0 0.2em;
 	font-size: clamp(2.2rem, 10vw, 6.2rem);
 	line-height: 0.9;
 	letter-spacing: 0.02em;
@@ -47,6 +51,7 @@
 [data-style="kiosk"] .wordmark::after {
 	content: "";
 	display: block;
+	flex-basis: 100%;
 	height: 0.1em;
 	margin-top: 0.08em;
 	background: var(--s-accent);

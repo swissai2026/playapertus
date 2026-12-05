@@ -56,6 +56,9 @@
 	font-size: 1.25rem;
 	font-weight: 800;
 	letter-spacing: -0.03em;
+	color: var(--s-accent-ink);
+}
+[data-style="rave"] .wordmark > span {
 	background: linear-gradient(100deg, var(--s-accent-ink), var(--s-pop));
 	-webkit-background-clip: text;
 	background-clip: text;

@@ -102,7 +102,7 @@ export const SEED_SOURCES = [
 		use: "Ticino words for Bluff",
 	},
 	{
-		name: "Apertus Party",
+		name: "Play Apertus",
 		url: null,
 		licence: "CC BY-SA 4.0",
 		use: "Situations, Cliché sentences and Sounds Right? trap claims written for the games",

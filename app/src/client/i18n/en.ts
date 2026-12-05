@@ -7,8 +7,9 @@ const pts = (n: number) => (n === 1 ? "1 point" : `${n} points`);
 
 export const en = {
 	app: {
-		name: "Apertus Party",
-		tagline: "Party games where one player is an AI. Catch it, and map what it doesn't know.",
+		name: "Play Apertus",
+		headline: "Party games where one player is an AI.",
+		lede: "Catch it, and map what it doesn't know.",
 	},
 	nav: {
 		play: "Play",
@@ -62,7 +63,7 @@ export const en = {
 		weekDay: { right: "found it", wrong: "fooled", none: "not played" },
 		share: "Share result",
 		copied: "Copied to clipboard",
-		shareTitle: (n: number) => `Apertus Party Daily No. ${n}`,
+		shareTitle: (n: number) => `Play Apertus Daily No. ${n}`,
 		friends: "Play with friends",
 		empty: "Not enough rounds have been played yet to build a daily puzzle. Start a party to feed it.",
 		failed: "Could not load today's puzzle.",
@@ -276,7 +277,7 @@ export const en = {
 		share: "Share my result",
 		copied: "Copied, paste it anywhere.",
 		shareText: (game: string, place: number, of: number, beat: boolean) =>
-			`${place === 1 ? "🥇" : place === 2 ? "🥈" : place === 3 ? "🥉" : "🎉"} #${place} of ${of} in ${game} on Apertus Party. ${beat ? "I beat the AI." : "The AI beat me this time."}`,
+			`${place === 1 ? "🥇" : place === 2 ? "🥈" : place === 3 ? "🥉" : "🎉"} #${place} of ${of} in ${game} on Play Apertus. ${beat ? "I beat the AI." : "The AI beat me this time."}`,
 		otherGame: "Another game",
 		screenMode: "Big screen",
 		screenHelp: "Open this on a TV or projector",
@@ -654,8 +655,8 @@ export const en = {
 			linkSignIn: (handle: string) => `Sign in as @${handle}`,
 			linkConfirmTitle: "Confirm your recovery email",
 			linkConfirm: "Confirm this address",
-			linkSignInFor: (address: string) => `Use ${address} to sign in to your Apertus Party name.`,
-			linkConfirmFor: (address: string) => `Save ${address} as the recovery email of your Apertus Party name.`,
+			linkSignInFor: (address: string) => `Use ${address} to sign in to your Play Apertus name.`,
+			linkConfirmFor: (address: string) => `Save ${address} as the recovery email of your Play Apertus name.`,
 			linkBusy: "One moment…",
 			linkInvalid: "This link is invalid or has expired. Ask for a new one.",
 			linkBack: "Back to my page",

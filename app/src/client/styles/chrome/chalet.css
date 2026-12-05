@@ -32,15 +32,6 @@
 	font-size: 1.7rem;
 	text-shadow: 0 2px 0 var(--wood-deep);
 }
-[data-style="chalet"] .wordmark::before {
-	content: "";
-	width: 1.6rem;
-	height: 1.6rem;
-	background: var(--on-wood);
-	-webkit-mask: var(--pine) center / contain no-repeat;
-	mask: var(--pine) center / contain no-repeat;
-	--pine: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 1l5 7h-3l5 7h-4l4 6H5l4-6H5l5-7H7z M11 21h2v3h-2z'/></svg>");
-}
 [data-style="chalet"] .site-settings {
 	margin: 0;
 	background: var(--s-raised);

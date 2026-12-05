@@ -18,7 +18,7 @@ import { db } from "./db/store";
  * so they can sign in on other devices. No passwords; a recovery email is optional.
  */
 const CHALLENGE_MS = 5 * 60 * 1000;
-const RP_NAME = "Apertus Party";
+const RP_NAME = "Play Apertus";
 
 function relyingParty(request: Request) {
 	const url = new URL(request.url);

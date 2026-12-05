@@ -19,8 +19,6 @@ export interface StyleSpec {
 	nav: "inline" | "strip" | "dock" | "rail";
 	/** A line above the header bar: a dated edition line, or a scrolling banner. */
 	topline: "none" | "dateline" | "marquee";
-	/** What the home page leads with: the product name, or its tagline set as a newspaper headline under a masthead that already carries the name. */
-	headline: "name" | "tagline";
 	/** How a score changes: digits roll to the new value, or flip like a departure board. */
 	counter: "roll" | "flip";
 	motion: {
@@ -47,7 +45,6 @@ export const STYLES: Record<StyleId, StyleSpec> = {
 		nav: "inline",
 		topline: "none",
 		counter: "roll",
-		headline: "name",
 		motion: {
 			enter: { type: "spring", stiffness: 420, damping: 18, mass: 0.9 },
 			snap: { type: "spring", stiffness: 700, damping: 20 },
@@ -64,7 +61,6 @@ export const STYLES: Record<StyleId, StyleSpec> = {
 		nav: "inline",
 		topline: "none",
 		counter: "roll",
-		headline: "name",
 		motion: {
 			enter: { type: "tween", ease: [0.2, 0, 0, 1], duration: 0.28 },
 			snap: { type: "tween", ease: "easeOut", duration: 0.12 },
@@ -81,7 +77,6 @@ export const STYLES: Record<StyleId, StyleSpec> = {
 		nav: "inline",
 		topline: "none",
 		counter: "roll",
-		headline: "name",
 		motion: {
 			enter: { type: "spring", stiffness: 500, damping: 30 },
 			snap: { type: "spring", stiffness: 900, damping: 30 },
@@ -98,7 +93,6 @@ export const STYLES: Record<StyleId, StyleSpec> = {
 		nav: "inline",
 		topline: "none",
 		counter: "roll",
-		headline: "name",
 		motion: {
 			enter: { type: "tween", ease: "linear", duration: 0.12 },
 			snap: { type: "tween", ease: "linear", duration: 0.05 },
@@ -115,7 +109,6 @@ export const STYLES: Record<StyleId, StyleSpec> = {
 		nav: "inline",
 		topline: "none",
 		counter: "roll",
-		headline: "name",
 		motion: {
 			enter: { type: "spring", stiffness: 160, damping: 22 },
 			snap: { type: "spring", stiffness: 400, damping: 28 },
@@ -132,7 +125,6 @@ export const STYLES: Record<StyleId, StyleSpec> = {
 		nav: "strip",
 		topline: "dateline",
 		counter: "roll",
-		headline: "tagline",
 		motion: {
 			enter: { type: "tween", ease: [0.7, 0, 0.2, 1], duration: 0.22 },
 			snap: { type: "tween", ease: "easeOut", duration: 0.09 },
@@ -149,7 +141,6 @@ export const STYLES: Record<StyleId, StyleSpec> = {
 		nav: "dock",
 		topline: "none",
 		counter: "roll",
-		headline: "name",
 		motion: {
 			enter: { type: "spring", stiffness: 90, damping: 11, mass: 1.1 },
 			snap: { type: "spring", stiffness: 260, damping: 14 },
@@ -166,7 +157,6 @@ export const STYLES: Record<StyleId, StyleSpec> = {
 		nav: "inline",
 		topline: "marquee",
 		counter: "roll",
-		headline: "name",
 		motion: {
 			enter: { type: "spring", stiffness: 320, damping: 12, mass: 0.8 },
 			snap: { type: "spring", stiffness: 800, damping: 12 },
@@ -183,7 +173,6 @@ export const STYLES: Record<StyleId, StyleSpec> = {
 		nav: "strip",
 		topline: "none",
 		counter: "flip",
-		headline: "name",
 		motion: {
 			enter: { type: "tween", ease: [0.4, 0, 0.2, 1], duration: 0.24 },
 			snap: { type: "tween", ease: [0.4, 0, 0.2, 1], duration: 0.14 },
@@ -200,7 +189,6 @@ export const STYLES: Record<StyleId, StyleSpec> = {
 		nav: "rail",
 		topline: "none",
 		counter: "roll",
-		headline: "name",
 		motion: {
 			enter: { type: "spring", stiffness: 240, damping: 15, mass: 1 },
 			snap: { type: "spring", stiffness: 520, damping: 17 },

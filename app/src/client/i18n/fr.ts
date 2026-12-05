@@ -5,8 +5,9 @@ const pts = (n: number) => (n <= 1 ? `${n} point` : `${n} points`);
 
 export const fr: Messages = {
 	app: {
-		name: "Apertus Party",
-		tagline: "Des jeux de soirée où l'un des joueurs est une IA. Démasque-la, et cartographie ce qu'elle ignore.",
+		name: "Play Apertus",
+		headline: "Des jeux de soirée où l'un des joueurs est une IA.",
+		lede: "Démasque-la, et cartographie ce qu'elle ignore.",
 	},
 	nav: {
 		play: "Jouer",
@@ -61,7 +62,7 @@ export const fr: Messages = {
 		weekDay: { right: "trouvé", wrong: "piégé", none: "pas joué" },
 		share: "Partager le résultat",
 		copied: "Copié dans le presse-papiers",
-		shareTitle: (n: number) => `Apertus Party Quotidien N° ${n}`,
+		shareTitle: (n: number) => `Play Apertus Quotidien N° ${n}`,
 		friends: "Jouer entre amis",
 		empty: "Pas encore assez de manches jouées pour créer l'énigme du jour. Lance une partie pour l'alimenter.",
 		failed: "Impossible de charger l'énigme du jour.",
@@ -275,7 +276,7 @@ export const fr: Messages = {
 		share: "Partager mon résultat",
 		copied: "Copié, colle-le où tu veux.",
 		shareText: (game: string, place: number, of: number, beat: boolean) =>
-			`${place === 1 ? "🥇" : place === 2 ? "🥈" : place === 3 ? "🥉" : "🎉"} ${place}e sur ${of} à ${game} sur Apertus Party. ${beat ? "J'ai battu l'IA." : "L'IA m'a battu cette fois."}`,
+			`${place === 1 ? "🥇" : place === 2 ? "🥈" : place === 3 ? "🥉" : "🎉"} ${place}e sur ${of} à ${game} sur Play Apertus. ${beat ? "J'ai battu l'IA." : "L'IA m'a battu cette fois."}`,
 		otherGame: "Autre jeu",
 		screenMode: "Grand écran",
 		screenHelp: "Ouvre ceci sur une télé ou un projecteur",
@@ -667,8 +668,8 @@ export const fr: Messages = {
 			linkSignIn: (handle: string) => `Me connecter en tant que @${handle}`,
 			linkConfirmTitle: "Confirmez votre e-mail de récupération",
 			linkConfirm: "Confirmer cette adresse",
-			linkSignInFor: (address: string) => `Utiliser ${address} pour vous connecter à votre nom Apertus Party.`,
-			linkConfirmFor: (address: string) => `Enregistrer ${address} comme e-mail de récupération de votre nom Apertus Party.`,
+			linkSignInFor: (address: string) => `Utiliser ${address} pour vous connecter à votre nom Play Apertus.`,
+			linkConfirmFor: (address: string) => `Enregistrer ${address} comme e-mail de récupération de votre nom Play Apertus.`,
 			linkBusy: "Un instant…",
 			linkInvalid: "Ce lien est invalide ou a expiré. Demandez-en un nouveau.",
 			linkBack: "Retour à ma page",
