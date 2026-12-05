@@ -1,0 +1,9 @@
+/* Loaded on its own: only a visitor of this style downloads its tokens, chrome and font faces. */
+@import "@fontsource/young-serif/latin-400.css";
+@import "@fontsource/young-serif/latin-ext-400.css";
+@import "@fontsource-variable/lora/wght.css";
+@import "@fontsource/caveat-brush/latin-400.css";
+@import "@fontsource/caveat-brush/latin-ext-400.css";
+@import "@fontsource-variable/jetbrains-mono/wght.css";
+@import "../themes/chalet.css" layer(components);
+@import "../chrome/chalet.css";

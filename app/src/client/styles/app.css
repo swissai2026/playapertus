@@ -1,22 +1,6 @@
 @import "tailwindcss";
-@import "./fonts.css";
 @import "./components.css";
-@import "./themes/fete.css" layer(components);
-@import "./themes/swiss.css" layer(components);
-@import "./themes/neon.css" layer(components);
-@import "./themes/retro.css" layer(components);
-@import "./themes/alpine.css" layer(components);
-@import "./themes/kiosk.css" layer(components);
-@import "./themes/chalet.css" layer(components);
-@import "./themes/rave.css" layer(components);
-@import "./themes/post.css" layer(components);
-@import "./themes/riso.css" layer(components);
 @import "./structure.css";
-@import "./chrome/kiosk.css";
-@import "./chrome/chalet.css";
-@import "./chrome/rave.css";
-@import "./chrome/post.css";
-@import "./chrome/riso.css";
 
 /*
  * Every visual decision goes through these tokens. A site style sets the

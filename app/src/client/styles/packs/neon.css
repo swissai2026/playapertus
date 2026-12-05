@@ -1,0 +1,8 @@
+/* Loaded on its own: only a visitor of this style downloads its tokens, chrome and font faces. */
+@import "@fontsource-variable/tilt-neon/index.css";
+@import "@fontsource/chakra-petch/latin-400.css";
+@import "@fontsource/chakra-petch/latin-ext-400.css";
+@import "@fontsource/chakra-petch/latin-600.css";
+@import "@fontsource/chakra-petch/latin-ext-600.css";
+@import "@fontsource-variable/jetbrains-mono/wght.css";
+@import "../themes/neon.css" layer(components);

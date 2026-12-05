@@ -4,6 +4,10 @@ import tailwindcss from "@tailwindcss/vite";
 import react, { reactCompilerPreset } from "@vitejs/plugin-react";
 import { defineConfig, type Plugin } from "vite";
 
+/** Routes whose code the page can fetch beside the main bundle, by the start of their path, and the chunk each one renders from. */
+const ROUTE_CHUNKS: Record<string, string> = { "/p": "Party", "/atlas": "Atlas", "/daily": "Daily", "/me": "Me", "/u": "Profile" };
+const LOCALE_CHUNKS = ["de", "fr", "it"];
+
 /** The latin faces each style paints its first screen with, as file name prefixes. */
 const FIRST_PAINT_FONTS: Record<string, string[]> = {
 	fete: ["bagel-fat-one-latin-400-normal-", "nunito-latin-wght-normal-"],
@@ -19,29 +23,62 @@ const FIRST_PAINT_FONTS: Record<string, string[]> = {
 };
 
 /**
- * Fonts are otherwise found only after the stylesheet is parsed, and swap in late,
- * shifting the layout. The page asks for just the faces of the style the visitor saved.
+ * A style's stylesheet and fonts are found only after the main bundle runs, which paints late and shifts the layout.
+ * The page asks for just the stylesheet and faces of the style the visitor saved, before the first paint.
+ * The stylesheet is written into the parsed document, so it blocks the first paint like any head stylesheet.
+ * The code of the route being opened and of the saved language is fetched beside the main bundle, not after it runs.
  */
-function preloadFirstPaintFonts(): Plugin {
+function preloadFirstPaint(): Plugin {
 	return {
-		name: "preload-first-paint-fonts",
+		name: "preload-first-paint",
 		transformIndexHtml: {
 			order: "post",
-			handler(_html, ctx) {
-				if (!ctx.bundle) return;
+			handler(html, ctx) {
+				if (!ctx.bundle) return html;
 				const files = Object.keys(ctx.bundle);
 				const byStyle = Object.fromEntries(
 					Object.entries(FIRST_PAINT_FONTS).map(([style, prefixes]) => [
 						style,
-						prefixes.flatMap((prefix) => files.filter((f) => f.startsWith(`assets/${prefix}`) && f.endsWith(".woff2")).map((f) => `/${f}`)),
+						{
+							css: files.find((f) => new RegExp(`^assets/${style}-[\\w-]{8}\\.css$`).test(f)),
+							fonts: prefixes.flatMap((prefix) => files.filter((f) => f.startsWith(`assets/${prefix}`) && f.endsWith(".woff2"))),
+						},
 					]),
 				);
-				const code = `for (const href of ${JSON.stringify(byStyle)}[document.documentElement.dataset.style] ?? []) {
-	const link = document.createElement("link");
-	Object.assign(link, { rel: "preload", as: "font", type: "font/woff2", crossOrigin: "anonymous", href });
-	document.head.append(link);
+				const chunks = Object.values(ctx.bundle).filter((c) => c.type === "chunk");
+				const closure = (root: string, seen = new Set<string>()) => {
+					if (seen.has(root)) return seen;
+					seen.add(root);
+					for (const dep of chunks.find((c) => c.fileName === root)?.imports ?? []) closure(dep, seen);
+					return seen;
+				};
+				const entry = closure(ctx.chunk?.fileName ?? "");
+				const lazy = (name: string) =>
+					[...closure(chunks.find((c) => c.name === name)?.fileName ?? "")].filter((f) => !entry.has(f) && files.includes(f));
+				const routes = Object.fromEntries(Object.entries(ROUTE_CHUNKS).map(([path, name]) => [path, lazy(name)]));
+				const locales = Object.fromEntries(LOCALE_CHUNKS.map((locale) => [locale, lazy(locale)]));
+				const saved = `const saved = (() => { try { return JSON.parse(localStorage.getItem("apertus-party") || "{}"); } catch { return {}; } })();
+	const id = ${JSON.stringify(Object.keys(byStyle))}.includes(saved.style) ? saved.style : "fete";`;
+				// Fetches start before the main bundle's own, so fonts and route code are not queued behind it.
+				const preloads = `{
+	${saved}
+	const routes = ${JSON.stringify(routes)};
+	const locales = ${JSON.stringify(locales)};
+	const fonts = ${JSON.stringify(Object.fromEntries(Object.entries(byStyle).map(([style, { fonts }]) => [style, fonts])))};
+	const route = Object.keys(routes).find((path) => location.pathname === path || location.pathname.startsWith(path + "/"));
+	const add = (attrs) => document.head.append(Object.assign(document.createElement("link"), attrs));
+	for (const file of fonts[id]) add({ rel: "preload", as: "font", type: "font/woff2", crossOrigin: "anonymous", href: "/" + file });
+	for (const file of [...(routes[route] ?? []), ...(locales[saved.locale] ?? [])]) add({ rel: "modulepreload", crossOrigin: "", href: "/" + file });
 }`;
-				return [{ tag: "script", children: code, injectTo: "head" }];
+				const stylesheet = `{
+	${saved}
+	const css = ${JSON.stringify(Object.fromEntries(Object.entries(byStyle).map(([style, { css }]) => [style, css])))};
+	document.write('<link rel="stylesheet" crossorigin href="/' + css[id] + '" data-style-pack="' + id + '">');
+}`;
+				return {
+					html: html.replace('<script type="module"', `<script>${preloads}</script>\n\t\t<script type="module"`),
+					tags: [{ tag: "script", children: stylesheet, injectTo: "head" }],
+				};
 			},
 		},
 	};
@@ -52,7 +89,7 @@ export default defineConfig({
 		react(),
 		babel({ presets: [reactCompilerPreset()] }),
 		tailwindcss(),
-		preloadFirstPaintFonts(),
+		preloadFirstPaint(),
 		cloudflare({ persistState: process.env.STATE_DIR ? { path: process.env.STATE_DIR } : true }),
 	],
 	server: { host: true },

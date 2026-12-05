@@ -1,0 +1,5 @@
+/* Loaded on its own: only a visitor of this style downloads its tokens, chrome and font faces. */
+@import "@fontsource-variable/overpass/wght.css";
+@import "@fontsource-variable/overpass-mono/wght.css";
+@import "../themes/post.css" layer(components);
+@import "../chrome/post.css";

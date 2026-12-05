@@ -5,6 +5,7 @@ import { LOCALES } from "../../shared/locale";
 import { LOCALE_NAMES, useT } from "../i18n";
 import { SCHEMES, setMusic, updateSettings, useMusicOn, useSettings } from "../lib/settings";
 import { sound } from "../sound/engine";
+import { loadAllStyles } from "../styles/load";
 import { useStyle } from "../styles/StyleProvider";
 import { STYLE_IDS, type StyleId } from "../styles/styles";
 import { Backdrop } from "./Backdrop";
@@ -190,6 +191,9 @@ function Header() {
 					type="button"
 					aria-label={t.nav.settings}
 					onClick={() => setSettingsOpen(true)}
+					onPointerEnter={loadAllStyles}
+					onFocus={loadAllStyles}
+					onTouchStart={loadAllStyles}
 					className="btn btn-plain site-settings ml-2 px-3 py-2 text-sm"
 				>
 					<SettingsIcon />
@@ -362,8 +366,19 @@ function Toggle({
 /** Live previews: each tile renders in its own style via a nested data-style. */
 export function StylePicker({ value, onChange }: { value: StyleId; onChange: (s: StyleId) => void }) {
 	const t = useT();
+	const [ready, setReady] = useState(false);
+	useEffect(() => {
+		let current = true;
+		loadAllStyles().then(
+			() => current && setReady(true),
+			() => undefined,
+		);
+		return () => {
+			current = false;
+		};
+	}, []);
 	return (
-		<div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+		<div className={cx("grid grid-cols-2 gap-3 sm:grid-cols-3", !ready && "invisible")}>
 			{STYLE_IDS.map((id) => (
 				<button
 					key={id}

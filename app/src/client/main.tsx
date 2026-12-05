@@ -9,14 +9,16 @@ import { queries } from "./lib/queries";
 import { getSettings } from "./lib/settings";
 import { reportVitals } from "./lib/vitals";
 import { router } from "./router";
+import { loadStyle } from "./styles/load";
 import { StyleProvider } from "./styles/StyleProvider";
 import { Spinner } from "./ui/core";
 
 const root = document.getElementById("root");
 if (!root) throw new Error("missing #root");
 
-// The first screen reads in its own language, never a flash of English.
-await loadMessages(getSettings().locale);
+// The first screen reads in its own language and its own style, never a flash of English or of another palette.
+const { locale, style } = getSettings();
+await Promise.all([loadMessages(locale), loadStyle(style)]);
 
 createRoot(root).render(
 	<StrictMode>

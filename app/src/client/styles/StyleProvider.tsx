@@ -1,8 +1,9 @@
-import { createContext, type ReactNode, useContext, useEffect, useSyncExternalStore } from "react";
+import { createContext, type ReactNode, useContext, useEffect, useState, useSyncExternalStore } from "react";
 import type { Look } from "../../shared/look";
 import { useMusicOn, useSettings } from "../lib/settings";
 import { sound } from "../sound/engine";
-import { STYLES, type StyleSpec } from "./styles";
+import { loadStyle } from "./load";
+import { STYLES, type StyleId, type StyleSpec } from "./styles";
 
 const Style = createContext<StyleSpec>(STYLES.fete);
 
@@ -50,13 +51,26 @@ export function useScheme(): "light" | "dark" {
 
 export function StyleProvider({ children }: { children: ReactNode }) {
 	const own = useSettings((s) => s.style);
-	const id = useBorrowed()?.style ?? own;
+	const wanted = useBorrowed()?.style ?? own;
+	// A style takes over once its stylesheet has arrived, so a switch never shows new layout in old colours.
+	const [id, setId] = useState<StyleId>(wanted);
 	const scheme = useScheme();
 	const effects = useSettings((s) => s.sound);
 	const effectsVolume = useSettings((s) => s.soundVolume);
 	const musicVolume = useSettings((s) => s.musicVolume);
 	const music = useMusicOn();
 	const spec = STYLES[id];
+
+	useEffect(() => {
+		let current = true;
+		loadStyle(wanted).then(
+			() => current && setId(wanted),
+			() => undefined,
+		);
+		return () => {
+			current = false;
+		};
+	}, [wanted]);
 
 	useEffect(() => {
 		const root = document.documentElement;
