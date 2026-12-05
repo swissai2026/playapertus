@@ -21,7 +21,7 @@ export function Logo({ big = false, className }: { big?: boolean; className?: st
 		);
 	return (
 		<span className={cx("logo", big && "logo-big", className)}>
-			<Robot className="logo-robot" />
+			<Robot className="logo-robot" weight={big ? 14 : 22} />
 			<span className="logo-words display">
 				<span className="logo-play">Play</span> <span className="logo-name">Apertus</span>
 			</span>

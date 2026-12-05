@@ -82,13 +82,13 @@
 	padding-inline: 0;
 }
 
-/* The logo is set in two weights: a light "Play", a heavy red "Apertus". */
+/* The logo is set in two weights: a lighter ink "Play", a heavy red "Apertus". */
 [data-style="swiss"] .logo-words {
 	font-weight: 900;
 	letter-spacing: -0.04em;
 }
 [data-style="swiss"] .logo-play {
-	font-weight: 400;
+	font-weight: 650;
 }
 [data-style="swiss"] .logo-name {
 	color: var(--s-accent);

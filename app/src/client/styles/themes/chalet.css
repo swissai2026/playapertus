@@ -123,7 +123,9 @@ html[data-scheme="dark"][data-style="chalet"] {
 [data-style="chalet"] .logo-play {
 	display: inline-block;
 	font-family: var(--s-font-hand);
-	font-size: 1.15em;
+	font-size: 1.2em;
 	color: var(--s-sun);
+	-webkit-text-stroke: 0.05em currentColor;
+	paint-order: stroke fill;
 	transform: rotate(-6deg);
 }

@@ -96,7 +96,9 @@ html[data-scheme="dark"][data-style="fete"] {
 [data-style="fete"] .logo-play {
 	display: inline-block;
 	font-family: var(--s-font-hand);
-	font-size: 1.12em;
+	font-size: 1.2em;
 	color: var(--s-accent-ink);
+	-webkit-text-stroke: 0.05em currentColor;
+	paint-order: stroke fill;
 	transform: rotate(-6deg) translateY(-0.04em);
 }
