@@ -90,7 +90,7 @@ export function Explorer({ scope }: { scope: Scope }) {
 			</div>
 
 			<div className="overflow-x-auto">
-				<table className={cx("w-full text-left text-sm", page.isFetching && "opacity-60")}>
+				<table className={cx("w-full min-w-[44rem] text-left text-sm", page.isFetching && "opacity-60")}>
 					<thead>
 						<tr className="label">
 							<th className="py-2 pr-3">{t.atlas.column.outcome}</th>
