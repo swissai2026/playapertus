@@ -376,7 +376,7 @@ random = mulberry32(SEED * 7919 + BATCH);
 for (const p of people) {
 	await upsertPlayer(DB, p);
 	if (p.handle)
-		await DB.prepare("UPDATE players SET handle = ?, credit = ? WHERE id = ?")
+		await DB.prepare("UPDATE players SET handle = ?, credit = ?, source = 'sim' WHERE id = ?")
 			.bind(p.handle, p.credit ? 1 : 0, p.id)
 			.run();
 }
