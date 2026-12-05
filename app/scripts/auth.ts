@@ -2,14 +2,15 @@
  * Claim a handle with a passkey on one device, then sign in with the same
  * passkey on another, using Chromium's virtual authenticator.
  *
- *   bun scripts/auth.ts [--out /tmp/auth]
+ *   bun scripts/auth.ts [--out /tmp/auth] [--host http://localhost:5173]
  */
 import { type BrowserContext, chromium, type Page } from "playwright";
 import { en } from "../src/client/i18n/en";
 import { parseArgs } from "./args";
+import { startTestServer } from "./test-server";
 
 const args = parseArgs();
-const base = args.get("host") ?? "http://localhost:5173";
+const base = args.get("host") ?? (await startTestServer()).base;
 const out = args.get("out") ?? "/tmp/auth";
 const handle = `tester_${Math.floor(Math.random() * 1e6)}`;
 

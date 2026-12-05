@@ -1,18 +1,22 @@
 /**
- * A dev server with its own fresh local database, so test runs never write
- * into the data people browse in development.
+ * A dev server with its own local database, so test runs never write into
+ * the data people browse in development. The database starts empty, or as a
+ * copy of the development data for audits that need pages full of content.
  */
 import { spawn, spawnSync } from "node:child_process";
-import { rmSync } from "node:fs";
+import { cpSync, existsSync, rmSync } from "node:fs";
 
 const STATE_DIR = ".wrangler/e2e";
+const DEV_STATE_DIR = ".wrangler/state";
 
-export async function startTestServer(port = 5174): Promise<{ base: string; stop: () => void }> {
+export async function startTestServer({ port = 5174, copyDevData = false } = {}): Promise<{ base: string; stop: () => void }> {
 	rmSync(STATE_DIR, { recursive: true, force: true });
+	if (copyDevData && existsSync(DEV_STATE_DIR)) cpSync(DEV_STATE_DIR, STATE_DIR, { recursive: true });
 	const migrate = spawnSync("npx", ["wrangler", "d1", "migrations", "apply", "DB", "--local", "--persist-to", STATE_DIR], {
-		stdio: "ignore",
+		encoding: "utf8",
 	});
-	if (migrate.status !== 0) throw new Error("could not prepare the test database");
+	if (migrate.status !== 0)
+		throw new Error(`could not prepare the test database: ${migrate.error?.message ?? migrate.stderr.trim().split("\n").at(-1)}`);
 	const server = spawn("npx", ["vite", "--port", String(port), "--strictPort", "--bypass-lock"], {
 		env: { ...process.env, STATE_DIR },
 		stdio: "ignore",
@@ -27,6 +31,8 @@ export async function startTestServer(port = 5174): Promise<{ base: string; stop
 		}
 	};
 	process.on("exit", stop);
+	// The script ends when its own work ends; the exit hook then stops the server.
+	server.unref();
 	const base = `http://localhost:${port}`;
 	for (const end = Date.now() + 60_000; Date.now() < end; ) {
 		if (
