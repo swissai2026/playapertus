@@ -11,9 +11,10 @@ export const featuresQuery = queryOptions({ queryKey: ["features"], queryFn: api
 
 export const dailyQuery = queryOptions({ queryKey: ["daily"], queryFn: api.daily, retry: false });
 
-export const findingsQuery = queryOptions({
-	queryKey: ["findings"],
-	queryFn: api.findings,
-	refetchInterval: 30_000,
-	placeholderData: keepPreviousData,
-});
+/** The findings, for every model or for one. */
+export const findingsQuery = (model: string | null = null) =>
+	queryOptions({
+		queryKey: ["findings", model],
+		queryFn: () => api.findings(model),
+		placeholderData: keepPreviousData,
+	});

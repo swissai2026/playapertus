@@ -41,6 +41,18 @@ describe("findings", () => {
 		expect(data.byLevel.find((l) => l.level === "easy")).toMatchObject({ n: 3 });
 		expect(data.byLevel.find((l) => l.level === "hard")).toMatchObject({ n: 3 });
 	});
+
+	it("narrow to one model, but keep every model in the comparison", async () => {
+		const d1 = await seeded();
+		const data = await findings(d1, MODEL_B);
+		expect(data.totals).toMatchObject({ rounds: 3 });
+		expect(data.compare.reduce((n, c) => n + c.n, 0)).toBe(6);
+	});
+
+	it("ignore a model that is not known", async () => {
+		const d1 = await seeded();
+		expect((await findings(d1, "x'; DROP TABLE evidence; --")).totals.rounds).toBe(6);
+	});
 });
 
 describe("traps", () => {

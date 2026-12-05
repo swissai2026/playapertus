@@ -53,7 +53,7 @@ const findings = createRoute({
 	getParentRoute: () => root,
 	path: "/findings",
 	component: lazyRouteComponent(() => import("./pages/Findings")),
-	loader: () => briefly(queries.prefetchQuery(findingsQuery)),
+	loader: () => briefly(queries.prefetchQuery(findingsQuery())),
 });
 const me = createRoute({
 	getParentRoute: () => root,

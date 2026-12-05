@@ -373,9 +373,19 @@ export function Range({ low, high, label }: { low: RangeEnd; high: RangeEnd; lab
 }
 
 /** Legend for a sequential or diverging scale. */
-export function ScaleLegend({ stops, left, right }: { stops: string[]; left: ReactNode; right: ReactNode }) {
+export function ScaleLegend({
+	stops,
+	left,
+	right,
+	className = "mt-3",
+}: {
+	stops: string[];
+	left: ReactNode;
+	right: ReactNode;
+	className?: string;
+}) {
 	return (
-		<div className="mt-3 flex items-center gap-2 text-muted text-xs">
+		<div className={cx("flex items-center gap-2 text-muted text-xs", className)}>
 			<span>{left}</span>
 			<span className="h-2.5 flex-1 rounded-pill" style={{ background: `linear-gradient(90deg, ${stops.join(",")})` }} />
 			<span>{right}</span>

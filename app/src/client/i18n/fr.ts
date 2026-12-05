@@ -495,26 +495,10 @@ export const fr: Messages = {
 		slipsEnd: "se trompe",
 		knowsEnd: "connaît",
 		mapTitle: "Ce qu'Apertus sait de chaque canton",
-		perCapita: "pour 100 000 habitants",
 		population: "population",
 		knowsShare: (share: string) => `${share} de bonnes réponses`,
-		weakest: "Là où elle trébuche le plus",
-		strongest: "Là où elle est chez elle",
 		noData: "Pas encore de manches. Sois le premier !",
-		placements: {
-			title: "Où Apertus situe les gens",
-			help: (game: string) =>
-				`Manches de « ${game} » : la couleur montre d'où viennent vraiment les gens, les lignes mènent au canton qu'Apertus a donné à la place.`,
-			summary: (from: number, named: number, right: string) =>
-				`Les joueurs venaient de ${from} cantons. Apertus n'en a cité que ${named}, et a trouvé le bon canton ${right} du temps.`,
-			tooltip: (name: string, from: number, named: number) => `${name} : ${from} personnes d'ici, Apertus a dit ici ${named} fois`,
-			fewer: "moins de personnes",
-			more: "plus de personnes",
-			guess: "Cantons cités par Apertus, avec le nombre de fois",
-			border: "Frontière linguistique entre cantons (selon la langue officielle principale)",
-			misses: "Confusions les plus fréquentes",
-			finding: (name: string, n: number, total: number) => `Apertus répond « ${name} » pour ${n} locuteurs sur ${total}`,
-		},
+		mixups: (game: string) => `Lignes : où Apertus a placé des joueurs d'un autre canton (${game})`,
 		lensesTitle: "Un test par jeu",
 		lens: {
 			impostor: "passée pour humaine",
@@ -535,7 +519,6 @@ export const fr: Messages = {
 		nailedTitle: "Là où elle a vu juste",
 		representationTitle: "Qui cartographie ?",
 		gridTitle: "Cantons × domaines",
-		liveTitle: "En direct",
 		download: "Télécharger le jeu de données ouvert",
 		licence: "Données publiées sous licence CC BY-SA 4.0.",
 		explorer: "Explorer les données",
@@ -578,7 +561,6 @@ export const fr: Messages = {
 			game: (best: string, worst: string) => `Test le plus facile : ${best}. Le plus dur : ${worst}`,
 		},
 		knowledgeTitle: "Ce qu'Apertus sait",
-		tapCanton: "Touchez un canton pour voir chaque domaine.",
 		thin: (n: number) => `* moins de ${n} manches pour l'instant, à lire avec prudence.`,
 		representationTop: (name: string) => `Le plus de joueurs pour sa taille : ${name}`,
 		representationMissing: (k: number) =>

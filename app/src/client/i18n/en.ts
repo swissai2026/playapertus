@@ -493,26 +493,10 @@ export const en = {
 		slipsEnd: "gets it wrong",
 		knowsEnd: "knows it",
 		mapTitle: "How well Apertus knows each canton",
-		perCapita: "per 100k inhabitants",
 		population: "population",
 		knowsShare: (share: string) => `${share} right`,
-		weakest: "Where it slips most",
-		strongest: "Where it is at home",
 		noData: "No rounds yet. Be the first!",
-		placements: {
-			title: "Where Apertus places people",
-			help: (game: string) =>
-				`${game} rounds: the fill shows where speakers really come from, the lines run to the canton Apertus named instead.`,
-			summary: (from: number, named: number, right: string) =>
-				`Players came from ${from} cantons. Apertus named only ${named}, and got the canton right ${right} of the time.`,
-			tooltip: (name: string, from: number, named: number) => `${name}: ${from} speakers from here, Apertus said here ${named} times`,
-			fewer: "fewer speakers",
-			more: "more speakers",
-			guess: "Cantons Apertus named, with the number of times",
-			border: "Language border between cantons (by main official language)",
-			misses: "Most common mix-ups",
-			finding: (name: string, n: number, total: number) => `Apertus says ${name} for ${n} of ${total} speakers`,
-		},
+		mixups: (game: string) => `Lines: where Apertus placed speakers from another canton (${game})`,
 		lensesTitle: "One test per game",
 		lens: {
 			impostor: "passed as human",
@@ -533,7 +517,6 @@ export const en = {
 		nailedTitle: "Where it nailed it",
 		representationTitle: "Who is mapping?",
 		gridTitle: "Cantons × knowledge areas",
-		liveTitle: "Live",
 		download: "Download the open dataset",
 		licence: "Data published under CC BY-SA 4.0.",
 		explorer: "Explore the data",
@@ -576,7 +559,6 @@ export const en = {
 			game: (best: string, worst: string) => `Easiest test: ${best}. Hardest: ${worst}`,
 		},
 		knowledgeTitle: "What it knows",
-		tapCanton: "Tap a canton to see each knowledge area.",
 		thin: (n: number) => `* fewer than ${n} rounds so far, read with care.`,
 		representationTop: (name: string) => `${name} plays most for its size`,
 		representationMissing: (k: number) =>

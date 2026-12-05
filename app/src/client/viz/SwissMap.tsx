@@ -131,8 +131,8 @@ export interface SwissMapProps {
 	onSelect?: (code: CantonCode) => void;
 	selected?: CantonCode | null;
 	pins?: MapPin[];
-	/** Lines between two points, e.g. a guess and the truth. */
-	links?: { from: [number, number]; to: [number, number]; tone: MapPin["tone"]; width?: number }[];
+	/** Lines between two points, e.g. a guess and the truth. An arc bends to its right, so A to B and B to A stay apart. */
+	links?: { from: [number, number]; to: [number, number]; tone: MapPin["tone"]; width?: number; arc?: boolean; opacity?: number }[];
 	labels?: boolean;
 	/** Draw the borders between language regions (by each canton's main official language). */
 	languageBorders?: boolean;
@@ -149,6 +149,14 @@ const TONES: Record<MapPin["tone"], string> = {
 	good: "var(--s-good)",
 	ink: "var(--s-ink)",
 };
+
+/** A straight line, or an arc bowed to the right of its direction by a fifth of its length. */
+function linkPath([x1, y1]: [number, number], [x2, y2]: [number, number], arc: boolean): string {
+	if (!arc) return `M${x1} ${y1}L${x2} ${y2}`;
+	const cx = (x1 + x2) / 2 - (y2 - y1) * 0.2;
+	const cy = (y1 + y2) / 2 + (x2 - x1) * 0.2;
+	return `M${x1} ${y1}Q${cx} ${cy} ${x2} ${y2}`;
+}
 
 export function cantonCentroid(code: CantonCode): [number, number] {
 	const s = shapes();
@@ -377,6 +385,22 @@ export function SwissMap({
 						pointerEvents="none"
 					/>
 				)}
+				{links.map((l) => (
+					<motion.path
+						key={`${l.from.join()}-${l.to.join()}`}
+						d={linkPath(l.from, l.to, l.arc ?? false)}
+						fill="none"
+						stroke={TONES[l.tone]}
+						strokeWidth={l.width ?? 4}
+						strokeOpacity={l.opacity}
+						strokeDasharray={l.arc ? undefined : "10 8"}
+						strokeLinecap="round"
+						initial={{ pathLength: 0 }}
+						animate={{ pathLength: 1 }}
+						transition={{ duration: 0.8 }}
+						pointerEvents="none"
+					/>
+				))}
 				{labels && (
 					<g pointerEvents="none" className="font-mono" fontSize={zoomable ? LABEL_PX / scale : 15} fontWeight={700}>
 						{s.cantons.map((c) => {
@@ -399,23 +423,6 @@ export function SwissMap({
 						})}
 					</g>
 				)}
-				{links.map((l) => (
-					<motion.line
-						key={`${l.from.join()}-${l.to.join()}`}
-						x1={l.from[0]}
-						y1={l.from[1]}
-						x2={l.to[0]}
-						y2={l.to[1]}
-						stroke={TONES[l.tone]}
-						strokeWidth={l.width ?? 4}
-						strokeDasharray="10 8"
-						strokeLinecap="round"
-						initial={{ pathLength: 0 }}
-						animate={{ pathLength: 1 }}
-						transition={{ duration: 0.8 }}
-						pointerEvents="none"
-					/>
-				))}
 				{pins.map((p, i) => (
 					<motion.g
 						key={p.id}

@@ -497,26 +497,10 @@ export const it: Messages = {
 		slipsEnd: "sbaglia",
 		knowsEnd: "lo sa",
 		mapTitle: "Quanto Apertus conosce ogni cantone",
-		perCapita: "ogni 100'000 abitanti",
 		population: "popolazione",
 		knowsShare: (share: string) => `${share} giuste`,
-		weakest: "Dove inciampa di più",
-		strongest: "Dove si sente a casa",
 		noData: "Ancora nessun round. Inizia tu!",
-		placements: {
-			title: "Dove Apertus colloca le persone",
-			help: (game: string) =>
-				`Round di «${game}»: il colore mostra da dove vengono davvero le persone, le linee portano al cantone indicato invece da Apertus.`,
-			summary: (from: number, named: number, right: string) =>
-				`I giocatori venivano da ${from} cantoni. Apertus ne ha nominati solo ${named} e ha indovinato il cantone nel ${right} dei casi.`,
-			tooltip: (name: string, from: number, named: number) => `${name}: ${from} persone da qui, Apertus ha detto qui ${named} volte`,
-			fewer: "meno persone",
-			more: "più persone",
-			guess: "Cantoni nominati da Apertus, con il numero di volte",
-			border: "Confine linguistico tra cantoni (secondo la lingua ufficiale principale)",
-			misses: "Confusioni più frequenti",
-			finding: (name: string, n: number, total: number) => `Apertus dice «${name}» per ${n} parlanti su ${total}`,
-		},
+		mixups: (game: string) => `Linee: dove Apertus ha collocato giocatori di un altro cantone (${game})`,
 		lensesTitle: "Un test per gioco",
 		lens: {
 			impostor: "passato per umano",
@@ -537,7 +521,6 @@ export const it: Messages = {
 		nailedTitle: "Dove ci ha preso in pieno",
 		representationTitle: "Chi sta mappando?",
 		gridTitle: "Cantoni × ambiti di conoscenza",
-		liveTitle: "Dal vivo",
 		download: "Scarica il dataset aperto",
 		licence: "Dati pubblicati con licenza CC BY-SA 4.0.",
 		explorer: "Esplora i dati",
@@ -580,7 +563,6 @@ export const it: Messages = {
 			game: (best: string, worst: string) => `Prova più facile: ${best}. Più dura: ${worst}`,
 		},
 		knowledgeTitle: "Cosa sa Apertus",
-		tapCanton: "Tocca un cantone per vedere ogni ambito.",
 		thin: (n: number) => `* meno di ${n} round finora, da leggere con cautela.`,
 		representationTop: (name: string) => `Più giocatori in proporzione: ${name}`,
 		representationMissing: (k: number) =>

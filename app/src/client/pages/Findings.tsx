@@ -1,6 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
-import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 import type { EvidenceStory, FindingsData, Lens } from "../../shared/api";
 import { CANTONS, type CantonCode, canton } from "../../shared/cantons";
@@ -8,11 +7,11 @@ import { TOPICS } from "../../shared/evidence";
 import { GAMES } from "../../shared/games";
 import { ROUND_LEVELS } from "../../shared/levels";
 import { pick } from "../../shared/locale";
-import { isModel, MODEL_IDS, MODELS, modelLabel } from "../../shared/models";
+import { isModel, MODEL_IDS, MODELS, type ModelId, modelLabel } from "../../shared/models";
 import { Art } from "../art/scenes";
 import { GameIcon } from "../games/icons";
 import { useCantonName, useFormat, useLocale, useT } from "../i18n";
-import { usePulse } from "../lib/pulse";
+import { useLiveFindings } from "../lib/pulse";
 import { findingsQuery } from "../lib/queries";
 import { Button, Card, Chip, cx, DOT, Segmented, Spinner } from "../ui/core";
 import { Icon } from "../ui/icons";
@@ -33,17 +32,29 @@ import {
 import { StoryCard } from "../viz/EvidenceStory";
 import { Explorer } from "../viz/Explorer";
 import { Leaderboard } from "../viz/Leaderboard";
-import { Placements } from "../viz/Placements";
-import { SwissMap } from "../viz/SwissMap";
+import { cantonCentroid, SwissMap } from "../viz/SwissMap";
 
 export default function FindingsPage() {
 	const t = useT();
-	const findings = useQuery(findingsQuery);
+	const [model, setModel] = useState<ModelId | null>(null);
+	const findings = useQuery(findingsQuery(model));
+	// The comparison always covers every model, so it lists the ones with rounds whatever is picked.
+	const models = MODEL_IDS.filter((m) => findings.data?.compare.some((c) => c.model === m));
 	return (
 		<Shell>
 			<header className="mb-6">
 				<h1 className="text-5xl sm:text-6xl">{t.findings.title}</h1>
 				<p className="mt-3 max-w-2xl text-lg text-muted">{t.findings.subtitle}</p>
+				{models.length > 1 && (
+					<div className="mt-5">
+						<Segmented
+							label={t.party.model}
+							value={model ?? "all"}
+							onChange={(v) => setModel(v === "all" ? null : v)}
+							options={[{ value: "all", label: t.findings.compare.allModels }, ...models.map((m) => ({ value: m, label: shortModel(m) }))]}
+						/>
+					</div>
+				)}
 			</header>
 			{findings.isLoading && (
 				<div className="grid place-items-center gap-3 py-20 text-accent-ink" role="status">
@@ -64,6 +75,12 @@ export default function FindingsPage() {
 	);
 }
 
+/** A model as its version and size, e.g. "v1.5 · 70B". */
+function shortModel(m: string): string {
+	const known = MODELS.find((x) => x.id === m);
+	return known ? `${known.version} · ${known.size}` : modelLabel(m);
+}
+
 /** Fewest rounds behind any number the page states as a finding. */
 const MIN_SAMPLE = 10;
 
@@ -77,7 +94,7 @@ function spread<T extends { score: number; n: number }>(rows: T[]): { low: T; hi
 
 function FindingsBody({ data }: { data: FindingsData }) {
 	const t = useT();
-	const [selected, setSelected] = useState<CantonCode | null>(null);
+	useLiveFindings();
 	if (data.totals.rounds === 0) {
 		return (
 			<Card className="p-10 text-center">
@@ -91,27 +108,15 @@ function FindingsBody({ data }: { data: FindingsData }) {
 	}
 	return (
 		<div className="space-y-6">
-			<div className="grid grid-cols-1 gap-6 lg:grid-cols-[3fr_2fr]">
-				<CantonMap data={data} selected={selected} onSelect={setSelected} />
-				<div className="space-y-6">
-					<Totals data={data} />
-					<CantonPanel data={data} selected={selected} onSelect={setSelected} />
-					<LiveFeed />
-				</div>
-			</div>
+			<Totals data={data} />
+
+			<CantonMap data={data} />
 
 			<Knowledge data={data} />
 
 			<Lenses lenses={data.lenses} />
 
 			<StoryWall title={t.findings.slipsTitle} items={data.slips} />
-
-			<Placements placements={data.placements} />
-
-			<div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-				<ModelsCompared data={data} />
-				<Representation data={data} />
-			</div>
 
 			<MoreNumbers data={data} />
 
@@ -142,7 +147,7 @@ function Totals({ data }: { data: FindingsData }) {
 		<ul className="grid grid-cols-3 gap-3">
 			{tiles.map((x) => (
 				<li key={x.key} className="card flex flex-col justify-between gap-1 p-3 sm:p-4">
-					<span className="display text-2xl tabular-nums sm:text-4xl" style={{ color: x.color }}>
+					<span className="display text-2xl tabular-nums sm:text-5xl" style={{ color: x.color }}>
 						{x.value}
 					</span>
 					<span className="label leading-tight">{x.label}</span>
@@ -152,47 +157,47 @@ function Totals({ data }: { data: FindingsData }) {
 	);
 }
 
-interface Selection {
-	selected: CantonCode | null;
-	onSelect: (code: CantonCode | null) => void;
-}
+/** Mix-up lines on the map: the heaviest ones only, so the map stays readable. */
+const MAX_LINKS = 12;
 
-function CantonMap({ data, selected, onSelect }: { data: FindingsData } & Selection) {
+/**
+ * One map for the whole story: each canton coloured by how often Apertus gets it right, with arcs from where
+ * speakers live to the canton Apertus placed them in instead.
+ */
+function CantonMap({ data }: { data: FindingsData }) {
 	const cantonName = useCantonName();
 	const t = useT();
 	const f = useFormat();
-	const [metric, setMetric] = useState<"score" | "volume">("score");
+	const locale = useLocale();
 	const by = new Map(data.byCanton.map((d) => [d.canton, d]));
-	const perCapita = (code: CantonCode) => ((by.get(code)?.n ?? 0) / canton(code).population) * 100_000;
-	const maxPer = Math.max(0.0001, ...CANTONS.map((c) => perCapita(c.code)));
 	const s = spread(data.byCanton);
+	const misses = data.placements
+		.filter((p) => p.from !== p.to)
+		.sort((a, b) => b.n - a.n)
+		.slice(0, MAX_LINKS);
+	const heaviest = misses[0]?.n ?? 1;
 	return (
 		<ChartCard
 			eyebrow={t.findings.mapTitle}
 			title={s ? t.findings.finding.canton(cantonName(s.high.canton), cantonName(s.low.canton)) : t.findings.mapTitle}
 		>
-			<div className="mb-3">
-				<Segmented
-					label={t.findings.mapTitle}
-					value={metric}
-					onChange={setMetric}
-					options={[
-						{ value: "score", label: t.findings.knows },
-						{ value: "volume", label: t.findings.perCapita },
-					]}
-				/>
-			</div>
 			<SwissMap
 				ariaLabel={t.findings.mapTitle}
+				className="mx-auto max-w-3xl"
 				labels
-				zoomable
-				selected={selected}
-				onSelect={(c) => onSelect(c === selected ? null : c)}
 				fill={(code) => {
 					const d = by.get(code);
-					if (!d) return null;
-					return metric === "score" ? knowledge(d.score) : seq(perCapita(code) / maxPer);
+					return d ? knowledge(d.score) : null;
 				}}
+				links={misses.map((p) => ({
+					from: cantonCentroid(p.from),
+					to: cantonCentroid(p.to),
+					tone: "ink" as const,
+					width: 1.5 + 3.5 * (p.n / heaviest),
+					opacity: 0.55,
+					arc: true,
+				}))}
+				pins={[...new Set(misses.map((p) => p.to))].map((code) => ({ id: code, at: cantonCentroid(code), tone: "ink" as const, size: 6 }))}
 				tooltip={(code) => {
 					const d = by.get(code);
 					return (
@@ -205,141 +210,17 @@ function CantonMap({ data, selected, onSelect }: { data: FindingsData } & Select
 					);
 				}}
 			/>
-			{metric === "score" ? (
-				<ScaleLegend stops={KNOWLEDGE_STOPS} left={t.findings.slipsEnd} right={t.findings.knowsEnd} />
-			) : (
-				<ScaleLegend stops={[seq(0), seq(1)]} left="0" right={f.number(Math.round(maxPer * 10) / 10)} />
-			)}
-		</ChartCard>
-	);
-}
-
-/** Beside the map: the selected canton up close, or the cantons with enough rounds where Apertus is weakest and strongest. */
-function CantonPanel({ data, selected, onSelect }: { data: FindingsData } & Selection) {
-	const cantonName = useCantonName();
-	const t = useT();
-	const f = useFormat();
-	if (selected) {
-		const d = data.byCanton.find((c) => c.canton === selected);
-		const topics = data.cantonTopic.filter((c) => c.canton === selected).sort((a, b) => a.score - b.score);
-		return (
-			<ChartCard
-				title={
-					<span className="flex items-center gap-2">
-						<Chip tone="accent">{selected}</Chip> {cantonName(selected)}
-					</span>
-				}
-				help={`${f.number(canton(selected).population)} ${t.findings.population}`}
-			>
-				<AnimatePresence mode="wait">
-					<motion.div key={selected} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="space-y-4">
-						{d ? (
-							<>
-								<p className="display text-4xl" style={{ color: d.score < 0.5 ? "var(--s-bad)" : "var(--s-bot)" }}>
-									{t.findings.knowsShare(f.percent(d.score))}
-									<span className="ml-2 align-middle font-body text-base text-muted">
-										{d.n} {t.findings.rounds}
-									</span>
-								</p>
-								<Bars
-									data={topics.map((c) => ({
-										key: c.topic,
-										label: t.topic[c.topic] ?? c.topic,
-										value: c.score,
-										display: f.percent(c.score),
-										color: knowledge(c.score),
-										tooltip: `${c.n} ${t.findings.rounds}`,
-									}))}
-									max={1}
-								/>
-							</>
-						) : (
-							<p className="text-muted">{t.findings.noData}</p>
-						)}
-						<Button variant="ghost" size="sm" onClick={() => onSelect(null)}>
-							<Icon name="close" className="size-4" /> {t.common.close}
-						</Button>
-					</motion.div>
-				</AnimatePresence>
-			</ChartCard>
-		);
-	}
-	const ranked = data.byCanton.filter((c) => c.n >= MIN_SAMPLE).sort((a, b) => a.score - b.score);
-	const listed = Math.min(rowsFor(4, 3), Math.floor(ranked.length / 2));
-	const row = (c: (typeof ranked)[number]) => (
-		<li key={c.canton}>
-			<button
-				type="button"
-				className="flex min-h-11 w-full items-center gap-3 rounded-control px-2 text-left hover:bg-raised"
-				onClick={() => onSelect(c.canton)}
-			>
-				<span className="size-4 shrink-0 rounded-[4px]" style={{ background: knowledge(c.score) }} />
-				<span className="flex-1 truncate">{cantonName(c.canton)}</span>
-				<span className="font-mono text-sm tabular-nums">{f.percent(c.score)}</span>
-			</button>
-		</li>
-	);
-	return (
-		<ChartCard title={t.findings.weakest} help={t.findings.tapCanton}>
-			{listed === 0 ? (
-				<p className="text-muted">{t.findings.compare.notEnough}</p>
-			) : (
-				<>
-					<ul>{ranked.slice(0, listed).map(row)}</ul>
-					<h3 className="mt-5 mb-1 text-lg">{t.findings.strongest}</h3>
-					<ul>{ranked.slice(-listed).reverse().map(row)}</ul>
-				</>
-			)}
-		</ChartCard>
-	);
-}
-
-/** New rounds as they are played; hidden until the first one arrives. */
-function LiveFeed() {
-	const t = useT();
-	const f = useFormat();
-	const locale = useLocale();
-	const items = usePulse().slice(0, 4);
-	if (items.length === 0) return null;
-	return (
-		<ChartCard
-			title={
-				<span className="flex items-center gap-2">
-					<span className="relative flex size-2.5">
-						<span className="absolute inline-flex size-full animate-ping rounded-full bg-good opacity-75" />
-						<span className="relative inline-flex size-2.5 rounded-full bg-good" />
-					</span>
-					{t.findings.liveTitle}
-				</span>
-			}
-		>
-			<ul className="space-y-3">
-				<AnimatePresence initial={false}>
-					{items.map((e) => (
-						<motion.li
-							key={e.id}
-							layout
-							initial={{ opacity: 0, x: 30, scale: 0.9 }}
-							animate={{ opacity: 1, x: 0, scale: 1 }}
-							className="flex gap-3 text-sm"
-						>
-							<GameIcon game={e.game} className="size-8 shrink-0" />
-							<div className="min-w-0">
-								<div className="truncate font-semibold">“{e.modelOutput}”</div>
-								<div className="text-muted text-xs">
-									{pick(GAMES[e.game].name, locale)}
-									{DOT}
-									{e.canton ?? "CH"}
-									{DOT}
-									{t.outcome[e.outcome] ?? e.outcome}
-									{DOT}
-									{f.relative(e.createdAt)}
-								</div>
-							</div>
-						</motion.li>
-					))}
-				</AnimatePresence>
-			</ul>
+			<div className="mt-3 flex flex-wrap items-center gap-x-8 gap-y-2">
+				<ScaleLegend stops={KNOWLEDGE_STOPS} left={t.findings.slipsEnd} right={t.findings.knowsEnd} className="min-w-64 flex-1" />
+				{misses.length > 0 && (
+					<p className="flex items-center gap-2 text-muted text-xs">
+						<svg className="h-3 w-6 shrink-0" viewBox="0 0 24 12" aria-hidden>
+							<path d="M2 10Q12 0 22 10" fill="none" stroke="var(--s-ink)" strokeWidth="2.5" strokeLinecap="round" />
+						</svg>
+						{t.findings.mixups(pick(GAMES.wherefrom.name, locale))}
+					</p>
+				)}
+			</div>
 		</ChartCard>
 	);
 }
@@ -463,13 +344,9 @@ function ModelsCompared({ data }: { data: FindingsData }) {
 	const seen = new Set(data.compare.map((c) => c.model));
 	const models = [...MODEL_IDS.filter((m) => seen.has(m)), ...[...seen].filter((m) => !isModel(m))];
 	if (models.length === 0) return null;
-	const short = (m: string) => {
-		const known = MODELS.find((x) => x.id === m);
-		return known ? `${known.version} · ${known.size}` : modelLabel(m);
-	};
 	const rows = [
 		...(models.length > 1 ? [{ key: "all", label: t.findings.compare.allModels, cells: data.byLevel }] : []),
-		...models.map((m) => ({ key: m, label: short(m), cells: data.compare.filter((c) => c.model === m) })),
+		...models.map((m) => ({ key: m, label: shortModel(m), cells: data.compare.filter((c) => c.model === m) })),
 	];
 	const leaders = ROUND_LEVELS.map((l) => {
 		const solid = data.compare.filter((c) => c.level === l && c.n >= MIN_SAMPLE).sort((a, b) => b.score - a.score);
@@ -627,6 +504,10 @@ function MoreNumbers({ data }: { data: FindingsData }) {
 						/>
 						<ScaleLegend stops={KNOWLEDGE_STOPS} left={t.findings.slipsEnd} right={t.findings.knowsEnd} />
 					</ChartCard>
+					<div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+						<ModelsCompared data={data} />
+						<Representation data={data} />
+					</div>
 					<ChartCard title={t.findings.gridTitle} help={t.findings.gridHelp}>
 						<CantonTopicGrid data={data} />
 					</ChartCard>

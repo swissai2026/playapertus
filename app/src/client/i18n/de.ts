@@ -504,26 +504,10 @@ export const de: Messages = {
 		slipsEnd: "liegt daneben",
 		knowsEnd: "weiss es",
 		mapTitle: "Wie gut Apertus jeden Kanton kennt",
-		perCapita: "pro 100'000 Einwohner:innen",
 		population: "Bevölkerung",
 		knowsShare: (share: string) => `${share} richtig`,
-		weakest: "Wo sie am meisten danebenliegt",
-		strongest: "Wo sie zu Hause ist",
 		noData: "Noch keine Runden. Sei die erste Person!",
-		placements: {
-			title: "Wo Apertus die Leute verortet",
-			help: (game: string) =>
-				`Runden von «${game}»: Die Farbe zeigt, woher die Leute wirklich kommen, die Linien führen zum Kanton, den Apertus stattdessen nannte.`,
-			summary: (from: number, named: number, right: string) =>
-				`Die Spielenden kamen aus ${from} Kantonen. Apertus nannte nur ${named} und traf den Kanton in ${right} der Fälle.`,
-			tooltip: (name: string, from: number, named: number) => `${name}: ${from} Leute von hier, Apertus sagte ${named}-mal hier`,
-			fewer: "weniger Leute",
-			more: "mehr Leute",
-			guess: "Von Apertus genannte Kantone, mit Anzahl",
-			border: "Sprachgrenze zwischen Kantonen (nach wichtigster Amtssprache)",
-			misses: "Häufigste Verwechslungen",
-			finding: (name: string, n: number, total: number) => `Apertus tippt bei ${n} von ${total} Sprechenden auf ${name}`,
-		},
+		mixups: (game: string) => `Linien: wohin Apertus Leute aus einem anderen Kanton verortet hat (${game})`,
 		lensesTitle: "Ein Test pro Spiel",
 		lens: {
 			impostor: "als Mensch durchgegangen",
@@ -544,7 +528,6 @@ export const de: Messages = {
 		nailedTitle: "Wo sie es genau traf",
 		representationTitle: "Wer kartiert mit?",
 		gridTitle: "Kantone × Wissensbereiche",
-		liveTitle: "Live",
 		download: "Offenen Datensatz herunterladen",
 		licence: "Daten veröffentlicht unter CC BY-SA 4.0.",
 		explorer: "Daten erkunden",
@@ -587,7 +570,6 @@ export const de: Messages = {
 			game: (best: string, worst: string) => `Leichtester Test: ${best}. Härtester: ${worst}`,
 		},
 		knowledgeTitle: "Was Apertus weiss",
-		tapCanton: "Tippe auf einen Kanton, um jeden Wissensbereich zu sehen.",
 		thin: (n: number) => `* bisher weniger als ${n} Runden, mit Vorsicht lesen.`,
 		representationTop: (name: string) => `Im Verhältnis am meisten Spielende: ${name}`,
 		representationMissing: (k: number) =>

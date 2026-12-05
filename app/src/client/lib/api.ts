@@ -29,7 +29,7 @@ export const api = {
 	daily: () => request<DailyState>("/api/daily"),
 	answerDaily: (choice: string) => post<DailyState>("/api/daily", { choice }),
 	rounds: () => request<{ rounds: number }>("/api/rounds"),
-	findings: () => request<FindingsData>("/api/findings"),
+	findings: (model: string | null) => request<FindingsData>(model ? `/api/findings?model=${encodeURIComponent(model)}` : "/api/findings"),
 	leaderboard: () => request<Leaderboard>("/api/leaderboard"),
 	profile: (handle: string) => request<PublicProfile>(`/api/u/${handle}`),
 	async report(handle: string): Promise<void> {

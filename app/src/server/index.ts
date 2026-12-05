@@ -83,7 +83,9 @@ async function api(request: Request, env: Env, ctx: ExecutionContext, path: stri
 		return state ? Response.json(state, { headers }) : new Response("bad request", { status: 400, headers });
 	}
 	if (path === "/api/findings" && request.method === "GET") {
-		return Response.json(await findings(env.DB), { headers: { "Cache-Control": "no-store" } });
+		return Response.json(await findings(env.DB, new URL(request.url).searchParams.get("model")), {
+			headers: { "Cache-Control": "no-store" },
+		});
 	}
 	if (path === "/api/rounds" && request.method === "GET") {
 		return Response.json({ rounds: await realRounds(env.DB) }, { headers: { "Cache-Control": "no-store" } });

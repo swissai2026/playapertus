@@ -12,6 +12,7 @@ import type {
 	PublicProfile,
 } from "../../shared/api";
 import { HANDLE_HOLD_MS } from "../../shared/handle";
+import { isModel } from "../../shared/models";
 import { SEED_SOURCES } from "../content";
 
 async function all<T>(d1: D1Database, query: string, ...params: unknown[]): Promise<T[]> {
@@ -49,9 +50,13 @@ export async function realRounds(d1: D1Database): Promise<number> {
 	return row?.n ?? 0;
 }
 
-/** Everything the findings page shows, over every round played and simulated. */
-export async function findings(d1: D1Database): Promise<FindingsData> {
-	const evidence = `(SELECT * FROM evidence WHERE ${NOT_TRAP}) AS evidence`;
+/**
+ * Everything the findings page shows, over every round played and simulated, optionally for one model.
+ * The model is whitelisted before it reaches the SQL; the model comparison always covers every model.
+ */
+export async function findings(d1: D1Database, model: string | null = null): Promise<FindingsData> {
+	const every = `(SELECT * FROM evidence WHERE ${NOT_TRAP}) AS evidence`;
+	const evidence = model && isModel(model) ? `(SELECT * FROM evidence WHERE ${NOT_TRAP} AND model = '${model}') AS evidence` : every;
 	const [
 		totals,
 		byCanton,
@@ -106,10 +111,10 @@ export async function findings(d1: D1Database): Promise<FindingsData> {
 			d1,
 			`SELECT model, COUNT(*) AS n, AVG(score) AS score, MIN(created_at) AS first FROM ${evidence} GROUP BY model ORDER BY first`,
 		),
-		all<FindingsData["byLevel"][number]>(d1, `SELECT level, COUNT(*) AS n, AVG(score) AS score FROM ${evidence} GROUP BY level`),
+		all<FindingsData["byLevel"][number]>(d1, `SELECT level, COUNT(*) AS n, AVG(score) AS score FROM ${every} GROUP BY level`),
 		all<FindingsData["compare"][number]>(
 			d1,
-			`SELECT model, level, COUNT(*) AS n, AVG(score) AS score, MIN(created_at) AS first FROM ${evidence}
+			`SELECT model, level, COUNT(*) AS n, AVG(score) AS score, MIN(created_at) AS first FROM ${every}
 			 GROUP BY model, level ORDER BY first`,
 		),
 		all<FindingsData["timeline"][number]>(
