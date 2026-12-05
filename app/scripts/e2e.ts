@@ -62,7 +62,7 @@ if (args.has("screen")) {
 }
 
 // The browser must join first so it hosts; bots otherwise race it and one of them hosts.
-const startButton = page.getByRole("button", { name: new RegExp(`^${t.party.start}`) }).last();
+const startButton = page.getByRole("button", { name: new RegExp(`^${t.party.start}`, "i") }).last();
 await startButton.waitFor({ timeout: 30_000 });
 
 const botProcess = spawn(
