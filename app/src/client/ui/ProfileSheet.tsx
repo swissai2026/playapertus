@@ -9,9 +9,21 @@ import { Avatar } from "./Avatar";
 import { CantonPicker } from "./CantonPicker";
 import { Button, Input, Label, MultiSelect, Segmented, Toggle } from "./core";
 import { Sheet } from "./feedback";
+import { SoundControls } from "./Shell";
 
 /** Name, canton, language and consent. `code` names the party the player is about to join. */
-export function ProfileSheet({ open, onClose, code }: { open: boolean; onClose: () => void; code?: string }) {
+export function ProfileSheet({
+	open,
+	onClose,
+	code,
+	sound: withSound = false,
+}: {
+	open: boolean;
+	onClose: () => void;
+	code?: string;
+	/** Also offer sound and music, for a player in the middle of a party. */
+	sound?: boolean;
+}) {
 	const t = useT();
 	const initial = getSettings();
 	const locale = useSettings((s) => s.locale);
@@ -105,6 +117,7 @@ export function ProfileSheet({ open, onClose, code }: { open: boolean; onClose: 
 					<p className="mb-2 text-muted text-sm">{t.profile.cantonHelp}</p>
 					<CantonPicker value={canton} onChange={setCanton} noneLabel={t.profile.noCanton} />
 				</div>
+				{withSound && <SoundControls />}
 				<div className="sticky -bottom-6 z-10 -mx-6 -mb-6 bg-surface px-6 pt-3 pb-6">
 					<Button type="submit" size="lg" className="w-full" cue={null}>
 						{t.profile.save}

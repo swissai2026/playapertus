@@ -152,7 +152,6 @@ function SettingsIcon() {
 export function SettingsSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
 	const t = useT();
 	const settings = useSettings();
-	const musicOn = useMusicOn();
 	return (
 		<Sheet open={open} onClose={onClose} title={t.nav.settings}>
 			<div className="space-y-6">
@@ -194,28 +193,7 @@ export function SettingsSheet({ open, onClose }: { open: boolean; onClose: () =>
 						help={t.profile.shareHelp}
 					/>
 				</section>
-				<section className="grid grid-cols-[max-content_minmax(0,1fr)] items-center gap-x-4 gap-y-3">
-					<Toggle
-						on={settings.sound}
-						icon={settings.sound ? "sound" : "mute"}
-						label={t.nav.sound}
-						onChange={(sound) => updateSettings({ sound })}
-					/>
-					<Volume
-						label={t.nav.soundVolume}
-						value={settings.soundVolume}
-						disabled={!settings.sound}
-						onChange={(soundVolume) => updateSettings({ soundVolume })}
-						onCommit={() => sound.play("pop")}
-					/>
-					<Toggle on={musicOn} icon="music" label={t.nav.music} onChange={setMusic} />
-					<Volume
-						label={t.nav.musicVolume}
-						value={settings.musicVolume}
-						disabled={!musicOn}
-						onChange={(musicVolume) => updateSettings({ musicVolume })}
-					/>
-				</section>
+				<SoundControls />
 				<div className="sticky -bottom-6 z-10 -mx-6 -mb-6 bg-surface px-6 pt-3 pb-6">
 					<Button size="lg" className="w-full" cue={null} onClick={onClose}>
 						{t.common.done}
@@ -223,6 +201,37 @@ export function SettingsSheet({ open, onClose }: { open: boolean; onClose: () =>
 				</div>
 			</div>
 		</Sheet>
+	);
+}
+
+/** Sound effects and music, each with its volume. */
+export function SoundControls() {
+	const t = useT();
+	const settings = useSettings();
+	const musicOn = useMusicOn();
+	return (
+		<section className="grid grid-cols-[max-content_minmax(0,1fr)] items-center gap-x-4 gap-y-3">
+			<Toggle
+				on={settings.sound}
+				icon={settings.sound ? "sound" : "mute"}
+				label={t.nav.sound}
+				onChange={(sound) => updateSettings({ sound })}
+			/>
+			<Volume
+				label={t.nav.soundVolume}
+				value={settings.soundVolume}
+				disabled={!settings.sound}
+				onChange={(soundVolume) => updateSettings({ soundVolume })}
+				onCommit={() => sound.play("pop")}
+			/>
+			<Toggle on={musicOn} icon="music" label={t.nav.music} onChange={setMusic} />
+			<Volume
+				label={t.nav.musicVolume}
+				value={settings.musicVolume}
+				disabled={!musicOn}
+				onChange={(musicVolume) => updateSettings({ musicVolume })}
+			/>
+		</section>
 	);
 }
 

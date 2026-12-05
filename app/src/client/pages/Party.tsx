@@ -28,7 +28,7 @@ import { CountUp, QrCode, Toast } from "../ui/feedback";
 import { Icon } from "../ui/icons";
 import { Logo } from "../ui/Logo";
 import { ProfileSheet } from "../ui/ProfileSheet";
-import { SettingsSheet, Shell } from "../ui/Shell";
+import { Shell } from "../ui/Shell";
 
 const route = getRouteApi("/p/$code");
 
@@ -251,7 +251,6 @@ function StageContent({ room, party, me, screen }: { room: RoomView; party: Part
 
 function PhoneLayout({ room, party, me }: { room: RoomView; party: PartyHandle; me: PlayerView | null }) {
 	const t = useT();
-	const [settings, setSettings] = useState(false);
 	const [profile, setProfile] = useState(false);
 	const laptop = useMedia("(min-width: 64rem)");
 	const docked = room.stage.kind === "game" || room.stage.kind === "podium";
@@ -284,21 +283,12 @@ function PhoneLayout({ room, party, me }: { room: RoomView; party: PartyHandle; 
 							<Avatar id={me.id} name={me.name} size={36} />
 						</button>
 					)}
-					<button
-						type="button"
-						className="btn btn-plain min-w-11 px-2.5 py-2 text-sm"
-						onClick={() => setSettings(true)}
-						aria-label={t.nav.settings}
-					>
-						<Icon name="settings" />
-					</button>
 				</header>
 				<Swap id={stageKey(room)} className="flex-1">
 					<StageContent room={room} party={party} me={me} screen={false} />
 				</Swap>
 				{docked && <ReactionDock party={party} />}
-				<SettingsSheet open={settings} onClose={() => setSettings(false)} />
-				<ProfileSheet open={profile} onClose={() => setProfile(false)} />
+				<ProfileSheet open={profile} onClose={() => setProfile(false)} sound />
 			</div>
 			{laptop && (
 				<aside className="sticky top-3 space-y-4 self-start pt-16">
