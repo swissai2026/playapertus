@@ -59,7 +59,6 @@ export async function realRounds(d1: D1Database): Promise<number> {
 }
 
 /** Both filters are whitelisted before they reach the SQL: a level is one of three words, a model one of the known ids. */
-
 export async function atlas(d1: D1Database, scope: Scope, filter: AtlasFilter = {}): Promise<AtlasData> {
 	const src = sources(scope);
 	const level = filter.level && (ROUND_LEVELS as readonly string[]).includes(filter.level) ? filter.level : null;
@@ -144,7 +143,14 @@ export async function atlas(d1: D1Database, scope: Scope, filter: AtlasFilter = 
 		),
 		all<StoryRow>(d1, `SELECT ${STORY} FROM ${evidence} WHERE score < 0.5 ORDER BY reactions DESC, created_at DESC LIMIT 18`),
 		all<StoryRow>(d1, `SELECT ${STORY} FROM ${evidence} WHERE score >= 0.8 ORDER BY reactions DESC, created_at DESC LIMIT 9`),
-		all<AtlasData["contributors"][number]>(d1, `SELECT canton, COUNT(*) AS n FROM ${players} WHERE canton IS NOT NULL GROUP BY canton`),
+		all<AtlasData["contributors"][number]>(
+			d1,
+			`SELECT canton, COUNT(*) AS n FROM ${players} WHERE canton IS NOT NULL${
+				level || model
+					? ` AND id IN (SELECT player_id FROM contributions WHERE evidence_id IN (SELECT id FROM evidence WHERE ${chosen}))`
+					: ""
+			} GROUP BY canton`,
+		),
 		all<AtlasData["cantonTopic"][number]>(
 			d1,
 			`SELECT canton, topic, COUNT(*) AS n, AVG(score) AS score FROM ${evidence} WHERE canton IS NOT NULL GROUP BY canton, topic`,
