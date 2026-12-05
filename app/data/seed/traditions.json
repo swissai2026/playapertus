@@ -13,7 +13,8 @@
     "kind": "festival",
     "blurb_en": "Starting at 4 a.m. on the Monday after Ash Wednesday, masked cliques march through Basel with piccolos and drums for exactly 72 hours.",
     "source": "https://www.lebendige-traditionen.ch/de/basler-fasnacht",
-    "licence": "Original summary (no source text copied); facts from source, © BAK, no open licence"
+    "licence": "Original summary (no source text copied); facts from source, © BAK, no open licence",
+    "reviewed": false
   },
   {
     "id": "trad-escalade",
@@ -29,7 +30,8 @@
     "kind": "festival",
     "blurb_en": "Geneva celebrates repelling the Savoyard night attack of 1602, and the youngest and oldest at the table smash a chocolate cauldron together.",
     "source": "https://www.lebendige-traditionen.ch/de/lescalade",
-    "licence": "Original summary (no source text copied); facts from source, © BAK, no open licence"
+    "licence": "Original summary (no source text copied); facts from source, © BAK, no open licence",
+    "reviewed": false
   },
   {
     "id": "trad-sechselaeuten",
@@ -45,7 +47,8 @@
     "kind": "festival",
     "blurb_en": "Zurich's guilds parade in spring and then burn the Böögg, a snowman effigy whose exploding head is said to forecast the summer.",
     "source": "https://www.lebendige-traditionen.ch/de/sechselaeuten",
-    "licence": "Original summary (no source text copied); facts from source, © BAK, no open licence"
+    "licence": "Original summary (no source text copied); facts from source, © BAK, no open licence",
+    "reviewed": false
   },
   {
     "id": "trad-fondue",
@@ -66,7 +69,8 @@
     "kind": "food",
     "blurb_en": "Melted cheese in a shared caquelon, eaten with bread on long forks, with its own rules about who loses their bread.",
     "source": "https://www.lebendige-traditionen.ch/de/fondue-als-mahlzeit",
-    "licence": "Original summary (no source text copied); facts from source, © BAK, no open licence"
+    "licence": "Original summary (no source text copied); facts from source, © BAK, no open licence",
+    "reviewed": false
   },
   {
     "id": "trad-raclette",
@@ -82,7 +86,8 @@
     "kind": "food",
     "blurb_en": "Valais cheese wheels are halved and melted by the fire, then scraped onto potatoes, a social ritual as much as a dish.",
     "source": "https://www.lebendige-traditionen.ch/de/raclette-als-gesellschaftliche-praxis",
-    "licence": "Original summary (no source text copied); facts from source, © BAK, no open licence"
+    "licence": "Original summary (no source text copied); facts from source, © BAK, no open licence",
+    "reviewed": false
   },
   {
     "id": "trad-tschaeggaettae",
@@ -98,7 +103,8 @@
     "kind": "custom",
     "blurb_en": "In the Lötschental, young men in carved wooden masks and sheepskins roam the villages in the weeks before Lent.",
     "source": "https://www.lebendige-traditionen.ch/de/tschaeggaettae",
-    "licence": "Original summary (no source text copied); facts from source, © BAK, no open licence"
+    "licence": "Original summary (no source text copied); facts from source, © BAK, no open licence",
+    "reviewed": false
   },
   {
     "id": "trad-silvesterchlausen",
@@ -114,7 +120,8 @@
     "kind": "custom",
     "blurb_en": "On 31 December and 13 January, groups of 'Chläuse' with huge bells and headdresses go from farm to farm yodelling wishes for the new year.",
     "source": "https://www.lebendige-traditionen.ch/de/silvesterchlausen",
-    "licence": "Original summary (no source text copied); facts from source, © BAK, no open licence"
+    "licence": "Original summary (no source text copied); facts from source, © BAK, no open licence",
+    "reviewed": false
   },
   {
     "id": "trad-landsgemeinde-gl",
@@ -130,7 +137,8 @@
     "kind": "custom",
     "blurb_en": "Once a year citizens gather in the open air in Glarus and vote on cantonal laws by raising their voting card.",
     "source": "https://www.lebendige-traditionen.ch/de/glarner-landsgemeinde",
-    "licence": "Original summary (no source text copied); facts from source, © BAK, no open licence"
+    "licence": "Original summary (no source text copied); facts from source, © BAK, no open licence",
+    "reviewed": false
   },
   {
     "id": "trad-landsgemeinde-ai",
@@ -146,7 +154,8 @@
     "kind": "custom",
     "blurb_en": "Voters meet on the square in Appenzell each spring to decide cantonal matters by show of hands, men traditionally carrying a sword as voting proof.",
     "source": "https://www.lebendige-traditionen.ch/de/innerrhoder-landsgemeinde",
-    "licence": "Original summary (no source text copied); facts from source, © BAK, no open licence"
+    "licence": "Original summary (no source text copied); facts from source, © BAK, no open licence",
+    "reviewed": false
   },
   {
     "id": "trad-chalandamarz",
@@ -162,7 +171,8 @@
     "kind": "custom",
     "blurb_en": "On 1 March children in the Engadine and other Romansh valleys ring cowbells and sing to chase away winter.",
     "source": "https://www.lebendige-traditionen.ch/de/chalandamarz",
-    "licence": "Original summary (no source text copied); facts from source, © BAK, no open licence"
+    "licence": "Original summary (no source text copied); facts from source, © BAK, no open licence",
+    "reviewed": false
   },
   {
     "id": "trad-vogel-gryff",
@@ -178,7 +188,8 @@
     "kind": "custom",
     "blurb_en": "In January the three honorary societies of Kleinbasel send a griffin, a lion and a wild man dancing through the streets, always with their backs to Grossbasel.",
     "source": "https://www.lebendige-traditionen.ch/de/vogel-gryff",
-    "licence": "Original summary (no source text copied); facts from source, © BAK, no open licence"
+    "licence": "Original summary (no source text copied); facts from source, © BAK, no open licence",
+    "reviewed": false
   },
   {
     "id": "trad-schwingen",
@@ -200,7 +211,8 @@
     "kind": "custom",
     "blurb_en": "Wrestlers in jute shorts grip each other's waistbands in a sawdust ring, and the winner brushes the sawdust off the loser's back.",
     "source": "https://www.lebendige-traditionen.ch/de/schwingen",
-    "licence": "Original summary (no source text copied); facts from source, © BAK, no open licence"
+    "licence": "Original summary (no source text copied); facts from source, © BAK, no open licence",
+    "reviewed": false
   },
   {
     "id": "trad-hornussen",
@@ -218,7 +230,8 @@
     "kind": "custom",
     "blurb_en": "One team whips a puck far into a field and the other tries to swat it down with wooden boards, a farmers' sport from the Emmental.",
     "source": "https://www.lebendige-traditionen.ch/de/hornussen",
-    "licence": "Original summary (no source text copied); facts from source, © BAK, no open licence"
+    "licence": "Original summary (no source text copied); facts from source, © BAK, no open licence",
+    "reviewed": false
   },
   {
     "id": "trad-jassen",
@@ -243,7 +256,8 @@
     "kind": "custom",
     "blurb_en": "Switzerland's national card game, played with regional decks and endless local variants and arguments over the rules.",
     "source": "https://www.lebendige-traditionen.ch/de/jassen",
-    "licence": "Original summary (no source text copied); facts from source, © BAK, no open licence"
+    "licence": "Original summary (no source text copied); facts from source, © BAK, no open licence",
+    "reviewed": false
   },
   {
     "id": "trad-alpaufzug",
@@ -264,7 +278,8 @@
     "kind": "custom",
     "blurb_en": "Decorated cows and costumed herders walk up to the summer pastures in spring and return in autumn, often with flowers on the cows' heads.",
     "source": "https://www.lebendige-traditionen.ch/de/appenzeller-und-toggenburger-alpfahrt",
-    "licence": "Original summary (no source text copied); facts from source, © BAK, no open licence"
+    "licence": "Original summary (no source text copied); facts from source, © BAK, no open licence",
+    "reviewed": false
   },
   {
     "id": "trad-combats-de-reines",
@@ -280,7 +295,8 @@
     "kind": "custom",
     "blurb_en": "Hérens cows lock horns to decide the herd's queen, a peaceful contest followed passionately across Valais.",
     "source": "https://www.lebendige-traditionen.ch/de/viehzucht-und-kuhkaempfe",
-    "licence": "Original summary (no source text copied); facts from source, © BAK, no open licence"
+    "licence": "Original summary (no source text copied); facts from source, © BAK, no open licence",
+    "reviewed": false
   },
   {
     "id": "trad-zibelemaerit",
@@ -296,7 +312,8 @@
     "kind": "festival",
     "blurb_en": "On the fourth Monday of November, Bern fills with onion braids and confetti fights from dawn.",
     "source": "https://www.lebendige-traditionen.ch/de/zibelemaerit",
-    "licence": "Original summary (no source text copied); facts from source, © BAK, no open licence"
+    "licence": "Original summary (no source text copied); facts from source, © BAK, no open licence",
+    "reviewed": false
   },
   {
     "id": "trad-benichon",
@@ -312,7 +329,8 @@
     "kind": "food",
     "blurb_en": "Fribourg's harvest feast is a marathon menu of soup, ham, lamb and meringues with double cream, served with cuchaule and Bénichon mustard.",
     "source": "https://www.lebendige-traditionen.ch/de/benichon-kilbi",
-    "licence": "Original summary (no source text copied); facts from source, © BAK, no open licence"
+    "licence": "Original summary (no source text copied); facts from source, © BAK, no open licence",
+    "reviewed": false
   },
   {
     "id": "trad-fete-des-vignerons",
@@ -328,7 +346,8 @@
     "kind": "festival",
     "blurb_en": "Held only about four times a century, Vevey's giant open-air show celebrates the work of the Lavaux winegrowers.",
     "source": "https://www.lebendige-traditionen.ch/de/winzerfest-in-vevey",
-    "licence": "Original summary (no source text copied); facts from source, © BAK, no open licence"
+    "licence": "Original summary (no source text copied); facts from source, © BAK, no open licence",
+    "reviewed": false
   },
   {
     "id": "trad-knabenschiessen",
@@ -344,7 +363,8 @@
     "kind": "festival",
     "blurb_en": "Zurich teenagers compete in a shooting contest each September, with a big funfair around it and a Monday afternoon off.",
     "source": "https://www.lebendige-traditionen.ch/de/knabenschiessen",
-    "licence": "Original summary (no source text copied); facts from source, © BAK, no open licence"
+    "licence": "Original summary (no source text copied); facts from source, © BAK, no open licence",
+    "reviewed": false
   },
   {
     "id": "trad-unspunnenfest",
@@ -360,7 +380,8 @@
     "kind": "festival",
     "blurb_en": "Held at Interlaken roughly every twelve years, with wrestling, yodelling and the lifting of the 83 kg Unspunnen stone.",
     "source": "https://www.lebendige-traditionen.ch/de/unspunnenfest",
-    "licence": "Original summary (no source text copied); facts from source, © BAK, no open licence"
+    "licence": "Original summary (no source text copied); facts from source, © BAK, no open licence",
+    "reviewed": false
   },
   {
     "id": "trad-rabadan",
@@ -376,7 +397,8 @@
     "kind": "festival",
     "blurb_en": "Bellinzona's carnival, where the king of Rabadan receives the keys of the city and the streets fill with Guggen bands and risotto.",
     "source": "https://www.lebendige-traditionen.ch/de/rabadan-und-fasnacht-im-tessin",
-    "licence": "Original summary (no source text copied); facts from source, © BAK, no open licence"
+    "licence": "Original summary (no source text copied); facts from source, © BAK, no open licence",
+    "reviewed": false
   },
   {
     "id": "trad-grotti",
@@ -393,7 +415,8 @@
     "kind": "food",
     "blurb_en": "Cool stone cellars in Italian-speaking Switzerland became rustic eateries with granite tables, polenta, cold cuts and wine in a boccalino.",
     "source": "https://www.lebendige-traditionen.ch/de/kultur-der-grotti-in-der-italienischen-schweiz",
-    "licence": "Original summary (no source text copied); facts from source, © BAK, no open licence"
+    "licence": "Original summary (no source text copied); facts from source, © BAK, no open licence",
+    "reviewed": false
   },
   {
     "id": "trad-marroni",
@@ -411,7 +434,8 @@
     "kind": "food",
     "blurb_en": "Chestnuts were long a staple in southern valleys, and roasted chestnut sellers still appear in Swiss towns every winter.",
     "source": "https://www.lebendige-traditionen.ch/de/kastanienanbau-kastanien-und-marroniverkaeufer",
-    "licence": "Original summary (no source text copied); facts from source, © BAK, no open licence"
+    "licence": "Original summary (no source text copied); facts from source, © BAK, no open licence",
+    "reviewed": false
   },
   {
     "id": "trad-absinthe",
@@ -427,7 +451,8 @@
     "kind": "food",
     "blurb_en": "The 'green fairy' was born in Val-de-Travers, distilled clandestinely during the long ban and legal again since 2005.",
     "source": "https://www.lebendige-traditionen.ch/de/absinth-kultur-im-val-de-travers",
-    "licence": "Original summary (no source text copied); facts from source, © BAK, no open licence"
+    "licence": "Original summary (no source text copied); facts from source, © BAK, no open licence",
+    "reviewed": false
   },
   {
     "id": "trad-torree",
@@ -445,7 +470,8 @@
     "kind": "food",
     "blurb_en": "An outdoor feast in the Jura arc where sausages and potatoes are cooked in the embers of a big wood fire.",
     "source": "https://www.lebendige-traditionen.ch/de/torree-grillfest-im-freien",
-    "licence": "Original summary (no source text copied); facts from source, © BAK, no open licence"
+    "licence": "Original summary (no source text copied); facts from source, © BAK, no open licence",
+    "reviewed": false
   },
   {
     "id": "trad-st-martin-ajoie",
@@ -461,7 +487,8 @@
     "kind": "food",
     "blurb_en": "In November, Ajoie celebrates with a gargantuan pork menu, from boudin to atriaux to totché.",
     "source": "https://www.lebendige-traditionen.ch/de/sankt-martinsfest-in-der-ajoie",
-    "licence": "Original summary (no source text copied); facts from source, © BAK, no open licence"
+    "licence": "Original summary (no source text copied); facts from source, © BAK, no open licence",
+    "reviewed": false
   },
   {
     "id": "trad-tirggel-chlaus",
@@ -482,7 +509,8 @@
     "kind": "custom",
     "blurb_en": "Around 6 December, Samichlaus and his helper Schmutzli visit children, and in Küssnacht the Klausjagen procession carries huge illuminated mitres.",
     "source": "https://www.lebendige-traditionen.ch/de/sankt-nikolaus-brauchtum-in-der-zentralschweiz",
-    "licence": "Original summary (no source text copied); facts from source, © BAK, no open licence"
+    "licence": "Original summary (no source text copied); facts from source, © BAK, no open licence",
+    "reviewed": false
   },
   {
     "id": "trad-raebenlichter",
@@ -501,7 +529,8 @@
     "kind": "custom",
     "blurb_en": "In November children carve lanterns from white turnips and parade them through the dark streets singing.",
     "source": "https://www.lebendige-traditionen.ch/de/raebenlichter-umzuege",
-    "licence": "Original summary (no source text copied); facts from source, © BAK, no open licence"
+    "licence": "Original summary (no source text copied); facts from source, © BAK, no open licence",
+    "reviewed": false
   },
   {
     "id": "trad-chienbaese",
@@ -517,7 +546,8 @@
     "kind": "festival",
     "blurb_en": "On the Sunday after Ash Wednesday, Liestal's old town glows as people carry huge burning pine bundles and fire carts through the gate.",
     "source": "https://www.lebendige-traditionen.ch/de/chienbaese",
-    "licence": "Original summary (no source text copied); facts from source, © BAK, no open licence"
+    "licence": "Original summary (no source text copied); facts from source, © BAK, no open licence",
+    "reviewed": false
   },
   {
     "id": "trad-alphorn",
@@ -537,7 +567,8 @@
     "kind": "craft",
     "blurb_en": "A wooden horn several metres long, once used to call herds and now a symbol of Swiss folk music.",
     "source": "https://www.lebendige-traditionen.ch/de/alphorn-und-buechelspiel",
-    "licence": "Original summary (no source text copied); facts from source, © BAK, no open licence"
+    "licence": "Original summary (no source text copied); facts from source, © BAK, no open licence",
+    "reviewed": false
   },
   {
     "id": "trad-naturjodel",
@@ -560,7 +591,8 @@
     "kind": "custom",
     "blurb_en": "Wordless natural yodel and the yodel song, with distinct regional styles from Appenzell to Central Switzerland.",
     "source": "https://www.lebendige-traditionen.ch/de/naturjodel-und-jodellied",
-    "licence": "Original summary (no source text copied); facts from source, © BAK, no open licence"
+    "licence": "Original summary (no source text copied); facts from source, © BAK, no open licence",
+    "reviewed": false
   },
   {
     "id": "trad-uhrmacherkunst",
@@ -580,7 +612,8 @@
     "kind": "craft",
     "blurb_en": "In the Jura arc, mechanical watchmaking skills are passed on in workshops and schools; listed by UNESCO since 2020.",
     "source": "https://www.lebendige-traditionen.ch/de/uhrmacherkunst",
-    "licence": "Original summary (no source text copied); facts from source, © BAK, no open licence"
+    "licence": "Original summary (no source text copied); facts from source, © BAK, no open licence",
+    "reviewed": false
   },
   {
     "id": "trad-st-galler-stickerei",
@@ -597,7 +630,8 @@
     "kind": "craft",
     "blurb_en": "St. Gallen lace and embroidery dressed the world's fashion houses and still supplies haute couture.",
     "source": "https://www.lebendige-traditionen.ch/de/st-galler-maschinenstickerei",
-    "licence": "Original summary (no source text copied); facts from source, © BAK, no open licence"
+    "licence": "Original summary (no source text copied); facts from source, © BAK, no open licence",
+    "reviewed": false
   },
   {
     "id": "trad-appenzeller-witz",
@@ -614,7 +648,8 @@
     "kind": "custom",
     "blurb_en": "Appenzellers are known across Switzerland for quick, dry, teasing wit, a reputation they cultivate with pride.",
     "source": "https://www.lebendige-traditionen.ch/de/appenzeller-witz",
-    "licence": "Original summary (no source text copied); facts from source, © BAK, no open licence"
+    "licence": "Original summary (no source text copied); facts from source, © BAK, no open licence",
+    "reviewed": false
   },
   {
     "id": "trad-cheese-making",
@@ -640,7 +675,8 @@
     "kind": "custom",
     "blurb_en": "Each summer herders move to high pastures and make cheese daily in alpine dairies before the autumn descent.",
     "source": "https://www.lebendige-traditionen.ch/de/alpsaison",
-    "licence": "Original summary (no source text copied); facts from source, © BAK, no open licence"
+    "licence": "Original summary (no source text copied); facts from source, © BAK, no open licence",
+    "reviewed": false
   },
   {
     "id": "trad-lateinersegel",
@@ -658,6 +694,7 @@
     "kind": "craft",
     "blurb_en": "Historic cargo barques with their triangular lateen sails are restored and sailed again on Lake Geneva.",
     "source": "https://www.lebendige-traditionen.ch/de/segeln-mit-lateinersegeln",
-    "licence": "Original summary (no source text copied); facts from source, © BAK, no open licence"
+    "licence": "Original summary (no source text copied); facts from source, © BAK, no open licence",
+    "reviewed": false
   }
 ]

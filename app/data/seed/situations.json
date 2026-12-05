@@ -7,7 +7,10 @@
       "de": "Schreib einem Freund: Du bist 10 Minuten zu spät, er soll dir schon etwas zu trinken bestellen.",
       "it": "Scrivi a un amico: sei in ritardo di 10 minuti, che ti ordini già da bere."
     },
-    "topic": "everyday"
+    "topic": "everyday",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   },
   {
     "id": "sit-everyday-02",
@@ -17,7 +20,10 @@
       "de": "Grüss die Nachbarin, die du jeden Morgen im Treppenhaus triffst.",
       "it": "Saluta il vicino che incontri ogni mattina sulle scale."
     },
-    "topic": "everyday"
+    "topic": "everyday",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   },
   {
     "id": "sit-everyday-03",
@@ -27,7 +33,10 @@
       "de": "Hinterlass dem Nachbarn einen Zettel, weil er deinen Waschtag benutzt hat.",
       "it": "Lascia un biglietto al vicino che ha usato il tuo turno in lavanderia."
     },
-    "topic": "everyday"
+    "topic": "everyday",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   },
   {
     "id": "sit-everyday-04",
@@ -37,7 +46,10 @@
       "de": "Sag einer Kollegin, dass du in die Kaffeepause gehst.",
       "it": "Di' a un collega che vai a fare la pausa caffè."
     },
-    "topic": "everyday"
+    "topic": "everyday",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   },
   {
     "id": "sit-everyday-05",
@@ -47,7 +59,10 @@
       "de": "Verabschiede dich, wenn du einen kleinen Laden verlässt.",
       "it": "Saluta quando esci da un piccolo negozio."
     },
-    "topic": "everyday"
+    "topic": "everyday",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   },
   {
     "id": "sit-everyday-06",
@@ -57,7 +72,10 @@
       "de": "Frag die Kassiererin, ob du mit Twint zahlen kannst.",
       "it": "Chiedi alla cassiera se puoi pagare con Twint."
     },
-    "topic": "everyday"
+    "topic": "everyday",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   },
   {
     "id": "sit-everyday-07",
@@ -67,7 +85,10 @@
       "de": "Frag jemanden auf der Strasse nach dem Weg zum Bahnhof.",
       "it": "Chiedi a qualcuno per strada la strada per la stazione."
     },
-    "topic": "everyday"
+    "topic": "everyday",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   },
   {
     "id": "sit-everyday-08",
@@ -77,7 +98,10 @@
       "de": "Schreib deiner Mitbewohnerin, dass das Geschirr seit drei Tagen in der Spüle steht.",
       "it": "Scrivi al coinquilino che i piatti sono nel lavandino da tre giorni."
     },
-    "topic": "everyday"
+    "topic": "everyday",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   },
   {
     "id": "sit-everyday-09",
@@ -87,7 +111,10 @@
       "de": "Du stösst jemanden mit deiner Einkaufstasche an. Entschuldige dich.",
       "it": "Urti qualcuno con la borsa della spesa. Chiedi scusa."
     },
-    "topic": "everyday"
+    "topic": "everyday",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   },
   {
     "id": "sit-food-10",
@@ -97,7 +124,10 @@
       "de": "Bestell an der Bäckertheke einen Kaffee und ein Gipfeli.",
       "it": "Ordina un caffè e un cornetto al banco della panetteria."
     },
-    "topic": "food"
+    "topic": "food",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   },
   {
     "id": "sit-food-11",
@@ -107,7 +137,10 @@
       "de": "Lade Freunde am Samstag zum Fondue ein.",
       "it": "Invita degli amici per una fondue sabato."
     },
-    "topic": "food"
+    "topic": "food",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   },
   {
     "id": "sit-food-12",
@@ -117,7 +150,10 @@
       "de": "Sag, was du sagst, bevor alle anfangen zu essen.",
       "it": "Di' quello che dici prima che tutti comincino a mangiare."
     },
-    "topic": "food"
+    "topic": "food",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   },
   {
     "id": "sit-food-13",
@@ -127,7 +163,10 @@
       "de": "Sag der Kellnerin, dass es ausgezeichnet war, und verlang die Rechnung.",
       "it": "Di' al cameriere che era ottimo e chiedi il conto."
     },
-    "topic": "food"
+    "topic": "food",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   },
   {
     "id": "sit-food-14",
@@ -137,7 +176,10 @@
       "de": "Dein Freund bringt einen gekauften Kuchen an dein Fest. Reagiere.",
       "it": "Il tuo amico porta una torta comprata alla tua festa. Reagisci."
     },
-    "topic": "food"
+    "topic": "food",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   },
   {
     "id": "sit-food-15",
@@ -147,7 +189,10 @@
       "de": "Beschreib dein perfektes Sonntagsmittagessen in einem Satz.",
       "it": "Descrivi il tuo pranzo della domenica ideale in una frase."
     },
-    "topic": "food"
+    "topic": "food",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   },
   {
     "id": "sit-food-16",
@@ -157,7 +202,10 @@
       "de": "Verlang im Restaurant Hahnenwasser.",
       "it": "Chiedi acqua del rubinetto al ristorante."
     },
-    "topic": "food"
+    "topic": "food",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   },
   {
     "id": "sit-food-17",
@@ -167,7 +215,10 @@
       "de": "Jemand legt Ananas auf seine Raclette. Kommentiere.",
       "it": "Qualcuno mette l'ananas sulla raclette. Commenta."
     },
-    "topic": "food"
+    "topic": "food",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   },
   {
     "id": "sit-humour-18",
@@ -177,7 +228,10 @@
       "de": "Dein Freund macht ein furchtbares Wortspiel. Antworte.",
       "it": "Il tuo amico fa un pessimo gioco di parole. Rispondi."
     },
-    "topic": "humour"
+    "topic": "humour",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   },
   {
     "id": "sit-humour-19",
@@ -187,7 +241,10 @@
       "de": "Zieh einen Freund auf, der für das gegnerische Hockeyteam ist.",
       "it": "Prendi in giro un amico che tifa per la squadra di hockey rivale."
     },
-    "topic": "humour"
+    "topic": "humour",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   },
   {
     "id": "sit-humour-20",
@@ -197,7 +254,10 @@
       "de": "Dein Freund kommt im Januar in kurzen Hosen. Kommentiere.",
       "it": "Il tuo amico arriva in pantaloncini a gennaio. Commenta."
     },
-    "topic": "humour"
+    "topic": "humour",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   },
   {
     "id": "sit-humour-21",
@@ -207,7 +267,10 @@
       "de": "Antworte ironisch auf: «Der Zug hat schon wieder Verspätung.»",
       "it": "Rispondi con ironia a: «Il treno è di nuovo in ritardo.»"
     },
-    "topic": "humour"
+    "topic": "humour",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   },
   {
     "id": "sit-tone-22",
@@ -217,7 +280,10 @@
       "de": "Sag einer Freundin nett, dass ihr neuer Haarschnitt nicht so toll ist.",
       "it": "Di' gentilmente a un amico che il nuovo taglio non è un granché."
     },
-    "topic": "tone"
+    "topic": "tone",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   },
   {
     "id": "sit-tone-23",
@@ -227,7 +293,10 @@
       "de": "Lehn eine Einladung ab, ohne direkt Nein zu sagen.",
       "it": "Rifiuta un invito senza dire di no direttamente."
     },
-    "topic": "tone"
+    "topic": "tone",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   },
   {
     "id": "sit-tone-24",
@@ -237,7 +306,10 @@
       "de": "Deine Chefin fragt, ob du am Samstag arbeiten kannst. Antworte.",
       "it": "Il capo ti chiede se puoi lavorare sabato. Rispondi."
     },
-    "topic": "tone"
+    "topic": "tone",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   },
   {
     "id": "sit-tone-25",
@@ -247,7 +319,10 @@
       "de": "Sag in einem kurzen Satz, dass du richtig, richtig glücklich bist.",
       "it": "Esprimi in una breve frase che sei davvero, davvero felice."
     },
-    "topic": "tone"
+    "topic": "tone",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   },
   {
     "id": "sit-tone-26",
@@ -257,7 +332,10 @@
       "de": "Beklag dich, dass etwas teuer ist, so wie du es einem Freund sagen würdest.",
       "it": "Lamentati che qualcosa è caro, come lo diresti a un amico."
     },
-    "topic": "tone"
+    "topic": "tone",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   },
   {
     "id": "sit-tone-27",
@@ -267,7 +345,10 @@
       "de": "Beruhige jemanden, der gerade den Zug verpasst hat.",
       "it": "Rassicura qualcuno che ha appena perso il treno."
     },
-    "topic": "tone"
+    "topic": "tone",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   },
   {
     "id": "sit-tone-28",
@@ -277,7 +358,10 @@
       "de": "Wünsch einer Freundin vor einer Prüfung viel Glück.",
       "it": "Augura buona fortuna a un amico prima di un esame."
     },
-    "topic": "tone"
+    "topic": "tone",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   },
   {
     "id": "sit-weather-29",
@@ -287,7 +371,10 @@
       "de": "Schreib einem Freund, dass es in Strömen regnet.",
       "it": "Scrivi a un amico che piove a dirotto."
     },
-    "topic": "weather"
+    "topic": "weather",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   },
   {
     "id": "sit-weather-30",
@@ -297,7 +384,10 @@
       "de": "Beklag dich über den Nebel, der sich seit einer Woche nicht lichtet.",
       "it": "Lamentati della nebbia che non si alza da una settimana."
     },
-    "topic": "weather"
+    "topic": "weather",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   },
   {
     "id": "sit-weather-31",
@@ -307,7 +397,10 @@
       "de": "Es ist 35 Grad. Beschreib die Hitze in einem Satz.",
       "it": "Ci sono 35 gradi. Descrivi il caldo in una frase."
     },
-    "topic": "weather"
+    "topic": "weather",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   },
   {
     "id": "sit-weather-32",
@@ -317,7 +410,10 @@
       "de": "Der erste Schnee ist gefallen. Schreib deiner Familie.",
       "it": "È caduta la prima neve. Scrivi alla tua famiglia."
     },
-    "topic": "weather"
+    "topic": "weather",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   },
   {
     "id": "sit-weather-33",
@@ -327,7 +423,10 @@
       "de": "Sag, dass es draussen eiskalt ist.",
       "it": "Di' che fuori fa un freddo cane."
     },
-    "topic": "weather"
+    "topic": "weather",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   },
   {
     "id": "sit-transport-34",
@@ -337,7 +436,10 @@
       "de": "Schreib, dass dein Zug steckt und du zu spät kommst.",
       "it": "Scrivi che il tuo treno è fermo e arriverai tardi."
     },
-    "topic": "transport"
+    "topic": "transport",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   },
   {
     "id": "sit-transport-35",
@@ -347,7 +449,10 @@
       "de": "Frag die Person neben dir im Bus, ob der Platz frei ist.",
       "it": "Chiedi alla persona accanto a te sul bus se il posto è libero."
     },
-    "topic": "transport"
+    "topic": "transport",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   },
   {
     "id": "sit-transport-36",
@@ -357,7 +462,10 @@
       "de": "Jemand stellt jeden Tag sein Velo vor deine Tür. Hinterlass einen Zettel.",
       "it": "Qualcuno parcheggia la bici davanti alla tua porta ogni giorno. Lascia un biglietto."
     },
-    "topic": "transport"
+    "topic": "transport",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   },
   {
     "id": "sit-transport-37",
@@ -367,7 +475,10 @@
       "de": "Erklär einem Touristen, welcher Zug in die Berge fährt.",
       "it": "Spiega a un turista quale treno va in montagna."
     },
-    "topic": "transport"
+    "topic": "transport",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   },
   {
     "id": "sit-transport-38",
@@ -377,7 +488,10 @@
       "de": "Reagiere, wenn der Kontrolleur sagt, dass dein Halbtax abgelaufen ist.",
       "it": "Reagisci quando il controllore ti dice che il tuo metà-prezzo è scaduto."
     },
-    "topic": "transport"
+    "topic": "transport",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   },
   {
     "id": "sit-family-39",
@@ -387,7 +501,10 @@
       "de": "Ruf deine Grossmutter an und sag, dass du am Sonntag kommst.",
       "it": "Chiama la nonna per dire che vieni domenica."
     },
-    "topic": "family"
+    "topic": "family",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   },
   {
     "id": "sit-family-40",
@@ -397,7 +514,10 @@
       "de": "Sag deinem Kind zum dritten Mal, es soll sein Zimmer aufräumen.",
       "it": "Di' a tuo figlio di mettere in ordine la camera, per la terza volta."
     },
-    "topic": "family"
+    "topic": "family",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   },
   {
     "id": "sit-family-41",
@@ -407,7 +527,10 @@
       "de": "Antworte, wenn deine Tante fragt, wann du endlich heiratest.",
       "it": "Rispondi quando la zia chiede quando ti sposi finalmente."
     },
-    "topic": "family"
+    "topic": "family",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   },
   {
     "id": "sit-family-42",
@@ -417,7 +540,10 @@
       "de": "Gratulier deinem Cousin im Familienchat zum Geburtstag.",
       "it": "Fai gli auguri di compleanno a tuo cugino nel gruppo di famiglia."
     },
-    "topic": "family"
+    "topic": "family",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   },
   {
     "id": "sit-family-43",
@@ -427,7 +553,10 @@
       "de": "Sag deinen Eltern, dass du heute Abend spät nach Hause kommst.",
       "it": "Di' ai tuoi che stasera torni tardi."
     },
-    "topic": "family"
+    "topic": "family",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   },
   {
     "id": "sit-everyday-44",
@@ -437,7 +566,10 @@
       "de": "Wünsch allen ein gutes neues Jahr, wenn du im Januar ins Büro kommst.",
       "it": "Augura buon anno a tutti quando arrivi in ufficio a gennaio."
     },
-    "topic": "everyday"
+    "topic": "everyday",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   },
   {
     "id": "sit-everyday-45",
@@ -447,6 +579,9 @@
       "de": "Stoss an und sag einen Trinkspruch beim Apéro eines Freundes.",
       "it": "Fai un brindisi all'aperitivo di un amico."
     },
-    "topic": "everyday"
+    "topic": "everyday",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   }
 ]

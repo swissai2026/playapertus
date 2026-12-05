@@ -1,0 +1,55 @@
+import { describe, expect, it } from "vitest";
+import traditions from "../data/seed/traditions.json";
+import { CLICHES, EXPRESSIONS, PROVERBS, SITUATIONS, type Sourced } from "../src/server/content";
+import { CANTONS } from "../src/shared/cantons";
+import { LOCALES } from "../src/shared/locale";
+
+/** Every seed entry says where it comes from, under which licence, and whether a person checked it. */
+type Entry = Sourced & { id: string; canton?: string | null; cantons?: string[] };
+const FILES: Record<string, Entry[]> = {
+	situations: SITUATIONS,
+	expressions: EXPRESSIONS,
+	cliches: CLICHES,
+	proverbs: PROVERBS,
+	traditions,
+};
+const CODES = new Set<string>(CANTONS.map((c) => c.code));
+
+describe.each(Object.entries(FILES))("%s", (_name, entries) => {
+	it("is sourced, licensed and flagged for review", () => {
+		const bad = entries.filter(
+			(e) =>
+				!(e.source === "original" || e.source.startsWith("https://")) ||
+				typeof e.licence !== "string" ||
+				!e.licence ||
+				typeof e.reviewed !== "boolean",
+		);
+		expect(bad.map((e) => e.id)).toEqual([]);
+	});
+
+	it("has unique ids and valid cantons", () => {
+		const ids = entries.map((e) => e.id);
+		expect(new Set(ids).size).toBe(ids.length);
+		const cantons = entries.flatMap((e) => [e.canton ?? null, ...(e.cantons ?? [])]).filter((c) => c !== null);
+		expect(cantons.filter((c) => !CODES.has(c))).toEqual([]);
+	});
+});
+
+describe("localized seed text", () => {
+	const missing = (text: Record<string, string>) => LOCALES.filter((l) => !text[l]?.trim());
+
+	it("situations and clichés read in every language", () => {
+		const gaps = [...SITUATIONS, ...CLICHES].filter((e) => missing(e.prompt).length).map((e) => e.id);
+		expect(gaps).toEqual([]);
+	});
+
+	it("every cliché has one blank to fill in each language", () => {
+		const gaps = CLICHES.filter((c) => LOCALES.some((l) => c.prompt[l].split("___").length !== 2)).map((c) => c.id);
+		expect(gaps).toEqual([]);
+	});
+
+	it("expressions have a meaning in every language", () => {
+		const gaps = EXPRESSIONS.filter((e) => missing(e.meaning).length).map((e) => e.id);
+		expect(gaps).toEqual([]);
+	});
+});

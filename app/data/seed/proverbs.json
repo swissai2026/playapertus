@@ -5,7 +5,8 @@
     "text": "Qui va à la chasse perd sa place.",
     "meaning_en": "Leave your spot and someone takes it: you snooze, you lose.",
     "source": "https://en.wiktionary.org/wiki/qui_va_%C3%A0_la_chasse_perd_sa_place#French",
-    "licence": "CC BY-SA 4.0"
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   },
   {
     "id": "prov-fr-apres-la-pluie-le-beau-temps",
@@ -13,7 +14,8 @@
     "text": "Après la pluie, le beau temps.",
     "meaning_en": "Good times follow bad ones; every cloud has a silver lining.",
     "source": "https://en.wiktionary.org/wiki/apr%C3%A8s_la_pluie,_le_beau_temps#French",
-    "licence": "CC BY-SA 4.0"
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   },
   {
     "id": "prov-fr-qui-dort-dine",
@@ -21,7 +23,8 @@
     "text": "Qui dort dîne.",
     "meaning_en": "Sleep makes you forget your hunger.",
     "source": "https://en.wiktionary.org/wiki/qui_dort_d%C3%AEne#French",
-    "licence": "CC BY-SA 4.0"
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   },
   {
     "id": "prov-fr-petit-a-petit-l-oiseau-fait-son-nid",
@@ -29,7 +32,8 @@
     "text": "Petit à petit, l'oiseau fait son nid.",
     "meaning_en": "Small steady efforts add up; slow and steady wins.",
     "source": "https://en.wiktionary.org/wiki/petit_%C3%A0_petit,_l'oiseau_fait_son_nid#French",
-    "licence": "CC BY-SA 4.0"
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   },
   {
     "id": "prov-fr-il-ne-faut-pas-vendre-la-peau-de-l-ours-avant-de",
@@ -37,7 +41,8 @@
     "text": "Il ne faut pas vendre la peau de l'ours avant de l'avoir tué.",
     "meaning_en": "Don't count your chickens before they're hatched.",
     "source": "https://en.wiktionary.org/wiki/il_ne_faut_pas_vendre_la_peau_de_l'ours_avant_de_l'avoir_tu%C3%A9#French",
-    "licence": "CC BY-SA 4.0"
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   },
   {
     "id": "prov-fr-quand-le-chat-n-est-pas-la-les-souris-dansent",
@@ -45,7 +50,8 @@
     "text": "Quand le chat n'est pas là, les souris dansent.",
     "meaning_en": "When the cat's away, the mice will play.",
     "source": "https://en.wiktionary.org/wiki/quand_le_chat_n'est_pas_l%C3%A0,_les_souris_dansent#French",
-    "licence": "CC BY-SA 4.0"
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   },
   {
     "id": "prov-fr-chat-echaude-craint-l-eau-froide",
@@ -53,7 +59,8 @@
     "text": "Chat échaudé craint l'eau froide.",
     "meaning_en": "Once bitten, twice shy.",
     "source": "https://en.wiktionary.org/wiki/chat_%C3%A9chaud%C3%A9_craint_l'eau_froide#French",
-    "licence": "CC BY-SA 4.0"
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   },
   {
     "id": "prov-fr-l-habit-ne-fait-pas-le-moine",
@@ -61,7 +68,8 @@
     "text": "L'habit ne fait pas le moine.",
     "meaning_en": "Don't judge by appearances.",
     "source": "https://en.wiktionary.org/wiki/l'habit_ne_fait_pas_le_moine#French",
-    "licence": "CC BY-SA 4.0"
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   },
   {
     "id": "prov-fr-pierre-qui-roule-n-amasse-pas-mousse",
@@ -69,7 +77,8 @@
     "text": "Pierre qui roule n'amasse pas mousse.",
     "meaning_en": "A rolling stone gathers no moss.",
     "source": "https://en.wiktionary.org/wiki/pierre_qui_roule_n'amasse_pas_mousse#French",
-    "licence": "CC BY-SA 4.0"
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   },
   {
     "id": "prov-fr-il-n-y-a-pas-de-fumee-sans-feu",
@@ -77,7 +86,8 @@
     "text": "Il n'y a pas de fumée sans feu.",
     "meaning_en": "There's no smoke without fire.",
     "source": "https://en.wiktionary.org/wiki/il_n'y_a_pas_de_fum%C3%A9e_sans_feu#French",
-    "licence": "CC BY-SA 4.0"
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   },
   {
     "id": "prov-fr-les-cordonniers-sont-toujours-les-plus-mal-chaus",
@@ -85,7 +95,8 @@
     "text": "Les cordonniers sont toujours les plus mal chaussés.",
     "meaning_en": "The shoemaker's children go barefoot.",
     "source": "https://en.wiktionary.org/wiki/les_cordonniers_sont_toujours_les_plus_mal_chauss%C3%A9s#French",
-    "licence": "CC BY-SA 4.0"
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   },
   {
     "id": "prov-fr-l-appetit-vient-en-mangeant",
@@ -93,7 +104,8 @@
     "text": "L'appétit vient en mangeant.",
     "meaning_en": "The more you have, the more you want.",
     "source": "https://en.wiktionary.org/wiki/l'app%C3%A9tit_vient_en_mangeant#French",
-    "licence": "CC BY-SA 4.0"
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   },
   {
     "id": "prov-fr-la-nuit-porte-conseil",
@@ -101,7 +113,8 @@
     "text": "La nuit porte conseil.",
     "meaning_en": "Sleep on it before deciding.",
     "source": "https://en.wiktionary.org/wiki/la_nuit_porte_conseil#French",
-    "licence": "CC BY-SA 4.0"
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   },
   {
     "id": "prov-fr-il-ne-faut-pas-peindre-le-diable-sur-la-muraille",
@@ -109,7 +122,8 @@
     "text": "Il ne faut pas peindre le diable sur la muraille.",
     "meaning_en": "(Swiss French) Don't make things look worse than they are.",
     "source": "https://fr.wiktionary.org/wiki/peindre_le_diable_sur_la_muraille",
-    "licence": "CC BY-SA 4.0"
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   },
   {
     "id": "prov-de-morgenstund-hat-gold-im-mund",
@@ -117,7 +131,8 @@
     "text": "Morgenstund hat Gold im Mund.",
     "meaning_en": "The morning hours are the most productive; rise early.",
     "source": "https://en.wiktionary.org/wiki/Morgenstund_hat_Gold_im_Mund#German",
-    "licence": "CC BY-SA 4.0"
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   },
   {
     "id": "prov-de-der-fruhe-vogel-fangt-den-wurm",
@@ -125,7 +140,8 @@
     "text": "Der frühe Vogel fängt den Wurm.",
     "meaning_en": "The early bird catches the worm.",
     "source": "https://en.wiktionary.org/wiki/der_fr%C3%BChe_Vogel_f%C3%A4ngt_den_Wurm#German",
-    "licence": "CC BY-SA 4.0"
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   },
   {
     "id": "prov-de-wer-zuletzt-lacht-lacht-am-besten",
@@ -133,7 +149,8 @@
     "text": "Wer zuletzt lacht, lacht am besten.",
     "meaning_en": "He who laughs last laughs best.",
     "source": "https://en.wiktionary.org/wiki/wer_zuletzt_lacht,_lacht_am_besten#German",
-    "licence": "CC BY-SA 4.0"
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   },
   {
     "id": "prov-de-aller-anfang-ist-schwer",
@@ -141,7 +158,8 @@
     "text": "Aller Anfang ist schwer.",
     "meaning_en": "Every beginning is hard.",
     "source": "https://en.wiktionary.org/wiki/aller_Anfang_ist_schwer#German",
-    "licence": "CC BY-SA 4.0"
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   },
   {
     "id": "prov-de-ende-gut-alles-gut",
@@ -149,7 +167,8 @@
     "text": "Ende gut, alles gut.",
     "meaning_en": "All's well that ends well.",
     "source": "https://en.wiktionary.org/wiki/Ende_gut,_alles_gut#German",
-    "licence": "CC BY-SA 4.0"
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   },
   {
     "id": "prov-de-wer-a-sagt-muss-auch-b-sagen",
@@ -157,7 +176,8 @@
     "text": "Wer A sagt, muss auch B sagen.",
     "meaning_en": "Once you start something, you must follow through.",
     "source": "https://en.wiktionary.org/wiki/wer_A_sagt,_muss_auch_B_sagen#German",
-    "licence": "CC BY-SA 4.0"
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   },
   {
     "id": "prov-de-der-apfel-fallt-nicht-weit-vom-stamm",
@@ -165,7 +185,8 @@
     "text": "Der Apfel fällt nicht weit vom Stamm.",
     "meaning_en": "Children resemble their parents.",
     "source": "https://en.wiktionary.org/wiki/der_Apfel_f%C3%A4llt_nicht_weit_vom_Stamm#German",
-    "licence": "CC BY-SA 4.0"
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   },
   {
     "id": "prov-de-lugen-haben-kurze-beine",
@@ -173,7 +194,8 @@
     "text": "Lügen haben kurze Beine.",
     "meaning_en": "Lies don't get you far; they are soon found out.",
     "source": "https://en.wiktionary.org/wiki/L%C3%BCgen_haben_kurze_Beine#German",
-    "licence": "CC BY-SA 4.0"
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   },
   {
     "id": "prov-de-ubung-macht-den-meister",
@@ -181,7 +203,8 @@
     "text": "Übung macht den Meister.",
     "meaning_en": "Practice makes perfect.",
     "source": "https://en.wiktionary.org/wiki/%C3%9Cbung_macht_den_Meister#German",
-    "licence": "CC BY-SA 4.0"
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   },
   {
     "id": "prov-de-ordnung-ist-das-halbe-leben",
@@ -189,7 +212,8 @@
     "text": "Ordnung ist das halbe Leben.",
     "meaning_en": "Being organised makes life much easier.",
     "source": "https://en.wiktionary.org/wiki/Ordnung_ist_das_halbe_Leben#German",
-    "licence": "CC BY-SA 4.0"
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   },
   {
     "id": "prov-de-wer-nicht-wagt-der-nicht-gewinnt",
@@ -197,7 +221,8 @@
     "text": "Wer nicht wagt, der nicht gewinnt.",
     "meaning_en": "Nothing ventured, nothing gained.",
     "source": "https://en.wiktionary.org/wiki/wer_nicht_wagt,_der_nicht_gewinnt#German",
-    "licence": "CC BY-SA 4.0"
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   },
   {
     "id": "prov-it-chi-va-piano-va-sano-e-va-lontano",
@@ -205,7 +230,8 @@
     "text": "Chi va piano va sano e va lontano.",
     "meaning_en": "Slow and steady wins the race.",
     "source": "https://en.wiktionary.org/wiki/chi_va_piano_va_sano_e_va_lontano#Italian",
-    "licence": "CC BY-SA 4.0"
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   },
   {
     "id": "prov-it-chi-dorme-non-piglia-pesci",
@@ -213,7 +239,8 @@
     "text": "Chi dorme non piglia pesci.",
     "meaning_en": "If you sleep, you catch no fish: the early bird gets the worm.",
     "source": "https://en.wiktionary.org/wiki/chi_dorme_non_piglia_pesci#Italian",
-    "licence": "CC BY-SA 4.0"
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   },
   {
     "id": "prov-it-tra-il-dire-e-il-fare-c-e-di-mezzo-il-mare",
@@ -221,7 +248,8 @@
     "text": "Tra il dire e il fare c'è di mezzo il mare.",
     "meaning_en": "Easier said than done.",
     "source": "https://en.wiktionary.org/wiki/tra_il_dire_e_il_fare_c'%C3%A8_di_mezzo_il_mare#Italian",
-    "licence": "CC BY-SA 4.0"
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   },
   {
     "id": "prov-it-meglio-un-uovo-oggi-che-una-gallina-domani",
@@ -229,7 +257,8 @@
     "text": "Meglio un uovo oggi che una gallina domani.",
     "meaning_en": "A bird in the hand is worth two in the bush.",
     "source": "https://en.wiktionary.org/wiki/meglio_un_uovo_oggi_che_una_gallina_domani#Italian",
-    "licence": "CC BY-SA 4.0"
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   },
   {
     "id": "prov-it-non-tutte-le-ciambelle-riescono-col-buco",
@@ -237,7 +266,8 @@
     "text": "Non tutte le ciambelle riescono col buco.",
     "meaning_en": "Things don't always turn out as planned.",
     "source": "https://en.wiktionary.org/wiki/non_tutte_le_ciambelle_riescono_col_buco#Italian",
-    "licence": "CC BY-SA 4.0"
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   },
   {
     "id": "prov-it-chi-trova-un-amico-trova-un-tesoro",
@@ -245,7 +275,8 @@
     "text": "Chi trova un amico trova un tesoro.",
     "meaning_en": "A good friend is a treasure.",
     "source": "https://en.wiktionary.org/wiki/chi_trova_un_amico_trova_un_tesoro#Italian",
-    "licence": "CC BY-SA 4.0"
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   },
   {
     "id": "prov-it-l-abito-non-fa-il-monaco",
@@ -253,7 +284,8 @@
     "text": "L'abito non fa il monaco.",
     "meaning_en": "Clothes don't make the man.",
     "source": "https://en.wiktionary.org/wiki/l'abito_non_fa_il_monaco#Italian",
-    "licence": "CC BY-SA 4.0"
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   },
   {
     "id": "prov-it-rosso-di-sera-bel-tempo-si-spera",
@@ -261,7 +293,8 @@
     "text": "Rosso di sera, bel tempo si spera.",
     "meaning_en": "Red sky at night, good weather tomorrow.",
     "source": "https://en.wiktionary.org/wiki/rosso_di_sera,_bel_tempo_si_spera#Italian",
-    "licence": "CC BY-SA 4.0"
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   },
   {
     "id": "prov-it-non-c-e-rosa-senza-spine",
@@ -269,7 +302,8 @@
     "text": "Non c'è rosa senza spine.",
     "meaning_en": "Every rose has its thorn.",
     "source": "https://en.wiktionary.org/wiki/non_c'%C3%A8_rosa_senza_spine#Italian",
-    "licence": "CC BY-SA 4.0"
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   },
   {
     "id": "prov-it-quando-il-gatto-non-c-e-i-topi-ballano",
@@ -277,7 +311,8 @@
     "text": "Quando il gatto non c'è, i topi ballano.",
     "meaning_en": "When the cat's away, the mice will play.",
     "source": "https://en.wiktionary.org/wiki/quando_il_gatto_non_c'%C3%A8,_i_topi_ballano#Italian",
-    "licence": "CC BY-SA 4.0"
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   },
   {
     "id": "prov-it-chi-semina-vento-raccoglie-tempesta",
@@ -285,7 +320,8 @@
     "text": "Chi semina vento raccoglie tempesta.",
     "meaning_en": "Sow the wind, reap the whirlwind.",
     "source": "https://en.wiktionary.org/wiki/chi_semina_vento_raccoglie_tempesta#Italian",
-    "licence": "CC BY-SA 4.0"
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   },
   {
     "id": "prov-rm-cur-cha-l-giat-es-our-d-chasa-las-murs-rupettan",
@@ -293,7 +329,8 @@
     "text": "Cur cha'l giat es our d'chasa, las mürs rupettan.",
     "meaning_en": "(Vallader) When the cat is out of the house, the mice jump about.",
     "source": "https://de.wiktionary.org/wiki/cur_cha%E2%80%99l_giat_es_our_d%E2%80%99chasa,_las_m%C3%BCrs_rupettan",
-    "licence": "CC BY-SA 4.0"
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   },
   {
     "id": "prov-rm-tut-las-vias-mainan-a-roma",
@@ -301,6 +338,7 @@
     "text": "Tut las vias mainan a Roma.",
     "meaning_en": "All roads lead to Rome.",
     "source": "https://fr.wiktionary.org/wiki/tut_las_vias_mainan_a_Roma",
-    "licence": "CC BY-SA 4.0"
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   }
 ]

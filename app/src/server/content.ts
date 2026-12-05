@@ -1,13 +1,24 @@
+import cliches from "../../data/seed/cliches.json";
+import expressions from "../../data/seed/expressions.json";
+import proverbs from "../../data/seed/proverbs.json";
+import situations from "../../data/seed/situations.json";
 import type { CantonCode } from "../shared/cantons";
 import type { LocalizedText } from "../shared/locale";
 
-export interface Situation {
+/** Where a seed entry comes from: a URL or "original", its licence, and whether a person has checked it. */
+export interface Sourced {
+	source: string;
+	licence: string;
+	reviewed: boolean;
+}
+
+export interface Situation extends Sourced {
 	id: string;
 	prompt: LocalizedText;
 	topic: string;
 }
 
-export interface Expression {
+export interface Expression extends Sourced {
 	id: string;
 	term: string;
 	language: string;
@@ -19,28 +30,43 @@ export interface Expression {
 	confidence: "high" | "medium";
 }
 
-export interface Cliche {
+export interface Cliche extends Sourced {
 	id: string;
 	canton: CantonCode | null;
 	prompt: LocalizedText;
 	topic: string;
 }
 
-export interface Proverb {
+export interface Proverb extends Sourced {
 	id: string;
 	language: string;
 	text: string;
 	meaning_en: string;
 }
 
-/** Seed content bundled at build time; a missing file yields an empty list. */
-const files = import.meta.glob<unknown[]>("../../data/seed/*.json", { eager: true, import: "default" });
+export const SITUATIONS = situations as Situation[];
+export const EXPRESSIONS = expressions as Expression[];
+export const CLICHES = cliches as Cliche[];
+export const PROVERBS = proverbs as Proverb[];
 
-function seed<T>(name: string): T[] {
-	return (files[`../../data/seed/${name}.json`] ?? []) as T[];
-}
-
-export const SITUATIONS = seed<Situation>("situations");
-export const EXPRESSIONS = seed<Expression>("expressions");
-export const CLICHES = seed<Cliche>("cliches");
-export const PROVERBS = seed<Proverb>("proverbs");
+/** Sources of the seed content, for attribution in the dataset; data/DATASETS.md has the full catalogue. */
+export const SEED_SOURCES = [
+	{
+		name: "Wiktionary (French, English and German editions)",
+		url: "https://www.wiktionary.org",
+		licence: "CC BY-SA 4.0",
+		use: "Bluff words and meanings; Lost in Translation sayings",
+	},
+	{
+		name: "Wikipedia (it), Lingua italiana in Svizzera",
+		url: "https://it.wikipedia.org/wiki/Lingua_italiana_in_Svizzera",
+		licence: "CC BY-SA 4.0",
+		use: "Swiss Italian words for Bluff",
+	},
+	{
+		name: "Apertus Party",
+		url: null,
+		licence: "CC BY-SA 4.0",
+		use: "Situations and Cliché sentences written for the games",
+	},
+];

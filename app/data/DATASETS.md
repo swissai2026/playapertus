@@ -43,3 +43,24 @@ Datasets and content found while building `seed/`. **Licence status**: "verified
 - **Ticino / Italian Graubünden dialect** is almost absent from open sources. Wiktionary has no Ticinese labels, and our 25 Swiss Italian entries are mostly regional _Italian_ helvetisms, not dialect.
 - **Romansh** in Wiktionary is mostly plain vocabulary, with very few idioms.
 - **Valais German and Fribourg (Sensler) German** have only a handful of labelled entries.
+
+## Provenance and review
+
+Every entry in `seed/` carries:
+
+- `source`: the page it comes from, or `original` for text written for the games.
+- `licence`: the licence of that source. Original text is CC BY-SA 4.0, like the Wiktionary material it sits next to.
+- `reviewed`: `false` until a native speaker from the region has checked it. Nothing is reviewed yet.
+
+`test/seed.test.ts` keeps these fields, the canton codes and the four translations complete.
+
+The public dataset (`/api/dataset`) is CC BY-SA 4.0, because Bluff rounds carry Wiktionary meanings (ShareAlike). It lists its sources in `sources`.
+
+## Simulated rounds
+
+`scripts/simulate.ts` fills the local database so the Atlas has realistic data from day one. It plays real games against the real Apertus endpoint, and a simulated population plays the human side:
+
+- Players come from cantons in proportion to population, and mostly play with friends from their own language region.
+- Each player has a skill that rises for content from their own canton and region, plus a noise rate.
+- Games spread over the last weeks, mostly evenings and weekends.
+- Rows are written with `source = "sim"`, and players with `source = "sim"`. The Atlas can show all rounds or real play only. Simulated handles never appear in the dataset credits.
