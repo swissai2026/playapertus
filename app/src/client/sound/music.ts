@@ -8,7 +8,7 @@ export type Track = "lobby" | "question" | "podium";
 
 /** The file each track plays, or null while it has none and stays silent. */
 const FILES: Record<Track, string | null> = {
-	lobby: null,
+	lobby: "/audio/lobby.mp3",
 	question: "/audio/question.mp3",
 	podium: null,
 };
