@@ -7,7 +7,6 @@ import { GAME_IDS, GAMES } from "../../shared/games";
 import { pick } from "../../shared/locale";
 import { useCantonName, useFormat, useLocale, useT } from "../i18n";
 import { Button, cx, ScrollX } from "../ui/core";
-import { Icon } from "../ui/icons";
 import { knowledge } from "./charts";
 
 const PAGE = 20;
@@ -47,7 +46,7 @@ function Select({
 	);
 }
 
-/** Browse every round in the open dataset, with filters and a download. */
+/** Browse every round in the open dataset, with filters. */
 export function Explorer() {
 	const cantonName = useCantonName();
 	const t = useT();
@@ -137,9 +136,6 @@ export function Explorer() {
 				<Button variant="plain" size="sm" disabled={offset + PAGE >= total} onClick={() => setQ((o) => ({ ...o, offset: offset + PAGE }))}>
 					{t.findings.next}
 				</Button>
-				<a href="/api/dataset.json" className="btn btn-pop ml-auto text-sm" download>
-					<Icon name="download" className="size-4" /> {t.findings.download}
-				</a>
 			</div>
 		</div>
 	);

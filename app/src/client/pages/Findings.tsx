@@ -43,7 +43,12 @@ export default function FindingsPage() {
 	return (
 		<Shell>
 			<header className="mb-6">
-				<h1 className="text-5xl sm:text-6xl">{t.findings.title}</h1>
+				<div className="flex flex-wrap items-center justify-between gap-4">
+					<h1 className="text-5xl sm:text-6xl">{t.findings.title}</h1>
+					<a href="/api/dataset.json" className="btn btn-pop" download title={t.findings.licence}>
+						<Icon name="download" className="size-5" /> {t.findings.download}
+					</a>
+				</div>
 				<p className="mt-3 max-w-2xl text-lg text-muted">{t.findings.subtitle}</p>
 				{models.length > 1 && (
 					<div className="mt-5">
