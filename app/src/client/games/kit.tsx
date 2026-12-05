@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from "motion/react";
-import { type ReactNode, type RefObject, useEffect, useRef, useState } from "react";
+import { createContext, type ReactNode, type RefObject, useContext, useEffect, useRef, useState } from "react";
 import type { GameId } from "../../shared/games";
 import type { PlayerView, Reaction, RoomView, StageView } from "../../shared/protocol";
 import { REACTIONS, skipToken } from "../../shared/protocol";
@@ -10,9 +10,16 @@ import { sound } from "../sound/engine";
 import { useStyle } from "../styles/StyleProvider";
 import { Avatar } from "../ui/Avatar";
 import { Button, Chip, cx, TextArea } from "../ui/core";
-import { Sheet, Timer } from "../ui/feedback";
+import { Overlay, Sheet, Timer } from "../ui/feedback";
 import { Icon, type IconName } from "../ui/icons";
 import { HowToPlay } from "./HowTo";
+
+/** True beneath the big-screen layout, where avatars and bubbles are drawn larger. */
+export const ScreenContext = createContext(false);
+
+function useScreen(): boolean {
+	return useContext(ScreenContext);
+}
 
 export type GameStage = Extract<StageView, { kind: "game" }>;
 
@@ -107,18 +114,19 @@ export function RoundBar({ stage, party, title, me }: { stage: GameStage; party:
 /** Row of avatars that tick off as players finish. */
 export function Progress({ room, done, ids }: { room: RoomView; done: string[]; ids?: string[] }) {
 	const t = useT();
+	const screen = useScreen();
 	const players = room.players.filter((p) => (ids ? ids.includes(p.id) : p.connected));
 	return (
-		<div className="flex flex-wrap items-center gap-2 screen:[zoom:1.4]">
+		<div className={cx("flex flex-wrap items-center gap-2", screen && "gap-3")}>
 			{players.map((p) => {
 				const finished = done.includes(p.id);
 				return (
 					<motion.div key={p.id} className="relative" animate={finished ? { y: [0, -10, 0] } : {}} transition={{ duration: 0.4 }}>
-						<Avatar id={p.id} name={p.name} size={36} dim={!finished} />
+						<Avatar id={p.id} name={p.name} size={screen ? 56 : 36} dim={!finished} />
 						<AnimatePresence>
 							{finished && (
 								<motion.span
-									className="absolute -right-1 -bottom-1 grid size-4 place-items-center rounded-full bg-good text-[10px] text-on-good"
+									className="absolute -right-1 -bottom-1 grid size-4 place-items-center rounded-full bg-good text-[10px] text-on-good screen:size-6"
 									initial={{ scale: 0 }}
 									animate={{ scale: 1 }}
 									exit={{ scale: 0 }}
@@ -130,7 +138,9 @@ export function Progress({ room, done, ids }: { room: RoomView; done: string[]; 
 					</motion.div>
 				);
 			})}
-			<span className="label ml-1">{t.party.everyoneIn(done.filter((id) => players.some((p) => p.id === id)).length, players.length)}</span>
+			<span className="label ml-1 screen:text-xl">
+				{t.party.everyoneIn(done.filter((id) => players.some((p) => p.id === id)).length, players.length)}
+			</span>
 		</div>
 	);
 }
@@ -228,28 +238,30 @@ export const DOCK_CLEARANCE = "short:mr-16 short:max-w-none";
 export function ReactionLayer({ feed, room }: { feed: ReactionFeed; room: RoomView | null }) {
 	const reactions = useReactions(feed);
 	return (
-		<div className="pointer-events-none fixed inset-0 z-40 overflow-hidden" aria-hidden>
-			<AnimatePresence>
-				{reactions.map((r) => {
-					const x = 8 + ((r.id * 37) % 84);
-					const name = room?.players.find((p) => p.id === r.from)?.name;
-					return (
-						<motion.div
-							key={r.id}
-							className="absolute bottom-0 flex flex-col items-center"
-							style={{ left: `${x}%` }}
-							initial={{ y: 40, opacity: 0, scale: 0.5 }}
-							animate={{ y: -420, opacity: [0, 1, 1, 0], scale: [0.5, 1.4, 1.2, 1], rotate: (r.id % 2 ? 1 : -1) * 15 }}
-							exit={{ opacity: 0 }}
-							transition={{ duration: 2.4, ease: "easeOut" }}
-						>
-							<ReactionBadge reaction={r.reaction} size="lg" />
-							{name && <span className="chip mt-1 text-xs">{name}</span>}
-						</motion.div>
-					);
-				})}
-			</AnimatePresence>
-		</div>
+		<Overlay>
+			<div className="pointer-events-none fixed inset-0 z-40 overflow-hidden" aria-hidden>
+				<AnimatePresence>
+					{reactions.map((r) => {
+						const x = 8 + ((r.id * 37) % 84);
+						const name = room?.players.find((p) => p.id === r.from)?.name;
+						return (
+							<motion.div
+								key={r.id}
+								className="absolute bottom-0 flex flex-col items-center"
+								style={{ left: `${x}%` }}
+								initial={{ y: 40, opacity: 0, scale: 0.5 }}
+								animate={{ y: -420, opacity: [0, 1, 1, 0], scale: [0.5, 1.4, 1.2, 1], rotate: (r.id % 2 ? 1 : -1) * 15 }}
+								exit={{ opacity: 0 }}
+								transition={{ duration: 2.4, ease: "easeOut" }}
+							>
+								<ReactionBadge reaction={r.reaction} size="lg" />
+								{name && <span className="chip mt-1 text-xs">{name}</span>}
+							</motion.div>
+						);
+					})}
+				</AnimatePresence>
+			</div>
+		</Overlay>
 	);
 }
 
@@ -284,10 +296,15 @@ export function ApertusSays({
 	model?: string;
 }) {
 	const t = useT();
+	const screen = useScreen();
 	return (
-		<div className={cx("flex items-end gap-3 screen:[zoom:1.4]", className)}>
-			<Avatar id="apertus" name={t.party.apertus} size={52} bot />
-			<motion.div className="card max-w-md px-4 py-3" initial={{ opacity: 0, scale: 0.8, x: -10 }} animate={{ opacity: 1, scale: 1, x: 0 }}>
+		<div className={cx("flex items-end gap-3", screen && "gap-5", className)}>
+			<Avatar id="apertus" name={t.party.apertus} size={screen ? 84 : 52} bot />
+			<motion.div
+				className="card max-w-md px-4 py-3 screen:max-w-2xl screen:px-6 screen:py-4 screen:text-2xl"
+				initial={{ opacity: 0, scale: 0.8, x: -10 }}
+				animate={{ opacity: 1, scale: 1, x: 0 }}
+			>
 				<div className="label mb-1 flex items-baseline gap-2 text-bot">
 					{t.party.apertus}
 					{model && <span className="font-mono text-muted text-xs normal-case tracking-normal">{model}</span>}

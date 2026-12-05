@@ -40,7 +40,7 @@ function load(): Settings {
 		name: "",
 		canton: null,
 		locale: browserLocale(),
-		share: false,
+		share: true,
 		style: "fete",
 		scheme: "system",
 		sound: true,
@@ -81,7 +81,7 @@ export function updateSettings(patch: Partial<Settings>) {
 
 /** Forget the profile this device remembers, for a fresh start. */
 export function resetProfile() {
-	updateSettings({ name: "", canton: null, share: false, onboarded: false });
+	updateSettings({ name: "", canton: null, share: true, onboarded: false });
 }
 
 function subscribe(listener: () => void) {

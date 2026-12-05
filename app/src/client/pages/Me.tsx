@@ -9,10 +9,10 @@ import { GameIcon } from "../games/icons";
 import { useCantonName, useFormat, useLocale, useT } from "../i18n";
 import { api } from "../lib/api";
 import { renewSession, usePlayerId } from "../lib/identity";
-import { resetProfile } from "../lib/settings";
+import { resetProfile, updateSettings, useSettings } from "../lib/settings";
 import { Account } from "../ui/Account";
 import { Avatar } from "../ui/Avatar";
-import { Button, Card, Chip, DOT, Spinner } from "../ui/core";
+import { Button, Card, Chip, DOT, Spinner, Toggle } from "../ui/core";
 import { CountUp, Sheet, Toast, useFlash } from "../ui/feedback";
 import { Icon } from "../ui/icons";
 import { Shell } from "../ui/Shell";
@@ -36,7 +36,7 @@ export default function MePage() {
 			{me.data && (me.data.totals.rounds === 0 ? <Empty /> : <MeBody data={me.data} />)}
 			{!me.isPending && (
 				<div className="mt-6">
-					<Account profile={me.data?.profile ?? null} />
+					<Account profile={me.data?.profile ?? null} fresh={me.data?.totals.rounds === 0 || !me.data} />
 				</div>
 			)}
 			{me.data && <DataControls />}
@@ -59,12 +59,15 @@ function Empty() {
 	);
 }
 
+const ANSWER_PREVIEW = 5;
+
 function MeBody({ data }: { data: MeData }) {
 	const cantonName = useCantonName();
 	const t = useT();
 	const f = useFormat();
 	const locale = useLocale();
 	const { profile, totals } = data;
+	const [allAnswers, setAllAnswers] = useState(false);
 	const cantons = new Map(data.cantons.map((c) => [c.canton, c]));
 	return (
 		<div className="space-y-6">
@@ -78,6 +81,8 @@ function MeBody({ data }: { data: MeData }) {
 					</p>
 				</div>
 			</header>
+
+			<p className="max-w-3xl text-lg sm:text-xl">{t.me.proud(totals.rounds, cantons.size)}</p>
 
 			<div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
 				<StatTile label={t.me.rounds} value={<CountUp value={totals.rounds} />} />
@@ -151,7 +156,10 @@ function MeBody({ data }: { data: MeData }) {
 									{g.n} {t.me.rounds}
 								</span>
 							</span>
-							<span className="display text-2xl tabular-nums">{g.points}</span>
+							<span className="shrink-0 text-right">
+								<span className="display block text-2xl tabular-nums">{g.points}</span>
+								<span className="text-muted text-xs">{t.me.points}</span>
+							</span>
 						</li>
 					))}
 				</ul>
@@ -162,19 +170,24 @@ function MeBody({ data }: { data: MeData }) {
 				<div className="columns-1 gap-4 sm:columns-2 lg:columns-3">
 					{data.recent.map((r, i) => (
 						<Card key={r.id} tiltKey={r.id} delay={i * 0.03} className="mb-4 break-inside-avoid p-4">
-							<div className="mb-3 flex flex-wrap items-center gap-2 text-xs">
-								<GameIcon game={r.game} className="size-6" />
-								<span className="font-semibold">{pick(GAMES[r.game].name, locale)}</span>
-								{r.roles.map((role) => (
-									<Chip key={role}>{t.me.role[role] ?? role}</Chip>
-								))}
-								<OutcomeChip outcome={r.outcome} />
-								{r.correct === 1 && (
-									<Chip tone="good">
-										<Icon name="check" className="size-3.5" aria-label={t.me.youRight} />
-									</Chip>
-								)}
-								{r.points > 0 && <span className="display ml-auto text-base">+{r.points}</span>}
+							<div className="mb-3 space-y-2">
+								<div className="flex items-center gap-2">
+									<GameIcon game={r.game} className="size-7 shrink-0" />
+									<span className="min-w-0 flex-1 truncate font-semibold">{pick(GAMES[r.game].name, locale)}</span>
+									{r.points > 0 && <span className="display shrink-0 text-xl">+{r.points}</span>}
+								</div>
+								<div className="flex flex-wrap items-center gap-2 text-xs">
+									{r.roles.map((role) => (
+										<Chip key={role}>{t.me.role[role] ?? role}</Chip>
+									))}
+									<OutcomeChip outcome={r.outcome} />
+									{r.correct === 1 && (
+										<Chip tone="good">
+											<Icon name="check" className="size-3.5" aria-hidden />
+											{t.me.youRight}
+										</Chip>
+									)}
+								</div>
 							</div>
 							<StoryBody story={r} />
 							<p className="mt-2 text-muted text-xs">{f.relative(r.createdAt)}</p>
@@ -186,7 +199,7 @@ function MeBody({ data }: { data: MeData }) {
 			{data.answers.length > 0 && (
 				<ChartCard title={t.me.answers} help={t.me.answersHelp}>
 					<ul className="divide-y divide-line/30">
-						{data.answers.map((a) => (
+						{(allAnswers ? data.answers : data.answers.slice(0, ANSWER_PREVIEW)).map((a) => (
 							<li key={a.id} className="flex items-start gap-3 py-3">
 								<GameIcon game={a.game} className="size-8 shrink-0" />
 								<span className="min-w-0 flex-1">
@@ -197,6 +210,13 @@ function MeBody({ data }: { data: MeData }) {
 							</li>
 						))}
 					</ul>
+					{!allAnswers && data.answers.length > ANSWER_PREVIEW && (
+						<div className="mt-3 flex justify-center">
+							<Button variant="plain" onClick={() => setAllAnswers(true)}>
+								{t.common.showAll(data.answers.length)}
+							</Button>
+						</div>
+					)}
 				</ChartCard>
 			)}
 		</div>
@@ -206,6 +226,7 @@ function MeBody({ data }: { data: MeData }) {
 /** Export, forget answers, delete everything: consent goes both ways. */
 function DataControls() {
 	const t = useT();
+	const share = useSettings((s) => s.share);
 	const queries = useQueryClient();
 	const [confirm, setConfirm] = useState(false);
 	const [toast, setToast] = useFlash();
@@ -239,6 +260,9 @@ function DataControls() {
 	});
 	return (
 		<ChartCard title={t.me.data} help={t.me.dataHelp} className="mt-6">
+			<div className="mb-5">
+				<Toggle checked={share} onChange={(on) => updateSettings({ share: on })} label={t.profile.share} help={t.profile.shareHelp} />
+			</div>
 			<div className="flex flex-wrap gap-3">
 				<Button variant="plain" onClick={() => download.mutate()} disabled={download.isPending}>
 					<Icon name="download" className="size-4" /> {t.me.export}

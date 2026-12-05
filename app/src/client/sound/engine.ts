@@ -59,6 +59,36 @@ const VOICES: Record<Pack, Voice> = {
 		],
 		gain: 0.4,
 	},
+	press: { wave: "square", attack: 0.001, release: 0.09, bend: -3, filter: 1900, detune: 0, partials: [], gain: 0.17 },
+	wood: {
+		wave: "triangle",
+		attack: 0.002,
+		release: 0.2,
+		bend: 0,
+		filter: 2600,
+		detune: 0,
+		partials: [
+			[3.9, 0.35],
+			[9.2, 0.1],
+		],
+		gain: 0.5,
+	},
+	rave: { wave: "sawtooth", attack: 0.004, release: 0.16, bend: 5, filter: 3800, detune: 14, partials: [], gain: 0.2 },
+	chime: {
+		wave: "sine",
+		attack: 0.003,
+		release: 0.7,
+		bend: 0,
+		filter: 0,
+		detune: 0,
+		partials: [
+			[2, 0.35],
+			[3, 0.2],
+			[4.2, 0.08],
+		],
+		gain: 0.36,
+	},
+	zine: { wave: "triangle", attack: 0.003, release: 0.14, bend: 3, filter: 2400, detune: 18, partials: [[2, 0.1]], gain: 0.4 },
 };
 
 /** Each cue as notes: [semitones from the pack's root, start (beats), length (beats)]. */
@@ -134,8 +164,33 @@ const CUES: Record<Cue, [number, number, number][]> = {
 	type: [[31, 0, 0.05]],
 };
 
-const ROOT: Record<Pack, number> = { toy: 523.25, click: 880, synth: 220, bleep: 440, bell: 659.25 };
-const BEAT: Record<Pack, number> = { toy: 0.42, click: 0.3, synth: 0.36, bleep: 0.3, bell: 0.5 };
+const ROOT: Record<Pack, number> = {
+	toy: 523.25,
+	click: 880,
+	synth: 220,
+	bleep: 440,
+	bell: 659.25,
+	press: 330,
+	wood: 392,
+	rave: 277.18,
+	chime: 587.33,
+	zine: 349.23,
+};
+const BEAT: Record<Pack, number> = {
+	toy: 0.42,
+	click: 0.3,
+	synth: 0.36,
+	bleep: 0.3,
+	bell: 0.5,
+	press: 0.28,
+	wood: 0.4,
+	rave: 0.3,
+	chime: 0.45,
+	zine: 0.36,
+};
+
+/** Packs whose taps and ticks come with a short burst of noise: a stamp on newsprint, a card on a printing drum. */
+const SCRATCH: Partial<Record<Pack, number>> = { click: 0.4, press: 0.55, zine: 0.3 };
 
 const MUSIC_LEVEL = 0.2;
 
@@ -198,7 +253,8 @@ class SoundEngine {
 		if (!this.enabled || !this.ctx || !this.sfx) return;
 		if (cue !== "type" && cue !== "tick") this.duck();
 		if (cue === "whoosh") return this.noise(0.35, 0.25);
-		if (this.pack === "click" && (cue === "tap" || cue === "tick")) this.noise(0.02, 0.4);
+		const scratch = SCRATCH[this.pack];
+		if (scratch && (cue === "tap" || cue === "tick")) this.noise(0.02, scratch);
 		const beat = BEAT[this.pack];
 		const t0 = this.ctx.currentTime + 0.01;
 		for (const [semi, start, length] of CUES[cue]) {

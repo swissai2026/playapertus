@@ -53,3 +53,32 @@ describe("localized seed text", () => {
 		expect(gaps).toEqual([]);
 	});
 });
+
+describe("seed coverage", () => {
+	it("every canton has at least two clichés", () => {
+		const counts = new Map<string, number>();
+		for (const c of CLICHES) if (c.canton) counts.set(c.canton, (counts.get(c.canton) ?? 0) + 1);
+		const thin = CANTONS.filter((c) => (counts.get(c.code) ?? 0) < 2).map((c) => c.code);
+		expect(thin).toEqual([]);
+	});
+
+	it("proverbs cover all four national languages", () => {
+		const languages = new Set(PROVERBS.map((p) => p.language));
+		expect([...languages].sort()).toEqual(["de", "fr", "it", "rm"]);
+	});
+
+	it("situations spread over several topics", () => {
+		const topics = new Set(SITUATIONS.map((s) => s.topic));
+		expect(topics.size).toBeGreaterThanOrEqual(10);
+	});
+
+	it("expressions name a region and carry a source page", () => {
+		const bad = EXPRESSIONS.filter((e) => !e.cantons.length || !e.term.trim() || !e.source.startsWith("https://")).map((e) => e.id);
+		expect(bad).toEqual([]);
+	});
+
+	it("no entry uses an em dash", () => {
+		const all = JSON.stringify([SITUATIONS, EXPRESSIONS, CLICHES, PROVERBS, traditions]);
+		expect(all).not.toContain("\u2014");
+	});
+});

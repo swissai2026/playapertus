@@ -1,9 +1,9 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { motion } from "motion/react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { DailyOption, DailyResult, DailyState, WeekDay } from "../../shared/daily";
-import { weekGrid } from "../../shared/daily";
+import { msUntilNextDay, weekGrid } from "../../shared/daily";
 import { pick } from "../../shared/locale";
 import { OptionKey, VoteOptions } from "../games/kit";
 import { useCantonName, useLocale, useT } from "../i18n";
@@ -39,12 +39,13 @@ export default function DailyPage() {
 					<p className="mt-2 text-muted">{t.daily.tagline}</p>
 				</header>
 				{daily.isPending && (
-					<div className="grid place-items-center py-16">
+					<div role="status" className="grid place-items-center py-16">
 						<Spinner />
+						<span className="sr-only">{t.common.loading}</span>
 					</div>
 				)}
 				{daily.isError && (
-					<Card className="space-y-4 p-6 text-center">
+					<Card role="alert" className="space-y-4 p-6 text-center">
 						<p>{daily.error.message.startsWith("503") ? t.daily.empty : t.daily.failed}</p>
 						<Button variant="plain" onClick={() => void daily.refetch()}>
 							{t.daily.retry}
@@ -72,6 +73,21 @@ function Puzzle({
 	const cantonName = useCantonName();
 	const { puzzle, result } = state;
 	const [picked, setPicked] = useState<string | null>(null);
+	const canAnswer = !result && !sending;
+
+	useEffect(() => {
+		if (!canAnswer) return;
+		const onKey = (e: KeyboardEvent) => {
+			if (e.ctrlKey || e.metaKey || e.altKey || (e.target instanceof HTMLElement && e.target.closest("input, textarea, select"))) return;
+			const key = e.key.toUpperCase();
+			if (puzzle.options.some((o) => o.key === key)) setPicked(key);
+			else if (e.key === "Enter" && picked && !(e.target instanceof HTMLButtonElement || e.target instanceof HTMLAnchorElement))
+				onAnswer(picked);
+		};
+		window.addEventListener("keydown", onKey);
+		return () => window.removeEventListener("keydown", onKey);
+	}, [canAnswer, picked, puzzle.options, onAnswer]);
+	const [fresh] = useState(!result);
 	const help = puzzle.kind === "impostor" ? t.daily.help.impostor(puzzle.place) : t.daily.help.bluff(puzzle.place);
 
 	return (
@@ -97,7 +113,7 @@ function Puzzle({
 			</Card>
 
 			{result ? (
-				<Outcome state={state} result={result} />
+				<Outcome state={state} result={result} fresh={fresh} />
 			) : (
 				<>
 					<VoteOptions options={puzzle.options} own={null} mine={picked} screen={false} onVote={setPicked} />
@@ -106,27 +122,40 @@ function Puzzle({
 							{t.daily.failed}
 						</p>
 					)}
-					<p className="text-muted text-sm">{t.daily.pick}</p>
-					<Button size="lg" className="w-full" disabled={!picked || sending} cue="submit" onClick={() => picked && onAnswer(picked)}>
-						{t.daily.lockIn}
-					</Button>
+					<p className="text-muted text-sm">
+						{t.daily.pick} <span className="hidden pointer-fine:inline">{t.daily.keys}</span>
+					</p>
+					<div className="sticky bottom-3 z-10">
+						<Button size="lg" className="w-full" disabled={!picked || sending} cue="submit" onClick={() => picked && onAnswer(picked)}>
+							{sending ? <Spinner /> : t.daily.lockIn}
+						</Button>
+					</div>
 				</>
 			)}
 		</>
 	);
 }
 
-function Outcome({ state, result }: { state: DailyState; result: DailyResult }) {
+function Outcome({ state, result, fresh }: { state: DailyState; result: DailyResult; fresh: boolean }) {
 	const t = useT();
 	const locale = useLocale();
 	const spec = useStyle();
 	const { puzzle } = state;
 	const [message, flash] = useFlash();
+	const heading = useRef<HTMLHeadingElement>(null);
+	const found = result.total ? Math.round(((result.counts[result.answer] ?? 0) / result.total) * 100) : 0;
+
+	useEffect(() => {
+		if (fresh) heading.current?.focus();
+	}, [fresh]);
 
 	const share = async () => {
-		const text = [t.daily.shareTitle(puzzle.number), weekGrid(result.week), t.daily.streak(state.streak), `${location.origin}/daily`].join(
-			"\n",
-		);
+		const text = [
+			t.daily.shareTitle(puzzle.number),
+			result.correct ? t.daily.shareOutcome.right : t.daily.shareOutcome.wrong,
+			`${weekGrid(result.week)} ${t.daily.streak(state.streak)}`,
+			`${location.origin}/daily`,
+		].join("\n");
 		if (navigator.share) {
 			try {
 				await navigator.share({ text });
@@ -135,8 +164,12 @@ function Outcome({ state, result }: { state: DailyState; result: DailyResult }) 
 				return;
 			}
 		}
-		await navigator.clipboard.writeText(text);
-		flash(t.daily.copied);
+		try {
+			await navigator.clipboard.writeText(text);
+			flash(t.daily.copied);
+		} catch {
+			flash(t.daily.failed);
+		}
 	};
 
 	return (
@@ -147,10 +180,11 @@ function Outcome({ state, result }: { state: DailyState; result: DailyResult }) 
 			transition={spec.motion.enter}
 		>
 			<div className="text-center">
-				<h2 className={cx("text-balance text-5xl", result.correct ? "text-good" : "text-bot")}>
+				<h2 ref={heading} tabIndex={-1} className={cx("text-balance text-5xl outline-none", result.correct ? "text-good" : "text-bot")}>
 					{result.correct ? t.daily.right : t.daily.wrong}
 				</h2>
 				<p className="mt-1 text-muted">{result.correct ? t.daily.rightHelp : t.daily.wrongHelp}</p>
+				<p className="display mt-3 text-xl">{t.daily.crowd[puzzle.kind](found)}</p>
 			</div>
 
 			<ul className="grid gap-3">
@@ -168,11 +202,14 @@ function Outcome({ state, result }: { state: DailyState; result: DailyResult }) 
 			)}
 
 			<Card className="space-y-4 p-5">
-				<div className="flex flex-wrap items-center gap-2">
-					<Chip tone="accent">
-						<Icon name="fire" className="size-4" /> {t.daily.streak(state.streak)}
-					</Chip>
-					<Chip>{t.daily.best(result.best)}</Chip>
+				<div className="flex items-center gap-4">
+					<span className="display flex items-center gap-1 text-5xl text-accent-ink tabular-nums">
+						<Icon name="fire" className="size-9" /> {state.streak}
+					</span>
+					<div>
+						<p className="font-bold">{t.daily.streak(state.streak)}</p>
+						<p className="text-muted text-sm">{t.daily.best(result.best)}</p>
+					</div>
 				</div>
 				<div>
 					<p className="label mb-2">{t.daily.week}</p>
@@ -188,7 +225,7 @@ function Outcome({ state, result }: { state: DailyState; result: DailyResult }) 
 				</Button>
 			</Card>
 
-			<p className="text-center text-muted">{t.daily.tomorrow}</p>
+			<Countdown />
 			<div className="flex justify-center">
 				<Link to="/" className="btn btn-plain">
 					{t.daily.friends} →
@@ -196,6 +233,35 @@ function Outcome({ state, result }: { state: DailyState; result: DailyResult }) 
 			</div>
 			<Toast message={message} />
 		</motion.div>
+	);
+}
+
+function Countdown() {
+	const t = useT();
+	const client = useQueryClient();
+	const [left, setLeft] = useState(() => msUntilNextDay(Date.now()));
+	useEffect(() => {
+		const id = window.setInterval(() => {
+			const next = msUntilNextDay(Date.now());
+			setLeft((before) => {
+				if (next > before) void client.invalidateQueries({ queryKey: ["daily"] });
+				return next;
+			});
+		}, 1000);
+		return () => window.clearInterval(id);
+	}, [client]);
+	const seconds = Math.floor(left / 1000);
+	const clock = [Math.floor(seconds / 3600), Math.floor((seconds % 3600) / 60), seconds % 60]
+		.map((n) => String(n).padStart(2, "0"))
+		.join(":");
+	return (
+		<div className="text-center">
+			<p className="label">{t.daily.done}</p>
+			<p className="mt-1 text-muted">{t.daily.nextIn}</p>
+			<time className="display text-4xl tabular-nums" dateTime={`PT${seconds}S`}>
+				{clock}
+			</time>
+		</div>
 	);
 }
 

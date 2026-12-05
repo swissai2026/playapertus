@@ -10,7 +10,7 @@ import { Art, GameArt } from "../art/scenes";
 import { GAME_VIEWS } from "../games";
 import { ExampleRound } from "../games/ExampleRound";
 import { Intro } from "../games/Intro";
-import { DOCK_CLEARANCE, PhaseHint, ReactionDock, ReactionLayer } from "../games/kit";
+import { DOCK_CLEARANCE, PhaseHint, ReactionDock, ReactionLayer, ScreenContext } from "../games/kit";
 import { LocaleScope, useLocale, useT } from "../i18n";
 import { useMedia } from "../lib/media";
 import { type PartyHandle, useParty } from "../lib/party";
@@ -258,24 +258,26 @@ function ScreenLayout({ room, party }: { room: RoomView; party: PartyHandle }) {
 	const spec = useStyle();
 	const playing = room.stage.kind === "game";
 	return (
-		<div
-			lang={room.locale}
-			style={{ paddingBottom: GROUND[spec.shell] }}
-			className="grid h-dvh grid-cols-[1fr_20rem] grid-rows-[minmax(0,1fr)] gap-8 p-8 tv:grid-cols-[1fr_24rem] tv:p-10"
-		>
-			<FitHeight className="min-w-0">
-				<main>
-					<Swap id={stageKey(room)}>
-						<StageContent room={room} party={party} me={null} screen />
-					</Swap>
-				</main>
-			</FitHeight>
-			<aside className="flex min-h-0 flex-col gap-6">
-				{/* Between games the main area already shows everyone; the side is the way in, as large as it can be. */}
-				<InviteCard room={room} qr={!playing} big className={cx(!playing && "flex-1")} />
-				{playing && <Roster room={room} big className="min-h-0 flex-1 overflow-hidden" />}
-			</aside>
-		</div>
+		<ScreenContext value={true}>
+			<div
+				lang={room.locale}
+				style={{ paddingBottom: GROUND[spec.shell] }}
+				className="grid h-dvh grid-cols-[1fr_20rem] grid-rows-[minmax(0,1fr)] gap-8 p-8 tv:grid-cols-[1fr_24rem] tv:p-10"
+			>
+				<FitHeight className="min-w-0">
+					<main>
+						<Swap id={stageKey(room)}>
+							<StageContent room={room} party={party} me={null} screen />
+						</Swap>
+					</main>
+				</FitHeight>
+				<aside className="flex min-h-0 flex-col gap-6">
+					{/* Between games the main area already shows everyone; the side is the way in, as large as it can be. */}
+					<InviteCard room={room} qr={!playing} big className={cx(!playing && "flex-1")} />
+					{playing && <Roster room={room} big className="min-h-0 flex-1 overflow-hidden" />}
+				</aside>
+			</div>
+		</ScreenContext>
 	);
 }
 

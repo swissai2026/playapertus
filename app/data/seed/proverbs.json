@@ -340,5 +340,419 @@
     "source": "https://fr.wiktionary.org/wiki/tut_las_vias_mainan_a_Roma",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
+  },
+  {
+    "id": "prov-de-der-klugere-gibt-nach",
+    "language": "de",
+    "text": "Der Klügere gibt nach.",
+    "meaning_en": "The wiser person yields to avoid a pointless fight.",
+    "source": "https://en.wiktionary.org/wiki/der_Kl%C3%BCgere_gibt_nach#German",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "prov-de-kleider-machen-leute",
+    "language": "de",
+    "text": "Kleider machen Leute.",
+    "meaning_en": "People are judged by how they dress.",
+    "source": "https://en.wiktionary.org/wiki/Kleider_machen_Leute#German",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "prov-de-eile-mit-weile",
+    "language": "de",
+    "text": "Eile mit Weile.",
+    "meaning_en": "Don't rush; haste makes waste.",
+    "source": "https://en.wiktionary.org/wiki/Eile_mit_Weile#German",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "prov-de-steter-tropfen-hohlt-den-stein",
+    "language": "de",
+    "text": "Steter Tropfen höhlt den Stein.",
+    "meaning_en": "Persistence wears down even the hardest resistance.",
+    "source": "https://en.wiktionary.org/wiki/steter_Tropfen_h%C3%B6hlt_den_Stein#German",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "prov-de-wer-rastet-der-rostet",
+    "language": "de",
+    "text": "Wer rastet, der rostet.",
+    "meaning_en": "If you stop being active you lose your skills.",
+    "source": "https://en.wiktionary.org/wiki/wer_rastet,_der_rostet#German",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "prov-de-reden-ist-silber-schweigen-ist-gold",
+    "language": "de",
+    "text": "Reden ist Silber, Schweigen ist Gold.",
+    "meaning_en": "Silence is often wiser than speaking.",
+    "source": "https://en.wiktionary.org/wiki/Reden_ist_Silber,_Schweigen_ist_Gold#German",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "prov-de-man-soll-den-tag-nicht-vor-dem-abend-loben",
+    "language": "de",
+    "text": "Man soll den Tag nicht vor dem Abend loben.",
+    "meaning_en": "Don't celebrate before things are really over.",
+    "source": "https://en.wiktionary.org/wiki/man_soll_den_Tag_nicht_vor_dem_Abend_loben#German",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "prov-de-viele-koche-verderben-den-brei",
+    "language": "de",
+    "text": "Viele Köche verderben den Brei.",
+    "meaning_en": "Too many people involved spoil the result.",
+    "source": "https://en.wiktionary.org/wiki/viele_K%C3%B6che_verderben_den_Brei#German",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "prov-de-wer-im-glashaus-sitzt-soll-nicht-mit-steinen-werfen",
+    "language": "de",
+    "text": "Wer im Glashaus sitzt, soll nicht mit Steinen werfen.",
+    "meaning_en": "Don't criticise others for faults you have yourself.",
+    "source": "https://en.wiktionary.org/wiki/wer_im_Glashaus_sitzt,_soll_nicht_mit_Steinen_werfen#German",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "prov-de-kleinvieh-macht-auch-mist",
+    "language": "de",
+    "text": "Kleinvieh macht auch Mist.",
+    "meaning_en": "Small amounts add up to something worthwhile.",
+    "source": "https://en.wiktionary.org/wiki/Kleinvieh_macht_auch_Mist#German",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "prov-de-wie-man-in-den-wald-hineinruft-so-schallt-es-heraus",
+    "language": "de",
+    "text": "Wie man in den Wald hineinruft, so schallt es heraus.",
+    "meaning_en": "You get back the tone you give out.",
+    "source": "https://en.wiktionary.org/wiki/wie_man_in_den_Wald_hineinruft,_so_schallt_es_heraus#German",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "prov-fr-l-union-fait-la-force",
+    "language": "fr",
+    "text": "L'union fait la force.",
+    "meaning_en": "People working together are stronger.",
+    "source": "https://en.wiktionary.org/wiki/l'union_fait_la_force#French",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "prov-fr-mieux-vaut-tard-que-jamais",
+    "language": "fr",
+    "text": "Mieux vaut tard que jamais.",
+    "meaning_en": "Better late than never.",
+    "source": "https://en.wiktionary.org/wiki/mieux_vaut_tard_que_jamais#French",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "prov-fr-les-petits-ruisseaux-font-les-grandes-rivieres",
+    "language": "fr",
+    "text": "Les petits ruisseaux font les grandes rivières.",
+    "meaning_en": "Small things add up to big ones.",
+    "source": "https://en.wiktionary.org/wiki/les_petits_ruisseaux_font_les_grandes_rivi%C3%A8res#French",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "prov-fr-tout-est-bien-qui-finit-bien",
+    "language": "fr",
+    "text": "Tout est bien qui finit bien.",
+    "meaning_en": "All's well that ends well.",
+    "source": "https://en.wiktionary.org/wiki/tout_est_bien_qui_finit_bien#French",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "prov-fr-qui-ne-tente-rien-n-a-rien",
+    "language": "fr",
+    "text": "Qui ne tente rien n'a rien.",
+    "meaning_en": "Nothing ventured, nothing gained.",
+    "source": "https://en.wiktionary.org/wiki/qui_ne_tente_rien_n'a_rien#French",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "prov-fr-les-chiens-aboient-la-caravane-passe",
+    "language": "fr",
+    "text": "Les chiens aboient, la caravane passe.",
+    "meaning_en": "Ignore the critics and keep going.",
+    "source": "https://en.wiktionary.org/wiki/les_chiens_aboient,_la_caravane_passe#French",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "prov-fr-tant-va-la-cruche-a-l-eau-qu-a-la-fin-elle-se-casse",
+    "language": "fr",
+    "text": "Tant va la cruche à l'eau qu'à la fin elle se casse.",
+    "meaning_en": "Keep taking risks and sooner or later they catch up with you.",
+    "source": "https://en.wiktionary.org/wiki/tant_va_la_cruche_%C3%A0_l'eau_qu'%C3%A0_la_fin_elle_se_casse#French",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "prov-fr-la-nuit-tous-les-chats-sont-gris",
+    "language": "fr",
+    "text": "La nuit, tous les chats sont gris.",
+    "meaning_en": "In the dark, differences vanish.",
+    "source": "https://en.wiktionary.org/wiki/la_nuit,_tous_les_chats_sont_gris#French",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "prov-fr-il-n-y-a-que-le-premier-pas-qui-co-te",
+    "language": "fr",
+    "text": "Il n'y a que le premier pas qui coûte.",
+    "meaning_en": "The hardest part is getting started.",
+    "source": "https://en.wiktionary.org/wiki/il_n'y_a_que_le_premier_pas_qui_co%C3%BBte#French",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "prov-fr-l-herbe-est-toujours-plus-verte-ailleurs",
+    "language": "fr",
+    "text": "L'herbe est toujours plus verte ailleurs.",
+    "meaning_en": "The grass is always greener on the other side.",
+    "source": "https://en.wiktionary.org/wiki/l'herbe_est_toujours_plus_verte_ailleurs#French",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "prov-fr-on-ne-fait-pas-d-omelette-sans-casser-des-ufs",
+    "language": "fr",
+    "text": "On ne fait pas d'omelette sans casser des œufs.",
+    "meaning_en": "You can't achieve anything without some sacrifice.",
+    "source": "https://en.wiktionary.org/wiki/on_ne_fait_pas_d'omelette_sans_casser_des_%C5%93ufs#French",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "prov-it-chi-cerca-trova",
+    "language": "it",
+    "text": "Chi cerca trova.",
+    "meaning_en": "Those who look will find.",
+    "source": "https://en.wiktionary.org/wiki/chi_cerca_trova#Italian",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "prov-it-chi-la-dura-la-vince",
+    "language": "it",
+    "text": "Chi la dura la vince.",
+    "meaning_en": "Whoever persists wins in the end.",
+    "source": "https://en.wiktionary.org/wiki/chi_la_dura_la_vince#Italian",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "prov-it-meglio-tardi-che-mai",
+    "language": "it",
+    "text": "Meglio tardi che mai.",
+    "meaning_en": "Better late than never.",
+    "source": "https://en.wiktionary.org/wiki/meglio_tardi_che_mai#Italian",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "prov-it-chi-non-risica-non-rosica",
+    "language": "it",
+    "text": "Chi non risica non rosica.",
+    "meaning_en": "Nothing ventured, nothing gained.",
+    "source": "https://en.wiktionary.org/wiki/chi_non_risica_non_rosica#Italian",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "prov-it-roma-non-fu-fatta-in-un-giorno",
+    "language": "it",
+    "text": "Roma non fu fatta in un giorno.",
+    "meaning_en": "Great things take time.",
+    "source": "https://en.wiktionary.org/wiki/Roma_non_fu_fatta_in_un_giorno#Italian",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "prov-it-l-unione-fa-la-forza",
+    "language": "it",
+    "text": "L'unione fa la forza.",
+    "meaning_en": "People working together are stronger.",
+    "source": "https://en.wiktionary.org/wiki/l'unione_fa_la_forza#Italian",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "prov-it-paese-che-vai-usanza-che-trovi",
+    "language": "it",
+    "text": "Paese che vai, usanza che trovi.",
+    "meaning_en": "When in Rome, do as the Romans do.",
+    "source": "https://en.wiktionary.org/wiki/paese_che_vai,_usanza_che_trovi#Italian",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "prov-it-la-fortuna-aiuta-gli-audaci",
+    "language": "it",
+    "text": "La fortuna aiuta gli audaci.",
+    "meaning_en": "Fortune favours the bold.",
+    "source": "https://en.wiktionary.org/wiki/la_fortuna_aiuta_gli_audaci#Italian",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "prov-it-una-rondine-non-fa-primavera",
+    "language": "it",
+    "text": "Una rondine non fa primavera.",
+    "meaning_en": "One swallow does not make a summer.",
+    "source": "https://en.wiktionary.org/wiki/una_rondine_non_fa_primavera#Italian",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "prov-it-occhio-non-vede-cuore-non-duole",
+    "language": "it",
+    "text": "Occhio non vede, cuore non duole.",
+    "meaning_en": "What you don't see doesn't hurt you.",
+    "source": "https://en.wiktionary.org/wiki/occhio_non_vede,_cuore_non_duole#Italian",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "prov-it-dimmi-con-chi-vai-e-ti-dir-chi-sei",
+    "language": "it",
+    "text": "Dimmi con chi vai e ti dirò chi sei.",
+    "meaning_en": "You are known by the company you keep.",
+    "source": "https://en.wiktionary.org/wiki/dimmi_con_chi_vai_e_ti_dir%C3%B2_chi_sei#Italian",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "prov-it-chi-fa-da-s-fa-per-tre",
+    "language": "it",
+    "text": "Chi fa da sé fa per tre.",
+    "meaning_en": "If you do it yourself, you get more done.",
+    "source": "https://en.wiktionary.org/wiki/chi_fa_da_s%C3%A9_fa_per_tre#Italian",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "prov-rm-chi-bain-cumaninza-ais-a-mited-la-l-ouvra",
+    "language": "rm",
+    "text": "Chi bain cumaninza, ais a mited la l'ouvra.",
+    "meaning_en": "A good start is half the work.",
+    "source": "https://en.wikiquote.org/wiki/Romansh_proverbs",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "prov-rm-cun-una-botta-nun-as-schmerdscha-una-planta",
+    "language": "rm",
+    "text": "Cun üna botta nun as schmerdscha üna planta.",
+    "meaning_en": "Little strokes fell great oaks.",
+    "source": "https://en.wikiquote.org/wiki/Romansh_proverbs",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "prov-rm-en-aua-turbla-ei-bien-pescar",
+    "language": "rm",
+    "text": "En aua turbla ei bien pescar.",
+    "meaning_en": "It is good fishing in troubled waters.",
+    "source": "https://en.wikiquote.org/wiki/Romansh_proverbs",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "prov-rm-guder-e-schar-guder-quei-fa-plischer",
+    "language": "rm",
+    "text": "Guder e schar guder, quei fa plischer.",
+    "meaning_en": "Live and let live.",
+    "source": "https://en.wikiquote.org/wiki/Romansh_proverbs",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "prov-rm-il-frut-nu-crouda-dalontsch-da-la-planta",
+    "language": "rm",
+    "text": "Il früt nu crouda dalöntsch da la planta.",
+    "meaning_en": "The apple does not fall far from the tree.",
+    "source": "https://en.wikiquote.org/wiki/Romansh_proverbs",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "prov-rm-il-pesch-grand-ho-aduna-maglio-il-pitschen",
+    "language": "rm",
+    "text": "Il pesch grand ho adüna maglio il pitschen.",
+    "meaning_en": "Big fish eat little fish.",
+    "source": "https://en.wikiquote.org/wiki/Romansh_proverbs",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "prov-rm-in-um-visaus-ei-miez-salvaus",
+    "language": "rm",
+    "text": "In um visaus ei miez salvaus.",
+    "meaning_en": "Forewarned is forearmed.",
+    "source": "https://en.wikiquote.org/wiki/Romansh_proverbs",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "prov-rm-masura-trais-jadas-e-taglia-una",
+    "language": "rm",
+    "text": "Masüra trais jadas e taglia üna.",
+    "meaning_en": "Measure thrice, cut once.",
+    "source": "https://en.wikiquote.org/wiki/Romansh_proverbs",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "prov-rm-munts-e-vals-stan-salda-ma-la-glieud-s-inscuntra",
+    "language": "rm",
+    "text": "Munts e vals stan salda, ma la glieud s'inscuntra.",
+    "meaning_en": "Mountains and valleys stand still, but people meet.",
+    "source": "https://en.wikiquote.org/wiki/Romansh_proverbs",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "prov-rm-nu-metter-fo-inua-chi-d-ais-gia",
+    "language": "rm",
+    "text": "Nu metter fö inua chi'd ais già.",
+    "meaning_en": "Don't add fuel to a fire that is already burning.",
+    "source": "https://en.wikiquote.org/wiki/Romansh_proverbs",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "prov-rm-tgi-ca-ha-getg-a-quel-gi-era-bugen-b",
+    "language": "rm",
+    "text": "Tgi ca ha getg A, quel gi era bugen B.",
+    "meaning_en": "Whoever says A must also say B.",
+    "source": "https://en.wikiquote.org/wiki/Romansh_proverbs",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "prov-rm-tgi-che-quescha-consentescha",
+    "language": "rm",
+    "text": "Tgi che quescha, consentescha.",
+    "meaning_en": "Silence gives consent.",
+    "source": "https://en.wikiquote.org/wiki/Upper_Engadin_Romansh_proverbs",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   }
 ]

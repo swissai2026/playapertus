@@ -227,7 +227,7 @@ function RevealPhase({ view, room, stage, party, screen, me }: GameViewProps<Ext
 				{myPoints > 0 && <PointsBadge points={myPoints} />}{" "}
 				{beatApertus && <span className="chip bg-good text-on-good">{t.games.wherefrom.beatApertus}</span>}
 			</div>
-			<div className={cx(screen && "grid grid-cols-2 items-start gap-8")}>
+			<div className={cx(screen && "grid grid-cols-[minmax(0,5fr)_minmax(0,4fr)] items-start gap-8")}>
 				<SwissMap
 					ariaLabel={t.games.wherefrom.from(name, cantonName(view.canton))}
 					pins={pins}

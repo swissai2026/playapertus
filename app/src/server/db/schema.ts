@@ -84,7 +84,7 @@ export const contributions = sqliteTable(
 	(t) => [primaryKey({ columns: [t.evidenceId, t.playerId, t.role] }), index("contributions_player").on(t.playerId)],
 );
 
-/** Human answers, stored only for players who opted in to share. */
+/** Human answers, stored only while their player shares them. */
 export const answers = sqliteTable(
 	"answers",
 	{

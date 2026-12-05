@@ -5,7 +5,7 @@ import type { Leaderboard as Board, Hunter, Scope } from "../../shared/api";
 import { useCantonName, useFormat, useT } from "../i18n";
 import { api } from "../lib/api";
 import { usePlayerId } from "../lib/identity";
-import { cx, DOT, Segmented } from "../ui/core";
+import { Chip, cx, DOT, Segmented } from "../ui/core";
 import { Bars, ChartCard } from "./charts";
 
 /** The sharpest players and cantons, each ranked by one rate that does not depend on who else was in the room. */
@@ -76,11 +76,28 @@ function Row({ hunter, place, you }: { hunter: Hunter; place: number; you: boole
 			<Link
 				to="/u/$handle"
 				params={{ handle: hunter.handle }}
-				className={cx("flex min-h-11 items-center gap-3 rounded-control px-2 hover:bg-raised", you && "bg-raised ring-2 ring-accent")}
+				className={cx(
+					"flex min-h-11 items-center gap-3 rounded-control px-2 py-1.5 hover:bg-raised",
+					you && "bg-raised ring-2 ring-accent",
+				)}
 			>
-				<span className={cx("display w-8 text-center text-xl", place <= 3 && "text-accent-ink")}>{place}</span>
+				<span
+					className={cx(
+						"display grid size-9 shrink-0 place-items-center rounded-full text-xl",
+						place <= 3 ? "bg-accent text-on-accent" : "text-muted",
+					)}
+				>
+					{place}
+				</span>
 				<span className="min-w-0 flex-1">
-					<span className="block truncate font-semibold">@{hunter.handle}</span>
+					<span className="flex items-center gap-2 font-semibold">
+						<span className="truncate">@{hunter.handle}</span>
+						{you && (
+							<Chip tone="accent" className="shrink-0 py-0">
+								{t.leaders.youChip}
+							</Chip>
+						)}
+					</span>
 					<span className="text-muted text-xs">
 						{hunter.canton ? `${cantonName(hunter.canton)}${DOT}` : ""}
 						{t.leaders.votes(hunter.votes)}

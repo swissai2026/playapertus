@@ -64,6 +64,18 @@ export const SEED_SOURCES = [
 		use: "Swiss Italian words for Bluff",
 	},
 	{
+		name: "Wikiquote (English), Romansh proverbs",
+		url: "https://en.wikiquote.org/wiki/Romansh_proverbs",
+		licence: "CC BY-SA 4.0",
+		use: "Romansh sayings for Lost in Translation",
+	},
+	{
+		name: "Wikipedia (it), Boccalino and Zincarlin",
+		url: "https://it.wikipedia.org/wiki/Boccalino",
+		licence: "CC BY-SA 4.0",
+		use: "Ticino words for Bluff",
+	},
+	{
 		name: "Apertus Party",
 		url: null,
 		licence: "CC BY-SA 4.0",

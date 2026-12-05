@@ -9,7 +9,7 @@
  * Exits non-zero if any game failed or any accessibility violation was found.
  *
  *   bun scripts/e2e.ts [--game impostor | bluff,cliche | all] [--bots 2] [--style fete] [--scheme dark]
- *                      [--screen] [--locale fr] [--out /tmp/e2e] [--a11y] [--desktop] [--walk] [--motion]
+ *                      [--screen] [--tv 1280x720] [--locale fr] [--out /tmp/e2e] [--a11y] [--desktop] [--walk] [--motion]
  *                      [--host http://localhost:5173]
  *
  * Entrance animations are skipped (reduced motion) unless --motion.
@@ -39,6 +39,8 @@ interface Options {
 	a11y: boolean;
 	desktop: boolean;
 	screen: boolean;
+	/** Viewport of the TV screen, as WIDTHxHEIGHT. */
+	tv: { width: number; height: number };
 	walk: boolean;
 	/** Play entrance animations in full instead of asking the browser for reduced motion. */
 	motion: boolean;
@@ -53,6 +55,11 @@ interface Outcome {
 	missed?: number;
 	error?: string;
 	seconds: number;
+}
+
+function tvSize(arg: string | undefined): { width: number; height: number } {
+	const [width, height] = (arg ?? "1920x1080").split("x").map(Number);
+	return { width: width || 1920, height: height || 1080 };
 }
 
 const bots: ChildProcess[] = [];
@@ -102,7 +109,7 @@ export async function playGame(browser: Browser, game: GameId, options: Options)
 
 		let screen: Page | null = null;
 		if (options.screen) {
-			const tv = await browser.newContext({ viewport: { width: 1920, height: 1080 }, reducedMotion });
+			const tv = await browser.newContext({ viewport: options.tv, reducedMotion });
 			contexts.push(tv);
 			screen = await tv.newPage();
 			await tv.addInitScript(
@@ -331,6 +338,7 @@ if (import.meta.main) {
 		a11y: args.has("a11y"),
 		desktop: args.has("desktop"),
 		screen: args.has("screen"),
+		tv: tvSize(args.get("tv")),
 		walk: args.has("walk"),
 		motion: args.has("motion"),
 		tag: games.length > 1,

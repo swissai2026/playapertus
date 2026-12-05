@@ -1,0 +1,139 @@
+/* Kiosk: the tabloid on the newsstand rack. Newsprint, black rules, red headlines, halftone dots. */
+[data-style="kiosk"] {
+	--s-bg: #f1ece0;
+	--s-surface: #fffdf6;
+	--s-raised: #ffffff;
+	--s-ink: #121212;
+	--s-muted: #56514a;
+	--s-line: #121212;
+	--s-accent: #e1000f;
+	--s-accent-ink: #c4000d;
+	--s-on-accent: #ffffff;
+	--s-pop: #121212;
+	--s-on-pop: #ffffff;
+	--s-sun: #ffe600;
+	--s-on-sun: #121212;
+	--s-bot: #1a56c4;
+	--s-on-bot: #ffffff;
+	--s-good: #0b7a3b;
+	--s-bad: #c4000d;
+
+	--s-font-display: "Anton", "Archivo Variable", Impact, sans-serif;
+	--s-font-body: "Archivo Variable", system-ui, sans-serif;
+	--s-font-mono: "JetBrains Mono Variable", monospace;
+	--s-font-hand: "Anton", sans-serif;
+	--s-font-size: 16px;
+	--s-display-case: uppercase;
+	--s-display-tracking: 0.015em;
+	--s-button-case: uppercase;
+	--s-button-tracking: 0.06em;
+	--s-button-weight: 400;
+	--s-font-button: "Anton", "Archivo Variable", sans-serif;
+	--s-label-tracking: 0.14em;
+
+	--s-radius-card: 0;
+	--s-radius-control: 0;
+	--s-radius-pill: 0;
+	--s-card-border: 2px solid var(--s-ink);
+	--s-control-border: 3px solid var(--s-ink);
+	--s-chip-border: 2px solid var(--s-ink);
+	--s-shadow-card: none;
+	--s-shadow-lift: 6px 6px 0 var(--s-ink);
+	--s-shadow-control: 0 4px 0 var(--s-ink);
+	--s-shadow-glow: 0 0 0 4px var(--s-sun);
+	--s-press: translateY(4px);
+	--s-field-focus: 0 4px 0 var(--s-accent);
+	--s-rule: 4px double var(--s-ink);
+	--s-space: 0.24rem;
+	--s-fast: 70ms;
+	--s-focus: 3px solid var(--s-accent);
+}
+
+[data-scheme="dark"][data-style="kiosk"],
+[data-scheme="dark"] [data-style="kiosk"] {
+	color-scheme: dark;
+	--s-bg: #151412;
+	--s-surface: #201e1b;
+	--s-raised: #2b2824;
+	--s-ink: #f1ece0;
+	--s-muted: #b0a99d;
+	--s-line: #f1ece0;
+	--s-accent: #ff3b30;
+	--s-accent-ink: #ff6b5f;
+	--s-on-accent: #121212;
+	--s-pop: #f1ece0;
+	--s-on-pop: #121212;
+	--s-sun: #ffe600;
+	--s-on-sun: #121212;
+	--s-bot: #6fa8ff;
+	--s-on-bot: #08162e;
+	--s-good: #4fd88b;
+	--s-bad: #ff6b60;
+}
+
+/* Cards are articles: a heavy kicker rule on top, a corner of halftone behind the text. */
+[data-style="kiosk"] .card {
+	isolation: isolate;
+	border-top-width: 8px;
+	background: var(--s-surface);
+}
+[data-style="kiosk"] .card::before {
+	content: "";
+	position: absolute;
+	z-index: -1;
+	top: 0;
+	right: 0;
+	width: 7rem;
+	height: 5rem;
+	pointer-events: none;
+	background: radial-gradient(circle at center, var(--s-accent) 28%, transparent 30%) 0 0 / 9px 9px;
+	-webkit-mask-image: linear-gradient(225deg, #000, transparent 70%);
+	mask-image: linear-gradient(225deg, #000, transparent 70%);
+	opacity: 0.16;
+}
+[data-style="kiosk"] .btn-primary:not(:disabled) {
+	box-shadow: 0 4px 0 var(--s-ink);
+}
+[data-style="kiosk"] .btn-pop:not(:disabled) {
+	background: var(--s-ink);
+	color: var(--s-bg);
+}
+[data-style="kiosk"] .btn:not(:disabled):hover {
+	background: var(--s-sun);
+	color: var(--s-on-sun);
+}
+[data-style="kiosk"] .btn-ghost:not(:disabled):hover {
+	background: transparent;
+	color: var(--s-accent-ink);
+}
+[data-style="kiosk"] .chip {
+	background: var(--s-sun);
+	color: var(--s-on-sun);
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+}
+
+/* Headlines: red underline bar like a tabloid kicker. */
+[data-style="kiosk"] h1 {
+	line-height: 0.95;
+}
+[data-style="kiosk"] h1::after {
+	content: "";
+	display: block;
+	width: 3.2rem;
+	height: 0.45rem;
+	margin-top: 0.5rem;
+	background: var(--s-accent);
+}
+[data-style="kiosk"] [class*="text-center"] > h1::after,
+[data-style="kiosk"] h1[class*="text-center"]::after {
+	margin-inline: auto;
+}
+
+html[data-style="kiosk"] {
+	background-image: radial-gradient(circle at center, rgb(18 18 18 / 0.07) 1px, transparent 1.3px);
+	background-size: 6px 6px;
+}
+html[data-scheme="dark"][data-style="kiosk"] {
+	background-image: radial-gradient(circle at center, rgb(241 236 224 / 0.05) 1px, transparent 1.3px);
+}

@@ -1,0 +1,118 @@
+/* Rave: Street Parade. Acid gradients on night purple, fat round type, bouncy everything. */
+[data-style="rave"] {
+	--s-bg: #f4eaff;
+	--s-surface: #ffffff;
+	--s-raised: #fbf6ff;
+	--s-ink: #1b0538;
+	--s-muted: #5a468a;
+	--s-line: #1b0538;
+	--s-accent: #ff2e93;
+	--s-accent-ink: #bf0063;
+	--s-on-accent: #1b0538;
+	--s-pop: #5a2bff;
+	--s-on-pop: #ffffff;
+	--s-sun: #c6ff00;
+	--s-on-sun: #1b0538;
+	--s-bot: #009a84;
+	--s-on-bot: #021a16;
+	--s-good: #00794f;
+	--s-bad: #d1003f;
+
+	--s-font-display: "Unbounded Variable", "Rubik Variable", system-ui, sans-serif;
+	--s-font-body: "Rubik Variable", system-ui, sans-serif;
+	--s-font-mono: "JetBrains Mono Variable", monospace;
+	--s-font-hand: "Unbounded Variable", sans-serif;
+	--s-font-size: 16px;
+	--s-display-tracking: -0.01em;
+	--s-button-weight: 800;
+	--s-font-button: "Unbounded Variable", "Rubik Variable", sans-serif;
+	--s-label-tracking: 0.1em;
+
+	--s-radius-card: 34px;
+	--s-radius-control: 999px;
+	--s-radius-pill: 999px;
+	--s-card-border: 4px solid transparent;
+	--s-control-border: 3px solid var(--s-ink);
+	--s-chip-border: 3px solid var(--s-ink);
+	--s-shadow-card: 0 10px 0 -2px rgb(27 5 56 / 0.18), 8px 8px 0 var(--s-accent);
+	--s-shadow-lift: 12px 12px 0 var(--s-pop);
+	--s-shadow-control: 0 5px 0 var(--s-ink);
+	--s-shadow-glow: 0 0 0 5px var(--s-sun);
+	--s-press: translateY(4px) scale(0.97);
+	--s-field-focus: 0 0 0 4px var(--s-sun), 0 0 0 7px var(--s-ink);
+	--s-rule: 4px dotted var(--s-ink);
+	--s-space: 0.27rem;
+	--s-fast: 110ms;
+	--s-focus: 4px solid var(--s-pop);
+}
+
+[data-scheme="dark"][data-style="rave"],
+[data-scheme="dark"] [data-style="rave"] {
+	color-scheme: dark;
+	--s-bg: #12002b;
+	--s-surface: #230a4d;
+	--s-raised: #321568;
+	--s-ink: #fdf3ff;
+	--s-muted: #c6aaf5;
+	--s-line: #fdf3ff;
+	--s-accent: #ff4fa8;
+	--s-accent-ink: #ff7ac0;
+	--s-on-accent: #12002b;
+	--s-pop: #9873ff;
+	--s-on-pop: #12002b;
+	--s-sun: #c6ff00;
+	--s-on-sun: #12002b;
+	--s-bot: #00e5c8;
+	--s-on-bot: #04201c;
+	--s-good: #5dffa8;
+	--s-bad: #ff7a9a;
+	--s-shadow-card: 0 10px 0 -2px rgb(0 0 0 / 0.3), 8px 8px 0 rgb(255 79 168 / 0.85);
+	--s-shadow-lift: 12px 12px 0 rgb(152 115 255 / 0.9);
+	--s-shadow-control: 0 5px 0 #05000f;
+}
+
+html[data-style="rave"] {
+	background-image:
+		radial-gradient(ellipse 60% 40% at 0% 0%, rgb(198 255 0 / 0.5), transparent),
+		radial-gradient(ellipse 50% 40% at 100% 20%, rgb(255 46 147 / 0.28), transparent),
+		radial-gradient(ellipse 60% 50% at 50% 110%, rgb(90 43 255 / 0.28), transparent);
+	background-attachment: fixed;
+}
+html[data-scheme="dark"][data-style="rave"] {
+	background-image:
+		radial-gradient(ellipse 60% 40% at 0% 0%, rgb(198 255 0 / 0.16), transparent),
+		radial-gradient(ellipse 50% 40% at 100% 20%, rgb(255 79 168 / 0.3), transparent),
+		radial-gradient(ellipse 70% 50% at 50% 110%, rgb(120 70 255 / 0.5), transparent);
+}
+
+/* Cards get a gradient frame instead of a flat border. */
+[data-style="rave"] .card {
+	background:
+		linear-gradient(var(--s-surface), var(--s-surface)) padding-box,
+		linear-gradient(120deg, var(--s-accent), var(--s-sun), var(--s-pop)) border-box;
+}
+[data-style="rave"] .btn-primary:not(:disabled) {
+	background: linear-gradient(100deg, var(--s-accent), var(--s-sun));
+	color: #1b0538;
+	border-color: var(--s-ink);
+}
+[data-style="rave"] .btn-pop:not(:disabled) {
+	background: linear-gradient(100deg, var(--s-pop), var(--s-accent));
+	color: #ffffff;
+}
+[data-scheme="dark"][data-style="rave"] .btn-pop:not(:disabled) {
+	background: linear-gradient(100deg, var(--s-pop), var(--s-accent));
+	color: #12002b;
+}
+[data-style="rave"] .btn:not(:disabled):hover {
+	transform: scale(1.06) rotate(-1.5deg);
+}
+[data-style="rave"] .chip {
+	background: var(--s-sun);
+	color: var(--s-on-sun);
+	font-weight: 800;
+}
+[data-style="rave"] :is(h1, h2, h3),
+[data-style="rave"] .display {
+	font-weight: 900;
+}

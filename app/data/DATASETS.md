@@ -11,6 +11,8 @@ Datasets and content found while building `seed/`. **Licence status**: "verified
 | German Wiktionary, `Schweizer Hochdeutsch`                                                                                                                                   | https://de.wiktionary.org/wiki/Kategorie:Schweizer_Hochdeutsch  | CC BY-SA 4.0 (verified)                                                                                                | 811 entries                                                                                 | Helvetisms (zügeln, ringhörig, Hans was Heiri). Also `Rätoromanisch` (745 entries), which holds Romansh idioms and place names.                                                                                            |
 | Italian Wikipedia, "Lingua italiana in Svizzera"                                                                                                                             | https://it.wikipedia.org/wiki/Lingua_italiana_in_Svizzera       | CC BY-SA 4.0 (verified)                                                                                                | 1 article, with a table of about 30 helvetisms                                              | Swiss Italian false friends (azione, blu, nota, ritorno, cocomero).                                                                                                                                                        |
 | English Wiktionary proverb pages (fr, de, it)                                                                                                                                | https://en.wiktionary.org/wiki/Category:French_proverbs         | CC BY-SA 4.0 (verified)                                                                                                | hundreds per language                                                                       | **Lost in Translation** seed phrases with a known meaning, so drift can be scored.                                                                                                                                         |
+| English Wikiquote, "Romansh proverbs" and "Upper Engadin Romansh proverbs" | https://en.wikiquote.org/wiki/Romansh_proverbs | CC BY-SA 4.0 (verified) | 12 sayings used, each with an English equivalent | **Lost in Translation** Romansh seed phrases (Wiktionary has no Romansh proverb category). |
+| Italian Wikipedia, `Boccalino` and `Zincarlin` | https://it.wikipedia.org/wiki/Boccalino | CC BY-SA 4.0 (verified) | 2 articles | The two Ticino-specific words in Bluff. |
 | BAK "Living traditions in Switzerland"                                                                                                                                       | https://www.lebendige-traditionen.ch/de/alle-traditionen        | **No open licence** (verified): the imprint gives no reuse licence, and image and audio rights belong to third parties | 231 traditions, each with canton(s), category and a long description (HTML, Nuxt SPA)       | `traditions.json` keeps only facts and our own one-sentence blurbs, with a link back. Good for canton-tagged trivia and as anchors for Cliché prompts. Ask BAK before copying any descriptions.                            |
 
 ## Found, not used yet
@@ -43,6 +45,18 @@ Datasets and content found while building `seed/`. **Licence status**: "verified
 - **Ticino / Italian Graubünden dialect** is almost absent from open sources. Wiktionary has no Ticinese labels, and our 25 Swiss Italian entries are mostly regional _Italian_ helvetisms, not dialect.
 - **Romansh** in Wiktionary is mostly plain vocabulary, with very few idioms.
 - **Valais German and Fribourg (Sensler) German** have only a handful of labelled entries.
+
+## Seed counts
+
+| File | Entries | Game | Notes |
+| ---- | ------- | ---- | ----- |
+| `situations.json` | 126 | Not From Here, Where Are You From? | 12 topics (everyday, transport, food, work, family, tone, weather, bureaucracy, sport, festivals, neighbours, humour). All original, written to work in every canton. |
+| `expressions.json` | 294 | Bluff, Where Are You From? | fr 101, gsw+de 107, it 46, rm 40. Added entries each link to the Wiktionary page (or Wikipedia article) they were checked against, and keep the dictionary's own wording as the base of the meaning. |
+| `cliches.json` | 85 | Cliché | Every canton has at least 2 (3 or more for BE, BL, GR, JU, TI, VD, VS, ZH), plus 23 national. Original. |
+| `proverbs.json` | 84 | Lost in Translation | de 22, fr 25, it 23, rm 14 (2 from Wiktionary, 12 from Wikiquote). Each links to the page it was taken from. |
+| `traditions.json` | 37 | none | Kept as a fact sheet. Cliché prompts about festivals (Zibelemärit, Chienbäse, Böögg, Chalandamarz, Rabadan, Fête des Vignerons, Saint-Martin) are written as original sentences, so no BAK text ships in a game. |
+
+Words added in the latest pass were checked one by one against the page named in `source`: the entry exists, the language section exists, and for French Wiktionary the definition carries a Switzerland label. Swiss Italian words come from the English Wiktionary `Swiss Italian` category, so they are regional Italian rather than Ticino dialect (see Gaps).
 
 ## Provenance and review
 

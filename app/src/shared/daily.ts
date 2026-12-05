@@ -143,3 +143,17 @@ const SQUARE: Record<WeekDay, string> = { right: "🟩", wrong: "🟥", none: "�
 export function weekGrid(week: WeekDay[]): string {
 	return week.map((d) => SQUARE[d]).join("");
 }
+
+/** Milliseconds until the next Swiss midnight, when the next puzzle opens. */
+export function msUntilNextDay(now: number): number {
+	const parts = new Intl.DateTimeFormat("en-GB", {
+		timeZone: "Europe/Zurich",
+		hourCycle: "h23",
+		hour: "numeric",
+		minute: "numeric",
+		second: "numeric",
+	}).formatToParts(now);
+	const at = (type: string) => Number(parts.find((p) => p.type === type)?.value ?? 0);
+	const since = ((at("hour") * 60 + at("minute")) * 60 + at("second")) * 1000;
+	return DAY_MS - since - (((now % 1000) + 1000) % 1000);
+}

@@ -75,11 +75,6 @@ export function ProfileSheet({ open, onClose, code }: { open: boolean; onClose: 
 					</p>
 				)}
 				<div>
-					<Label className="mb-1">{t.profile.canton}</Label>
-					<p className="mb-2 text-muted text-sm">{t.profile.cantonHelp}</p>
-					<CantonPicker value={canton} onChange={setCanton} noneLabel={t.profile.noCanton} />
-				</div>
-				<div>
 					<Label className="mb-2">{t.profile.language}</Label>
 					<Segmented
 						label={t.profile.language}
@@ -88,7 +83,14 @@ export function ProfileSheet({ open, onClose, code }: { open: boolean; onClose: 
 						options={LOCALES.map((value) => ({ value, label: LOCALE_NAMES[value] }))}
 					/>
 				</div>
-				<Toggle checked={share} onChange={setShare} label={t.profile.share} help={t.profile.shareHelp} />
+				<div className="rounded-card border-2 border-line p-4">
+					<Toggle checked={share} onChange={setShare} label={t.profile.share} help={t.profile.shareHelp} />
+				</div>
+				<div>
+					<Label className="mb-1">{t.profile.canton}</Label>
+					<p className="mb-2 text-muted text-sm">{t.profile.cantonHelp}</p>
+					<CantonPicker value={canton} onChange={setCanton} noneLabel={t.profile.noCanton} />
+				</div>
 				<div className="sticky -bottom-6 z-10 -mx-6 -mb-6 bg-surface px-6 pt-3 pb-6">
 					<Button type="submit" size="lg" className="w-full" cue={null}>
 						{t.profile.save}

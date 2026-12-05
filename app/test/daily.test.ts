@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addDays, dayKey, kindOf, lineUp, pickDaily, streakOf, weekOf } from "../src/shared/daily";
+import { addDays, dayKey, kindOf, lineUp, msUntilNextDay, pickDaily, streakOf, weekOf } from "../src/shared/daily";
 
 describe("daily pick", () => {
 	const ids = ["e5", "e1", "e9", "e3", "e7"];
@@ -24,6 +24,11 @@ describe("daily pick", () => {
 		expect(options).toHaveLength(3);
 		expect(options.find((o) => o.key === answer)?.text).toBe("real");
 		expect(lineUp("2026-12-05", "real", ["c", "b", "a"])).toEqual({ options, answer });
+	});
+
+	it("counts down to the next Swiss midnight", () => {
+		expect(msUntilNextDay(Date.UTC(2026, 11, 5, 22, 59, 59))).toBe(1000);
+		expect(msUntilNextDay(Date.UTC(2026, 11, 5, 23, 0, 0))).toBe(24 * 3600 * 1000);
 	});
 
 	it("uses the Swiss calendar day", () => {

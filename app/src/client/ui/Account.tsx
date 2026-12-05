@@ -8,7 +8,7 @@ import { api } from "../lib/api";
 import { forgetDevice, renewSession } from "../lib/identity";
 import { getSettings, profileOf, resetProfile } from "../lib/settings";
 import { ChartCard } from "../viz/charts";
-import { Button, cx } from "./core";
+import { Button, Chip, cx } from "./core";
 import { Toast, useFlash } from "./feedback";
 import { Icon } from "./icons";
 import { EmailSignIn, RecoveryEmail } from "./RecoveryEmail";
@@ -19,7 +19,7 @@ type Profile = MeData["profile"];
  * Guest or contributor. Guests can claim a handle (saved with a passkey) or
  * sign in with a passkey they already have; contributors manage both.
  */
-export function Account({ profile }: { profile: Profile | null }) {
+export function Account({ profile, fresh = false }: { profile: Profile | null; fresh?: boolean }) {
 	const t = useT();
 	const [message, flash] = useFlash();
 	const queries = useQueryClient();
@@ -42,7 +42,7 @@ export function Account({ profile }: { profile: Profile | null }) {
 					<RecoveryEmail profile={profile} flash={flash} refresh={refresh} />
 				</div>
 			) : (
-				<Claim profile={profile} supported={supported} flash={flash} refresh={refresh} />
+				<Claim profile={profile} fresh={fresh} supported={supported} flash={flash} refresh={refresh} />
 			)}
 			<Toast message={message} />
 			{!supported && <p className="mt-2 text-muted text-sm">{t.account.noPasskeys}</p>}
@@ -128,33 +128,39 @@ function HandleForm({
 	);
 }
 
-function Claim({ supported, flash, refresh }: Props & { profile: Profile | null }) {
+function Claim({ fresh, supported, flash, refresh }: Props & { profile: Profile | null; fresh: boolean }) {
 	const t = useT();
 	return (
-		<div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-			<ChartCard title={t.account.claimTitle} help={t.account.claimHelp}>
-				<HandleForm
-					initial=""
-					credit
-					submit={supported ? t.account.claim : t.account.save}
-					busyLabel={t.account.saving}
-					onDone={async () => {
-						if (supported) {
-							await api
-								.addPasskey()
-								.then(() => flash(t.account.passkeyAdded))
-								.catch(() => flash(t.account.passkeyFailed));
-						}
-						refresh();
-					}}
-				/>
-			</ChartCard>
-			<ChartCard title={t.account.signInTitle}>
-				<div className="space-y-4">
-					{supported && <SignIn flash={flash} refresh={refresh} />}
-					<EmailSignIn flash={flash} />
-				</div>
-			</ChartCard>
+		<div className="space-y-6">
+			<p className="flex flex-wrap items-center gap-3">
+				<Chip>{t.account.guest}</Chip>
+				<span className="text-muted">{t.account.guestHelp}</span>
+			</p>
+			<div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+				<ChartCard title={t.account.claimTitle} help={fresh ? t.account.claimHelpFresh : t.account.claimHelp}>
+					<HandleForm
+						initial=""
+						credit
+						submit={supported ? t.account.claim : t.account.save}
+						busyLabel={t.account.saving}
+						onDone={async () => {
+							if (supported) {
+								await api
+									.addPasskey()
+									.then(() => flash(t.account.passkeyAdded))
+									.catch(() => flash(t.account.passkeyFailed));
+							}
+							refresh();
+						}}
+					/>
+				</ChartCard>
+				<ChartCard title={t.account.signInTitle}>
+					<div className="space-y-4">
+						{supported && <SignIn flash={flash} refresh={refresh} />}
+						<EmailSignIn flash={flash} />
+					</div>
+				</ChartCard>
+			</div>
 		</div>
 	);
 }
@@ -189,8 +195,16 @@ function Contributor({ profile, supported, flash, refresh }: Props & { profile: 
 	const t = useT();
 	const [editing, setEditing] = useState(false);
 	const handle = profile.handle as string;
+	const safe = profile.passkeys > 0 || profile.email !== null;
 	return (
-		<ChartCard title={t.account.contributor}>
+		<ChartCard
+			title={
+				<span className="flex flex-wrap items-center gap-3">
+					{t.account.contributor}
+					<Chip>{t.account.member}</Chip>
+				</span>
+			}
+		>
 			{editing ? (
 				<HandleForm
 					initial={handle}
@@ -210,10 +224,18 @@ function Contributor({ profile, supported, flash, refresh }: Props & { profile: 
 						<br />
 						{t.account.passkeys(profile.passkeys)}
 					</p>
-					<div className="flex flex-wrap gap-3">
+					<div className="space-y-1">
+						<Chip tone={safe ? "good" : "bad"}>
+							<Icon name={safe ? "check" : "close"} className="size-3.5" />
+							{safe ? t.account.recoverable : t.account.atRisk}
+						</Chip>
+						{!safe && <p className="text-muted text-sm">{t.account.atRiskHelp}</p>}
+					</div>
+					<div className="grid gap-3 sm:flex sm:flex-wrap">
 						{supported && (
 							<Button
 								variant="plain"
+								className="w-full sm:w-auto"
 								onClick={() =>
 									api
 										.addPasskey()
@@ -227,7 +249,7 @@ function Contributor({ profile, supported, flash, refresh }: Props & { profile: 
 								<Icon name="plus" className="size-4" /> {t.account.addPasskey}
 							</Button>
 						)}
-						<Button variant="plain" onClick={() => setEditing(true)}>
+						<Button variant="plain" className="w-full sm:w-auto" onClick={() => setEditing(true)}>
 							<Icon name="pen" className="size-4" /> {t.account.change}
 						</Button>
 						<Button

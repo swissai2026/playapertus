@@ -583,5 +583,1058 @@
     "source": "original",
     "licence": "CC BY-SA 4.0",
     "reviewed": false
+  },
+  {
+    "id": "sit-everyday-46",
+    "prompt": {
+      "en": "Text a friend that you're standing outside their door and nobody is opening.",
+      "fr": "Écris à un·e ami·e que tu es devant sa porte et que personne n'ouvre.",
+      "de": "Schreib einem Freund, dass du vor seiner Tür stehst und niemand aufmacht.",
+      "it": "Scrivi a un amico che sei davanti alla sua porta e nessuno apre."
+    },
+    "topic": "everyday",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "sit-everyday-47",
+    "prompt": {
+      "en": "Tell the person in front of you that they just dropped their glove.",
+      "fr": "Dis à la personne devant toi qu'elle vient de perdre son gant.",
+      "de": "Sag der Person vor dir, dass sie gerade einen Handschuh verloren hat.",
+      "it": "Di' alla persona davanti a te che le è appena caduto un guanto."
+    },
+    "topic": "everyday",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "sit-everyday-48",
+    "prompt": {
+      "en": "Ask a stranger to take a photo of your group.",
+      "fr": "Demande à un·e inconnu·e de prendre une photo de votre groupe.",
+      "de": "Bitte eine fremde Person, ein Foto von eurer Gruppe zu machen.",
+      "it": "Chiedi a uno sconosciuto di fare una foto al vostro gruppo."
+    },
+    "topic": "everyday",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "sit-everyday-49",
+    "prompt": {
+      "en": "Text a friend that you forgot your keys and need help.",
+      "fr": "Écris à un·e ami·e que tu as oublié tes clés et que tu as besoin d'aide.",
+      "de": "Schreib einem Freund, dass du deinen Schlüssel vergessen hast und Hilfe brauchst.",
+      "it": "Scrivi a un amico che hai dimenticato le chiavi e che ti serve una mano."
+    },
+    "topic": "everyday",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "sit-transport-50",
+    "prompt": {
+      "en": "A stranger sits in your reserved seat on the train. Say something.",
+      "fr": "Quelqu'un est assis sur ta place réservée dans le train. Dis-lui quelque chose.",
+      "de": "Jemand sitzt im Zug auf deinem reservierten Platz. Sag etwas.",
+      "it": "Qualcuno è seduto al tuo posto prenotato sul treno. Digli qualcosa."
+    },
+    "topic": "transport",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "sit-transport-51",
+    "prompt": {
+      "en": "Text a friend which platform to meet you at.",
+      "fr": "Écris à un·e ami·e sur quel quai il ou elle doit te retrouver.",
+      "de": "Schreib einem Freund, auf welchem Gleis ihr euch trefft.",
+      "it": "Scrivi a un amico su quale binario vi incontrate."
+    },
+    "topic": "transport",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "sit-transport-52",
+    "prompt": {
+      "en": "Your train was cancelled. Text your boss.",
+      "fr": "Ton train a été supprimé. Écris à ton ou ta chef·fe.",
+      "de": "Dein Zug fällt aus. Schreib deiner Chefin.",
+      "it": "Il tuo treno è stato soppresso. Scrivi al tuo capo."
+    },
+    "topic": "transport",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "sit-transport-53",
+    "prompt": {
+      "en": "Thank the driver as you get off the bus.",
+      "fr": "Remercie le chauffeur en descendant du bus.",
+      "de": "Bedanke dich beim Chauffeur, wenn du aus dem Bus aussteigst.",
+      "it": "Ringrazia l'autista mentre scendi dall'autobus."
+    },
+    "topic": "transport",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "sit-transport-54",
+    "prompt": {
+      "en": "Text your friend that you'll be there in five minutes.",
+      "fr": "Écris à ton ami·e que tu arrives dans cinq minutes.",
+      "de": "Schreib deinem Freund, dass du in fünf Minuten da bist.",
+      "it": "Scrivi alla tua amica che arrivi tra cinque minuti."
+    },
+    "topic": "transport",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "sit-transport-55",
+    "prompt": {
+      "en": "Warn a friend about a long traffic jam on the motorway.",
+      "fr": "Préviens un·e ami·e qu'il y a un long bouchon sur l'autoroute.",
+      "de": "Warn einen Freund vor einem langen Stau auf der Autobahn.",
+      "it": "Avvisa un amico che c'è una lunga coda in autostrada."
+    },
+    "topic": "transport",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "sit-transport-56",
+    "prompt": {
+      "en": "Ask a stranger at the ticket machine how to buy a day pass.",
+      "fr": "Demande à quelqu'un devant le distributeur de billets comment acheter un abonnement journalier.",
+      "de": "Frag jemanden am Billettautomaten, wie man eine Tageskarte kauft.",
+      "it": "Chiedi a qualcuno alla biglietteria automatica come si compra un abbonamento giornaliero."
+    },
+    "topic": "transport",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "sit-transport-57",
+    "prompt": {
+      "en": "Tell a friend you are cycling instead of taking the car.",
+      "fr": "Dis à un·e ami·e que tu viens à vélo plutôt qu'en voiture.",
+      "de": "Sag einem Freund, dass du mit dem Velo kommst statt mit dem Auto.",
+      "it": "Di' a un amico che vieni in bicicletta invece che in auto."
+    },
+    "topic": "transport",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "sit-food-58",
+    "prompt": {
+      "en": "Offer your guest a second helping.",
+      "fr": "Propose à ton invité·e de se resservir.",
+      "de": "Biete deinem Gast einen Nachschlag an.",
+      "it": "Offri al tuo ospite il bis."
+    },
+    "topic": "food",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "sit-food-59",
+    "prompt": {
+      "en": "Politely decline a second helping.",
+      "fr": "Refuse poliment de te resservir.",
+      "de": "Lehne einen Nachschlag höflich ab.",
+      "it": "Rifiuta gentilmente il bis."
+    },
+    "topic": "food",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "sit-food-60",
+    "prompt": {
+      "en": "Your host asks how the soup is. It is a bit too salty.",
+      "fr": "Ton hôte te demande comment est la soupe. Elle est un peu trop salée.",
+      "de": "Deine Gastgeberin fragt, wie die Suppe ist. Sie ist etwas zu salzig.",
+      "it": "Il padrone di casa ti chiede com'è la zuppa. È un po' troppo salata."
+    },
+    "topic": "food",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "sit-food-61",
+    "prompt": {
+      "en": "Tell your friends you'll bring dessert to the barbecue.",
+      "fr": "Dis à tes ami·es que tu apportes le dessert au barbecue.",
+      "de": "Sag deinen Freunden, dass du das Dessert zum Grillieren mitbringst.",
+      "it": "Di' ai tuoi amici che porti tu il dolce al barbecue."
+    },
+    "topic": "food",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "sit-food-62",
+    "prompt": {
+      "en": "Order a round of drinks for the whole table.",
+      "fr": "Commande une tournée pour toute la table.",
+      "de": "Bestell eine Runde Getränke für den ganzen Tisch.",
+      "it": "Ordina un giro di bevande per tutto il tavolo."
+    },
+    "topic": "food",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "sit-food-63",
+    "prompt": {
+      "en": "Ask the butcher for sausages for the grill.",
+      "fr": "Demande au boucher des saucisses pour le gril.",
+      "de": "Frag den Metzger nach Würsten für den Grill.",
+      "it": "Chiedi al macellaio delle salsicce per la griglia."
+    },
+    "topic": "food",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "sit-food-64",
+    "prompt": {
+      "en": "Describe what you eat for breakfast on a lazy Sunday.",
+      "fr": "Décris ce que tu manges au petit-déjeuner un dimanche tranquille.",
+      "de": "Beschreib, was du an einem gemütlichen Sonntag zum Frühstück isst.",
+      "it": "Descrivi cosa mangi a colazione in una domenica tranquilla."
+    },
+    "topic": "food",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "sit-food-65",
+    "prompt": {
+      "en": "Text a friend that dinner is ready.",
+      "fr": "Écris à un·e ami·e que le souper est prêt.",
+      "de": "Schreib einem Freund, dass das Nachtessen bereit ist.",
+      "it": "Scrivi a un amico che la cena è pronta."
+    },
+    "topic": "food",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "sit-food-66",
+    "prompt": {
+      "en": "Say the coffee is cold and ask for a fresh one.",
+      "fr": "Dis que le café est froid et demande-en un nouveau.",
+      "de": "Sag, dass der Kaffee kalt ist, und bitte um einen frischen.",
+      "it": "Di' che il caffè è freddo e chiedine uno nuovo."
+    },
+    "topic": "food",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "sit-food-67",
+    "prompt": {
+      "en": "Ask the baker what is still warm from the oven.",
+      "fr": "Demande au boulanger ce qui sort tout juste du four.",
+      "de": "Frag den Beck, was noch ofenwarm ist.",
+      "it": "Chiedi al fornaio cosa è ancora caldo di forno."
+    },
+    "topic": "food",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "sit-food-68",
+    "prompt": {
+      "en": "Tell a friend the ice cream is melting faster than you can eat it.",
+      "fr": "Dis à un·e ami·e que la glace fond plus vite que tu ne la manges.",
+      "de": "Sag einer Freundin, dass das Glace schneller schmilzt, als du es essen kannst.",
+      "it": "Di' a un'amica che il gelato si scioglie più in fretta di quanto lo mangi."
+    },
+    "topic": "food",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "sit-work-69",
+    "prompt": {
+      "en": "Tell a colleague the meeting starts in two minutes.",
+      "fr": "Dis à un·e collègue que la séance commence dans deux minutes.",
+      "de": "Sag einem Kollegen, dass die Sitzung in zwei Minuten beginnt.",
+      "it": "Di' a un collega che la riunione comincia tra due minuti."
+    },
+    "topic": "work",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "sit-work-70",
+    "prompt": {
+      "en": "Text your team that you are sick and won't come in today.",
+      "fr": "Écris à ton équipe que tu es malade et que tu ne viens pas aujourd'hui.",
+      "de": "Schreib deinem Team, dass du krank bist und heute nicht kommst.",
+      "it": "Scrivi al tuo team che sei malato e che oggi non vieni."
+    },
+    "topic": "work",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "sit-work-71",
+    "prompt": {
+      "en": "Ask your boss for next Friday off.",
+      "fr": "Demande à ton ou ta chef·fe de congé vendredi prochain.",
+      "de": "Frag deine Chefin nach dem nächsten Freitag frei.",
+      "it": "Chiedi al tuo capo di avere libero venerdì prossimo."
+    },
+    "topic": "work",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "sit-work-72",
+    "prompt": {
+      "en": "Greet your colleagues on Monday morning.",
+      "fr": "Salue tes collègues le lundi matin.",
+      "de": "Begrüss deine Kolleginnen am Montagmorgen.",
+      "it": "Saluta i tuoi colleghi il lunedì mattina."
+    },
+    "topic": "work",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "sit-work-73",
+    "prompt": {
+      "en": "Thank a colleague who covered for you yesterday.",
+      "fr": "Remercie un·e collègue qui t'a remplacé·e hier.",
+      "de": "Bedanke dich bei einem Kollegen, der dich gestern vertreten hat.",
+      "it": "Ringrazia una collega che ti ha sostituito ieri."
+    },
+    "topic": "work",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "sit-work-74",
+    "prompt": {
+      "en": "Say goodbye to your colleagues on Friday afternoon.",
+      "fr": "Dis au revoir à tes collègues le vendredi après-midi.",
+      "de": "Verabschiede dich am Freitagnachmittag von deinen Kolleginnen.",
+      "it": "Saluta i tuoi colleghi il venerdì pomeriggio."
+    },
+    "topic": "work",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "sit-work-75",
+    "prompt": {
+      "en": "Congratulate a colleague who just got promoted.",
+      "fr": "Félicite un·e collègue qui vient d'être promu·e.",
+      "de": "Gratuliere einem Kollegen, der gerade befördert wurde.",
+      "it": "Congratulati con una collega che è appena stata promossa."
+    },
+    "topic": "work",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "sit-work-76",
+    "prompt": {
+      "en": "Introduce yourself on your first day at a new job.",
+      "fr": "Présente-toi le premier jour dans ton nouveau travail.",
+      "de": "Stell dich an deinem ersten Tag im neuen Job vor.",
+      "it": "Presentati il primo giorno nel tuo nuovo lavoro."
+    },
+    "topic": "work",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "sit-work-77",
+    "prompt": {
+      "en": "Tell a colleague, kindly, that they are sitting at your desk.",
+      "fr": "Dis gentiment à un·e collègue qu'il ou elle est assis·e à ta place.",
+      "de": "Sag einer Kollegin freundlich, dass sie an deinem Pult sitzt.",
+      "it": "Di' gentilmente a un collega che è seduto alla tua scrivania."
+    },
+    "topic": "work",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "sit-family-78",
+    "prompt": {
+      "en": "Tell your sibling to stop borrowing your clothes.",
+      "fr": "Dis à ton frère ou ta sœur d'arrêter de te prendre tes habits.",
+      "de": "Sag deiner Schwester, sie soll aufhören, deine Kleider auszuleihen.",
+      "it": "Di' a tuo fratello di smettere di prenderti i vestiti."
+    },
+    "topic": "family",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "sit-family-79",
+    "prompt": {
+      "en": "Congratulate a friend who just had a baby.",
+      "fr": "Félicite un·e ami·e qui vient d'avoir un bébé.",
+      "de": "Gratuliere einer Freundin, die gerade ein Baby bekommen hat.",
+      "it": "Congratulati con un amico che ha appena avuto un bambino."
+    },
+    "topic": "family",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "sit-family-80",
+    "prompt": {
+      "en": "Ask your parents to babysit on Friday evening.",
+      "fr": "Demande à tes parents de garder les enfants vendredi soir.",
+      "de": "Frag deine Eltern, ob sie am Freitagabend die Kinder hüten.",
+      "it": "Chiedi ai tuoi genitori di tenere i bambini venerdì sera."
+    },
+    "topic": "family",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "sit-family-81",
+    "prompt": {
+      "en": "Call your child to the table for the third time.",
+      "fr": "Appelle ton enfant à table pour la troisième fois.",
+      "de": "Ruf dein Kind zum dritten Mal zu Tisch.",
+      "it": "Chiama tuo figlio a tavola per la terza volta."
+    },
+    "topic": "family",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "sit-family-82",
+    "prompt": {
+      "en": "Thank your grandmother for the birthday card.",
+      "fr": "Remercie ta grand-mère pour la carte d'anniversaire.",
+      "de": "Bedanke dich bei deiner Grossmutter für die Geburtstagskarte.",
+      "it": "Ringrazia tua nonna per il biglietto di compleanno."
+    },
+    "topic": "family",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "sit-tone-83",
+    "prompt": {
+      "en": "Tell a friend you are annoyed, without raising your voice.",
+      "fr": "Dis à un·e ami·e que tu es agacé·e, sans élever la voix.",
+      "de": "Sag einem Freund, dass du genervt bist, ohne laut zu werden.",
+      "it": "Di' a un amico che sei infastidito, senza alzare la voce."
+    },
+    "topic": "tone",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "sit-tone-84",
+    "prompt": {
+      "en": "Apologise in a way that shows you really mean it.",
+      "fr": "Excuse-toi de façon à montrer que tu le penses vraiment.",
+      "de": "Entschuldige dich so, dass man merkt, dass du es ernst meinst.",
+      "it": "Chiedi scusa in modo da far capire che lo pensi davvero."
+    },
+    "topic": "tone",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "sit-tone-85",
+    "prompt": {
+      "en": "Someone thanks you. Reply that it was nothing.",
+      "fr": "Quelqu'un te remercie. Réponds que ce n'était rien.",
+      "de": "Jemand bedankt sich bei dir. Antworte, dass es nichts war.",
+      "it": "Qualcuno ti ringrazia. Rispondi che non è stato niente."
+    },
+    "topic": "tone",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "sit-tone-86",
+    "prompt": {
+      "en": "Show a friend that you are truly impressed.",
+      "fr": "Montre à un·e ami·e que tu es vraiment impressionné·e.",
+      "de": "Zeig einer Freundin, dass du wirklich beeindruckt bist.",
+      "it": "Mostra a un amico che sei davvero colpito."
+    },
+    "topic": "tone",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "sit-tone-87",
+    "prompt": {
+      "en": "Say you are tired and want to go home.",
+      "fr": "Dis que tu es fatigué·e et que tu veux rentrer.",
+      "de": "Sag, dass du müde bist und nach Hause willst.",
+      "it": "Di' che sei stanco e vuoi tornare a casa."
+    },
+    "topic": "tone",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "sit-tone-88",
+    "prompt": {
+      "en": "Compliment a friend on the dinner they cooked.",
+      "fr": "Complimente un·e ami·e pour le repas qu'il ou elle a cuisiné.",
+      "de": "Mach einer Freundin ein Kompliment für das Essen, das sie gekocht hat.",
+      "it": "Fai un complimento a un amico per la cena che ha cucinato."
+    },
+    "topic": "tone",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "sit-tone-89",
+    "prompt": {
+      "en": "Agree strongly with something a friend just said.",
+      "fr": "Sois tout à fait d'accord avec ce qu'un·e ami·e vient de dire.",
+      "de": "Stimme dem, was ein Freund gerade gesagt hat, voll zu.",
+      "it": "Sii pienamente d'accordo con ciò che un'amica ha appena detto."
+    },
+    "topic": "tone",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "sit-weather-90",
+    "prompt": {
+      "en": "Warn a friend that a strong wind is blowing.",
+      "fr": "Préviens un·e ami·e qu'il y a un vent très fort.",
+      "de": "Warn einen Freund, dass ein starker Wind weht.",
+      "it": "Avvisa un amico che soffia un vento forte."
+    },
+    "topic": "weather",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "sit-weather-91",
+    "prompt": {
+      "en": "Say the sun has finally come out after a grey week.",
+      "fr": "Dis que le soleil est enfin revenu après une semaine grise.",
+      "de": "Sag, dass nach einer grauen Woche endlich die Sonne scheint.",
+      "it": "Di' che finalmente è uscito il sole dopo una settimana grigia."
+    },
+    "topic": "weather",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "sit-weather-92",
+    "prompt": {
+      "en": "It is muggy and a thunderstorm is about to start. Text a friend.",
+      "fr": "Il fait lourd et un orage va éclater. Écris à un·e ami·e.",
+      "de": "Es ist schwül und gleich gibt es ein Gewitter. Schreib einem Freund.",
+      "it": "Fa afoso e sta per scoppiare un temporale. Scrivi a un amico."
+    },
+    "topic": "weather",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "sit-weather-93",
+    "prompt": {
+      "en": "The roads are icy. Tell your family to be careful.",
+      "fr": "Les routes sont verglacées. Dis à ta famille de faire attention.",
+      "de": "Die Strassen sind glatt. Sag deiner Familie, sie soll aufpassen.",
+      "it": "Le strade sono ghiacciate. Di' alla tua famiglia di stare attenta."
+    },
+    "topic": "weather",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "sit-weather-94",
+    "prompt": {
+      "en": "You see a rainbow. Text a friend about it.",
+      "fr": "Tu vois un arc-en-ciel. Écris-le à un·e ami·e.",
+      "de": "Du siehst einen Regenbogen. Schreib es einem Freund.",
+      "it": "Vedi un arcobaleno. Scrivilo a un amico."
+    },
+    "topic": "weather",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "sit-bureaucracy-95",
+    "prompt": {
+      "en": "Ask the clerk at the town hall which form you need.",
+      "fr": "Demande à l'employé·e de la commune de quel formulaire tu as besoin.",
+      "de": "Frag die Angestellte auf der Gemeinde, welches Formular du brauchst.",
+      "it": "Chiedi all'impiegato del comune di quale modulo hai bisogno."
+    },
+    "topic": "bureaucracy",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "sit-bureaucracy-96",
+    "prompt": {
+      "en": "Tell the post office clerk you are here to pick up a parcel.",
+      "fr": "Dis à l'employé·e de la poste que tu viens chercher un colis.",
+      "de": "Sag dem Mann am Postschalter, dass du ein Paket abholen willst.",
+      "it": "Di' all'impiegata della posta che vieni a ritirare un pacco."
+    },
+    "topic": "bureaucracy",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "sit-bureaucracy-97",
+    "prompt": {
+      "en": "Text a friend that your tax return is due and you haven't started.",
+      "fr": "Écris à un·e ami·e que ta déclaration d'impôts est à rendre et que tu n'as pas commencé.",
+      "de": "Schreib einer Freundin, dass die Steuererklärung fällig ist und du noch nicht angefangen hast.",
+      "it": "Scrivi a un amico che la dichiarazione delle imposte è in scadenza e non l'hai ancora cominciata."
+    },
+    "topic": "bureaucracy",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "sit-bureaucracy-98",
+    "prompt": {
+      "en": "Complain about the long wait at the counter.",
+      "fr": "Râle à cause de la longue attente au guichet.",
+      "de": "Beschwer dich über die lange Wartezeit am Schalter.",
+      "it": "Lamentati per la lunga attesa allo sportello."
+    },
+    "topic": "bureaucracy",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "sit-bureaucracy-99",
+    "prompt": {
+      "en": "Tell your landlord the heating is not working.",
+      "fr": "Dis à ton ou ta propriétaire que le chauffage ne marche pas.",
+      "de": "Sag deinem Vermieter, dass die Heizung nicht funktioniert.",
+      "it": "Di' al tuo padrone di casa che il riscaldamento non funziona."
+    },
+    "topic": "bureaucracy",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "sit-bureaucracy-100",
+    "prompt": {
+      "en": "Tell a friend you have to register your move at the municipality.",
+      "fr": "Dis à un·e ami·e que tu dois annoncer ton déménagement à la commune.",
+      "de": "Sag einer Freundin, dass du deinen Umzug bei der Gemeinde melden musst.",
+      "it": "Di' a un amico che devi annunciare il tuo trasloco al comune."
+    },
+    "topic": "bureaucracy",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "sit-bureaucracy-101",
+    "prompt": {
+      "en": "Text a friend that the new health insurance premiums are a shock.",
+      "fr": "Écris à un·e ami·e que les nouvelles primes d'assurance maladie sont un choc.",
+      "de": "Schreib einem Freund, dass die neuen Krankenkassenprämien ein Schock sind.",
+      "it": "Scrivi a un'amica che i nuovi premi della cassa malati sono uno shock."
+    },
+    "topic": "bureaucracy",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "sit-bureaucracy-102",
+    "prompt": {
+      "en": "You forgot to sort the rubbish on the right day. Apologise to the caretaker.",
+      "fr": "Tu as oublié de trier les déchets le bon jour. Excuse-toi auprès du concierge.",
+      "de": "Du hast den Abfall am falschen Tag rausgestellt. Entschuldige dich beim Abwart.",
+      "it": "Hai dimenticato di separare i rifiuti nel giorno giusto. Scusati con il portinaio."
+    },
+    "topic": "bureaucracy",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "sit-sport-103",
+    "prompt": {
+      "en": "Cheer for your national team in front of the TV.",
+      "fr": "Encourage l'équipe nationale devant la télé.",
+      "de": "Feuere die Nati vor dem Fernseher an.",
+      "it": "Incoraggia la nazionale davanti alla TV."
+    },
+    "topic": "sport",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "sit-sport-104",
+    "prompt": {
+      "en": "Tell friends you are going for a hike on Sunday.",
+      "fr": "Dis à tes ami·es que tu pars en randonnée dimanche.",
+      "de": "Sag deinen Freunden, dass du am Sonntag wandern gehst.",
+      "it": "Di' ai tuoi amici che domenica vai a fare un'escursione."
+    },
+    "topic": "sport",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "sit-sport-105",
+    "prompt": {
+      "en": "Tell your friend the snow is perfect for skiing today.",
+      "fr": "Dis à ton ami·e que la neige est parfaite pour skier aujourd'hui.",
+      "de": "Sag deinem Freund, dass der Schnee heute perfekt zum Skifahren ist.",
+      "it": "Di' al tuo amico che oggi la neve è perfetta per sciare."
+    },
+    "topic": "sport",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "sit-sport-106",
+    "prompt": {
+      "en": "Dare a friend to jump into the lake with you.",
+      "fr": "Lance un défi à un·e ami·e : sauter dans le lac avec toi.",
+      "de": "Fordere einen Freund heraus, mit dir in den See zu springen.",
+      "it": "Sfida un'amica a tuffarsi nel lago con te."
+    },
+    "topic": "sport",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "sit-sport-107",
+    "prompt": {
+      "en": "Comfort a friend whose team just lost.",
+      "fr": "Console un·e ami·e dont l'équipe vient de perdre.",
+      "de": "Tröste einen Freund, dessen Mannschaft gerade verloren hat.",
+      "it": "Consola un amico la cui squadra ha appena perso."
+    },
+    "topic": "sport",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "sit-sport-108",
+    "prompt": {
+      "en": "Ask a friend to come for a run tomorrow morning.",
+      "fr": "Propose à un·e ami·e d'aller courir demain matin.",
+      "de": "Frag eine Freundin, ob sie morgen früh mit joggen kommt.",
+      "it": "Chiedi a un amico di venire a correre domani mattina."
+    },
+    "topic": "sport",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "sit-sport-109",
+    "prompt": {
+      "en": "Tell a friend you are sore after yesterday's workout.",
+      "fr": "Dis à un·e ami·e que tu as des courbatures après l'entraînement d'hier.",
+      "de": "Sag einem Freund, dass du nach dem gestrigen Training Muskelkater hast.",
+      "it": "Di' a un'amica che hai i dolori muscolari dopo l'allenamento di ieri."
+    },
+    "topic": "sport",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "sit-sport-110",
+    "prompt": {
+      "en": "Cheer for a friend about to cross the finish line.",
+      "fr": "Encourage un·e ami·e sur le point de franchir la ligne d'arrivée.",
+      "de": "Feuere einen Freund an, der gleich die Ziellinie überquert.",
+      "it": "Incita un'amica che sta per tagliare il traguardo."
+    },
+    "topic": "sport",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "sit-festivals-111",
+    "prompt": {
+      "en": "Wish your neighbours a nice national day on the first of August.",
+      "fr": "Souhaite une bonne fête nationale à tes voisin·es le premier août.",
+      "de": "Wünsch deinen Nachbarn am ersten August einen schönen Nationalfeiertag.",
+      "it": "Augura ai tuoi vicini una bella festa nazionale il primo agosto."
+    },
+    "topic": "festivals",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "sit-festivals-112",
+    "prompt": {
+      "en": "Wish your neighbours a merry Christmas.",
+      "fr": "Souhaite un joyeux Noël à tes voisin·es.",
+      "de": "Wünsch deinen Nachbarn frohe Weihnachten.",
+      "it": "Augura ai tuoi vicini un buon Natale."
+    },
+    "topic": "festivals",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "sit-festivals-113",
+    "prompt": {
+      "en": "Wish a friend a happy Easter.",
+      "fr": "Souhaite de joyeuses Pâques à un·e ami·e.",
+      "de": "Wünsch einem Freund frohe Ostern.",
+      "it": "Augura buona Pasqua a un'amica."
+    },
+    "topic": "festivals",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "sit-festivals-114",
+    "prompt": {
+      "en": "Invite friends to the village fair this weekend.",
+      "fr": "Invite tes ami·es à la fête du village ce week-end.",
+      "de": "Lad deine Freunde dieses Wochenende ans Dorffest ein.",
+      "it": "Invita i tuoi amici alla sagra del paese questo fine settimana."
+    },
+    "topic": "festivals",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "sit-festivals-115",
+    "prompt": {
+      "en": "Tell a friend what costume you are wearing to the carnival.",
+      "fr": "Dis à un·e ami·e quel costume tu portes au carnaval.",
+      "de": "Sag einer Freundin, welches Kostüm du an der Fasnacht trägst.",
+      "it": "Di' a un amico quale costume porti al carnevale."
+    },
+    "topic": "festivals",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "sit-festivals-116",
+    "prompt": {
+      "en": "Ask friends to join you at the Christmas market.",
+      "fr": "Propose à tes ami·es de t'accompagner au marché de Noël.",
+      "de": "Frag deine Freunde, ob sie mit dir an den Weihnachtsmarkt kommen.",
+      "it": "Chiedi ai tuoi amici di venire con te al mercatino di Natale."
+    },
+    "topic": "festivals",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "sit-festivals-117",
+    "prompt": {
+      "en": "Describe the fireworks you are watching to a friend who is not there.",
+      "fr": "Décris à un·e ami·e absent·e le feu d'artifice que tu regardes.",
+      "de": "Beschreib einem Freund, der nicht da ist, das Feuerwerk, das du gerade siehst.",
+      "it": "Descrivi a un'amica assente i fuochi d'artificio che stai guardando."
+    },
+    "topic": "festivals",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "sit-neighbours-118",
+    "prompt": {
+      "en": "Ask your neighbour, politely, to turn the music down.",
+      "fr": "Demande poliment à ton voisin de baisser la musique.",
+      "de": "Bitte deine Nachbarin höflich, die Musik leiser zu stellen.",
+      "it": "Chiedi gentilmente al tuo vicino di abbassare la musica."
+    },
+    "topic": "neighbours",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "sit-neighbours-119",
+    "prompt": {
+      "en": "Invite the neighbours to an apéro in the stairwell.",
+      "fr": "Invite les voisin·es à un apéro dans la cage d'escalier.",
+      "de": "Lad die Nachbarn zu einem Apéro im Treppenhaus ein.",
+      "it": "Invita i vicini a un aperitivo sulle scale."
+    },
+    "topic": "neighbours",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "sit-neighbours-120",
+    "prompt": {
+      "en": "Offer to water your neighbour's plants while they are away.",
+      "fr": "Propose d'arroser les plantes de ton voisin pendant son absence.",
+      "de": "Biete deiner Nachbarin an, ihre Pflanzen zu giessen, während sie weg ist.",
+      "it": "Offri al tuo vicino di innaffiare le sue piante mentre è via."
+    },
+    "topic": "neighbours",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "sit-neighbours-121",
+    "prompt": {
+      "en": "Thank your neighbour for taking in your parcel.",
+      "fr": "Remercie ta voisine d'avoir réceptionné ton colis.",
+      "de": "Bedanke dich bei deinem Nachbarn, dass er dein Paket angenommen hat.",
+      "it": "Ringrazia la tua vicina per aver ritirato il tuo pacco."
+    },
+    "topic": "neighbours",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "sit-neighbours-122",
+    "prompt": {
+      "en": "Tell your neighbour that their child's ball landed in your garden.",
+      "fr": "Dis à ton voisin que le ballon de son enfant a atterri dans ton jardin.",
+      "de": "Sag deiner Nachbarin, dass der Ball ihres Kindes in deinem Garten gelandet ist.",
+      "it": "Di' al tuo vicino che il pallone di suo figlio è finito nel tuo giardino."
+    },
+    "topic": "neighbours",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "sit-neighbours-123",
+    "prompt": {
+      "en": "Your neighbour is mowing the lawn on a Sunday. Say something.",
+      "fr": "Ton voisin tond sa pelouse un dimanche. Dis-lui quelque chose.",
+      "de": "Dein Nachbar mäht am Sonntag den Rasen. Sag etwas.",
+      "it": "Il tuo vicino taglia il prato di domenica. Digli qualcosa."
+    },
+    "topic": "neighbours",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "sit-neighbours-124",
+    "prompt": {
+      "en": "Say hello to the new neighbours who just moved in.",
+      "fr": "Souhaite la bienvenue aux nouveaux voisins qui viennent d'emménager.",
+      "de": "Begrüss die neuen Nachbarn, die gerade eingezogen sind.",
+      "it": "Dai il benvenuto ai nuovi vicini appena arrivati."
+    },
+    "topic": "neighbours",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "sit-humour-125",
+    "prompt": {
+      "en": "A friend says they are on a diet while eating cake. Respond.",
+      "fr": "Un·e ami·e dit qu'il ou elle fait un régime en mangeant un gâteau. Réponds.",
+      "de": "Eine Freundin sagt, sie sei auf Diät, und isst dabei Kuchen. Antworte.",
+      "it": "Un'amica dice di essere a dieta mentre mangia una torta. Rispondi."
+    },
+    "topic": "humour",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
+  },
+  {
+    "id": "sit-humour-126",
+    "prompt": {
+      "en": "Tease a friend who is always late.",
+      "fr": "Taquine un·e ami·e qui est toujours en retard.",
+      "de": "Zieh einen Freund auf, der immer zu spät kommt.",
+      "it": "Prendi in giro un'amica che arriva sempre in ritardo."
+    },
+    "topic": "humour",
+    "source": "original",
+    "licence": "CC BY-SA 4.0",
+    "reviewed": false
   }
 ]

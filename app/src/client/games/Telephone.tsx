@@ -206,7 +206,7 @@ function RevealPhase({ view, room, stage, party, screen, me }: GameViewProps<Ext
 								)}
 								{last && <span className="label">{t.games.telephone.result}</span>}
 							</div>
-							<p className={cx("text-lg", screen && "text-2xl")} lang={view.route[i] === "other" ? undefined : view.route[i]}>
+							<p className={cx("text-lg", screen && "text-3xl")} lang={view.route[i] === "other" ? undefined : view.route[i]}>
 								{text}
 							</p>
 						</motion.li>

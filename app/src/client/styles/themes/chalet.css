@@ -1,0 +1,120 @@
+/* Chalet: a mountain hut. Warm wood, cream paper cut by hand, folk art in red and pine. */
+[data-style="chalet"] {
+	--s-bg: #ecdcbc;
+	--s-surface: #fbf2de;
+	--s-raised: #fff9ec;
+	--s-ink: #3a2314;
+	--s-muted: #6b5139;
+	--s-line: #3a2314;
+	--s-accent: #b3231b;
+	--s-accent-ink: #a01d16;
+	--s-on-accent: #fff9ec;
+	--s-pop: #2c5a3c;
+	--s-on-pop: #fff9ec;
+	--s-sun: #f0b64a;
+	--s-on-sun: #3a2314;
+	--s-bot: #7a3f8f;
+	--s-on-bot: #fff9ec;
+	--s-good: #2a6a39;
+	--s-bad: #b3231b;
+
+	--s-font-display: "Young Serif", "Lora Variable", Georgia, serif;
+	--s-font-body: "Lora Variable", Georgia, serif;
+	--s-font-mono: "JetBrains Mono Variable", monospace;
+	--s-font-hand: "Caveat Brush", cursive;
+	--s-font-size: 17px;
+	--s-display-tracking: 0.005em;
+	--s-button-weight: 400;
+	--s-font-button: "Young Serif", "Lora Variable", serif;
+	--s-font-label: "Lora Variable", serif;
+	--s-label-case: none;
+	--s-label-tracking: 0.02em;
+
+	--s-radius-card: 10px 26px 10px 26px;
+	--s-radius-control: 8px 16px 8px 16px;
+	--s-radius-pill: 999px;
+	--s-card-border: 2px solid var(--s-ink);
+	--s-control-border: 2px solid var(--s-ink);
+	--s-shadow-card: 0 3px 0 #bfa57a, 0 7px 0 -1px #dcc8a0, 0 14px 22px -10px rgb(58 35 20 / 0.35);
+	--s-shadow-lift: 0 4px 0 #bfa57a, 0 18px 30px -10px rgb(58 35 20 / 0.45);
+	--s-shadow-control: 0 3px 0 #1d0f07;
+	--s-shadow-glow: 0 0 0 4px var(--s-sun);
+	--s-press: translateY(3px);
+	--s-field-focus: 0 0 0 3px var(--s-sun);
+	--s-rule: 2px dashed rgb(58 35 20 / 0.45);
+	--s-space: 0.27rem;
+	--s-fast: 180ms;
+	--s-focus: 3px dashed var(--s-accent);
+}
+
+[data-scheme="dark"][data-style="chalet"],
+[data-scheme="dark"] [data-style="chalet"] {
+	color-scheme: dark;
+	--s-bg: #1f140d;
+	--s-surface: #2e2016;
+	--s-raised: #3b2a1d;
+	--s-ink: #f6e7c8;
+	--s-muted: #c7ac86;
+	--s-line: #f6e7c8;
+	--s-accent: #e8594b;
+	--s-accent-ink: #f2796d;
+	--s-on-accent: #1f140d;
+	--s-pop: #7fc08f;
+	--s-on-pop: #10200f;
+	--s-sun: #f0b64a;
+	--s-on-sun: #1f140d;
+	--s-bot: #cba0e2;
+	--s-on-bot: #1f140d;
+	--s-good: #85d394;
+	--s-bad: #ff8d7d;
+	--s-shadow-card: 0 3px 0 #120a05, 0 7px 0 -1px #1a100a, 0 14px 22px -10px rgb(0 0 0 / 0.6);
+	--s-shadow-lift: 0 4px 0 #120a05, 0 18px 30px -10px rgb(0 0 0 / 0.7);
+	--s-shadow-control: 0 3px 0 #120a05;
+}
+
+/* The wall is pine boards. */
+html[data-style="chalet"] {
+	background-image:
+		repeating-linear-gradient(90deg, transparent 0 118px, rgb(58 35 20 / 0.1) 118px 120px),
+		repeating-linear-gradient(0deg, rgb(58 35 20 / 0.04) 0 2px, transparent 2px 9px),
+		radial-gradient(ellipse at 50% 0, rgb(255 244 214 / 0.55), transparent 60%);
+}
+html[data-scheme="dark"][data-style="chalet"] {
+	background-image:
+		repeating-linear-gradient(90deg, transparent 0 118px, rgb(0 0 0 / 0.28) 118px 120px),
+		repeating-linear-gradient(0deg, rgb(255 230 190 / 0.025) 0 2px, transparent 2px 9px),
+		radial-gradient(ellipse at 50% 0, rgb(240 182 74 / 0.12), transparent 60%);
+}
+
+/* A card is a sheet of cut paper with a stitched edge inside. */
+[data-style="chalet"] .card {
+	isolation: isolate;
+}
+[data-style="chalet"] .card::before {
+	content: "";
+	position: absolute;
+	z-index: -1;
+	inset: 6px;
+	border: 1.5px dashed rgb(58 35 20 / 0.35);
+	border-radius: inherit;
+	pointer-events: none;
+}
+[data-scheme="dark"][data-style="chalet"] .card::before {
+	border-color: rgb(246 231 200 / 0.28);
+}
+[data-style="chalet"] .btn-primary:not(:disabled) {
+	background: var(--s-accent);
+	box-shadow: 0 3px 0 #5c110d;
+}
+[data-style="chalet"] .btn-pop:not(:disabled) {
+	box-shadow: 0 3px 0 #12281a;
+}
+[data-style="chalet"] .btn:not(:disabled):hover {
+	transform: translateY(-2px) rotate(-0.8deg);
+}
+[data-style="chalet"] .chip {
+	background: var(--s-sun);
+	color: var(--s-on-sun);
+	border-radius: 4px 12px 4px 12px;
+	font-weight: 700;
+}

@@ -1,0 +1,105 @@
+/* Riso: a risograph zine. Fluorescent pink and blue spot inks on warm paper, misregistered, grainy. */
+[data-style="riso"] {
+	--s-bg: #f6efdd;
+	--s-surface: #fffaf0;
+	--s-raised: #ffffff;
+	--s-ink: #1d2a6b;
+	--s-muted: #55598a;
+	--s-line: #1d2a6b;
+	--s-accent: #f0359f;
+	--s-accent-ink: #bf0074;
+	--s-on-accent: #0e1440;
+	--s-pop: #0069c2;
+	--s-on-pop: #ffffff;
+	--s-sun: #ffe600;
+	--s-on-sun: #1d2a6b;
+	--s-bot: #007d55;
+	--s-on-bot: #ffffff;
+	--s-good: #00704a;
+	--s-bad: #d1003c;
+
+	--s-font-display: "Bricolage Grotesque Variable", "DM Sans Variable", system-ui, sans-serif;
+	--s-font-body: "DM Sans Variable", system-ui, sans-serif;
+	--s-font-mono: "JetBrains Mono Variable", monospace;
+	--s-font-hand: "Caveat Brush", cursive;
+	--s-font-size: 16px;
+	--s-display-tracking: -0.025em;
+	--s-button-weight: 800;
+	--s-font-button: "Bricolage Grotesque Variable", "DM Sans Variable", sans-serif;
+	--s-label-tracking: 0.12em;
+
+	--s-radius-card: 6px 22px 8px 18px;
+	--s-radius-control: 22px 8px 22px 8px;
+	--s-radius-pill: 999px;
+	--s-card-border: 2px solid var(--s-ink);
+	--s-control-border: 2px solid var(--s-ink);
+	--s-shadow-card: 5px 4px 0 var(--s-accent), 9px 8px 0 -1px rgb(0 105 194 / 0.55);
+	--s-shadow-lift: 8px 7px 0 var(--s-pop);
+	--s-shadow-control: 3px 3px 0 var(--s-pop);
+	--s-shadow-glow: 0 0 0 4px var(--s-sun);
+	--s-press: translate(3px, 3px);
+	--s-field-focus: 4px 4px 0 var(--s-accent);
+	--s-rule: 3px dotted var(--s-ink);
+	--s-space: 0.26rem;
+	--s-fast: 110ms;
+	--s-focus: 3px dashed var(--s-accent);
+}
+
+[data-scheme="dark"][data-style="riso"],
+[data-scheme="dark"] [data-style="riso"] {
+	color-scheme: dark;
+	--s-bg: #14112b;
+	--s-surface: #1e1a40;
+	--s-raised: #2a2554;
+	--s-ink: #fff1d2;
+	--s-muted: #c0badf;
+	--s-line: #fff1d2;
+	--s-accent: #ff5cb8;
+	--s-accent-ink: #ff7fc8;
+	--s-on-accent: #14112b;
+	--s-pop: #4aa8ff;
+	--s-on-pop: #0a1530;
+	--s-sun: #ffe600;
+	--s-on-sun: #14112b;
+	--s-bot: #3be0a0;
+	--s-on-bot: #062016;
+	--s-good: #3be0a0;
+	--s-bad: #ff7f98;
+	--s-shadow-card: 5px 4px 0 rgb(255 92 184 / 0.85), 9px 8px 0 -1px rgb(74 168 255 / 0.5);
+	--s-shadow-lift: 8px 7px 0 rgb(74 168 255 / 0.9);
+	--s-shadow-control: 3px 3px 0 rgb(74 168 255 / 0.9);
+}
+
+/* Paper grain, over everything and under nothing: a fixed layer of fractal noise. */
+html[data-style="riso"] {
+	background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.11  0 0 0 0 0.16  0 0 0 0 0.42  0 0 0 0.14 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");
+}
+html[data-scheme="dark"][data-style="riso"] {
+	background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 0.9  0 0 0 0 0.8  0 0 0 0.1 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");
+}
+
+/* Titles are printed in two passes that never quite line up. */
+[data-style="riso"] h1,
+[data-style="riso"] .display {
+	text-shadow: 0.045em 0.03em 0 var(--s-accent);
+}
+[data-style="riso"] .btn-pop:not(:disabled) {
+	box-shadow: 3px 3px 0 var(--s-accent);
+}
+[data-style="riso"] .btn:not(:disabled):hover {
+	transform: translate(-1px, -1px) rotate(-1deg);
+}
+[data-style="riso"] .chip {
+	background: var(--s-sun);
+	color: var(--s-on-sun);
+	font-weight: 700;
+	transform: rotate(-1.2deg);
+}
+[data-style="riso"] .card {
+	background-image: radial-gradient(circle at center, rgb(240 53 159 / 0.12) 1px, transparent 1.4px);
+	background-size: 7px 7px;
+}
+
+[data-style="riso"] :is(h1, h2, h3, .display) {
+	font-weight: 800;
+}

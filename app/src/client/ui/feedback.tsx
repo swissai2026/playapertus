@@ -1,6 +1,7 @@
 import type confetti from "canvas-confetti";
 import { AnimatePresence, animate, motion, useMotionValue, useTransform } from "motion/react";
 import { type CSSProperties, memo, type ReactNode, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { useT } from "../i18n";
 import { sound } from "../sound/engine";
 import { useStyle } from "../styles/StyleProvider";
@@ -90,8 +91,49 @@ export function QrCode({ value, className }: { value: string; className?: string
 	);
 }
 
-/** Number that counts up when it changes. */
+/** Number that counts up when it changes: digits roll, or flip like a departure board. */
 export const CountUp = memo(function CountUp({ value, className }: { value: number; className?: string }) {
+	return useStyle().counter === "flip" ? (
+		<FlipCount value={value} className={className} />
+	) : (
+		<RollCount value={value} className={className} />
+	);
+});
+
+/** Each digit is a split-flap cell; those that change flip through the numbers in between. */
+function FlipCount({ value, className }: { value: number; className?: string }) {
+	const [shown, setShown] = useState(value);
+	const from = useRef(value);
+	useEffect(() => {
+		const start = from.current;
+		from.current = value;
+		if (start === value) return;
+		const steps = Math.min(8, Math.abs(value - start));
+		let i = 0;
+		const timer = window.setInterval(() => {
+			i += 1;
+			setShown(i >= steps ? value : Math.round(start + ((value - start) * i) / steps));
+			if (i >= steps) window.clearInterval(timer);
+		}, 90);
+		return () => window.clearInterval(timer);
+	}, [value]);
+	const text = shown.toLocaleString("de-CH");
+	return (
+		<span className={cx("tabular-nums", className)}>
+			<span className="sr-only">{value.toLocaleString("de-CH")}</span>
+			<span aria-hidden>
+				{[...text].map((ch, i) => (
+					// biome-ignore lint/suspicious/noArrayIndexKey: a cell flips when its position shows a new character
+					<span key={`${i}-${ch}`} className="flap">
+						{ch}
+					</span>
+				))}
+			</span>
+		</span>
+	);
+}
+
+function RollCount({ value, className }: { value: number; className?: string }) {
 	const mv = useMotionValue(value);
 	const rounded = useTransform(mv, (v) => Math.round(v).toLocaleString("de-CH"));
 	useEffect(() => {
@@ -99,7 +141,7 @@ export const CountUp = memo(function CountUp({ value, className }: { value: numb
 		return () => controls.stop();
 	}, [mv, value]);
 	return <motion.span className={cx("tabular-nums", className)}>{rounded}</motion.span>;
-});
+}
 
 /** Text that types itself out in typewriter styles, fades in elsewhere. */
 export function Reveal({ text, className, speed = 28 }: { text: string; className?: string; speed?: number }) {
@@ -160,6 +202,15 @@ export async function celebrate(intensity: "small" | "big" = "small") {
 	frame();
 }
 
+/**
+ * Fixed overlays render at the end of the body. Any ancestor with a filter, backdrop-filter, transform,
+ * perspective or contain (a frosted header, a glowing card) becomes the containing block of its fixed
+ * descendants, so an overlay left in place is positioned against that ancestor instead of the screen.
+ */
+export function Overlay({ children }: { children: ReactNode }) {
+	return createPortal(children, document.body);
+}
+
 export function Sheet({ open, onClose, children, title }: { open: boolean; onClose: () => void; children: ReactNode; title?: string }) {
 	const spec = useStyle();
 	const t = useT();
@@ -170,51 +221,55 @@ export function Sheet({ open, onClose, children, title }: { open: boolean; onClo
 		return () => window.removeEventListener("keydown", onKey);
 	}, [open, onClose]);
 	return (
-		<AnimatePresence>
-			{open && (
-				<motion.div
-					className="fixed inset-0 z-50 grid items-end sm:place-items-center"
-					initial={{ opacity: 0 }}
-					animate={{ opacity: 1 }}
-					exit={{ opacity: 0 }}
-				>
-					<button type="button" aria-label={t.common.close} className="absolute inset-0 bg-black/40 backdrop-blur-sm" onClick={onClose} />
+		<Overlay>
+			<AnimatePresence>
+				{open && (
 					<motion.div
-						role="dialog"
-						aria-modal="true"
-						aria-label={title}
-						className="card relative max-h-[90dvh] w-full overflow-y-auto p-6 sm:max-w-lg"
-						data-title={title}
-						initial={{ y: 80, opacity: 0 }}
-						animate={{ y: 0, opacity: 1 }}
-						exit={{ y: 80, opacity: 0 }}
-						transition={spec.motion.enter}
+						className="fixed inset-0 z-50 grid items-end sm:place-items-center"
+						initial={{ opacity: 0 }}
+						animate={{ opacity: 1 }}
+						exit={{ opacity: 0 }}
 					>
-						{children}
+						<button type="button" aria-label={t.common.close} className="absolute inset-0 bg-black/40 backdrop-blur-sm" onClick={onClose} />
+						<motion.div
+							role="dialog"
+							aria-modal="true"
+							aria-label={title}
+							className="card relative max-h-[90dvh] w-full overflow-y-auto p-6 sm:max-w-lg"
+							data-title={title}
+							initial={{ y: 80, opacity: 0 }}
+							animate={{ y: 0, opacity: 1 }}
+							exit={{ y: 80, opacity: 0 }}
+							transition={spec.motion.enter}
+						>
+							{children}
+						</motion.div>
 					</motion.div>
-				</motion.div>
-			)}
-		</AnimatePresence>
+				)}
+			</AnimatePresence>
+		</Overlay>
 	);
 }
 
 export function Toast({ message }: { message: string | null }) {
 	return (
-		<div className="pointer-events-none fixed inset-x-0 top-4 z-50 flex justify-center px-4">
-			<AnimatePresence>
-				{message && (
-					<motion.div
-						className="card px-5 py-3 font-semibold"
-						initial={{ y: -30, opacity: 0 }}
-						animate={{ y: 0, opacity: 1 }}
-						exit={{ y: -30, opacity: 0 }}
-						role="status"
-					>
-						{message}
-					</motion.div>
-				)}
-			</AnimatePresence>
-		</div>
+		<Overlay>
+			<div className="pointer-events-none fixed inset-x-0 top-4 z-50 flex justify-center px-4">
+				<AnimatePresence>
+					{message && (
+						<motion.div
+							className="card px-5 py-3 font-semibold"
+							initial={{ y: -30, opacity: 0 }}
+							animate={{ y: 0, opacity: 1 }}
+							exit={{ y: -30, opacity: 0 }}
+							role="status"
+						>
+							{message}
+						</motion.div>
+					)}
+				</AnimatePresence>
+			</div>
+		</Overlay>
 	);
 }
 

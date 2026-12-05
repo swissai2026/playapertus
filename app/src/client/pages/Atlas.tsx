@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { AnimatePresence, motion } from "motion/react";
-import { useState } from "react";
+import { type ReactNode, useState } from "react";
 import type { AtlasData, EvidenceStory, Lens, Scope } from "../../shared/api";
 import { CANTONS, type CantonCode, canton } from "../../shared/cantons";
 import { TOPICS } from "../../shared/evidence";
@@ -15,7 +15,7 @@ import { Button, Card, Chip, DOT, Segmented, Spinner } from "../ui/core";
 import { CountUp } from "../ui/feedback";
 import { Icon } from "../ui/icons";
 import { Shell } from "../ui/Shell";
-import { Bars, ChartCard, HeatGrid, KNOWLEDGE_STOPS, knowledge, ScaleLegend, StatTile, seq, TimeBars } from "../viz/charts";
+import { Bars, ChartCard, HeatGrid, KNOWLEDGE_STOPS, knowledge, knowledgeInk, ScaleLegend, StatTile, seq, TimeBars } from "../viz/charts";
 import { StoryBody, StoryCard } from "../viz/EvidenceStory";
 import { Explorer } from "../viz/Explorer";
 import { Leaderboard } from "../viz/Leaderboard";
@@ -114,7 +114,7 @@ function AtlasBody({ data, scope }: { data: AtlasData; scope: Scope }) {
 				</ChartCard>
 				<ChartCard title={t.atlas.reasonsTitle}>
 					<Bars
-						data={data.byReason.map((d) => ({
+						data={data.byReason.slice(0, rowsFor(9, 5)).map((d) => ({
 							key: d.reason,
 							label: t.reason[d.reason] ?? d.reason,
 							value: d.n,
@@ -167,35 +167,45 @@ function AtlasBody({ data, scope }: { data: AtlasData; scope: Scope }) {
 
 			<Chapter>{t.atlas.chapterRaw}</Chapter>
 
-			<ChartCard title={t.atlas.gridTitle} help={t.atlas.gridHelp}>
+			<Fold title={t.atlas.gridTitle} help={t.atlas.gridHelp}>
 				<CantonTopicGrid data={data} />
-			</ChartCard>
+			</Fold>
 
 			<Inference data={data} />
 
 			{data.nailed.length > 0 && <StoryWall title={t.atlas.nailedTitle} items={data.nailed} />}
 
-			<ChartCard title={t.atlas.explorer} help={t.atlas.licence}>
+			<Fold title={t.atlas.explorer} help={t.atlas.licence}>
 				<Explorer scope={scope} />
-			</ChartCard>
+			</Fold>
 
 			<p className="text-center text-muted text-xs">{t.atlas.bfsSource}</p>
 		</div>
 	);
 }
 
+/** Fewest rounds before a topic or canton can be called the weakest. */
+const MIN_SAMPLE = 5;
+
 /** The finding first: how often Apertus is right and where it is weakest, then the size of the dataset. */
 function Headline({ data }: { data: AtlasData }) {
 	const cantonName = useCantonName();
 	const t = useT();
 	const f = useFormat();
-	const area = [...data.byTopic].sort((a, b) => a.score - b.score)[0];
-	const place = [...data.byCanton].sort((a, b) => a.score - b.score)[0];
+	const weakest = <T extends { score: number; n: number }>(rows: T[]) => {
+		const solid = rows.filter((r) => r.n >= MIN_SAMPLE);
+		return [...(solid.length > 0 ? solid : rows)].sort((a, b) => a.score - b.score)[0];
+	};
+	const area = weakest(data.byTopic);
+	const place = weakest(data.byCanton);
 	return (
 		<section className="space-y-4" aria-labelledby="atlas-finding">
 			<div className="card p-6 sm:p-8">
 				<p id="atlas-finding" className="flex flex-wrap items-baseline gap-x-5 gap-y-1">
-					<span className="display text-7xl tabular-nums sm:text-8xl" style={{ color: data.totals.score < 0.5 ? "var(--s-bad)" : "var(--s-bot)" }}>
+					<span
+						className="display text-7xl tabular-nums sm:text-8xl"
+						style={{ color: data.totals.score < 0.5 ? "var(--s-bad)" : "var(--s-bot)" }}
+					>
 						{f.percent(data.totals.score)}
 					</span>
 					<span className="max-w-md text-xl sm:text-2xl">{t.atlas.headline(f.number(data.totals.rounds))}</span>
@@ -206,12 +216,26 @@ function Headline({ data }: { data: AtlasData }) {
 				</ul>
 			</div>
 			<div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-				<StatTile label={t.atlas.rounds} value={<CountUp value={data.totals.rounds} />} />
 				<StatTile label={t.atlas.players} value={<CountUp value={data.totals.players} />} />
 				<StatTile label={t.atlas.cantons} value={`${data.totals.cantons}/26`} />
+				<StatTile label={t.atlas.languages} value={data.totals.languages} />
 				<StatTile label={t.atlas.answers} value={<CountUp value={data.totals.answers} />} />
 			</div>
 		</section>
+	);
+}
+
+/** A card that starts closed on a phone, where long charts would bury the page, and open on wider screens. */
+function Fold({ title, help, children }: { title: string; help: string; children: ReactNode }) {
+	const t = useT();
+	const [open, setOpen] = useState(() => window.matchMedia("(min-width: 640px)").matches);
+	return (
+		<ChartCard title={title} help={help}>
+			<Button variant="plain" aria-expanded={open} onClick={() => setOpen(!open)}>
+				{open ? t.common.hide : t.common.show}
+			</Button>
+			{open && <div className="mt-4">{children}</div>}
+		</ChartCard>
 	);
 }
 
@@ -327,6 +351,7 @@ function CantonPanel({ data, selected, onSelect }: { data: AtlasData } & Selecti
 			</ChartCard>
 		);
 	}
+	const listed = rowsFor(4, 3);
 	const ranked = [...data.byCanton].sort((a, b) => a.score - b.score);
 	const row = (c: (typeof ranked)[number]) => (
 		<li key={c.canton}>
@@ -343,13 +368,13 @@ function CantonPanel({ data, selected, onSelect }: { data: AtlasData } & Selecti
 	);
 	return (
 		<ChartCard title={t.atlas.weakest}>
-			<ul>{ranked.slice(0, 4).map(row)}</ul>
-			{ranked.length > 4 && (
+			<ul>{ranked.slice(0, listed).map(row)}</ul>
+			{ranked.length > listed && (
 				<>
 					<h3 className="mt-5 mb-1 text-lg">{t.atlas.strongest}</h3>
 					<ul>
 						{ranked
-							.slice(-Math.min(4, ranked.length - 4))
+							.slice(-Math.min(listed, ranked.length - listed))
 							.reverse()
 							.map(row)}
 					</ul>
@@ -432,11 +457,26 @@ function Lenses({ lenses }: { lenses: Lens[] }) {
 								</div>
 							</div>
 						</div>
-						{l.slip ? <SlipPreview story={l.slip} /> : <p className="self-center text-muted">{t.atlas.noSlip}</p>}
+						{l.slip ? <Slip story={l.slip} /> : <p className="self-center text-muted">{t.atlas.noSlip}</p>}
 					</li>
 				))}
 			</ul>
 		</ChartCard>
+	);
+}
+
+/** The slipped round of a game: open beside the score on wide screens, behind a button on a phone. */
+function Slip({ story }: { story: EvidenceStory }) {
+	const t = useT();
+	const [open, setOpen] = useState(() => window.matchMedia("(min-width: 768px)").matches);
+	return (
+		<div className="space-y-3">
+			<Button variant="plain" className="md:hidden" aria-expanded={open} onClick={() => setOpen(!open)}>
+				{t.atlas.slipsTitle}
+				<Icon name={open ? "minus" : "plus"} className="size-4" />
+			</Button>
+			{open && <SlipPreview story={story} />}
+		</div>
 	);
 }
 
@@ -464,46 +504,57 @@ function Representation({ data }: { data: AtlasData }) {
 		players: by.get(c.code) ?? 0,
 		population: c.population,
 	}));
+	const listed = rowsFor(12, 4);
 	const max = Math.max(0.0001, ...rows.map((r) => r.per));
 	return (
 		<ChartCard title={t.atlas.representationTitle} help={t.atlas.representationHelp}>
 			<div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-				<SwissMap
-					ariaLabel={t.atlas.representationTitle}
-					fill={(code) => seq((rows.find((r) => r.code === code)?.per ?? 0) / max, "--s-pop")}
-					tooltip={(code) => {
-						const r = rows.find((x) => x.code === code);
-						return (
-							<>
-								<div className="font-bold">{cantonName(code)}</div>
-								<div className="text-muted">
-									{r?.players ?? 0} {t.atlas.players}
-									{DOT}
-									{f.number(canton(code).population)} {t.atlas.population}
-								</div>
-							</>
-						);
-					}}
-				/>
-				<Bars
-					data={[...rows]
-						.sort((a, b) => b.population - a.population)
-						.slice(0, 12)
-						.map((r) => ({
-							key: r.code,
-							label: (
-								<span>
-									<span className="font-mono font-bold">{r.code}</span>{" "}
-									<span className="text-muted text-xs">{f.compact(r.population)}</span>
-								</span>
-							),
-							value: r.per,
-							display: `${r.players}`,
-							color: seq(0.85, "--s-pop"),
-							tooltip: `${f.number(Math.round(r.per * 100) / 100)} ${t.atlas.perCapita}`,
-						}))}
-					max={max}
-				/>
+				<div>
+					<SwissMap
+						ariaLabel={t.atlas.representationTitle}
+						fill={(code) => seq((rows.find((r) => r.code === code)?.per ?? 0) / max, "--s-pop")}
+						tooltip={(code) => {
+							const r = rows.find((x) => x.code === code);
+							return (
+								<>
+									<div className="font-bold">{cantonName(code)}</div>
+									<div className="text-muted">
+										{r?.players ?? 0} {t.atlas.players}
+										{DOT}
+										{f.number(canton(code).population)} {t.atlas.population}
+									</div>
+								</>
+							);
+						}}
+					/>
+					<ScaleLegend
+						stops={[seq(0, "--s-pop"), seq(1, "--s-pop")]}
+						left="0"
+						right={`${f.number(Math.round(max * 10) / 10)} ${t.atlas.perCapita}`}
+					/>
+				</div>
+				<div>
+					<Bars
+						data={[...rows]
+							.sort((a, b) => b.population - a.population)
+							.slice(0, listed)
+							.map((r) => ({
+								key: r.code,
+								label: (
+									<span>
+										<span className="font-mono font-bold">{r.code}</span>{" "}
+										<span className="text-muted text-xs">{f.compact(r.population)}</span>
+									</span>
+								),
+								value: r.per,
+								display: `${r.players}`,
+								color: seq(0.85, "--s-pop"),
+								tooltip: `${f.number(Math.round(r.per * 100) / 100)} ${t.atlas.perCapita}`,
+							}))}
+						max={max}
+					/>
+					<p className="mt-3 text-muted text-xs">{t.atlas.representationBars}</p>
+				</div>
 			</div>
 		</ChartCard>
 	);
@@ -523,6 +574,7 @@ function CantonTopicGrid({ data }: { data: AtlasData }) {
 				cols={topics}
 				cells={data.cantonTopic.map((d) => ({ row: d.canton, col: d.topic, value: d.score, n: d.n }))}
 				color={knowledge}
+				ink={knowledgeInk}
 				rowLabel={(r) => r}
 				colLabel={(c) => t.topic[c] ?? c}
 				tooltip={(c) => (
@@ -549,7 +601,7 @@ function Inference({ data }: { data: AtlasData }) {
 	const i = data.inference;
 	if (i.calls === 0) return null;
 	return (
-		<ChartCard title={t.atlas.inferenceTitle} help={t.atlas.inferenceHelp}>
+		<Fold title={t.atlas.inferenceTitle} help={t.atlas.inferenceHelp}>
 			<div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
 				<StatTile
 					label={t.atlas.calls}
@@ -591,19 +643,36 @@ function Inference({ data }: { data: AtlasData }) {
 					</li>
 				))}
 			</ul>
-		</ChartCard>
+		</Fold>
 	);
 }
 
+/** How many rows a list shows: fewer on a phone, where every row costs scrolling. */
+const rowsFor = (wide: number, narrow: number) => (window.matchMedia("(min-width: 640px)").matches ? wide : narrow);
+
+/** Stories shown before "Show all": fewer on a phone, where each one is a full screen of scrolling. */
+const wallPreview = () => (window.matchMedia("(min-width: 640px)").matches ? 6 : 2);
+
 function StoryWall({ title, items }: { title: string; items: EvidenceStory[] }) {
+	const t = useT();
+	const [all, setAll] = useState(false);
+	const [preview] = useState(wallPreview);
+	const shown = all ? items : items.slice(0, preview);
 	return (
 		<section>
 			<h2 className="mb-4 text-2xl">{title}</h2>
 			<div className="columns-1 gap-4 sm:columns-2 lg:columns-3">
-				{items.map((e, i) => (
+				{shown.map((e, i) => (
 					<StoryCard key={e.id} story={e} delay={i * 0.03} />
 				))}
 			</div>
+			{items.length > preview && !all && (
+				<div className="mt-4 flex justify-center">
+					<Button variant="plain" onClick={() => setAll(true)}>
+						{t.common.showAll(items.length)}
+					</Button>
+				</div>
+			)}
 		</section>
 	);
 }

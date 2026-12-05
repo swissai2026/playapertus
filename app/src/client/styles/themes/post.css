@@ -1,0 +1,137 @@
+/* Post: station signage. Post yellow and black, rounded information signs, departure boards. */
+[data-style="post"] {
+	--s-bg: #f3f3ef;
+	--s-surface: #ffffff;
+	--s-raised: #f3f3ef;
+	--s-ink: #1a1a1a;
+	--s-muted: #595959;
+	--s-line: #1a1a1a;
+	--s-accent: #1a1a1a;
+	--s-accent-ink: #1a1a1a;
+	--s-on-accent: #ffcc00;
+	--s-pop: #d40000;
+	--s-on-pop: #ffffff;
+	--s-sun: #ffcc00;
+	--s-on-sun: #1a1a1a;
+	--s-bot: #0b5cab;
+	--s-on-bot: #ffffff;
+	--s-good: #0a7a3a;
+	--s-bad: #d40000;
+
+	--s-font-display: "Overpass Variable", "Helvetica Neue", Arial, sans-serif;
+	--s-font-body: "Overpass Variable", "Helvetica Neue", Arial, sans-serif;
+	--s-font-mono: "Overpass Mono Variable", monospace;
+	--s-font-hand: "Overpass Variable", sans-serif;
+	--s-font-size: 16px;
+	--s-display-tracking: -0.01em;
+	--s-button-weight: 800;
+	--s-label-tracking: 0.06em;
+
+	--s-radius-card: 12px;
+	--s-radius-control: 8px;
+	--s-radius-pill: 6px;
+	--s-card-border: 1px solid #cfcfc8;
+	--s-control-border: 2px solid var(--s-ink);
+	--s-chip-border: 2px solid var(--s-ink);
+	--s-shadow-card: 0 1px 0 #cfcfc8, 0 8px 18px -12px rgb(0 0 0 / 0.3);
+	--s-shadow-lift: 0 14px 30px -12px rgb(0 0 0 / 0.4);
+	--s-shadow-control: none;
+	--s-shadow-glow: 0 0 0 4px var(--s-sun);
+	--s-press: scale(0.97);
+	--s-field-focus: 0 0 0 3px var(--s-sun), 0 0 0 5px var(--s-ink);
+	--s-rule: 2px solid var(--s-ink);
+	--s-space: 0.23rem;
+	--s-fast: 90ms;
+	--s-focus: 3px solid var(--s-pop);
+}
+
+[data-scheme="dark"][data-style="post"],
+[data-scheme="dark"] [data-style="post"] {
+	color-scheme: dark;
+	--s-bg: #111111;
+	--s-surface: #1d1d1d;
+	--s-raised: #2a2a2a;
+	--s-ink: #f3f3ef;
+	--s-muted: #b3b3ab;
+	--s-line: #f3f3ef;
+	--s-accent: #ffcc00;
+	--s-accent-ink: #ffcc00;
+	--s-on-accent: #111111;
+	--s-pop: #ff6b6b;
+	--s-on-pop: #111111;
+	--s-sun: #ffcc00;
+	--s-on-sun: #111111;
+	--s-bot: #6db6ff;
+	--s-on-bot: #0b1a2a;
+	--s-good: #4fd88b;
+	--s-bad: #ff7a7a;
+	--s-card-border: 1px solid #3a3a3a;
+	--s-shadow-card: 0 1px 0 #000, 0 8px 18px -12px rgb(0 0 0 / 0.8);
+}
+
+/* Signage cards: a yellow tab on the top edge like a platform sign. */
+[data-style="post"] .card {
+	border-top: 6px solid var(--s-sun);
+}
+[data-style="post"] .btn-primary:not(:disabled) {
+	background: var(--s-accent);
+	color: var(--s-on-accent);
+	border-color: var(--s-accent);
+}
+[data-style="post"] .btn-primary:not(:disabled):hover {
+	background: var(--s-sun);
+	color: var(--s-on-sun);
+	border-color: var(--s-ink);
+}
+[data-scheme="dark"][data-style="post"] .btn-primary:not(:disabled):hover {
+	background: var(--s-ink);
+	color: var(--s-bg);
+}
+[data-style="post"] .btn-plain:not(:disabled) {
+	background: var(--s-surface);
+}
+[data-style="post"] .chip {
+	background: var(--s-ink);
+	color: var(--s-bg);
+	border-color: var(--s-ink);
+	font-weight: 800;
+}
+
+/* Scores are split-flap cells. */
+[data-style="post"] .flap {
+	display: inline-block;
+	min-width: 0.72em;
+	margin-inline: 0.04em;
+	padding: 0.05em 0.12em;
+	border-radius: 0.14em;
+	background: #1a1a1a;
+	color: #ffcc00;
+	font-family: var(--s-font-mono);
+	font-weight: 800;
+	text-align: center;
+	line-height: 1.15;
+	position: relative;
+	animation: flap 0.45s ease-in-out both;
+}
+[data-style="post"] .flap::after {
+	content: "";
+	position: absolute;
+	inset: 50% 0 auto;
+	height: 1px;
+	background: rgb(0 0 0 / 0.6);
+}
+@keyframes flap {
+	0% {
+		transform: rotateX(90deg);
+	}
+	60% {
+		transform: rotateX(-12deg);
+	}
+	100% {
+		transform: rotateX(0);
+	}
+}
+
+[data-style="post"] :is(h1, h2, h3, .display) {
+	font-weight: 800;
+}

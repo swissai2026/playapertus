@@ -39,7 +39,7 @@ export const DOCS: Record<Locale, Record<DocId, Doc>> = {
 					title: "Every round is a tiny experiment",
 					body: [
 						"When Apertus blends in, it knows us. When you catch it, it slipped, and the way it slipped tells us what it is missing.",
-						"Each round goes into the public Atlas and into an open dataset that researchers can use to make Swiss AI better. Your own words go in only if you choose to share them, and never with your name unless you ask for credit.",
+						"Each round goes into the public Atlas and into an open dataset that researchers can use to make Swiss AI better. Your own answers go in too, because that is the point of playing, but never with your name unless you ask for credit. You can switch sharing off at any time.",
 					],
 				},
 				{
@@ -59,7 +59,7 @@ export const DOCS: Record<Locale, Record<DocId, Doc>> = {
 					body: [
 						"A random player id in a cookie, so your phone stays you between rounds. No ads, no tracking across sites.",
 						"The name, canton and language you set. Your votes and scores, to run the game and count where Apertus gets it right.",
-						'What you type in a game, only if "Share my answers" is on.',
+						"What you type in a game, while sharing is on. It is on by default, and you can switch it off in your profile or settings at any time. While it is off, nothing you write is kept.",
 						"If you claim a public name: the handle, the public key of your passkey (never a password), and an optional recovery email that is never shown and never published.",
 					],
 				},
@@ -99,7 +99,7 @@ export const DOCS: Record<Locale, Record<DocId, Doc>> = {
 				{
 					title: "What you share",
 					body: [
-						"If you switch on sharing, your answers are published in the open dataset under CC BY-SA 4.0, without your name unless you ask for credit. You can stop sharing and forget your answers at any time.",
+						"While sharing is on (the default), your answers are published in the open dataset under CC BY-SA 4.0, without your name unless you ask for credit. You can switch sharing off and forget your answers at any time.",
 					],
 				},
 				{
@@ -135,7 +135,7 @@ export const DOCS: Record<Locale, Record<DocId, Doc>> = {
 					title: "Chaque manche est une petite expérience",
 					body: [
 						"Quand Apertus passe inaperçue, elle nous connaît. Quand vous la démasquez, elle a glissé, et la façon dont elle glisse montre ce qui lui manque.",
-						"Chaque manche rejoint l'Atlas public et un jeu de données ouvert que les chercheurs peuvent utiliser pour améliorer l'IA suisse. Vos propres mots n'y entrent que si vous choisissez de les partager, et jamais avec votre nom, sauf si vous demandez à être cité·e.",
+						"Chaque manche rejoint l'Atlas public et un jeu de données ouvert que les chercheurs peuvent utiliser pour améliorer l'IA suisse. Vos propres réponses y entrent aussi, car c'est le but du jeu, mais jamais avec votre nom, sauf si vous demandez à être cité·e.",
 					],
 				},
 				{
@@ -155,7 +155,7 @@ export const DOCS: Record<Locale, Record<DocId, Doc>> = {
 					body: [
 						"Un identifiant de joueur aléatoire dans un cookie, pour que votre téléphone reste vous d'une manche à l'autre. Pas de pub, pas de pistage entre sites.",
 						"Le nom, le canton et la langue que vous choisissez. Vos votes et vos points, pour faire tourner le jeu et compter où Apertus a juste.",
-						"Ce que vous écrivez dans un jeu, uniquement si « Partager mes réponses » est activé.",
+						"Ce que vous écrivez dans un jeu, tant que le partage est activé. Il l'est par défaut, et vous pouvez le désactiver à tout moment dans votre profil ou les réglages. Désactivé, rien de ce que vous écrivez n'est gardé.",
 						"Si vous réservez un nom public : le pseudo, la clé publique de votre passkey (jamais de mot de passe) et un e-mail de récupération facultatif, jamais affiché ni publié.",
 					],
 				},
@@ -195,7 +195,7 @@ export const DOCS: Record<Locale, Record<DocId, Doc>> = {
 				{
 					title: "Ce que vous partagez",
 					body: [
-						"Si vous activez le partage, vos réponses sont publiées dans le jeu de données ouvert sous CC BY-SA 4.0, sans votre nom sauf si vous demandez à être cité·e. Vous pouvez arrêter de partager et oublier vos réponses à tout moment.",
+						"Tant que le partage est activé (par défaut), vos réponses sont publiées dans le jeu de données ouvert sous CC BY-SA 4.0, sans votre nom sauf si vous demandez à être cité·e. Vous pouvez désactiver le partage et oublier vos réponses à tout moment.",
 					],
 				},
 				{
@@ -231,7 +231,7 @@ export const DOCS: Record<Locale, Record<DocId, Doc>> = {
 					title: "Jede Runde ist ein kleines Experiment",
 					body: [
 						"Wenn Apertus nicht auffällt, kennt sie uns. Wenn ihr sie erwischt, ist sie ausgerutscht, und wie sie ausrutscht, zeigt, was ihr fehlt.",
-						"Jede Runde fliesst in den öffentlichen Atlas und in einen offenen Datensatz, mit dem die Forschung Schweizer KI besser machen kann. Deine eigenen Worte kommen nur hinein, wenn du sie teilen willst, und nie mit deinem Namen, ausser du willst genannt werden.",
+						"Jede Runde fliesst in den öffentlichen Atlas und in einen offenen Datensatz, mit dem die Forschung Schweizer KI besser machen kann. Deine eigenen Antworten kommen auch hinein, denn darum geht es beim Spielen, aber nie mit deinem Namen, ausser du willst genannt werden.",
 					],
 				},
 				{
@@ -251,7 +251,7 @@ export const DOCS: Record<Locale, Record<DocId, Doc>> = {
 					body: [
 						"Eine zufällige Spieler-ID in einem Cookie, damit dein Handy von Runde zu Runde du bleibt. Keine Werbung, kein Tracking über andere Websites.",
 						"Den Namen, den Kanton und die Sprache, die du wählst. Deine Stimmen und Punkte, damit das Spiel läuft und wir zählen können, wo Apertus richtig liegt.",
-						"Was du in einem Spiel schreibst, nur wenn «Meine Antworten teilen» eingeschaltet ist.",
+						"Was du in einem Spiel schreibst, solange Teilen eingeschaltet ist. Es ist standardmässig an, und du kannst es jederzeit in deinem Profil oder den Einstellungen ausschalten. Solange es aus ist, wird nichts gespeichert, was du schreibst.",
 						"Wenn du einen öffentlichen Namen wählst: den Namen, den öffentlichen Schlüssel deines Passkeys (nie ein Passwort) und eine freiwillige Wiederherstellungs-E-Mail, die nie angezeigt und nie veröffentlicht wird.",
 					],
 				},
@@ -291,7 +291,7 @@ export const DOCS: Record<Locale, Record<DocId, Doc>> = {
 				{
 					title: "Was du teilst",
 					body: [
-						"Wenn du das Teilen einschaltest, werden deine Antworten im offenen Datensatz unter CC BY-SA 4.0 veröffentlicht, ohne deinen Namen, ausser du willst genannt werden. Du kannst jederzeit aufhören zu teilen und deine Antworten vergessen lassen.",
+						"Solange Teilen eingeschaltet ist (Standard), werden deine Antworten im offenen Datensatz unter CC BY-SA 4.0 veröffentlicht, ohne deinen Namen, ausser du willst genannt werden. Du kannst Teilen jederzeit ausschalten und deine Antworten vergessen lassen.",
 					],
 				},
 				{
@@ -327,7 +327,7 @@ export const DOCS: Record<Locale, Record<DocId, Doc>> = {
 					title: "Ogni round è un piccolo esperimento",
 					body: [
 						"Quando Apertus si mimetizza, ci conosce. Quando la scoprite, è scivolata, e il modo in cui scivola mostra cosa le manca.",
-						"Ogni round finisce nell'Atlante pubblico e in un dataset aperto che la ricerca può usare per migliorare l'IA svizzera. Le tue parole ci entrano solo se scegli di condividerle, e mai con il tuo nome, a meno che tu non chieda di comparire.",
+						"Ogni round finisce nell'Atlante pubblico e in un dataset aperto che la ricerca può usare per migliorare l'IA svizzera. Ci entrano anche le tue risposte, perché è lo scopo del gioco, ma mai con il tuo nome, a meno che tu non chieda di comparire.",
 					],
 				},
 				{
@@ -347,7 +347,7 @@ export const DOCS: Record<Locale, Record<DocId, Doc>> = {
 					body: [
 						"Un identificativo casuale in un cookie, così il tuo telefono resta te da un round all'altro. Niente pubblicità, nessun tracciamento tra siti.",
 						"Il nome, il cantone e la lingua che scegli. I tuoi voti e punti, per far funzionare il gioco e contare dove Apertus ha ragione.",
-						"Quello che scrivi in un gioco, solo se «Condividi le mie risposte» è attivo.",
+						"Quello che scrivi in un gioco, finché la condivisione è attiva. Lo è per impostazione predefinita, e puoi disattivarla in qualsiasi momento nel profilo o nelle impostazioni. Quando è disattivata, nulla di ciò che scrivi viene conservato.",
 						"Se scegli un nome pubblico: il nome, la chiave pubblica della tua passkey (mai una password) e un'e-mail di recupero facoltativa, mai mostrata né pubblicata.",
 					],
 				},
@@ -387,7 +387,7 @@ export const DOCS: Record<Locale, Record<DocId, Doc>> = {
 				{
 					title: "Cosa condividi",
 					body: [
-						"Se attivi la condivisione, le tue risposte vengono pubblicate nel dataset aperto con licenza CC BY-SA 4.0, senza il tuo nome a meno che tu non chieda di essere citato. Puoi smettere di condividere e far dimenticare le tue risposte in ogni momento.",
+						"Finché la condivisione è attiva (impostazione predefinita), le tue risposte vengono pubblicate nel dataset aperto con licenza CC BY-SA 4.0, senza il tuo nome a meno che tu non chieda di essere citato. Puoi disattivare la condivisione e far dimenticare le tue risposte in ogni momento.",
 					],
 				},
 				{

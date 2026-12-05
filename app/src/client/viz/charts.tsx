@@ -23,6 +23,13 @@ export function knowledge(score: number): string {
 	return `color-mix(in oklab, var(${pole}) ${pct}%, var(--s-raised))`;
 }
 
+/** Readable text colour on top of `knowledge(score)`. */
+export function knowledgeInk(score: number): string {
+	if (score >= 0.88) return "var(--s-on-bot)";
+	if (score <= 0.12) return "var(--s-on-bad, var(--s-bg))";
+	return "var(--s-ink)";
+}
+
 export const KNOWLEDGE_STOPS = [knowledge(0), knowledge(0.5), knowledge(1)];
 
 export function ChartCard({
@@ -207,12 +214,13 @@ export interface HeatCell {
 	n: number;
 }
 
-/** Rows × columns grid, colour per cell, size of sample in the tooltip. */
+/** Rows × columns grid, colour per cell with the value written in it, size of sample in the tooltip. */
 export function HeatGrid({
 	rows,
 	cols,
 	cells,
 	color,
+	ink,
 	rowLabel,
 	colLabel,
 	tooltip,
@@ -223,6 +231,8 @@ export function HeatGrid({
 	cols: string[];
 	cells: HeatCell[];
 	color: (v: number) => string;
+	/** Text colour that stays readable on `color(v)`. */
+	ink?: (v: number) => string;
 	rowLabel: (r: string) => ReactNode;
 	colLabel: (c: string) => ReactNode;
 	tooltip: (c: HeatCell) => ReactNode;
@@ -237,6 +247,7 @@ export function HeatGrid({
 					{cols.map((c) => (
 						<col key={c} />
 					))}
+					<col style={{ width: "2.5rem" }} />
 				</colgroup>
 				<thead>
 					<tr>
@@ -246,6 +257,7 @@ export function HeatGrid({
 								<span className="inline-block origin-bottom-left translate-x-3 -rotate-45 whitespace-nowrap text-muted">{colLabel(c)}</span>
 							</th>
 						))}
+						<th />
 					</tr>
 				</thead>
 				<tbody>
@@ -257,15 +269,18 @@ export function HeatGrid({
 								return (
 									<td
 										key={c}
-										className="h-6 min-w-6 rounded-[4px]"
+										className="h-8 rounded-[4px] text-center font-mono font-semibold tabular-nums"
 										style={{
 											background: cell && cell.value !== null ? color(cell.value) : "transparent",
+											color: cell && cell.value !== null ? ink?.(cell.value) : undefined,
 											outline: cell ? undefined : "1px dashed var(--s-line)",
 											outlineOffset: -1,
 										}}
 										onPointerEnter={() => setHover(cell ?? { row: r, col: c, value: null, n: 0 })}
 										onPointerLeave={() => setHover(null)}
-									/>
+									>
+										{cell && cell.value !== null ? Math.round(cell.value * 100) : ""}
+									</td>
 								);
 							})}
 						</tr>
