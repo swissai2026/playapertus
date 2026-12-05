@@ -2,22 +2,13 @@ import { type Connection, type ConnectionContext, Server, type WSMessage } from 
 import type { Evidence } from "../shared/evidence";
 import { GAMES, type GameId } from "../shared/games";
 import { majorityLocale } from "../shared/locale";
-import {
-	type ClientMessage,
-	clientMessageSchema,
-	type ErrorCode,
-	type PlayerView,
-	type Profile,
-	type RoomView,
-	type ServerMessage,
-	type StageView,
-	type Standing,
-} from "../shared/protocol";
+import type { ClientMessage, ErrorCode, PlayerView, Profile, RoomView, ServerMessage, StageView, Standing } from "../shared/protocol";
 import { type Apertus, createApertus } from "./apertus";
 import { amendEvidence, recordCall, recordEvidence, recordGame, upsertPlayer } from "./db/store";
 import type { EvidenceDraft, EvidencePatch, GamePlayer, Viewer } from "./engine";
 import { GAME_SERVERS } from "./games";
 import { type GameEvent, GameRunner } from "./runner";
+import { clientMessageSchema } from "./schemas";
 import { PLAYER_HEADER } from "./session";
 
 interface PlayerRecord extends Profile {

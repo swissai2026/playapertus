@@ -2,10 +2,11 @@ import type { AuthenticationResponseJSON, RegistrationResponseJSON } from "@simp
 import { routePartykitRequest } from "partyserver";
 import { z } from "zod";
 import type { Scope } from "../shared/api";
-import { isRoomCode, profileSchema, ROOM_ALPHABET, ROOM_CODE_LENGTH } from "../shared/protocol";
+import { isRoomCode, ROOM_ALPHABET, ROOM_CODE_LENGTH } from "../shared/protocol";
 import { authenticationOptions, claimHandle, registrationOptions, verifyAuthentication, verifyRegistration } from "./auth";
 import { atlas, dataset, deletePlayer, evidencePage, exportPlayer, forgetAnswers, leaderboard, me, publicProfile } from "./db/queries";
 import { upsertPlayer } from "./db/store";
+import { profileSchema } from "./schemas";
 import { endAllSessions, endSession, existingSession, PLAYER_HEADER, session, startSession } from "./session";
 
 export { Party } from "./party";

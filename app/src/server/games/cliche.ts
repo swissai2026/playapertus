@@ -1,6 +1,7 @@
+import { z } from "zod";
 import type { EvidenceDetails, Topic } from "../../shared/evidence";
 import { GAMES } from "../../shared/games";
-import { type ClicheAction, type ClicheView, clicheActions } from "../../shared/games/cliche";
+import type { ClicheAction, ClicheView } from "../../shared/games/cliche";
 import type { Locale } from "../../shared/locale";
 import { majorityLocale } from "../../shared/locale";
 import type { Apertus } from "../apertus";
@@ -8,6 +9,12 @@ import { CLICHES, type Cliche } from "../content";
 import { type GameContext, type GameServer, shuffle } from "../engine";
 import { allDone, humanAnswers, SECOND } from "./common";
 import { type Candidate, candidates, groupAnswers, sameWord } from "./words";
+
+/** What a player may send, checked before the game sees it. */
+export const clicheActions = z.object({
+	type: z.literal("write"),
+	text: z.string().trim().min(1).max(40),
+}) satisfies z.ZodType<ClicheAction>;
 
 const WRITE_MS = 40 * SECOND;
 const REVEAL_MS = 16 * SECOND;

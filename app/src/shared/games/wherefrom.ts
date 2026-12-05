@@ -1,12 +1,7 @@
-import { z } from "zod";
-import { CANTON_CODES, type CantonCode } from "../cantons";
+import type { CantonCode } from "../cantons";
 import type { LocalizedText } from "../locale";
 
-export const wherefromActions = z.discriminatedUnion("type", [
-	z.object({ type: z.literal("write"), text: z.string().trim().min(1).max(160) }),
-	z.object({ type: z.literal("guess"), canton: z.enum(CANTON_CODES as [CantonCode, ...CantonCode[]]) }),
-]);
-export type WherefromAction = z.infer<typeof wherefromActions>;
+export type WherefromAction = { type: "write"; text: string } | { type: "guess"; canton: CantonCode };
 
 export interface WherefromGuess {
 	canton: CantonCode;

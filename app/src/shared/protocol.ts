@@ -1,33 +1,29 @@
-import { z } from "zod";
-import { CANTON_CODES, type CantonCode } from "./cantons";
-import { GAME_IDS, type GameId } from "./games";
-import { LOCALES, type Locale } from "./locale";
+import type { CantonCode } from "./cantons";
+import type { GameId } from "./games";
+import type { Locale } from "./locale";
 
 /** Profile a player chooses on their device. Sent on every connect. */
-export const profileSchema = z.object({
-	name: z.string().trim().min(1).max(24),
-	canton: z.enum(CANTON_CODES as [CantonCode, ...CantonCode[]]).nullable(),
-	locale: z.enum(LOCALES),
+export interface Profile {
+	name: string;
+	canton: CantonCode | null;
+	locale: Locale;
 	/** Consent to store this player's answers in the open commons. */
-	share: z.boolean(),
-});
-export type Profile = z.infer<typeof profileSchema>;
+	share: boolean;
+}
 
 export const REACTIONS = ["laugh", "wow", "bot", "heart", "fire"] as const;
 export type Reaction = (typeof REACTIONS)[number];
 
-export const clientMessageSchema = z.discriminatedUnion("t", [
-	z.object({ t: z.literal("profile"), profile: profileSchema }),
-	z.object({ t: z.literal("start"), game: z.enum(GAME_IDS) }),
-	z.object({ t: z.literal("act"), action: z.unknown() }),
-	z.object({ t: z.literal("skip") }),
+export type ClientMessage =
+	| { t: "profile"; profile: Profile }
+	| { t: "start"; game: GameId }
+	| { t: "act"; action: unknown }
+	| { t: "skip" }
 	/** A player has read the rules and is ready to play. */
-	z.object({ t: z.literal("ready") }),
-	z.object({ t: z.literal("lobby") }),
-	z.object({ t: z.literal("react"), reaction: z.enum(REACTIONS) }),
-	z.object({ t: z.literal("kick"), player: z.string() }),
-]);
-export type ClientMessage = z.infer<typeof clientMessageSchema>;
+	| { t: "ready" }
+	| { t: "lobby" }
+	| { t: "react"; reaction: Reaction }
+	| { t: "kick"; player: string };
 
 export interface PlayerView {
 	id: string;

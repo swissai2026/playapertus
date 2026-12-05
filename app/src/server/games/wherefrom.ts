@@ -1,13 +1,20 @@
+import { z } from "zod";
 import { CANTON_CODES, type CantonCode, distanceKm, isCantonCode } from "../../shared/cantons";
 import type { EvidenceDetails } from "../../shared/evidence";
 import { GAMES } from "../../shared/games";
-import { type WherefromAction, type WherefromGuess, type WherefromView, wherefromActions } from "../../shared/games/wherefrom";
+import type { WherefromAction, WherefromGuess, WherefromView } from "../../shared/games/wherefrom";
 import type { Locale } from "../../shared/locale";
 import { majorityLocale } from "../../shared/locale";
 import { cleanLine, parseJsonObject } from "../apertus";
 import { SITUATIONS, type Situation } from "../content";
 import { type GameContext, type GameServer, shuffle } from "../engine";
 import { allDone, humanAnswers, languageName, placeOf, SECOND } from "./common";
+
+/** What a player may send, checked before the game sees it. */
+export const wherefromActions = z.discriminatedUnion("type", [
+	z.object({ type: z.literal("write"), text: z.string().trim().min(1).max(160) }),
+	z.object({ type: z.literal("guess"), canton: z.enum(CANTON_CODES as [CantonCode, ...CantonCode[]]) }),
+]) satisfies z.ZodType<WherefromAction>;
 
 const WRITE_MS = 60 * SECOND;
 const GUESS_MS = 30 * SECOND;

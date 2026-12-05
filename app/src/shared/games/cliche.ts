@@ -1,9 +1,7 @@
-import { z } from "zod";
 import type { CantonCode } from "../cantons";
 import type { Locale } from "../locale";
 
-export const clicheActions = z.object({ type: z.literal("write"), text: z.string().trim().min(1).max(40) });
-export type ClicheAction = z.infer<typeof clicheActions>;
+export type ClicheAction = { type: "write"; text: string };
 
 /** The sentence everyone in the room fills, in the one language their answers are judged in. */
 interface ClicheSentence {

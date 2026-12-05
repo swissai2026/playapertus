@@ -1,6 +1,7 @@
+import { z } from "zod";
 import { type EvidenceDetails, REASONS, type Reason } from "../../shared/evidence";
 import { GAMES } from "../../shared/games";
-import { APERTUS, type ImpostorAction, type ImpostorView, impostorActions } from "../../shared/games/impostor";
+import { APERTUS, type ImpostorAction, type ImpostorView } from "../../shared/games/impostor";
 import type { LocalizedText } from "../../shared/locale";
 import { cleanLine, parseJsonObject } from "../apertus";
 import { SITUATIONS, type Situation } from "../content";
@@ -19,6 +20,12 @@ import {
 	votersOf,
 	writersOf,
 } from "./common";
+
+/** What a player may send, checked before the game sees it. */
+export const impostorActions = z.discriminatedUnion("type", [
+	z.object({ type: z.literal("write"), text: z.string().trim().min(1).max(160) }),
+	z.object({ type: z.literal("vote"), option: z.string() }),
+]) satisfies z.ZodType<ImpostorAction>;
 
 const WRITE_MS = 75 * SECOND;
 const VOTE_MS = 40 * SECOND;

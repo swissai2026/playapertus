@@ -1,12 +1,7 @@
-import { z } from "zod";
 import type { CantonCode } from "../cantons";
 import type { LocalizedText } from "../locale";
 
-export const bluffActions = z.discriminatedUnion("type", [
-	z.object({ type: z.literal("write"), text: z.string().trim().min(1).max(120) }),
-	z.object({ type: z.literal("vote"), option: z.string() }),
-]);
-export type BluffAction = z.infer<typeof bluffActions>;
+export type BluffAction = { type: "write"; text: string } | { type: "vote"; option: string };
 
 /** Author of the real meaning among the options. */
 export const TRUTH = "truth";

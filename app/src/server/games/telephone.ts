@@ -1,6 +1,7 @@
+import { z } from "zod";
 import type { EvidenceDetails } from "../../shared/evidence";
 import { GAMES } from "../../shared/games";
-import { SAYING, type TelephoneAction, type TelephoneView, telephoneActions } from "../../shared/games/telephone";
+import { SAYING, type TelephoneAction, type TelephoneView } from "../../shared/games/telephone";
 import type { Locale } from "../../shared/locale";
 import { majorityLocale } from "../../shared/locale";
 import { cleanLine } from "../apertus";
@@ -18,6 +19,12 @@ import {
 	sameText,
 	votersOf,
 } from "./common";
+
+/** What a player may send, checked before the game sees it. */
+export const telephoneActions = z.discriminatedUnion("type", [
+	z.object({ type: z.literal("write"), text: z.string().trim().min(3).max(140) }),
+	z.object({ type: z.literal("match"), option: z.string() }),
+]) satisfies z.ZodType<TelephoneAction>;
 
 const WRITE_MS = 75 * SECOND;
 const MATCH_MS = 35 * SECOND;

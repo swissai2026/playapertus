@@ -1,13 +1,8 @@
-import { z } from "zod";
 import type { CantonCode } from "../cantons";
 import type { Reason } from "../evidence";
 import type { LocalizedText } from "../locale";
 
-export const impostorActions = z.discriminatedUnion("type", [
-	z.object({ type: z.literal("write"), text: z.string().trim().min(1).max(160) }),
-	z.object({ type: z.literal("vote"), option: z.string() }),
-]);
-export type ImpostorAction = z.infer<typeof impostorActions>;
+export type ImpostorAction = { type: "write"; text: string } | { type: "vote"; option: string };
 
 export const APERTUS = "apertus";
 

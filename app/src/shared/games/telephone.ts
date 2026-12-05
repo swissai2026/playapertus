@@ -1,10 +1,4 @@
-import { z } from "zod";
-
-export const telephoneActions = z.discriminatedUnion("type", [
-	z.object({ type: z.literal("write"), text: z.string().trim().min(3).max(140) }),
-	z.object({ type: z.literal("match"), option: z.string() }),
-]);
-export type TelephoneAction = z.infer<typeof telephoneActions>;
+export type TelephoneAction = { type: "write"; text: string } | { type: "match"; option: string };
 
 /** Who wrote an original: a player id, or this for a Swiss saying from the seed data. */
 export const SAYING = "saying";

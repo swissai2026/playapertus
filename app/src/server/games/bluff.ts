@@ -1,12 +1,19 @@
+import { z } from "zod";
 import type { EvidenceDetails, Topic } from "../../shared/evidence";
 import { GAMES } from "../../shared/games";
-import { type BluffAction, type BluffView, bluffActions, TRUTH } from "../../shared/games/bluff";
+import { type BluffAction, type BluffView, TRUTH } from "../../shared/games/bluff";
 import type { Locale } from "../../shared/locale";
 import { majorityLocale } from "../../shared/locale";
 import { parseJsonObject } from "../apertus";
 import { EXPRESSIONS, type Expression } from "../content";
 import { type GameContext, type GameServer, shuffle } from "../engine";
 import { allDone, humanAnswers, labelAnswers, MAX_WRITERS, ownOption, pickWriters, SECOND, sameText, votersOf, writersOf } from "./common";
+
+/** What a player may send, checked before the game sees it. */
+export const bluffActions = z.discriminatedUnion("type", [
+	z.object({ type: z.literal("write"), text: z.string().trim().min(1).max(120) }),
+	z.object({ type: z.literal("vote"), option: z.string() }),
+]) satisfies z.ZodType<BluffAction>;
 
 const WRITE_MS = 60 * SECOND;
 const VOTE_MS = 35 * SECOND;
