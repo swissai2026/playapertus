@@ -221,6 +221,13 @@ export const en = {
 	atlas: {
 		title: "The Atlas",
 		subtitle: "How well does Apertus know Switzerland? Every round anyone plays adds to this map, live and in the open.",
+		scope: {
+			label: "Which rounds",
+			all: "All rounds",
+			play: "Real play only",
+			note: (n: number) =>
+				`${n} rounds are simulated: real Apertus answers, judged by simulated players, so the map is not empty on day one.`,
+		},
 		rounds: "rounds",
 		players: "players",
 		knows: "Apertus got right",
@@ -262,7 +269,7 @@ export const en = {
 		liveTitle: "Live",
 		listening: "Listening for new rounds…",
 		download: "Download the open dataset",
-		licence: "Data published under CC BY 4.0.",
+		licence: "Data published under CC BY-SA 4.0.",
 		explorer: "Explore the data",
 		explorerHelp: "Every round, filterable. Download it all as JSON.",
 		filterAll: "All",

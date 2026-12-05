@@ -1,5 +1,5 @@
 import { startAuthentication, startRegistration } from "@simplewebauthn/browser";
-import type { AtlasData, Leaderboard, MeData, PublicProfile } from "../../shared/api";
+import type { AtlasData, Leaderboard, MeData, PublicProfile, Scope } from "../../shared/api";
 import type { HandleProblem } from "../../shared/handle";
 import type { Profile } from "../../shared/protocol";
 
@@ -21,8 +21,8 @@ export type ClaimResult = { ok: true; handle: string } | { ok: false; problem: H
 
 export const api = {
 	createParty: () => post<{ code: string }>("/api/party"),
-	atlas: () => request<AtlasData>("/api/atlas"),
-	leaderboard: () => request<Leaderboard>("/api/leaderboard"),
+	atlas: (scope: Scope) => request<AtlasData>(`/api/atlas?scope=${scope}`),
+	leaderboard: (scope: Scope) => request<Leaderboard>(`/api/leaderboard?scope=${scope}`),
 	profile: (handle: string) => request<PublicProfile>(`/api/u/${handle}`),
 	me: () => request<MeData>("/api/me"),
 	exportMe: () => request<unknown>("/api/me/export"),

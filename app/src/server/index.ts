@@ -1,6 +1,7 @@
 import type { AuthenticationResponseJSON, RegistrationResponseJSON } from "@simplewebauthn/server";
 import { routePartykitRequest } from "partyserver";
 import { z } from "zod";
+import type { Scope } from "../shared/api";
 import { isRoomCode, profileSchema, ROOM_ALPHABET, ROOM_CODE_LENGTH } from "../shared/protocol";
 import { authenticationOptions, claimHandle, registrationOptions, verifyAuthentication, verifyRegistration } from "./auth";
 import { atlas, dataset, deletePlayer, evidencePage, exportPlayer, forgetAnswers, leaderboard, me, publicProfile } from "./db/queries";
@@ -24,15 +25,19 @@ function newRoomCode(): string {
 	return [...bytes].map((b) => ROOM_ALPHABET[b % ROOM_ALPHABET.length]).join("");
 }
 
+function scopeOf(request: Request): Scope {
+	return new URL(request.url).searchParams.get("scope") === "play" ? "play" : "all";
+}
+
 async function api(request: Request, env: Env, path: string): Promise<Response> {
 	if (path === "/api/party" && request.method === "POST") {
 		return Response.json({ code: newRoomCode() });
 	}
 	if (path === "/api/atlas" && request.method === "GET") {
-		return Response.json(await atlas(env.DB), { headers: { "Cache-Control": "no-store" } });
+		return Response.json(await atlas(env.DB, scopeOf(request)), { headers: { "Cache-Control": "no-store" } });
 	}
 	if (path === "/api/leaderboard" && request.method === "GET") {
-		return Response.json(await leaderboard(env.DB, await existingSession(env.DB, request)));
+		return Response.json(await leaderboard(env.DB, await existingSession(env.DB, request), scopeOf(request)));
 	}
 	const profileMatch = path.match(/^\/api\/u\/([a-z0-9_]{3,20})$/);
 	if (profileMatch && request.method === "GET") {

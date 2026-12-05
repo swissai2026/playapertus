@@ -223,6 +223,13 @@ export const fr: Messages = {
 	atlas: {
 		title: "L'Atlas",
 		subtitle: "Apertus connaît-elle bien la Suisse ? Chaque manche jouée enrichit cette carte, en direct et en accès libre.",
+		scope: {
+			label: "Quelles manches",
+			all: "Toutes les manches",
+			play: "Vraies parties seulement",
+			note: (n: number) =>
+				`${n} manches sont simulées : vraies réponses d’Apertus, jugées par des joueurs simulés, pour que la carte ne soit pas vide au départ.`,
+		},
 		rounds: "manches",
 		players: "joueurs",
 		knows: "bonnes réponses d'Apertus",
@@ -264,7 +271,7 @@ export const fr: Messages = {
 		liveTitle: "En direct",
 		listening: "En attente de nouvelles manches…",
 		download: "Télécharger le jeu de données ouvert",
-		licence: "Données publiées sous licence CC BY 4.0.",
+		licence: "Données publiées sous licence CC BY-SA 4.0.",
 		explorer: "Explorer les données",
 		explorerHelp: "Chaque manche, filtrable. Télécharge tout en JSON.",
 		filterAll: "Tout",

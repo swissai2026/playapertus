@@ -29,12 +29,15 @@ export async function upsertPlayer(d1: D1Database, player: Profile & { id: strin
 		});
 }
 
+export type Source = "play" | "sim";
+
 /** Store one round's evidence with its contributions and consented answers. */
 export async function recordEvidence(
 	d1: D1Database,
 	e: Evidence,
 	gameId: string,
 	profileOf: (playerId: string) => { canton: Profile["canton"]; locale: string } | undefined,
+	source: Source = "play",
 ) {
 	const d = db(d1);
 	const statements = [
@@ -55,6 +58,7 @@ export async function recordEvidence(
 			outcome: e.outcome,
 			reason: e.reason,
 			detail: e.detail,
+			source,
 		}),
 		...e.contributions.map((c) =>
 			d
@@ -91,10 +95,15 @@ export async function amendEvidence(d1: D1Database, id: string, patch: EvidenceP
 		.where(eq(evidence.id, id));
 }
 
-export async function recordCall(d1: D1Database, call: CallRecord, where: { party: string | null; game: string | null }) {
+export async function recordCall(
+	d1: D1Database,
+	call: CallRecord,
+	where: { party: string | null; game: string | null },
+	source: Source = "play",
+) {
 	await db(d1)
 		.insert(calls)
-		.values({ ...call, party: where.party, game: where.game });
+		.values({ ...call, party: where.party, game: where.game, source });
 }
 
 export async function recordGame(d1: D1Database, game: typeof games.$inferInsert) {

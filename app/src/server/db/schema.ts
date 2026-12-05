@@ -10,6 +10,8 @@ export const players = sqliteTable("players", {
 	handle: text("handle").unique(),
 	/** Credit the handle in the dataset and on leaderboards. */
 	credit: integer("credit", { mode: "boolean" }).notNull().default(false),
+	/** "play" for real people, "sim" for the simulated population. */
+	source: text("source").notNull().default("play"),
 	createdAt: integer("created_at").notNull(),
 	lastSeen: integer("last_seen").notNull(),
 });

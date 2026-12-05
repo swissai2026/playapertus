@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
-import type { Leaderboard as Board, Hunter } from "../../shared/api";
+import type { Leaderboard as Board, Hunter, Scope } from "../../shared/api";
 import { canton } from "../../shared/cantons";
 import { useFormat, useT } from "../i18n";
 import { api } from "../lib/api";
@@ -10,10 +10,10 @@ import { cx, Segmented } from "../ui/core";
 import { Bars, ChartCard } from "./charts";
 
 /** Bot hunters and cantons, each ranked by one rate that does not depend on who else was in the room. */
-export function Leaderboard() {
+export function Leaderboard({ scope }: { scope: Scope }) {
 	const t = useT();
 	const player = usePlayerId();
-	const board = useQuery({ queryKey: ["leaderboard", player], queryFn: api.leaderboard });
+	const board = useQuery({ queryKey: ["leaderboard", player, scope], queryFn: () => api.leaderboard(scope) });
 	if (!board.data) return null;
 	return (
 		<div className="grid gap-6 lg:grid-cols-[3fr_2fr]">

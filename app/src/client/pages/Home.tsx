@@ -24,7 +24,7 @@ export function HomePage() {
 	const [code, setCode] = useState("");
 	const [creating, setCreating] = useState(false);
 	const [pending, setPending] = useState<string | null>(null);
-	const atlas = useQuery({ queryKey: ["atlas"], queryFn: api.atlas });
+	const atlas = useQuery({ queryKey: ["atlas", "play"], queryFn: () => api.atlas("play") });
 
 	const go = (room: string) => {
 		if (!getSettings().onboarded) {

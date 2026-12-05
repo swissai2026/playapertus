@@ -1,7 +1,7 @@
-import { useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
-import type { AtlasData, EvidenceStory, Lens } from "../../shared/api";
+import type { AtlasData, EvidenceStory, Lens, Scope } from "../../shared/api";
 import { CANTONS, type CantonCode, canton } from "../../shared/cantons";
 import { TOPICS } from "../../shared/evidence";
 import { GAMES } from "../../shared/games";
@@ -22,12 +22,33 @@ import { SwissMap } from "../viz/SwissMap";
 
 export default function AtlasPage() {
 	const t = useT();
-	const atlas = useQuery({ queryKey: ["atlas"], queryFn: api.atlas, refetchInterval: 30_000 });
+	const [scope, setScope] = useState<Scope>("all");
+	const atlas = useQuery({
+		queryKey: ["atlas", scope],
+		queryFn: () => api.atlas(scope),
+		refetchInterval: 30_000,
+		placeholderData: keepPreviousData,
+	});
+	const simulated = atlas.data?.simulated ?? 0;
 	return (
 		<Shell>
 			<header className="mb-8">
 				<h1 className="text-5xl sm:text-6xl">{t.atlas.title}</h1>
 				<p className="mt-3 max-w-2xl text-lg text-muted">{t.atlas.subtitle}</p>
+				{simulated > 0 && (
+					<div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
+						<Segmented
+							label={t.atlas.scope.label}
+							value={scope}
+							onChange={setScope}
+							options={[
+								{ value: "all", label: t.atlas.scope.all },
+								{ value: "play", label: t.atlas.scope.play },
+							]}
+						/>
+						<p className="max-w-md text-muted text-sm">{t.atlas.scope.note(simulated)}</p>
+					</div>
+				)}
 			</header>
 			{atlas.isLoading && (
 				<div className="grid place-items-center py-20 text-accent">
@@ -35,12 +56,12 @@ export default function AtlasPage() {
 				</div>
 			)}
 			{atlas.error && <p className="text-bad">{t.common.error}</p>}
-			{atlas.data && <AtlasBody data={atlas.data} />}
+			{atlas.data && <AtlasBody data={atlas.data} scope={scope} />}
 		</Shell>
 	);
 }
 
-function AtlasBody({ data }: { data: AtlasData }) {
+function AtlasBody({ data, scope }: { data: AtlasData; scope: Scope }) {
 	const t = useT();
 	const f = useFormat();
 	const [selected, setSelected] = useState<CantonCode | null>(null);
@@ -72,7 +93,7 @@ function AtlasBody({ data }: { data: AtlasData }) {
 
 			<Lenses lenses={data.lenses} />
 
-			<Leaderboard />
+			<Leaderboard scope={scope} />
 
 			<div className="grid gap-6 lg:grid-cols-2">
 				<ChartCard title={t.atlas.topicsTitle} help={t.atlas.topicsHelp}>

@@ -223,6 +223,13 @@ export const it: Messages = {
 	atlas: {
 		title: "L'Atlante",
 		subtitle: "Quanto conosce la Svizzera Apertus? Ogni round giocato arricchisce questa mappa, dal vivo e alla luce del sole.",
+		scope: {
+			label: "Quali round",
+			all: "Tutti i round",
+			play: "Solo partite vere",
+			note: (n: number) =>
+				`${n} round sono simulati: risposte vere di Apertus, giudicate da giocatori simulati, così la mappa non è vuota fin dal primo giorno.`,
+		},
 		rounds: "round",
 		players: "giocatori",
 		knows: "Apertus ci ha preso",
@@ -264,7 +271,7 @@ export const it: Messages = {
 		liveTitle: "Dal vivo",
 		listening: "In ascolto di nuovi round…",
 		download: "Scarica il dataset aperto",
-		licence: "Dati pubblicati con licenza CC BY 4.0.",
+		licence: "Dati pubblicati con licenza CC BY-SA 4.0.",
 		explorer: "Esplora i dati",
 		explorerHelp: "Ogni round, filtrabile. Scarica tutto in JSON.",
 		filterAll: "Tutti",

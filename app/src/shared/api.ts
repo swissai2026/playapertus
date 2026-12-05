@@ -34,7 +34,13 @@ export interface Lens extends Aggregate {
 	slip: EvidenceStory | null;
 }
 
+/** Which rounds a view counts: everything, or only real play without the simulated seed. */
+export const SCOPES = ["all", "play"] as const;
+export type Scope = (typeof SCOPES)[number];
+
 export interface AtlasData {
+	/** Simulated rounds in the whole dataset, whatever the scope. */
+	simulated: number;
 	totals: { rounds: number; score: number; players: number; answers: number; cantons: number; languages: number };
 	byCanton: (Aggregate & { canton: CantonCode })[];
 	byTopic: (Aggregate & { topic: Topic })[];

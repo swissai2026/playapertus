@@ -102,6 +102,7 @@ CREATE TABLE `players` (
 	`share` integer DEFAULT false NOT NULL,
 	`handle` text,
 	`credit` integer DEFAULT false NOT NULL,
+	`source` text DEFAULT 'play' NOT NULL,
 	`created_at` integer NOT NULL,
 	`last_seen` integer NOT NULL
 );

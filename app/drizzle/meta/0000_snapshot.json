@@ -1,7 +1,7 @@
 {
   "version": "6",
   "dialect": "sqlite",
-  "id": "d7ed6101-2b97-4d7a-af35-33339f73570c",
+  "id": "29d2bb6e-d87f-4367-8f0d-8ec2429cb380",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "tables": {
     "answers": {
@@ -677,6 +677,14 @@
           "notNull": true,
           "autoincrement": false,
           "default": false
+        },
+        "source": {
+          "name": "source",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "'play'"
         },
         "created_at": {
           "name": "created_at",
