@@ -182,6 +182,10 @@ export const en = {
 			bullseye: "Bullseye!",
 			clues: "Its clues",
 			beatApertus: "You beat Apertus",
+			writing: (name: string) => `${name} is writing…`,
+			from: (name: string, place: string) => `${name} is from ${place}`,
+			pickList: "Or pick from the list",
+			lockIn: "Lock in",
 		},
 		cliche: {
 			title: "Fill the blank",

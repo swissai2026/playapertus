@@ -117,8 +117,12 @@ async function main() {
 		};
 		switch (view.phase) {
 			case "write": {
-				const writers = (view.writers as string[] | undefined) ?? [me.id];
-				if (writers.includes(me.id) && view.mine === null) act({ type: "write", text: pick(LINES) });
+				const writers = (view.writers as string[] | undefined) ?? (typeof view.subject === "string" ? [view.subject] : [me.id]);
+				if (writers.includes(me.id) && !view.mine) act({ type: "write", text: pick(LINES) });
+				break;
+			}
+			case "guess": {
+				if (view.subject !== me.id && view.mine === null) act({ type: "guess", canton: pick(CANTONS) });
 				break;
 			}
 			case "vote": {

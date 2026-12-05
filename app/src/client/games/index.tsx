@@ -3,6 +3,7 @@ import type { GameId } from "../../shared/games";
 import { Bluff } from "./Bluff";
 import { Impostor } from "./Impostor";
 import type { GameViewProps } from "./kit";
+import { Wherefrom } from "./Wherefrom";
 
 // biome-ignore lint/suspicious/noExplicitAny: each game narrows its own view type
 type View = (props: GameViewProps<any>) => ReactNode;
@@ -10,7 +11,7 @@ type View = (props: GameViewProps<any>) => ReactNode;
 export const GAME_VIEWS: Record<GameId, View> = {
 	impostor: Impostor,
 	bluff: Bluff,
-	wherefrom: Impostor,
+	wherefrom: Wherefrom,
 	cliche: Impostor,
 	telephone: Impostor,
 };

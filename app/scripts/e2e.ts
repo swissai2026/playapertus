@@ -106,6 +106,18 @@ while (Date.now() < deadline) {
 		}
 		continue;
 	}
+	const select = page.locator("select");
+	if (await select.isVisible().catch(() => false)) {
+		const key = `guess-${current}`;
+		if (!seen.has(key)) {
+			seen.add(key);
+			await page.getByRole("button", { name: "Bern / Berne" }).click({ timeout: 5000 });
+			await page.waitForTimeout(300);
+			await capture("guess");
+			await page.getByRole("button", { name: /lock in/i }).click();
+		}
+		continue;
+	}
 	const options = page.locator("button.card:not([disabled])");
 	if ((await options.count()) > 1 && !(await page.locator(".ring-pop").count())) {
 		const key = `vote-${await page.locator(".label").first().textContent()}`;

@@ -2,7 +2,7 @@ import { motion } from "motion/react";
 import { useStyle } from "../styles/StyleProvider";
 import { cx } from "./core";
 
-/** Ambient background art for each style, behind everything. Quiet mode keeps game screens calm. */
+/** Ambient background art for each style, behind everything. Quiet mode keeps game screens calm: faint, and gone on phones where text fills the width. */
 export function Backdrop({ quiet = false }: { quiet?: boolean }) {
 	const spec = useStyle();
 	switch (spec.shell) {
@@ -28,7 +28,7 @@ function Doodles({ quiet }: { quiet: boolean }) {
 		{ d: "M5 15 h40 M5 25 h40 M5 35 h40", x: "50%", y: "90%", r: -6, c: "var(--s-good)" },
 	];
 	return (
-		<div className={cx("pointer-events-none fixed inset-0 -z-10 overflow-hidden", quiet && "opacity-25")} aria-hidden>
+		<div className={cx("pointer-events-none fixed inset-0 -z-10 overflow-hidden", quiet && "opacity-25 max-sm:hidden")} aria-hidden>
 			{items.map((it, i) => (
 				<motion.svg
 					key={it.d}
