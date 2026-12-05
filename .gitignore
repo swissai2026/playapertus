@@ -18,3 +18,7 @@ __pycache__/
 *.pyc
 .ruff_cache/
 .pytest_cache/
+
+# Cloudflare local
+.dev.vars
+.wrangler/

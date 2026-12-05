@@ -16,17 +16,18 @@ Swiss {ai} Weeks 2026 - Lausanne Hackathon (4-5 Dec 2026).
 ## Setup
 
 ```bash
-cp .env.example .env    # then put your own Public AI key in it
-./scripts/check-api.sh  # confirms the key works and Apertus answers
+cp .env.example .env              # add your Public AI key
+source .env
+./scripts/ask.sh "Hello Apertus"  # one question, plain curl
 ```
 
-The gateway is OpenAI compatible: base URL `https://api.publicai.co/v1`, and it
-requires a `User-Agent` header on every request as well as the bearer token.
-Never commit `.env`; event keys are deactivated after the hackathon.
+The API is OpenAI-compatible (`$PUBLICAI_BASE_URL`, bearer token) and needs a
+`User-Agent` header. Never commit `.env`; event keys are deactivated after the
+hackathon.
 
 ## Docs
 
-- [Hackathon info](docs/HACKATHON.md) - schedule, challenges, prizes, judging
-- [Notes](docs/notes.md)
-- [Questions](docs/questions.md)
-- [Problem space](docs/problems.md) - ranked problems for the Public AI track
+- [Concept](docs/concept.md) - start here: problem, conclusions, game ideas, demo
+- [Hackathon info](docs/HACKATHON.md) - schedule, prizes, judging, our track
+- [Context](docs/context.md) - Public AI, Apertus, past projects to avoid
+- [Research](research/findings.md) - live test results and what we explored

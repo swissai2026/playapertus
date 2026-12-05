@@ -1,2 +1,0 @@
-- openclaw but with apertus
-  - delegate to better models if needed in container/sandbox
