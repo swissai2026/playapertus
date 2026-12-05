@@ -134,6 +134,7 @@ export function Swap({ id, children, className }: { id: string | number; childre
 			<motion.div
 				key={id}
 				className={className}
+				data-swap={id}
 				initial={{ opacity: 0, x: spec.motion.distance }}
 				animate={{ opacity: 1, x: 0 }}
 				exit={{ opacity: 0, x: -spec.motion.distance }}

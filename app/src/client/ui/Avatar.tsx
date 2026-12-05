@@ -124,8 +124,8 @@ export function Avatar({ id, name, size = 48, bot = false, dim = false, classNam
 	return (
 		<motion.svg
 			viewBox="-2 -6 52 56"
-			width={size}
-			height={size}
+			// rem, so avatars grow with the big screen's larger root size.
+			style={{ width: `${size / 16}rem`, height: `${size / 16}rem` }}
 			role="img"
 			aria-label={name}
 			className={cx("shrink-0 overflow-visible", dim && "opacity-40 grayscale", className)}

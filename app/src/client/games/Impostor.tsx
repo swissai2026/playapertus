@@ -7,10 +7,22 @@ import { useLocale, useT } from "../i18n";
 import { sound } from "../sound/engine";
 import { useStyle } from "../styles/StyleProvider";
 import { Avatar } from "../ui/Avatar";
-import { Button, Card, Chip, cx, TextArea } from "../ui/core";
+import { Card, Chip, cx } from "../ui/core";
 import { celebrate, Reveal } from "../ui/feedback";
 import { Icon } from "../ui/icons";
-import { ApertusSays, type GameViewProps, PointsBadge, Progress, playerById, RoundBar, Waiting } from "./kit";
+import {
+	AnswerForm,
+	ApertusSays,
+	type GameViewProps,
+	OptionKey,
+	PointsBadge,
+	Progress,
+	playerById,
+	RoundBar,
+	TypingDots,
+	VoteOptions,
+	Waiting,
+} from "./kit";
 
 export function Impostor(props: GameViewProps<ImpostorView>) {
 	const { view } = props;
@@ -48,14 +60,7 @@ function Situation({ view, screen }: { view: Pick<ImpostorView, "place" | "promp
 
 function Write({ view, room, stage, party, screen, me }: GameViewProps<Extract<ImpostorView, { phase: "write" }>>) {
 	const t = useT();
-	const [text, setText] = useState("");
-	const sent = view.mine !== null;
 	const writer = me !== null && view.writers.includes(me.id);
-	const send = () => {
-		if (!text.trim()) return;
-		party.act({ type: "write", text: text.trim() } satisfies ImpostorAction);
-		sound.play("submit");
-	};
 	return (
 		<div className="space-y-4">
 			<RoundBar stage={stage} party={party} me={me} />
@@ -69,58 +74,19 @@ function Write({ view, room, stage, party, screen, me }: GameViewProps<Extract<I
 						</span>
 					</ApertusSays>
 				</div>
-			) : !writer ? (
+			) : !writer || view.mine !== null ? (
 				<>
-					<Waiting title={null}>{t.games.impostor.voterRound}</Waiting>
-					<Progress room={room} done={view.done} ids={view.writers} />
-				</>
-			) : sent ? (
-				<>
-					<Waiting />
+					{writer ? <Waiting /> : <Waiting title={null}>{t.games.impostor.voterRound}</Waiting>}
 					<Progress room={room} done={view.done} ids={view.writers} />
 				</>
 			) : (
-				<form
-					className="space-y-3"
-					onSubmit={(e) => {
-						e.preventDefault();
-						send();
-					}}
-				>
-					<TextArea
-						autoFocus
-						value={text}
-						maxLength={160}
-						placeholder={t.games.impostor.writePlaceholder}
-						onChange={(e) => setText(e.target.value)}
-						onKeyDown={(e) => {
-							if (e.key === "Enter" && !e.shiftKey) {
-								e.preventDefault();
-								send();
-							}
-						}}
-					/>
-					<Button type="submit" size="lg" className="w-full" disabled={!text.trim()} cue={null}>
-						{t.party.send}
-					</Button>
-				</form>
+				<AnswerForm
+					maxLength={160}
+					placeholder={t.games.impostor.writePlaceholder}
+					onSend={(text) => party.act({ type: "write", text } satisfies ImpostorAction)}
+				/>
 			)}
 		</div>
-	);
-}
-
-function TypingDots() {
-	return (
-		<span className="inline-flex gap-0.5">
-			{[0, 1, 2].map((i) => (
-				<motion.span
-					key={i}
-					className="size-1.5 rounded-full bg-current"
-					animate={{ opacity: [0.2, 1, 0.2] }}
-					transition={{ duration: 1, repeat: Number.POSITIVE_INFINITY, delay: i * 0.2 }}
-				/>
-			))}
-		</span>
 	);
 }
 
@@ -135,50 +101,17 @@ function Thinking({ view, screen, room }: GameViewProps<Extract<ImpostorView, { 
 
 function Vote({ view, room, stage, party, screen, me }: GameViewProps<Extract<ImpostorView, { phase: "vote" }>>) {
 	const t = useT();
-	const spec = useStyle();
 	return (
 		<div className="space-y-4">
 			<RoundBar stage={stage} party={party} me={me} title={t.games.impostor.voteTitle} />
 			<p className="text-muted">{t.games.impostor.voteHelp}</p>
-			<div className={cx("grid gap-3", screen && "grid-cols-2 gap-5")}>
-				{view.options.map((o, i) => {
-					const own = o.key === view.own;
-					const chosen = o.key === view.mine;
-					return (
-						<motion.button
-							key={o.key}
-							type="button"
-							disabled={own || screen}
-							onClick={() => {
-								sound.play("pop");
-								navigator.vibrate?.(15);
-								party.act({ type: "vote", option: o.key } satisfies ImpostorAction);
-							}}
-							initial={{ opacity: 0, y: spec.motion.distance, rotate: spec.motion.tilt ? (i % 2 ? 2 : -2) : 0 }}
-							animate={{ opacity: 1, y: 0, scale: chosen ? 1.03 : 1 }}
-							transition={{ ...spec.motion.enter, delay: i * 0.08 }}
-							whileTap={own ? undefined : { scale: 0.97 }}
-							className={cx(
-								"card flex items-start gap-4 p-4 text-left",
-								screen && "p-6",
-								chosen && "shadow-glow ring-4 ring-pop",
-								own && "opacity-60",
-							)}
-						>
-							<span
-								className={cx(
-									"display grid size-10 shrink-0 place-items-center rounded-pill text-xl",
-									chosen ? "bg-pop text-on-pop" : "bg-ink text-bg",
-								)}
-							>
-								{o.key}
-							</span>
-							<span className={cx("flex-1 pt-1.5 text-lg", screen && "text-3xl")}>{o.text}</span>
-							{own && <Chip>{t.games.impostor.yours}</Chip>}
-						</motion.button>
-					);
-				})}
-			</div>
+			<VoteOptions
+				options={view.options}
+				own={view.own}
+				mine={view.mine}
+				screen={screen}
+				onVote={(option) => party.act({ type: "vote", option } satisfies ImpostorAction)}
+			/>
 			<Progress room={room} done={view.done} />
 		</div>
 	);
@@ -240,7 +173,7 @@ function RevealPhase({ view, room, screen, me }: GameViewProps<Extract<ImpostorV
 							transition={{ ...spec.motion.enter, delay: unmasked ? 0 : i * 0.06 }}
 						>
 							<div className="flex items-start gap-3">
-								<span className="display grid size-9 shrink-0 place-items-center rounded-pill bg-ink text-bg">{o.key}</span>
+								<OptionKey letter={o.key} />
 								<p className={cx("flex-1 pt-1 text-lg", screen && "text-2xl")}>{o.text}</p>
 							</div>
 							<div className="mt-3 flex flex-wrap items-center gap-2">

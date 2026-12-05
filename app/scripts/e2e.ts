@@ -6,12 +6,13 @@
  */
 import { spawn } from "node:child_process";
 import { chromium, type Page } from "playwright";
+import { GAMES, type GameId } from "../src/shared/games";
 import { parseArgs } from "./args";
 
 const args = parseArgs();
 
 const base = args.get("host") ?? "http://localhost:5173";
-const game = args.get("game") ?? "impostor";
+const game = (args.get("game") ?? "impostor") as GameId;
 const bots = Number(args.get("bots") ?? 2);
 const style = args.get("style") ?? "fete";
 const out = args.get("out") ?? "/tmp/e2e";
@@ -70,6 +71,7 @@ await page
 	.waitForFunction((n) => document.querySelectorAll("li img, li svg[role=img]").length >= n + 1, bots, { timeout: 20_000 })
 	.catch(() => {});
 await page.waitForTimeout(800);
+await page.getByRole("button", { name: GAMES[game].name.en }).click();
 await capture("lobby");
 await startButton.click();
 
@@ -101,8 +103,14 @@ while (Date.now() < deadline) {
 		continue;
 	}
 	const body = (await page.textContent("body")) ?? "";
-	if (/caught|got away|attrapé|erwischt|preso/i.test(body)) {
-		const key = `reveal-${[...seen].filter((k) => k.startsWith("vote")).length}`;
+	const stage =
+		(await page
+			.locator("[data-swap]")
+			.first()
+			.getAttribute("data-swap")
+			.catch(() => null)) ?? "";
+	if (stage.endsWith("-reveal")) {
+		const key = `reveal-${stage}`;
 		if (!seen.has(key)) {
 			seen.add(key);
 			await page.waitForTimeout(3500);

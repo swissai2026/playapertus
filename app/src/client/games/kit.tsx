@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from "motion/react";
-import type { ReactNode } from "react";
+import { type ReactNode, useState } from "react";
 import type { GameId } from "../../shared/games";
 import type { PlayerView, Reaction, RoomView, StageView } from "../../shared/protocol";
 import { REACTIONS } from "../../shared/protocol";
@@ -8,7 +8,7 @@ import type { PartyHandle, ReactionEvent } from "../lib/party";
 import { sound } from "../sound/engine";
 import { useStyle } from "../styles/StyleProvider";
 import { Avatar } from "../ui/Avatar";
-import { Button, cx } from "../ui/core";
+import { Button, Chip, cx, TextArea } from "../ui/core";
 import { Timer } from "../ui/feedback";
 import { Icon, type IconName } from "../ui/icons";
 
@@ -200,6 +200,142 @@ export function ApertusSays({
 				{thinking ? <span className="text-muted">{t.party.apertusThinking}</span> : children}
 			</motion.div>
 		</div>
+	);
+}
+
+/** Free-text answer box: Enter sends, Shift+Enter breaks the line. */
+export function AnswerForm({
+	placeholder,
+	maxLength,
+	onSend,
+	error,
+}: {
+	placeholder: string;
+	maxLength: number;
+	onSend: (text: string) => void;
+	/** Shown above the box, e.g. why the last answer was refused. */
+	error?: ReactNode;
+}) {
+	const t = useT();
+	const [text, setText] = useState("");
+	const send = () => {
+		const value = text.trim();
+		if (!value) return;
+		onSend(value);
+		sound.play("submit");
+	};
+	return (
+		<form
+			className="space-y-3"
+			onSubmit={(e) => {
+				e.preventDefault();
+				send();
+			}}
+		>
+			{error && (
+				<p role="alert" className="font-bold text-bad">
+					{error}
+				</p>
+			)}
+			<TextArea
+				autoFocus
+				value={text}
+				maxLength={maxLength}
+				placeholder={placeholder}
+				onChange={(e) => setText(e.target.value)}
+				onKeyDown={(e) => {
+					if (e.key === "Enter" && !e.shiftKey) {
+						e.preventDefault();
+						send();
+					}
+				}}
+			/>
+			<Button type="submit" size="lg" className="w-full" disabled={!text.trim()} cue={null}>
+				{t.party.send}
+			</Button>
+		</form>
+	);
+}
+
+/** Lettered options to vote on. The viewer's own option is shown but locked. */
+export function VoteOptions({
+	options,
+	own,
+	mine,
+	screen,
+	onVote,
+}: {
+	options: { key: string; text: string }[];
+	own: string | null;
+	mine: string | null;
+	screen: boolean;
+	onVote: (key: string) => void;
+}) {
+	const t = useT();
+	const spec = useStyle();
+	return (
+		<div className={cx("grid gap-3", screen && "grid-cols-2 gap-5")}>
+			{options.map((o, i) => {
+				const isOwn = o.key === own;
+				const chosen = o.key === mine;
+				return (
+					<motion.button
+						key={o.key}
+						type="button"
+						disabled={isOwn || screen}
+						aria-pressed={chosen}
+						onClick={() => {
+							sound.play("pop");
+							navigator.vibrate?.(15);
+							onVote(o.key);
+						}}
+						initial={{ opacity: 0, y: spec.motion.distance, rotate: spec.motion.tilt ? (i % 2 ? 2 : -2) : 0 }}
+						animate={{ opacity: 1, y: 0, scale: chosen ? 1.03 : 1 }}
+						transition={{ ...spec.motion.enter, delay: i * 0.08 }}
+						whileTap={isOwn ? undefined : { scale: 0.97 }}
+						className={cx(
+							"card flex items-start gap-4 p-4 text-left",
+							screen && "p-6",
+							chosen && "shadow-glow ring-4 ring-pop",
+							isOwn && "opacity-60",
+						)}
+					>
+						<OptionKey letter={o.key} active={chosen} />
+						<span className={cx("flex-1 pt-1.5 text-lg", screen && "text-3xl")}>{o.text}</span>
+						{isOwn && <Chip>{t.games.impostor.yours}</Chip>}
+					</motion.button>
+				);
+			})}
+		</div>
+	);
+}
+
+export function OptionKey({ letter, active = false }: { letter: string; active?: boolean }) {
+	return (
+		<span
+			className={cx(
+				"display grid size-10 shrink-0 place-items-center rounded-pill text-xl",
+				active ? "bg-pop text-on-pop" : "bg-ink text-bg",
+			)}
+		>
+			{letter}
+		</span>
+	);
+}
+
+/** Small "…" typing indicator. */
+export function TypingDots() {
+	return (
+		<span className="inline-flex gap-0.5">
+			{[0, 1, 2].map((i) => (
+				<motion.span
+					key={i}
+					className="size-1.5 rounded-full bg-current"
+					animate={{ opacity: [0.2, 1, 0.2] }}
+					transition={{ duration: 1, repeat: Number.POSITIVE_INFINITY, delay: i * 0.2 }}
+				/>
+			))}
+		</span>
 	);
 }
 

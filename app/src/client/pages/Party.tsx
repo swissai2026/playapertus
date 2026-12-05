@@ -290,6 +290,7 @@ function Lobby({ room, party, me }: { room: RoomView; party: PartyHandle; me: Pl
 								<button
 									key={id}
 									type="button"
+									aria-pressed={chosen === id}
 									onClick={() => {
 										sound.play("tap");
 										setChosen(id);

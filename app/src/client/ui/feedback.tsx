@@ -34,7 +34,7 @@ export function Timer({ deadline, skew, total, size = 56 }: { deadline: number |
 	return (
 		<motion.div
 			className={cx("relative grid place-items-center", urgent && "text-bad")}
-			style={{ width: size, height: size }}
+			style={{ width: `${size / 16}rem`, height: `${size / 16}rem` }}
 			animate={urgent ? { scale: [1, 1.12, 1] } : { scale: 1 }}
 			transition={urgent ? { duration: 0.5, repeat: Number.POSITIVE_INFINITY } : undefined}
 			role="timer"
@@ -54,7 +54,7 @@ export function Timer({ deadline, skew, total, size = 56 }: { deadline: number |
 					strokeDashoffset={c * (1 - fraction)}
 				/>
 			</svg>
-			<span className="display relative text-lg tabular-nums" style={{ fontSize: size * 0.36 }}>
+			<span className="display relative text-lg tabular-nums" style={{ fontSize: `${(size * 0.36) / 16}rem` }}>
 				{seconds}
 			</span>
 		</motion.div>

@@ -70,6 +70,11 @@
 @custom-variant alpine (&:where([data-style="alpine"], [data-style="alpine"] *));
 @custom-variant screen (&:where([data-view="screen"], [data-view="screen"] *));
 
+/* The big screen is read from across a room, so every rem grows with the viewport. */
+html[data-view="screen"] {
+	font-size: clamp(16px, 1.15vw, 32px);
+}
+
 @keyframes wiggle {
 	0%,
 	100% {

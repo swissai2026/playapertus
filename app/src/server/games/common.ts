@@ -70,6 +70,27 @@ export function allDone(ids: string[], done: Record<string, unknown>, ctx: GameC
 	return here.length > 0 && here.every((id) => id in done);
 }
 
+/** Anonymous voting options: authors shuffled behind the letters A, B, C... */
+export function labelOptions(authors: string[], random: () => number): { order: string[]; keys: Record<string, string> } {
+	const shuffled = shuffle(authors, random);
+	const order = shuffled.map((_, i) => String.fromCharCode(65 + i));
+	return { order, keys: Object.fromEntries(order.map((key, i) => [key, shuffled[i] as string])) };
+}
+
+/** Votes per option key, and the voters behind each. */
+export function votersOf(votes: Record<string, string>, key: string): string[] {
+	return Object.entries(votes)
+		.filter(([, option]) => option === key)
+		.map(([id]) => id);
+}
+
+/** The language most players use, so a round shared by everyone reads in one language. */
+export function tableLocale(players: GamePlayer[]): Locale {
+	const counts = new Map<Locale, number>();
+	for (const p of players) counts.set(p.locale, (counts.get(p.locale) ?? 0) + 1);
+	return [...counts].sort((a, b) => b[1] - a[1])[0]?.[0] ?? "en";
+}
+
 export function humanAnswers(texts: Record<string, string>, votes: (playerId: string) => number): HumanAnswer[] {
 	return Object.entries(texts).map(([playerId, text]) => ({ playerId, text, votes: votes(playerId) }));
 }

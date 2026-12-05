@@ -5,7 +5,18 @@ import type { LocalizedText } from "../../shared/locale";
 import { cleanLine, parseJsonObject } from "../apertus";
 import { SITUATIONS, type Situation } from "../content";
 import { type GameContext, type GameServer, shuffle } from "../engine";
-import { allDone, humanAnswers, languageName, MAX_WRITERS, type Place, pickWriters, placesFor, SECOND } from "./common";
+import {
+	allDone,
+	humanAnswers,
+	labelOptions,
+	languageName,
+	MAX_WRITERS,
+	type Place,
+	pickWriters,
+	placesFor,
+	SECOND,
+	votersOf,
+} from "./common";
 
 const WRITE_MS = 75 * SECOND;
 const VOTE_MS = 40 * SECOND;
@@ -107,10 +118,9 @@ function maybeStartVote(state: State, ctx: Ctx, force = false): State {
 		ctx.deadline(null);
 		return state;
 	}
-	const authors = shuffle([...Object.keys(round.answers), APERTUS], ctx.random);
+	const authors = [...Object.keys(round.answers), APERTUS];
 	if (authors.length < 2) return nextRound(state, ctx);
-	round.order = authors.map((_, i) => String.fromCharCode(65 + i));
-	round.keys = Object.fromEntries(round.order.map((key, i) => [key, authors[i] as string]));
+	Object.assign(round, labelOptions(authors, ctx.random));
 	state.phase = "vote";
 	ctx.deadline(VOTE_MS);
 	return state;
@@ -324,9 +334,7 @@ export const impostor: GameServer<State, ImpostorAction> = {
 						key,
 						text: textOf(round, key),
 						author: round.keys[key] as string,
-						voters: Object.entries(round.votes)
-							.filter(([, v]) => v === key)
-							.map(([id]) => id),
+						voters: votersOf(round.votes, key),
 					})),
 					bot,
 					caught: found * 2 >= Math.max(1, voteCount),
