@@ -119,7 +119,7 @@ function Vote({ view, room, stage, party, screen, me }: GameViewProps<Extract<Im
 	);
 }
 
-function RevealPhase({ view, room, screen, me }: GameViewProps<Extract<ImpostorView, { phase: "reveal" }>>) {
+function RevealPhase({ view, room, stage, party, screen, me }: GameViewProps<Extract<ImpostorView, { phase: "reveal" }>>) {
 	const t = useT();
 	const locale = useLocale();
 	const spec = useStyle();
@@ -140,6 +140,7 @@ function RevealPhase({ view, room, screen, me }: GameViewProps<Extract<ImpostorV
 
 	return (
 		<div className="space-y-5">
+			{!screen && <RoundBar stage={stage} party={party} me={me} />}
 			<motion.div
 				className="text-center"
 				initial={{ scale: 0.6, opacity: 0 }}

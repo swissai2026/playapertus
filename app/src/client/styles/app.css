@@ -76,6 +76,8 @@
 @custom-variant retro (&:where([data-style="retro"], [data-style="retro"] *));
 @custom-variant alpine (&:where([data-style="alpine"], [data-style="alpine"] *));
 @custom-variant screen (&:where([data-view="screen"], [data-view="screen"] *));
+/* Phones on their side: height is the scarce dimension, not width. */
+@custom-variant short (@media (max-height: 30rem));
 
 /* The big screen is read from across a room, so every rem grows with the viewport. */
 html[data-view="screen"] {

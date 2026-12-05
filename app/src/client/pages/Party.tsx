@@ -10,7 +10,7 @@ import { Art, GameArt } from "../art/scenes";
 import { GAME_VIEWS } from "../games";
 import { ExampleRound } from "../games/ExampleRound";
 import { Intro } from "../games/Intro";
-import { PhaseHint, ReactionBar, ReactionLayer } from "../games/kit";
+import { DOCK_CLEARANCE, PhaseHint, ReactionDock, ReactionLayer } from "../games/kit";
 import { LocaleScope, useLocale, useT } from "../i18n";
 import { useMedia } from "../lib/media";
 import { type PartyHandle, useParty } from "../lib/party";
@@ -145,23 +145,29 @@ function PhoneLayout({ room, party, me }: { room: RoomView; party: PartyHandle; 
 	const [settings, setSettings] = useState(false);
 	const [profile, setProfile] = useState(false);
 	const laptop = useMedia("(min-width: 64rem)");
+	const docked = room.stage.kind === "game" || room.stage.kind === "podium";
 	return (
 		// On a laptop the game keeps its phone-sized column, and a rail beside it shows the way in and the scores.
-		<div className="mx-auto max-w-xl lg:grid lg:max-w-6xl lg:grid-cols-[minmax(0,40rem)_20rem] lg:justify-center lg:gap-10 lg:px-8">
+		<div
+			className={cx(
+				"mx-auto max-w-xl lg:grid lg:max-w-6xl lg:grid-cols-[minmax(0,40rem)_20rem] lg:justify-center lg:gap-10 lg:px-8",
+				docked && DOCK_CLEARANCE,
+			)}
+		>
 			<div
 				className={cx(
-					"flex min-h-dvh min-w-0 flex-col px-4 pt-3 lg:px-0",
+					"flex min-h-dvh min-w-0 flex-col px-4 pt-3 short:pt-2 lg:px-0",
 					(room.stage.kind === "lobby" || room.stage.kind === "intro") && "pb-6",
 				)}
 			>
-				<header className="mb-4 flex items-center gap-2">
-					<Link to="/" className="btn btn-ghost px-2 text-sm" aria-label={t.party.leave}>
+				<header className="mb-4 flex items-center gap-2 short:mb-2">
+					<Link to="/" className="btn btn-ghost min-w-11 px-2 text-sm" aria-label={t.party.leave}>
 						<Icon name="back" />
 					</Link>
 					<span className="chip font-mono tracking-widest">{room.code}</span>
 					<span className="mr-auto" />
 					{me && (
-						<button type="button" onClick={() => setProfile(true)} className="flex items-center gap-2">
+						<button type="button" onClick={() => setProfile(true)} className="flex min-h-11 items-center gap-2">
 							<span className="sr-only">{t.profile.edit}</span>
 							<span className="font-bold">
 								<CountUp value={me.score} />
@@ -169,18 +175,19 @@ function PhoneLayout({ room, party, me }: { room: RoomView; party: PartyHandle; 
 							<Avatar id={me.id} name={me.name} size={36} />
 						</button>
 					)}
-					<button type="button" className="btn btn-plain px-2.5 py-2 text-sm" onClick={() => setSettings(true)} aria-label={t.nav.settings}>
+					<button
+						type="button"
+						className="btn btn-plain min-w-11 px-2.5 py-2 text-sm"
+						onClick={() => setSettings(true)}
+						aria-label={t.nav.settings}
+					>
 						<Icon name="settings" />
 					</button>
 				</header>
 				<Swap id={stageKey(room)} className="flex-1">
 					<StageContent room={room} party={party} me={me} screen={false} />
 				</Swap>
-				{(room.stage.kind === "game" || room.stage.kind === "podium") && (
-					<div className="sticky bottom-0 -mx-4 mt-6 border-line/40 lg:mx-0 border-t bg-surface/85 px-4 pt-2 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-md">
-						<ReactionBar party={party} />
-					</div>
-				)}
+				{docked && <ReactionDock party={party} />}
 				<SettingsSheet open={settings} onClose={() => setSettings(false)} />
 				<ProfileSheet open={profile} onClose={() => setProfile(false)} />
 			</div>
@@ -313,7 +320,11 @@ function PlayerGrid({ room, me, party, big = false }: { room: RoomView; me: Play
 							{!p.connected && <Chip>{t.party.away}</Chip>}
 						</span>
 						{me?.host && party && p.id !== me.id && (
-							<button type="button" className="text-muted text-xs underline" onClick={() => party.send({ t: "kick", player: p.id })}>
+							<button
+								type="button"
+								className="min-h-11 px-2 text-muted text-xs underline"
+								onClick={() => party.send({ t: "kick", player: p.id })}
+							>
 								{t.party.kick}
 							</button>
 						)}

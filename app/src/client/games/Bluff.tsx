@@ -134,7 +134,7 @@ function Vote({ view, room, stage, party, screen, me }: GameViewProps<Extract<Bl
 	);
 }
 
-function RevealPhase({ view, room, screen, me }: GameViewProps<Extract<BluffView, { phase: "reveal" }>>) {
+function RevealPhase({ view, room, stage, party, screen, me }: GameViewProps<Extract<BluffView, { phase: "reveal" }>>) {
 	const t = useT();
 	const locale = useLocale();
 	const spec = useStyle();
@@ -155,6 +155,7 @@ function RevealPhase({ view, room, screen, me }: GameViewProps<Extract<BluffView
 
 	return (
 		<div className="space-y-5">
+			{!screen && <RoundBar stage={stage} party={party} me={me} />}
 			<WordCard word={view.word} screen={screen} compact />
 			<ApertusSays model={room.model}>
 				{view.apertus === null ? (

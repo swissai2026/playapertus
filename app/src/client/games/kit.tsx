@@ -1,10 +1,10 @@
 import { AnimatePresence, motion } from "motion/react";
-import { type ReactNode, useState } from "react";
+import { type ReactNode, useEffect, useState } from "react";
 import type { GameId } from "../../shared/games";
 import type { PlayerView, Reaction, RoomView, StageView } from "../../shared/protocol";
 import { REACTIONS, skipToken } from "../../shared/protocol";
 import { useT } from "../i18n";
-import type { PartyHandle, ReactionEvent } from "../lib/party";
+import { type PartyHandle, type ReactionFeed, useReactions } from "../lib/party";
 import { getSettings, updateSettings, useSettings } from "../lib/settings";
 import { sound } from "../sound/engine";
 import { useStyle } from "../styles/StyleProvider";
@@ -67,7 +67,7 @@ export function RoundBar({ stage, party, title, me }: { stage: GameStage; party:
 	const t = useT();
 	const [rules, setRules] = useState(false);
 	return (
-		<div className="mb-4">
+		<div className="mb-4 short:mb-2">
 			<div className="flex items-center gap-2">
 				{me && (
 					<>
@@ -138,9 +138,11 @@ export function Progress({ room, done, ids }: { room: RoomView; done: string[]; 
 export function Waiting({ children, title }: { children?: ReactNode; title?: ReactNode }) {
 	const t = useT();
 	return (
-		<motion.div className="py-8 text-center" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }}>
+		<motion.div className="py-8 text-center short:py-3" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }}>
 			{title !== null && <div className="display text-3xl">{title ?? t.party.submitted}</div>}
-			<p className="mt-2 text-muted">{children ?? t.party.waitingOthers}</p>
+			<p className="mt-2 flex items-center justify-center gap-2 text-lg text-muted">
+				{children ?? t.party.waitingOthers} <TypingDots />
+			</p>
 		</motion.div>
 	);
 }
@@ -166,7 +168,7 @@ export function ReactionBadge({ reaction, size = "md" }: { reaction: Reaction; s
 export function ReactionBar({ party }: { party: PartyHandle }) {
 	const t = useT();
 	return (
-		<div className="flex justify-center gap-2" role="toolbar" aria-label={t.party.react}>
+		<div className="flex justify-center gap-2 short:flex-col short:gap-1" role="toolbar" aria-label={t.party.react}>
 			{REACTIONS.map((r) => (
 				<motion.button
 					key={r}
@@ -187,8 +189,44 @@ export function ReactionBar({ party }: { party: PartyHandle }) {
 	);
 }
 
+/** True while a text field has focus on a touch device, when the on-screen keyboard covers half the screen. */
+function useTyping(): boolean {
+	const [typing, setTyping] = useState(false);
+	useEffect(() => {
+		const touch = window.matchMedia("(pointer: coarse)");
+		const isField = (e: Event) => e.target instanceof HTMLTextAreaElement || e.target instanceof HTMLInputElement;
+		const focus = (e: Event) => setTyping(touch.matches && isField(e));
+		const blur = () => setTyping(false);
+		document.addEventListener("focusin", focus);
+		document.addEventListener("focusout", blur);
+		return () => {
+			document.removeEventListener("focusin", focus);
+			document.removeEventListener("focusout", blur);
+		};
+	}, []);
+	return typing;
+}
+
+/**
+ * Reactions pinned to the bottom of the phone, or to the right edge when it lies on its side
+ * (the page then keeps `DOCK_CLEARANCE` free beside it). They step aside while the keyboard is up.
+ */
+export function ReactionDock({ party }: { party: PartyHandle }) {
+	const typing = useTyping();
+	if (typing) return null;
+	return (
+		<div className="sticky bottom-0 -mx-4 mt-6 border-line/40 border-t bg-surface/85 px-4 pt-2 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-md lg:mx-0 short:fixed short:inset-y-0 short:right-0 short:z-30 short:m-0 short:flex short:w-16 short:items-center short:justify-center short:border-t-0 short:border-l short:p-0 short:pr-[env(safe-area-inset-right)]">
+			<ReactionBar party={party} />
+		</div>
+	);
+}
+
+/** Page padding that keeps content clear of the reaction dock when it sits on the right edge. */
+export const DOCK_CLEARANCE = "short:mr-16 short:max-w-none";
+
 /** Floating emoji from everyone's reactions. */
-export function ReactionLayer({ reactions, room }: { reactions: ReactionEvent[]; room: RoomView | null }) {
+export function ReactionLayer({ feed, room }: { feed: ReactionFeed; room: RoomView | null }) {
+	const reactions = useReactions(feed);
 	return (
 		<div className="pointer-events-none fixed inset-0 z-40 overflow-hidden" aria-hidden>
 			<AnimatePresence>
@@ -252,7 +290,7 @@ export function ApertusSays({
 			<motion.div className="card max-w-md px-4 py-3" initial={{ opacity: 0, scale: 0.8, x: -10 }} animate={{ opacity: 1, scale: 1, x: 0 }}>
 				<div className="label mb-1 flex items-baseline gap-2 text-bot">
 					{t.party.apertus}
-					{model && <span className="font-mono text-[10px] text-muted normal-case tracking-normal">{model}</span>}
+					{model && <span className="font-mono text-muted text-xs normal-case tracking-normal">{model}</span>}
 				</div>
 				{thinking ? <span className="text-muted">{t.party.apertusThinking}</span> : children}
 			</motion.div>
@@ -283,18 +321,20 @@ export function AnswerForm({
 	};
 	return (
 		<form
-			className="space-y-3"
+			className="space-y-3 short:flex short:flex-wrap short:items-end short:gap-3 short:space-y-0"
 			onSubmit={(e) => {
 				e.preventDefault();
 				send();
 			}}
 		>
 			{error && (
-				<p role="alert" className="font-bold text-bad">
+				<p role="alert" className="font-bold text-bad short:w-full">
 					{error}
 				</p>
 			)}
 			<TextArea
+				className="short:min-h-16"
+				wrapperClassName="short:min-w-0 short:flex-1"
 				autoFocus
 				// A word or two fits one row; sentences get room to wrap.
 				rows={maxLength <= 40 ? 1 : undefined}
@@ -309,7 +349,7 @@ export function AnswerForm({
 					}
 				}}
 			/>
-			<Button type="submit" size="lg" className="w-full" disabled={!text.trim()} cue={null}>
+			<Button type="submit" size="lg" className="w-full short:w-auto short:min-w-32" disabled={!text.trim()} cue={null}>
 				{t.party.send}
 			</Button>
 		</form>
@@ -360,8 +400,10 @@ export function VoteOptions({
 						)}
 					>
 						<OptionKey letter={o.key} active={chosen} />
-						<span className={cx("min-w-0 flex-1 break-words pt-1.5 text-lg", screen && "text-3xl")}>{o.text}</span>
-						{isOwn && <Chip>{t.games.impostor.yours}</Chip>}
+						<span className={cx("min-w-0 flex-1 break-words pt-1.5 text-lg", screen && "text-3xl")}>
+							{isOwn && <Chip className="mb-1.5 flex w-fit">{t.games.impostor.yours}</Chip>}
+							{o.text}
+						</span>
 					</motion.button>
 				);
 			})}
@@ -416,7 +458,10 @@ export function PhaseHint({ game, phase, screen }: { game: GameId; phase: string
 	return (
 		<motion.div
 			key={phase}
-			className={cx("mb-4 flex items-center gap-3 rounded-card border-2 border-accent border-dashed px-4 py-2", screen && "text-2xl")}
+			className={cx(
+				"mb-4 flex items-center gap-3 rounded-card border-2 border-accent border-dashed px-4 py-2 short:mb-2 short:py-1",
+				screen && "text-2xl",
+			)}
 			initial={{ opacity: 0, y: -8 }}
 			animate={{ opacity: 1, y: 0 }}
 			role="note"

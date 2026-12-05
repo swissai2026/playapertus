@@ -108,7 +108,7 @@
 
 	.label {
 		font-family: var(--s-font-label, var(--s-font-body));
-		font-size: 0.75rem;
+		font-size: 0.8125rem;
 		font-weight: 700;
 		text-transform: var(--s-label-case, uppercase);
 		letter-spacing: var(--s-label-tracking, 0.08em);

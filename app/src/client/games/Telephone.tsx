@@ -151,7 +151,7 @@ function Match({ view, room, stage, party, screen, me }: GameViewProps<Extract<T
 	);
 }
 
-function RevealPhase({ view, room, screen, me }: GameViewProps<Extract<TelephoneView, { phase: "reveal" }>>) {
+function RevealPhase({ view, room, stage, party, screen, me }: GameViewProps<Extract<TelephoneView, { phase: "reveal" }>>) {
 	const t = useT();
 	const spec = useStyle();
 	const author = view.author === SAYING ? null : playerById(room, view.author);
@@ -167,6 +167,7 @@ function RevealPhase({ view, room, screen, me }: GameViewProps<Extract<Telephone
 
 	return (
 		<div className="space-y-5">
+			{!screen && <RoundBar stage={stage} party={party} me={me} />}
 			<h2 className={cx("text-center text-4xl", screen && "text-6xl", view.survived ? "text-good" : "text-bot")}>
 				{view.survived ? t.games.telephone.survived : t.games.telephone.lost}
 			</h2>

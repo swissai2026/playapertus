@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import { createContext, type ReactNode, useContext, useMemo } from "react";
+import { createContext, memo, type ReactNode, useContext, useMemo } from "react";
 import { useStyle } from "../styles/StyleProvider";
 import { cx } from "./core";
 
@@ -53,7 +53,8 @@ export interface AvatarProps {
  * A face generated from the player id. Every site style draws it its own
  * way, but the same player keeps the same colour and features.
  */
-export function Avatar({ id, name, size = 48, bot = false, dim = false, className }: AvatarProps) {
+/** Skips rendering while its props stay equal: rosters redraw on every room update. */
+export const Avatar = memo(function Avatar({ id, name, size = 48, bot = false, dim = false, className }: AvatarProps) {
 	const spec = useStyle();
 	const r = seeded(id);
 	const ownHue = HUES[Math.floor(r() * HUES.length)] as number;
@@ -167,7 +168,7 @@ export function Avatar({ id, name, size = 48, bot = false, dim = false, classNam
 			{body}
 		</motion.svg>
 	);
-}
+});
 
 function Face({ eyes, mouth, color }: { eyes: number; mouth: number; color: string }) {
 	const eye = [

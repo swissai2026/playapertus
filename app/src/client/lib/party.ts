@@ -1,5 +1,5 @@
 import PartySocket from "partysocket";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import type { ClientMessage, ErrorCode, Reaction, RoomView, ServerMessage } from "../../shared/protocol";
 import { sound } from "../sound/engine";
 import { usePlayerId } from "./identity";
@@ -13,27 +13,66 @@ export interface ReactionEvent {
 	reaction: Reaction;
 }
 
+/** Floating reactions, kept outside the room state so a burst of them re-renders only the layer that draws them. */
+export class ReactionFeed {
+	private list: ReactionEvent[] = [];
+	private nextId = 0;
+	private listeners = new Set<() => void>();
+
+	subscribe = (listener: () => void) => {
+		this.listeners.add(listener);
+		return () => {
+			this.listeners.delete(listener);
+		};
+	};
+
+	snapshot = () => this.list;
+
+	push(from: string, reaction: Reaction) {
+		const id = ++this.nextId;
+		this.set([...this.list.slice(-20), { id, from, reaction }]);
+		setTimeout(() => this.set(this.list.filter((r) => r.id !== id)), 2600);
+	}
+
+	private set(list: ReactionEvent[]) {
+		this.list = list;
+		for (const l of this.listeners) l();
+	}
+}
+
+export function useReactions(feed: ReactionFeed): ReactionEvent[] {
+	return useSyncExternalStore(feed.subscribe, feed.snapshot);
+}
+
+/** What the game views need to talk to the party; it changes only when the clock skew does. */
 export interface PartyHandle {
-	room: RoomView | null;
-	connection: Connection;
-	error: ErrorCode | null;
-	reactions: ReactionEvent[];
 	/** Milliseconds to add to Date.now() to get server time. */
 	skew: number;
 	send(message: ClientMessage): void;
 	act(action: unknown): void;
 }
 
+export interface PartyState {
+	room: RoomView | null;
+	connection: Connection;
+	error: ErrorCode | null;
+	reactions: ReactionFeed;
+	party: PartyHandle;
+}
+
+/** Clock skew moves a little with every message; the countdowns only care about drift beyond this. */
+const SKEW_TOLERANCE_MS = 150;
+
 /**
  * Live connection to one party. Reconnects on its own (partysocket backs
  * off and retries), re-sends the profile on every reconnect and buffers
  * nothing: the server always sends a full room view.
  */
-export function useParty(code: string, role: "player" | "screen"): PartyHandle {
+export function useParty(code: string, role: "player" | "screen"): PartyState {
 	const [room, setRoom] = useState<RoomView | null>(null);
 	const [connection, setConnection] = useState<Connection>("connecting");
 	const [error, setError] = useState<ErrorCode | null>(null);
-	const [reactions, setReactions] = useState<ReactionEvent[]>([]);
+	const [reactions] = useState(() => new ReactionFeed());
 	const [skew, setSkew] = useState(0);
 	const socket = useRef<PartySocket | null>(null);
 	// Players connect once their session cookie exists; the big screen needs none.
@@ -49,7 +88,6 @@ export function useParty(code: string, role: "player" | "screen"): PartyHandle {
 			query: { role },
 		});
 		socket.current = ws;
-		let reactionId = 0;
 
 		ws.addEventListener("open", () => {
 			setConnection("open");
@@ -67,11 +105,10 @@ export function useParty(code: string, role: "player" | "screen"): PartyHandle {
 			const message = JSON.parse(event.data as string) as ServerMessage;
 			if (message.t === "room") {
 				setRoom(message.room);
-				setSkew(message.room.now - Date.now());
+				const skewNow = message.room.now - Date.now();
+				setSkew((prev) => (Math.abs(prev - skewNow) < SKEW_TOLERANCE_MS ? prev : skewNow));
 			} else if (message.t === "react") {
-				const id = ++reactionId;
-				setReactions((list) => [...list.slice(-20), { id, from: message.from, reaction: message.reaction }]);
-				setTimeout(() => setReactions((list) => list.filter((r) => r.id !== id)), 2600);
+				reactions.push(message.from, message.reaction);
 			} else if (message.t === "error") {
 				setError(message.code);
 				if (message.code !== "kicked") {
@@ -90,7 +127,7 @@ export function useParty(code: string, role: "player" | "screen"): PartyHandle {
 			ws.close();
 			socket.current = null;
 		};
-	}, [code, role, player]);
+	}, [code, role, player, reactions]);
 
 	// Profile edits while connected.
 	useEffect(() => {
@@ -104,5 +141,6 @@ export function useParty(code: string, role: "player" | "screen"): PartyHandle {
 	}, []);
 	const act = useCallback((action: unknown) => send({ t: "act", action }), [send]);
 
-	return { room, connection, error, reactions, skew, send, act };
+	const party = useMemo(() => ({ skew, send, act }), [skew, send, act]);
+	return { room, connection, error, reactions, party };
 }

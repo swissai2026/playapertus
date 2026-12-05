@@ -85,7 +85,7 @@ function Write({ view, room, stage, party, screen, me }: GameViewProps<Extract<C
 	);
 }
 
-function RevealPhase({ view, room, screen, me }: GameViewProps<Extract<ClicheView, { phase: "reveal" }>>) {
+function RevealPhase({ view, room, stage, party, screen, me }: GameViewProps<Extract<ClicheView, { phase: "reveal" }>>) {
 	const t = useT();
 	const f = useFormat();
 	const spec = useStyle();
@@ -93,6 +93,7 @@ function RevealPhase({ view, room, screen, me }: GameViewProps<Extract<ClicheVie
 	const top = Math.max(0.01, ...view.apertus.map((c) => c.probability));
 	return (
 		<div className="space-y-5">
+			{!screen && <RoundBar stage={stage} party={party} me={me} />}
 			<Sentence view={view} screen={screen} fill={view.apertus[0]?.word} />
 			{myPoints > 0 && (
 				<div className="text-center">

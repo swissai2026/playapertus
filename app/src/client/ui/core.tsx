@@ -181,19 +181,21 @@ export const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputE
 });
 
 export interface TextAreaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
+	/** Classes for the box around the text area and its character count. */
+	wrapperClassName?: string;
 	value: string;
 	maxLength: number;
 }
 
 /** A text box with a countdown of characters left. One row keeps the count beside the text instead of under it. */
 export const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(function TextArea(
-	{ className, value, maxLength, rows, ...rest },
+	{ className, wrapperClassName, value, maxLength, rows, ...rest },
 	ref,
 ) {
 	const left = maxLength - value.length;
 	const single = rows === 1;
 	return (
-		<div className="relative">
+		<div className={cx("relative", wrapperClassName)}>
 			<textarea
 				ref={ref}
 				className={cx("field resize-none text-lg", single ? "pr-12" : "min-h-28 pb-7", className)}
@@ -219,7 +221,7 @@ export const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(function 
 export function Swap({ id, children, className }: { id: string | number; children: ReactNode; className?: string }) {
 	const spec = useStyle();
 	return (
-		<AnimatePresence mode="wait" initial={false}>
+		<AnimatePresence mode="wait" initial={false} onExitComplete={() => window.scrollTo(0, 0)}>
 			<motion.div
 				key={id}
 				className={className}

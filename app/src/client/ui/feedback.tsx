@@ -1,6 +1,6 @@
 import type confetti from "canvas-confetti";
 import { AnimatePresence, animate, motion, useMotionValue, useTransform } from "motion/react";
-import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from "react";
+import { type CSSProperties, memo, type ReactNode, useEffect, useRef, useState } from "react";
 import { useT } from "../i18n";
 import { sound } from "../sound/engine";
 import { useStyle } from "../styles/StyleProvider";
@@ -91,7 +91,7 @@ export function QrCode({ value, className }: { value: string; className?: string
 }
 
 /** Number that counts up when it changes. */
-export function CountUp({ value, className }: { value: number; className?: string }) {
+export const CountUp = memo(function CountUp({ value, className }: { value: number; className?: string }) {
 	const mv = useMotionValue(value);
 	const rounded = useTransform(mv, (v) => Math.round(v).toLocaleString("de-CH"));
 	useEffect(() => {
@@ -99,7 +99,7 @@ export function CountUp({ value, className }: { value: number; className?: strin
 		return () => controls.stop();
 	}, [mv, value]);
 	return <motion.span className={cx("tabular-nums", className)}>{rounded}</motion.span>;
-}
+});
 
 /** Text that types itself out in typewriter styles, fades in elsewhere. */
 export function Reveal({ text, className, speed = 28 }: { text: string; className?: string; speed?: number }) {

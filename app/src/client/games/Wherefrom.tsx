@@ -113,37 +113,46 @@ function Guess({ view, room, stage, party, screen, me }: GameViewProps<Extract<W
 			) : (
 				<>
 					<p className="text-muted">{t.games.wherefrom.guessHelp}</p>
-					<SwissMap
-						ariaLabel={t.games.wherefrom.guessHelp}
-						onSelect={choose}
-						selected={choice}
-						fill={(c) => (c === choice ? "var(--s-accent)" : null)}
-						labels
-					/>
-					<label className="flex flex-col gap-1">
-						<span className="label">{t.games.wherefrom.pickList}</span>
-						<select className="field py-3" value={choice ?? ""} onChange={(e) => e.target.value && choose(e.target.value as CantonCode)}>
-							<option value="" disabled>
-								—
-							</option>
-							{[...CANTONS]
-								.sort((a, b) => cantonName(a.code).localeCompare(cantonName(b.code), locale))
-								.map((c) => (
-									<option key={c.code} value={c.code}>
-										{cantonName(c.code)}
+					<div className="space-y-4 short:grid short:grid-cols-2 short:items-start short:gap-4 short:space-y-0">
+						<SwissMap
+							ariaLabel={t.games.wherefrom.guessHelp}
+							onSelect={choose}
+							selected={choice}
+							fill={(c) => (c === choice ? "var(--s-accent)" : null)}
+							labels
+							className="short:order-2"
+						/>
+						<div className="space-y-4 short:order-1">
+							<label className="flex flex-col gap-1">
+								<span className="label">{t.games.wherefrom.pickList}</span>
+								<select
+									className="field py-3"
+									value={choice ?? ""}
+									onChange={(e) => e.target.value && choose(e.target.value as CantonCode)}
+								>
+									<option value="" disabled>
+										—
 									</option>
-								))}
-						</select>
-					</label>
-					<Button
-						size="lg"
-						className="w-full"
-						disabled={!choice || locked}
-						cue="submit"
-						onClick={() => choice && party.act({ type: "guess", canton: choice } satisfies WherefromAction)}
-					>
-						{choice ? `${t.games.wherefrom.lockIn}: ${cantonName(choice)}` : t.games.wherefrom.lockIn}
-					</Button>
+									{[...CANTONS]
+										.sort((a, b) => cantonName(a.code).localeCompare(cantonName(b.code), locale))
+										.map((c) => (
+											<option key={c.code} value={c.code}>
+												{cantonName(c.code)}
+											</option>
+										))}
+								</select>
+							</label>
+							<Button
+								size="lg"
+								className="w-full"
+								disabled={!choice || locked}
+								cue="submit"
+								onClick={() => choice && party.act({ type: "guess", canton: choice } satisfies WherefromAction)}
+							>
+								{choice ? `${t.games.wherefrom.lockIn}: ${cantonName(choice)}` : t.games.wherefrom.lockIn}
+							</Button>
+						</div>
+					</div>
 				</>
 			)}
 			<Progress room={room} done={view.done} ids={guessers} />
@@ -151,7 +160,7 @@ function Guess({ view, room, stage, party, screen, me }: GameViewProps<Extract<W
 	);
 }
 
-function RevealPhase({ view, room, screen, me }: GameViewProps<Extract<WherefromView, { phase: "reveal" }>>) {
+function RevealPhase({ view, room, stage, party, screen, me }: GameViewProps<Extract<WherefromView, { phase: "reveal" }>>) {
 	const cantonName = useCantonName();
 	const t = useT();
 	const spec = useStyle();
@@ -195,7 +204,8 @@ function RevealPhase({ view, room, screen, me }: GameViewProps<Extract<Wherefrom
 	const rows = [...view.guesses].sort((a, b) => b.points - a.points);
 
 	return (
-		<div className="space-y-4">
+		<div className="space-y-5">
+			{!screen && <RoundBar stage={stage} party={party} me={me} />}
 			<h2 className={cx("text-center text-4xl", screen && "text-6xl")}>{t.games.wherefrom.from(name, cantonName(view.canton))}</h2>
 			<Said room={room} subject={view.subject} answer={view.answer} screen={screen} />
 			<div className="text-center">
