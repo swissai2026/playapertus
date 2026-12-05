@@ -3,10 +3,11 @@ import { GAMES } from "../../shared/games";
 import { type ClicheAction, type ClicheView, clicheActions } from "../../shared/games/cliche";
 import type { Locale } from "../../shared/locale";
 import { majorityLocale } from "../../shared/locale";
+import type { Apertus } from "../apertus";
 import { CLICHES, type Cliche } from "../content";
 import { type GameContext, type GameServer, shuffle } from "../engine";
 import { allDone, humanAnswers, SECOND } from "./common";
-import { type Candidate, candidates, groupAnswers, isFunctionWord, sameWord } from "./words";
+import { type Candidate, candidates, groupAnswers, sameWord } from "./words";
 
 const WRITE_MS = 40 * SECOND;
 const REVEAL_MS = 16 * SECOND;
@@ -47,15 +48,24 @@ function startRound(state: State, ctx: Ctx): State {
 	return state;
 }
 
-/** The sentence up to the blank: Apertus continues it as plain text. */
-function prefixOf(cliche: Cliche, locale: Locale): string {
-	return (cliche.prompt[locale].split("___")[0] ?? "").trimEnd();
-}
+/**
+ * The whole sentence, blank included, framed so that Apertus's next words are
+ * its answer: both sides of the blank shape the guess, and the answer's
+ * token probabilities are still the model's own.
+ */
+const FILL: Record<Locale, (sentence: string) => string> = {
+	en: (s) => `Fill in the blank with one word.\nSentence: ${s}\nMissing word: "`,
+	fr: (s) => `Complète le trou avec un seul mot.\nPhrase : ${s}\nMot manquant : "`,
+	de: (s) => `Ergänze die Lücke mit einem Wort.\nSatz: ${s}\nFehlendes Wort: "`,
+	it: (s) => `Completa lo spazio con una sola parola.\nFrase: ${s}\nParola mancante: "`,
+};
+
+export const fillPrompt = (sentence: string, locale: Locale) => FILL[locale](sentence);
 
 /** Most first-word alternatives worth completing into whole words. */
 const BRANCHES = 10;
 /** A token that starts with one of these ends the word before it. */
-const WORD_END = /^[\s.,!?;:()"'«»…-]/;
+const WORD_END = /^[\s.,!?;:()"'“”„«»…-]/;
 
 /**
  * Apertus's ranked words for the blank, with true probabilities. The next
@@ -63,19 +73,21 @@ const WORD_END = /^[\s.,!?;:()"'«»…-]/;
  * is continued greedily until its word ends; the word's probability is the
  * product of its tokens.
  */
-async function expectedWords(ctx: Ctx, prefix: string): Promise<Candidate[]> {
-	const first = await ctx.apertus.complete(prefix, { purpose: "cliche.rank", maxTokens: 1, temperature: 0, topLogprobs: 20 });
+export async function expectedWords(apertus: Apertus, prompt: string): Promise<Candidate[]> {
+	const first = await apertus.complete(prompt, { purpose: "cliche.rank", maxTokens: 1, temperature: 0, topLogprobs: 20 });
 	const branches = (first.tokens[0]?.top ?? [])
-		.filter((alt) => alt.token.trim() && !WORD_END.test(alt.token.trimStart()) && !isFunctionWord(alt.token))
+		.filter((alt) => alt.token.trim() && !WORD_END.test(alt.token.trimStart()))
 		.slice(0, BRANCHES);
 	const words = await Promise.all(
 		branches.map(async (alt) => {
-			const rest = await ctx.apertus
-				.complete(prefix + alt.token, { purpose: "cliche.word", maxTokens: 4, temperature: 0, topLogprobs: 1 })
+			const rest = await apertus
+				.complete(prompt + alt.token, { purpose: "cliche.word", maxTokens: 6, temperature: 0, topLogprobs: 1 })
 				.catch(() => null);
+			// Without its ending, a fragment ("p") is not a word anyone could have said.
+			if (!rest) return null;
 			let word = alt.token.trim();
 			let probability = alt.probability;
-			for (const t of rest?.tokens ?? []) {
+			for (const t of rest.tokens) {
 				if (WORD_END.test(t.token)) break;
 				word += t.token;
 				probability *= t.probability;
@@ -83,13 +95,13 @@ async function expectedWords(ctx: Ctx, prefix: string): Promise<Candidate[]> {
 			return { token: word, probability };
 		}),
 	);
-	return candidates(words);
+	return candidates(words.filter((w) => w !== null));
 }
 
 function askApertus(state: State, ctx: Ctx) {
-	const prefix = prefixOf(state.round.cliche, state.locale);
+	const prompt = fillPrompt(sentence(state), state.locale);
 	ctx.spawn(
-		() => expectedWords(ctx, prefix),
+		() => expectedWords(ctx.apertus, prompt),
 		(s, list, c) => {
 			s.round.apertus = list.length ? list : null;
 			return maybeReveal(s, c);
@@ -185,9 +197,7 @@ export const cliche: GameServer<State, ClicheAction> = {
 		const home = new Set(players.map((p) => p.canton));
 		// Clichés about the players' own cantons first: they are the experts, and it is funnier.
 		const locale = majorityLocale(players);
-		// Apertus continues the text before the blank, so it needs a real start.
-		const playable = CLICHES.filter((c) => prefixOf(c, locale).length >= 10);
-		const ranked = shuffle(playable, ctx.random).sort((a, b) => Number(home.has(b.canton)) - Number(home.has(a.canton)));
+		const ranked = shuffle(CLICHES, ctx.random).sort((a, b) => Number(home.has(b.canton)) - Number(home.has(a.canton)));
 		const state = { phase: "write", index: 0, locale, cliches: ranked.slice(0, GAMES.cliche.rounds) } as State;
 		return startRound(state, ctx);
 	},
