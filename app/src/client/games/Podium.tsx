@@ -265,7 +265,7 @@ function OnStep({
 			</span>
 			<span
 				className={cx(
-					"mt-1 w-full truncate font-bold",
+					"mt-1 line-clamp-2 w-full text-balance font-bold leading-tight [overflow-wrap:anywhere]",
 					screen ? "text-3xl" : "text-sm",
 					mine && "underline decoration-2 underline-offset-4",
 				)}
@@ -291,7 +291,9 @@ function RestRow({ row: r, mine, screen }: { row: Final; mine: boolean; screen: 
 		>
 			<span className={cx("display w-7 shrink-0 text-right text-2xl", screen && "w-12 text-4xl")}>{r.place}</span>
 			<Avatar id={r.id} name={r.name} size={screen ? 52 : 36} bot={r.bot} />
-			<span className={cx("min-w-0 flex-1 truncate font-bold", screen && "text-3xl")}>{r.name}</span>
+			<span className={cx("line-clamp-2 min-w-0 flex-1 font-bold leading-tight [overflow-wrap:anywhere]", screen && "text-3xl")}>
+				{r.name}
+			</span>
 			{mine && <Chip className="shrink-0">{t.party.you}</Chip>}
 			{r.tied && <Chip className="shrink-0">{t.party.finale.tied}</Chip>}
 			<span className={cx("display shrink-0 whitespace-nowrap text-2xl", screen && "text-4xl")}>
