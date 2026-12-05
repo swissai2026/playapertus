@@ -1,11 +1,13 @@
 import type { Locale } from "../shared/locale";
 
-/** Settings of the production mail provider; without them mail is only logged. */
+/** Settings of the production mail account (Infomaniak SMTP); without a user and password mail is only logged. */
 interface MailConfig {
-	/** Full URL of the provider's send endpoint, from the Infomaniak console. */
-	INFOMANIAK_MAIL_SEND_URL: string;
-	INFOMANIAK_MAIL_TOKEN: string;
-	/** Sender address, e.g. "Apertus Party <hello@example.ch>". */
+	/** The mailbox that sends: its full address. */
+	SMTP_USER: string;
+	SMTP_PASSWORD: string;
+	/** Defaults to mail.infomaniak.com. */
+	SMTP_HOST: string;
+	/** Sender shown to readers, e.g. "Apertus Party <hello@example.ch>". Defaults to the mailbox address. */
 	MAIL_FROM: string;
 }
 
@@ -34,22 +36,30 @@ export const devMailer: Mailer = {
 	},
 };
 
-function infomaniakMailer(url: string, token: string, from: string): Mailer {
+/** Infomaniak has no HTTP send API; mail goes through its SMTP submission port (587, STARTTLS) over a Workers socket. */
+function smtpMailer(host: string, user: string, password: string, from: string): Mailer {
 	return {
 		async send(mail) {
-			const res = await fetch(url, {
-				method: "POST",
-				headers: { authorization: `Bearer ${token}`, "content-type": "application/json" },
-				body: JSON.stringify({ from, to: mail.to, subject: mail.subject, text: mail.text }),
-			});
-			if (!res.ok) throw new Error(`mail provider answered ${res.status}`);
+			// Loaded on first use: it needs the Workers socket API, which tests and tooling do not have.
+			const { WorkerMailer } = await import("worker-mailer");
+			await WorkerMailer.send(
+				{
+					host,
+					port: 587,
+					startTls: true,
+					credentials: { username: user, password },
+					authType: "plain",
+					name: user.split("@")[1],
+				},
+				{ from, to: mail.to, subject: mail.subject, text: mail.text },
+			);
 		},
 	};
 }
 
 export function mailerFor(env: Env): Mailer {
-	const { INFOMANIAK_MAIL_SEND_URL: url, INFOMANIAK_MAIL_TOKEN: token, MAIL_FROM: from } = env;
-	return url && token && from ? infomaniakMailer(url, token, from) : devMailer;
+	const { SMTP_USER: user, SMTP_PASSWORD: password } = env;
+	return user && password ? smtpMailer(env.SMTP_HOST ?? "mail.infomaniak.com", user, password, env.MAIL_FROM ?? user) : devMailer;
 }
 
 export type MailKind = "confirm" | "signin";

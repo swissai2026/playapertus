@@ -44,6 +44,11 @@ export const api = {
 	removeEmail: () => request<null>("/api/me/email", { method: "DELETE" }),
 	/** Mail a sign-in link; the answer is the same whether or not the address belongs to anyone. */
 	emailLink: (email: string) => post<{ ok: true }>("/api/email/link", { email }),
+	/** What a mailed link is for, without using it up. */
+	peekEmailLink: (kind: "confirm" | "signin", token: string) =>
+		post<{ email: string; handle: string | null }>("/api/email/peek", { kind, token }),
+	verifyEmailLink: (token: string) => post<{ player: string }>("/api/email/verify", { token }),
+	confirmEmailLink: (token: string) => post<null>("/api/email/confirm", { token }),
 
 	/** Claim or change the public handle; a taken or invalid handle comes back as a problem, not an error. */
 	async claimHandle(handle: string, credit: boolean, profile: Profile): Promise<ClaimResult> {

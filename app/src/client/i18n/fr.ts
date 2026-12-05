@@ -436,7 +436,7 @@ export const fr: Messages = {
 	account: {
 		claimTitle: "Réserve ton nom",
 		claimHelp:
-			"Sois crédité·e dans le jeu de données ouvert, apparais dans les classements et retrouve ton historique sur tous tes appareils. Sans mot de passe, sans e-mail.",
+			"Sois crédité·e dans le jeu de données ouvert, apparais dans les classements et retrouve ton historique sur tous tes appareils. Sans mot de passe. L'e-mail est facultatif et ne sert qu'à récupérer ton nom.",
 		handle: "Ton nom public",
 		credit: (handle: string) => `Me créditer en tant que @${handle} dans le jeu de données ouvert`,
 		creditPlain: "Me créditer par mon nom dans le jeu de données ouvert",
@@ -491,6 +491,15 @@ export const fr: Messages = {
 			signInLink: "Envoyez-moi un lien de connexion",
 			signInSend: "Envoyer le lien de connexion",
 			signInSent: "Si cette adresse est un e-mail de récupération, un lien de connexion est en route.",
+			linkSignInTitle: "Connexion",
+			linkSignIn: (handle: string) => `Me connecter en tant que @${handle}`,
+			linkConfirmTitle: "Confirmez votre e-mail de récupération",
+			linkConfirm: "Confirmer cette adresse",
+			linkSignInFor: (address: string) => `Utiliser ${address} pour vous connecter à votre nom Apertus Party.`,
+			linkConfirmFor: (address: string) => `Enregistrer ${address} comme e-mail de récupération de votre nom Apertus Party.`,
+			linkBusy: "Un instant…",
+			linkInvalid: "Ce lien est invalide ou a expiré. Demandez-en un nouveau.",
+			linkBack: "Retour à ma page",
 		},
 	},
 	outcome: {

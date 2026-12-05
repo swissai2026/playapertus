@@ -431,7 +431,8 @@ export const en = {
 	},
 	account: {
 		claimTitle: "Claim your name",
-		claimHelp: "Get credit in the open dataset, appear on the leaderboards, and keep your history on every device. No password, no email.",
+		claimHelp:
+			"Get credit in the open dataset, appear on the leaderboards, and keep your history on every device. No password. Email is optional and only used to recover your name.",
 		handle: "Your public name",
 		credit: (handle: string) => `Credit me as @${handle} in the open dataset`,
 		creditPlain: "Credit me by name in the open dataset",
@@ -482,6 +483,15 @@ export const en = {
 			signInLink: "Email me a sign-in link",
 			signInSend: "Send sign-in link",
 			signInSent: "If that address is a recovery email, a sign-in link is on its way.",
+			linkSignInTitle: "Sign in",
+			linkSignIn: (handle: string) => `Sign in as @${handle}`,
+			linkConfirmTitle: "Confirm your recovery email",
+			linkConfirm: "Confirm this address",
+			linkSignInFor: (address: string) => `Use ${address} to sign in to your Apertus Party name.`,
+			linkConfirmFor: (address: string) => `Save ${address} as the recovery email of your Apertus Party name.`,
+			linkBusy: "One moment…",
+			linkInvalid: "This link is invalid or has expired. Ask for a new one.",
+			linkBack: "Back to my page",
 		},
 	},
 	outcome: {

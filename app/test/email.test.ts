@@ -7,6 +7,7 @@ import {
 	emailSchema,
 	hashToken,
 	IP_LIMIT,
+	peekToken,
 	removeEmail,
 	startConfirmation,
 	startSignIn,
@@ -54,6 +55,21 @@ describe("tokens", () => {
 		await startConfirmation(d1, devMailer, ORIGIN, "ip", "leo", "leo@example.ch", now);
 		const token = lastLink();
 		expect(await consumeToken(d1, "confirm", token, now + TOKEN_MS + 1)).toBeNull();
+	});
+
+	it("are not spent by looking at them, as mail scanners do", async () => {
+		await startConfirmation(d1, devMailer, ORIGIN, "ip", "leo", "leo@example.ch");
+		const token = lastLink();
+		expect(await peekToken(d1, "confirm", token)).toEqual({ email: "leo@example.ch", handle: "leo" });
+		expect(await peekToken(d1, "confirm", token)).not.toBeNull();
+		expect(await peekToken(d1, "signin", token)).toBeNull();
+		expect(await confirmEmail(d1, token)).toBe(true);
+		expect(await peekToken(d1, "confirm", token)).toBeNull();
+	});
+
+	it("are mailed as links to the client page", async () => {
+		await startConfirmation(d1, devMailer, ORIGIN, "ip", "leo", "leo@example.ch");
+		expect(outbox.at(-1)?.text).toContain(`${ORIGIN}/email?do=confirm&token=${lastLink()}`);
 	});
 
 	it("are only good for their own purpose", async () => {

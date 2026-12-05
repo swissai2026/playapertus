@@ -1,6 +1,6 @@
 import type confetti from "canvas-confetti";
 import { AnimatePresence, animate, motion, useMotionValue, useTransform } from "motion/react";
-import { type ReactNode, useEffect, useRef, useState } from "react";
+import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from "react";
 import { useT } from "../i18n";
 import { sound } from "../sound/engine";
 import { useStyle } from "../styles/StyleProvider";
@@ -8,26 +8,23 @@ import { cx } from "./core";
 
 /** Countdown ring for a phase deadline (server time), ticking near the end. */
 export function Timer({ deadline, skew, total, size = 56 }: { deadline: number | null; skew: number; total: number; size?: number }) {
-	const [now, setNow] = useState(() => Date.now() + skew);
+	const [clock, setClock] = useState(() => syncClock(deadline, skew));
 	const lastSecond = useRef<number | null>(null);
 	useEffect(() => {
 		if (deadline === null) return;
-		let raf = 0;
-		const loop = () => {
-			const t = Date.now() + skew;
-			setNow(t);
-			const left = Math.ceil((deadline - t) / 1000);
+		setClock(syncClock(deadline, skew));
+		const tick = () => {
+			const left = Math.max(0, Math.ceil((deadline - Date.now() - skew) / 1000));
+			setClock((c) => (c.seconds === left ? c : { ...c, seconds: left }));
 			if (left !== lastSecond.current && left <= 5 && left > 0) sound.play(left <= 3 ? "urgent" : "tick");
 			lastSecond.current = left;
-			raf = requestAnimationFrame(loop);
 		};
-		raf = requestAnimationFrame(loop);
-		return () => cancelAnimationFrame(raf);
+		tick();
+		const id = window.setInterval(tick, 200);
+		return () => window.clearInterval(id);
 	}, [deadline, skew]);
 	if (deadline === null) return null;
-	const leftMs = Math.max(0, deadline - now);
-	const fraction = Math.min(1, leftMs / total);
-	const seconds = Math.ceil(leftMs / 1000);
+	const { seconds, leftMs } = clock;
 	const r = 22;
 	const c = 2 * Math.PI * r;
 	const urgent = seconds <= 5;
@@ -51,7 +48,12 @@ export function Timer({ deadline, skew, total, size = 56 }: { deadline: number |
 					strokeWidth="4"
 					strokeLinecap="round"
 					strokeDasharray={c}
-					strokeDashoffset={c * (1 - fraction)}
+					style={
+						{
+							"--ring": c,
+							animation: `drain ${Math.max(total, 1)}ms linear ${leftMs - total}ms forwards`,
+						} as CSSProperties
+					}
 				/>
 			</svg>
 			<span className="display relative text-lg tabular-nums" style={{ fontSize: `${(size * 0.36) / 16}rem` }}>
@@ -59,6 +61,12 @@ export function Timer({ deadline, skew, total, size = 56 }: { deadline: number |
 			</span>
 		</motion.div>
 	);
+}
+
+/** Time left when the deadline or the clock skew last changed; the ring animates from there. */
+function syncClock(deadline: number | null, skew: number) {
+	const leftMs = deadline === null ? 0 : Math.max(0, deadline - Date.now() - skew);
+	return { leftMs, seconds: Math.ceil(leftMs / 1000) };
 }
 
 /** The QR encoder loads with the first code shown; the white square holds its place meanwhile. */

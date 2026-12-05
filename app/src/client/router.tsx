@@ -9,6 +9,7 @@ const DailyPage = lazy(() => import("./pages/Daily"));
 const AtlasPage = lazy(() => import("./pages/Atlas"));
 const MePage = lazy(() => import("./pages/Me"));
 const LegalPage = lazy(() => import("./pages/Legal"));
+const EmailLinkPage = lazy(() => import("./pages/EmailLink"));
 const ProfilePage = lazy(() => import("./pages/Profile"));
 
 function RootRoute() {
@@ -43,6 +44,18 @@ const result = createRoute({
 const daily = createRoute({ getParentRoute: () => root, path: "/daily", component: () => <DailyPage /> });
 const atlas = createRoute({ getParentRoute: () => root, path: "/atlas", component: () => <AtlasPage /> });
 const me = createRoute({ getParentRoute: () => root, path: "/me", component: () => <MePage /> });
+const emailLink = createRoute({
+	getParentRoute: () => root,
+	path: "/email",
+	validateSearch: (search: Record<string, unknown>): { do: "confirm" | "signin"; token: string } => ({
+		do: search.do === "confirm" ? "confirm" : "signin",
+		token: typeof search.token === "string" ? search.token : "",
+	}),
+	component: function EmailLinkRoute() {
+		const { do: kind, token } = emailLink.useSearch();
+		return <EmailLinkPage kind={kind} token={token} />;
+	},
+});
 const profile = createRoute({
 	getParentRoute: () => root,
 	path: "/u/$handle",
@@ -54,7 +67,7 @@ const profile = createRoute({
 const privacy = createRoute({ getParentRoute: () => root, path: "/privacy", component: () => <LegalPage doc="privacy" /> });
 const terms = createRoute({ getParentRoute: () => root, path: "/terms", component: () => <LegalPage doc="terms" /> });
 
-const tree = root.addChildren([home, party, result, daily, atlas, me, profile, privacy, terms]);
+const tree = root.addChildren([home, party, result, daily, atlas, me, emailLink, profile, privacy, terms]);
 
 export const router = createRouter({ routeTree: tree, defaultPreload: "intent", scrollRestoration: true });
 

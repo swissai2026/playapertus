@@ -111,6 +111,13 @@ html[data-view="screen"] {
 	}
 }
 
+/* The countdown ring empties on the compositor; React only renders when the second changes. */
+@keyframes drain {
+	to {
+		stroke-dashoffset: var(--ring);
+	}
+}
+
 @layer base {
 	html {
 		background: var(--s-bg);

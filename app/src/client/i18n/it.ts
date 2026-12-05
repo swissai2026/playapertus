@@ -440,7 +440,7 @@ export const it: Messages = {
 	account: {
 		claimTitle: "Riserva il tuo nome",
 		claimHelp:
-			"Fatti citare nel dataset aperto, compari nelle classifiche e ritrova la tua cronologia su ogni dispositivo. Niente password, niente e-mail.",
+			"Fatti citare nel dataset aperto, compari nelle classifiche e ritrova la tua cronologia su ogni dispositivo. Nessuna password. L'e-mail è facoltativa e serve solo a recuperare il tuo nome.",
 		handle: "Il tuo nome pubblico",
 		credit: (handle: string) => `Citami come @${handle} nel dataset aperto`,
 		creditPlain: "Citami per nome nel dataset aperto",
@@ -495,6 +495,15 @@ export const it: Messages = {
 			signInLink: "Inviami un link di accesso",
 			signInSend: "Invia il link di accesso",
 			signInSent: "Se questo indirizzo è un'e-mail di recupero, un link di accesso è in arrivo.",
+			linkSignInTitle: "Accedi",
+			linkSignIn: (handle: string) => `Accedi come @${handle}`,
+			linkConfirmTitle: "Conferma la tua e-mail di recupero",
+			linkConfirm: "Conferma questo indirizzo",
+			linkSignInFor: (address: string) => `Usa ${address} per accedere al tuo nome Apertus Party.`,
+			linkConfirmFor: (address: string) => `Salva ${address} come e-mail di recupero del tuo nome Apertus Party.`,
+			linkBusy: "Un momento…",
+			linkInvalid: "Questo link non è valido o è scaduto. Chiedine uno nuovo.",
+			linkBack: "Torna alla mia pagina",
 		},
 	},
 	outcome: {

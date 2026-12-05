@@ -15,7 +15,7 @@ import { db } from "./db/store";
 
 /**
  * Contributors: a guest claims a public handle, then saves it with a passkey
- * so they can sign in on other devices. No passwords, no personal data.
+ * so they can sign in on other devices. No passwords; a recovery email is optional.
  */
 const CHALLENGE_MS = 5 * 60 * 1000;
 const RP_NAME = "Apertus Party";

@@ -441,7 +441,7 @@ export const de: Messages = {
 	account: {
 		claimTitle: "Sichere dir deinen Namen",
 		claimHelp:
-			"Werde im offenen Datensatz genannt, erscheine auf den Bestenlisten und behalte deinen Verlauf auf jedem Gerät. Kein Passwort, keine E-Mail.",
+			"Werde im offenen Datensatz genannt, erscheine auf den Bestenlisten und behalte deinen Verlauf auf jedem Gerät. Kein Passwort. Die E-Mail ist optional und dient nur dazu, deinen Namen wiederzufinden.",
 		handle: "Dein öffentlicher Name",
 		credit: (handle: string) => `Nenn mich als @${handle} im offenen Datensatz`,
 		creditPlain: "Nenn mich mit Namen im offenen Datensatz",
@@ -496,6 +496,15 @@ export const de: Messages = {
 			signInLink: "Anmeldelink per E-Mail senden",
 			signInSend: "Anmeldelink senden",
 			signInSent: "Falls diese Adresse eine Wiederherstellungs-E-Mail ist, ist ein Anmeldelink unterwegs.",
+			linkSignInTitle: "Anmelden",
+			linkSignIn: (handle: string) => `Als @${handle} anmelden`,
+			linkConfirmTitle: "Bestätige deine Wiederherstellungs-E-Mail",
+			linkConfirm: "Diese Adresse bestätigen",
+			linkSignInFor: (address: string) => `Mit ${address} bei deinem Apertus-Party-Namen anmelden.`,
+			linkConfirmFor: (address: string) => `${address} als Wiederherstellungs-E-Mail für deinen Apertus-Party-Namen speichern.`,
+			linkBusy: "Einen Moment…",
+			linkInvalid: "Dieser Link ist ungültig oder abgelaufen. Fordere einen neuen an.",
+			linkBack: "Zurück zu meiner Seite",
 		},
 	},
 	outcome: {

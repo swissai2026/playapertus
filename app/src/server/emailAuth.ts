@@ -44,6 +44,18 @@ export async function consumeToken(d1: D1Database, kind: MailKind, token: string
 	return row && row.expiresAt > now ? { player: row.player, email: row.email } : null;
 }
 
+/** What a link is for, without spending it: mail scanners open links, so only a button press on the page spends one. */
+export async function peekToken(d1: D1Database, kind: MailKind, token: string, now = Date.now()) {
+	const row = await d1
+		.prepare(
+			`SELECT t.email AS email, p.handle AS handle FROM email_tokens t JOIN players p ON p.id = t.player_id
+			 WHERE t.token_hash = ? AND t.kind = ? AND t.expires_at > ?`,
+		)
+		.bind(await hashToken(token), kind, now)
+		.first<{ email: string; handle: string | null }>();
+	return row ?? null;
+}
+
 /** Count this request against its address and IP; false when either has used up its mails. Nothing about the address is kept in plain text. */
 export async function allowMail(d1: D1Database, email: string, ip: string, now = Date.now()): Promise<boolean> {
 	const keys = [`addr:${await sha256(email)}`, `ip:${ip}`];
@@ -62,7 +74,7 @@ async function localeOf(d1: D1Database, player: string) {
 }
 
 function link(origin: string, kind: MailKind, token: string): string {
-	return `${origin}/api/email/${kind === "confirm" ? "confirm" : "verify"}?token=${token}`;
+	return `${origin}/email?do=${kind}&token=${token}`;
 }
 
 /** Mail a confirmation link for a new recovery address; it replaces any pending one. Only contributors can have one. */

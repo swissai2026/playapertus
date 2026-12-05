@@ -20,7 +20,7 @@ import {
 	reportHandle,
 } from "./db/queries";
 import { upsertPlayer } from "./db/store";
-import { confirmEmail, emailSchema, removeEmail, startConfirmation, startSignIn, verifySignIn } from "./emailAuth";
+import { confirmEmail, emailSchema, peekToken, removeEmail, startConfirmation, startSignIn, verifySignIn } from "./emailAuth";
 import { mailerFor } from "./mail";
 import { ogResponse } from "./og";
 import { profileSchema } from "./schemas";
@@ -32,6 +32,8 @@ export { Pulse } from "./pulse";
 
 const dailySchema = z.object({ choice: z.string().max(4) });
 const emailBody = z.object({ email: emailSchema });
+const tokenBody = z.object({ token: z.string().regex(/^[a-f0-9]{64}$/) });
+const linkBody = tokenBody.extend({ kind: z.enum(["confirm", "signin"]) });
 const claimSchema = z.object({ handle: z.string().max(40), credit: z.boolean(), profile: profileSchema });
 /** The browser's WebAuthn JSON is checked by the verifier itself; here only its envelope. */
 const answerSchema = z.object({ id: z.string().uuid(), response: z.object({ id: z.string() }).passthrough() });
@@ -48,10 +50,6 @@ function newRoomCode(): string {
 
 function scopeOf(request: Request): Scope {
 	return new URL(request.url).searchParams.get("scope") === "play" ? "play" : "all";
-}
-
-function redirect(to: string, headers: HeadersInit = {}): Response {
-	return new Response(null, { status: 302, headers: { Location: to, "Cache-Control": "no-store", ...headers } });
 }
 
 const clientIp = (request: Request) => request.headers.get("cf-connecting-ip") ?? "local";
@@ -137,19 +135,25 @@ async function api(request: Request, env: Env, ctx: ExecutionContext, path: stri
 		if (send) ctx.waitUntil(send().catch((e) => console.error("mail failed", e)));
 		return Response.json({ ok: true });
 	}
-	if (path === "/api/email/verify" && request.method === "GET") {
-		const token = new URL(request.url).searchParams.get("token") ?? "";
-		const player = /^[a-f0-9]{64}$/.test(token) ? await verifySignIn(env.DB, token) : null;
-		if (!player) return redirect("/me?email=invalid");
+	if (path === "/api/email/peek" && request.method === "POST") {
+		const asked = await body(request, linkBody);
+		const found = asked && (await peekToken(env.DB, asked.kind, asked.token));
+		return found ? Response.json(found) : new Response("invalid link", { status: 404 });
+	}
+	if (path === "/api/email/verify" && request.method === "POST") {
+		const asked = await body(request, tokenBody);
+		const player = asked && (await verifySignIn(env.DB, asked.token));
+		if (!player) return new Response("invalid link", { status: 400 });
 		// This browser now plays as the contributor; its old guest session ends.
 		await endSession(env.DB, request);
 		const s = await startSession(env.DB, player);
-		return redirect("/me", { "Set-Cookie": s.setCookie as string });
+		return Response.json({ player }, { headers: { "Set-Cookie": s.setCookie as string } });
 	}
-	if (path === "/api/email/confirm" && request.method === "GET") {
-		const token = new URL(request.url).searchParams.get("token") ?? "";
-		const ok = /^[a-f0-9]{64}$/.test(token) && (await confirmEmail(env.DB, token));
-		return redirect(ok ? "/me?email=confirmed" : "/me?email=invalid");
+	if (path === "/api/email/confirm" && request.method === "POST") {
+		const asked = await body(request, tokenBody);
+		return asked && (await confirmEmail(env.DB, asked.token))
+			? new Response(null, { status: 204 })
+			: new Response("invalid link", { status: 400 });
 	}
 	if (path.startsWith("/api/me")) {
 		const player = await existingSession(env.DB, request);
