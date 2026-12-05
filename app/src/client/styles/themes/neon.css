@@ -88,7 +88,9 @@
 	filter: drop-shadow(0 0 14px rgb(196 0 154 / 0.35));
 }
 [data-style="neon"] .btn-primary:not(:disabled) {
-	background: transparent;
+	/* Frosted, not see-through: a floating call to action never shows the text under it. */
+	background: color-mix(in srgb, var(--s-bg) 80%, transparent);
+	backdrop-filter: blur(10px);
 	color: var(--s-accent);
 	filter: drop-shadow(0 0 8px var(--s-accent));
 }
