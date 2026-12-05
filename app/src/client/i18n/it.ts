@@ -63,7 +63,7 @@ export const it: Messages = {
 		copied: "Copiato negli appunti",
 		shareTitle: (n: number) => `Play Apertus del giorno N. ${n}`,
 		friends: "Gioca con gli amici",
-		empty: "Non sono ancora stati giocati abbastanza turni per creare l'enigma del giorno. Avvia una partita.",
+		empty: (a: string, b: string) => `L'enigma del giorno nasce da un vero turno di ${a} o ${b}. Non ne è ancora stato giocato nessuno.`,
 		failed: "Impossibile caricare l'enigma di oggi.",
 		retry: "Riprova",
 		crowd: {

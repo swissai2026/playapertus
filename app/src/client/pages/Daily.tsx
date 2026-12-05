@@ -4,6 +4,7 @@ import { motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import type { DailyOption, DailyResult, DailyState, WeekDay } from "../../shared/daily";
 import { msUntilNextDay, weekGrid } from "../../shared/daily";
+import { GAMES } from "../../shared/games";
 import { pick } from "../../shared/locale";
 import { modelLabel } from "../../shared/models";
 import { OptionKey, VoteOptions } from "../games/kit";
@@ -19,6 +20,7 @@ import { Shell } from "../ui/Shell";
 
 export default function DailyPage() {
 	const t = useT();
+	const locale = useLocale();
 	const client = useQueryClient();
 	const daily = useQuery(dailyQuery);
 	const answer = useMutation({
@@ -45,14 +47,22 @@ export default function DailyPage() {
 						<span className="sr-only">{t.common.loading}</span>
 					</div>
 				)}
-				{daily.isError && (
-					<Card role="alert" className="space-y-4 p-6 text-center">
-						<p>{daily.error.message.startsWith("503") ? t.daily.empty : t.daily.failed}</p>
-						<Button variant="plain" onClick={() => void daily.refetch()}>
-							{t.daily.retry}
-						</Button>
-					</Card>
-				)}
+				{daily.isError &&
+					(daily.error.message.startsWith("503") ? (
+						<Card className="space-y-4 p-6 text-center">
+							<p className="text-balance">{t.daily.empty(pick(GAMES.impostor.name, locale), pick(GAMES.bluff.name, locale))}</p>
+							<Link to="/" className="btn btn-pop">
+								{t.daily.friends} →
+							</Link>
+						</Card>
+					) : (
+						<Card role="alert" className="space-y-4 p-6 text-center">
+							<p>{t.daily.failed}</p>
+							<Button variant="plain" onClick={() => void daily.refetch()}>
+								{t.daily.retry}
+							</Button>
+						</Card>
+					))}
 				{state && <Puzzle state={state} sending={answer.isPending} failed={answer.isError} onAnswer={(choice) => answer.mutate(choice)} />}
 			</div>
 		</Shell>

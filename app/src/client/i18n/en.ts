@@ -60,7 +60,7 @@ export const en = {
 		copied: "Copied to clipboard",
 		shareTitle: (n: number) => `Play Apertus Daily No. ${n}`,
 		friends: "Play with friends",
-		empty: "Not enough rounds have been played yet to build a daily puzzle. Start a party to feed it.",
+		empty: (a: string, b: string) => `Today's puzzle comes from a real round of ${a} or ${b}. None has been played yet.`,
 		failed: "Could not load today's puzzle.",
 		retry: "Try again",
 		crowd: {

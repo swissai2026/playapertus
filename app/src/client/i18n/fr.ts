@@ -59,7 +59,7 @@ export const fr: Messages = {
 		copied: "Copié dans le presse-papiers",
 		shareTitle: (n: number) => `Play Apertus Quotidien N° ${n}`,
 		friends: "Jouer entre amis",
-		empty: "Pas encore assez de manches jouées pour créer l'énigme du jour. Lance une partie pour l'alimenter.",
+		empty: (a: string, b: string) => `L'énigme du jour vient d'une vraie manche de ${a} ou de ${b}. Aucune n'a encore été jouée.`,
 		failed: "Impossible de charger l'énigme du jour.",
 		retry: "Réessayer",
 		crowd: {

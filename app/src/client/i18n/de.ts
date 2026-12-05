@@ -64,7 +64,7 @@ export const de: Messages = {
 		copied: "In die Zwischenablage kopiert",
 		shareTitle: (n: number) => `Play Apertus Täglich Nr. ${n}`,
 		friends: "Mit Freunden spielen",
-		empty: "Es wurden noch nicht genug Runden gespielt, um ein Tagesrätsel zu bauen. Starte eine Party.",
+		empty: (a: string, b: string) => `Das Tagesrätsel kommt aus einer echten Runde ${a} oder ${b}. Noch wurde keine gespielt.`,
 		failed: "Das heutige Rätsel konnte nicht geladen werden.",
 		retry: "Nochmals versuchen",
 		crowd: {
