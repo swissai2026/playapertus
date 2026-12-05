@@ -26,6 +26,37 @@ export interface GameViewProps<V> {
 	me: PlayerView | null;
 }
 
+/** Overlapping avatars of the given players; `drop` makes them fall in one by one. */
+export function AvatarStack({
+	room,
+	ids,
+	size = 28,
+	drop = false,
+	className,
+}: {
+	room: RoomView;
+	ids: string[];
+	size?: number;
+	drop?: boolean;
+	className?: string;
+}) {
+	const spec = useStyle();
+	return (
+		<span className={cx("flex -space-x-2", className)}>
+			{ids.map((id, i) => (
+				<motion.span
+					key={id}
+					initial={drop ? { scale: 0, y: -30 } : false}
+					animate={{ scale: 1, y: 0 }}
+					transition={{ ...spec.motion.snap, delay: 0.3 + i * 0.12 }}
+				>
+					<Avatar id={id} name={playerById(room, id)?.name ?? "?"} size={size} />
+				</motion.span>
+			))}
+		</span>
+	);
+}
+
 export function playerById(room: RoomView, id: string): PlayerView | undefined {
 	return room.players.find((p) => p.id === id);
 }
@@ -52,15 +83,17 @@ export function RoundBar({ stage, party, title, me }: { stage: GameStage; party:
 						</Sheet>
 					</>
 				)}
-				<div className="label flex-1 whitespace-nowrap">{t.party.round(stage.round, stage.rounds)}</div>
+				<div className="label min-w-0 flex-1 truncate">{t.party.round(stage.round, stage.rounds)}</div>
 				{me?.host && (
-					<Button variant="ghost" size="sm" onClick={() => party.send({ t: "skip" })}>
-						{t.party.skip} <Icon name="skip" className="size-4" />
+					<Button variant="ghost" size="sm" className="shrink-0" onClick={() => party.send({ t: "skip" })}>
+						<span className="max-sm:sr-only">{t.party.skip}</span> <Icon name="skip" className="size-4" />
 					</Button>
 				)}
-				<Timer deadline={stage.deadline} skew={party.skew} total={stage.duration ?? 1} />
+				<span className="shrink-0">
+					<Timer deadline={stage.deadline} skew={party.skew} total={stage.duration ?? 1} />
+				</span>
 			</div>
-			{title && <h2 className="mt-1 text-3xl sm:text-4xl screen:text-6xl">{title}</h2>}
+			{title && <h2 className="mt-1 text-balance text-3xl sm:text-4xl screen:text-6xl">{title}</h2>}
 		</div>
 	);
 }

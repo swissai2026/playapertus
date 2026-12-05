@@ -13,6 +13,7 @@ import { Icon } from "../ui/icons";
 import {
 	AnswerForm,
 	ApertusSays,
+	AvatarStack,
 	type GameViewProps,
 	OptionKey,
 	PointsBadge,
@@ -212,11 +213,7 @@ function RevealPhase({ view, room, screen, me }: GameViewProps<Extract<BluffView
 										<Icon name="bot" className="size-4" /> {t.games.bluff.fooledApertus}
 									</Chip>
 								)}
-								<span className="ml-auto flex -space-x-2">
-									{o.voters.map((id) => (
-										<Avatar key={id} id={id} name={playerById(room, id)?.name ?? "?"} size={28} />
-									))}
-								</span>
+								<AvatarStack room={room} ids={o.voters} className="ml-auto" />
 							</div>
 						</motion.div>
 					);

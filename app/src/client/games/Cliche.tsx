@@ -6,10 +6,9 @@ import { type LocalizedText, pick } from "../../shared/locale";
 import { useFormat, useLocale, useT } from "../i18n";
 import { sound } from "../sound/engine";
 import { useStyle } from "../styles/StyleProvider";
-import { Avatar } from "../ui/Avatar";
 import { Card, Chip, cx } from "../ui/core";
 import { Icon } from "../ui/icons";
-import { AnswerForm, ApertusSays, type GameViewProps, PointsBadge, Progress, playerById, RoundBar, Waiting } from "./kit";
+import { AnswerForm, ApertusSays, AvatarStack, type GameViewProps, PointsBadge, Progress, RoundBar, Waiting } from "./kit";
 
 export function Cliche(props: GameViewProps<ClicheView>) {
 	const { view } = props;
@@ -98,16 +97,6 @@ function Write({ view, room, stage, party, screen, me }: GameViewProps<Extract<C
 	);
 }
 
-function Players({ room, ids, size = 24 }: { room: GameViewProps<unknown>["room"]; ids: string[]; size?: number }) {
-	return (
-		<span className="flex -space-x-2">
-			{ids.map((id) => (
-				<Avatar key={id} id={id} name={playerById(room, id)?.name ?? "?"} size={size} />
-			))}
-		</span>
-	);
-}
-
 function RevealPhase({ view, room, screen, me }: GameViewProps<Extract<ClicheView, { phase: "reveal" }>>) {
 	const t = useT();
 	const f = useFormat();
@@ -138,7 +127,7 @@ function RevealPhase({ view, room, screen, me }: GameViewProps<Extract<ClicheVie
 							/>
 							<div className="relative flex items-center gap-3">
 								<span className={cx("flex-1 font-bold text-lg", screen && "text-2xl")}>{c.word}</span>
-								<Players room={room} ids={c.players} />
+								<AvatarStack size={24} room={room} ids={c.players} />
 								<span className="w-14 text-right font-mono text-sm tabular-nums">{f.probability(c.probability)}</span>
 							</div>
 						</div>
@@ -151,7 +140,7 @@ function RevealPhase({ view, room, screen, me }: GameViewProps<Extract<ClicheVie
 						return (
 							<div key={g.text} className={cx("card flex items-center gap-3 px-4 py-3", mine && "ring-4 ring-pop")}>
 								<span className={cx("flex-1 text-lg", screen && "text-2xl")}>{g.text}</span>
-								<Players room={room} ids={g.players} />
+								<AvatarStack size={24} room={room} ids={g.players} />
 								<span className="text-muted text-sm">
 									{g.players.length > 1 ? t.games.cliche.sameAs(g.players.length - 1) : t.games.cliche.unique}
 								</span>

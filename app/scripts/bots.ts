@@ -12,6 +12,7 @@ import type { CantonCode } from "../src/shared/cantons";
 import type { GameId } from "../src/shared/games";
 import type { ClientMessage, RoomView, ServerMessage } from "../src/shared/protocol";
 import { parseArgs } from "./args";
+import { BOT_CANTONS, botMove } from "./autoplay";
 
 const args = parseArgs();
 
@@ -23,22 +24,6 @@ const join = args.get("code");
 const timeoutMs = Number(args.get("timeout") ?? 600_000);
 
 const NAMES = ["Heidi", "Luca", "Noémie", "Ueli", "Chiara", "Mattia", "Léa", "Reto", "Giulia", "Jonas"];
-const CANTONS: CantonCode[] = ["VD", "ZH", "TI", "BE", "GE", "LU", "VS", "GR", "BS", "FR"];
-const LINES = [
-	"chuis en retard de 10 min, commande-moi une bière stp",
-	"bin grad no im zug, bstell mer es bier",
-	"arrivo tra dieci minuti, ordinami una birra",
-	"sorry 10min late, grab me a drink pls",
-	"ça joue, j'arrive tout de suite",
-	"hoi zäme, bin glii dä",
-];
-
-/** Short fill-in answers, so some bots agree with each other. */
-const WORDS = ["slow", "punctual", "rich", "fondue", "polite", "slow", "cheese"];
-
-function pick<T>(items: T[]): T {
-	return items[Math.floor(Math.random() * items.length)] as T;
-}
 
 function secret(): string {
 	return [...crypto.getRandomValues(new Uint8Array(24))].map((b) => b.toString(16).padStart(2, "0")).join("");
@@ -114,35 +99,14 @@ async function main() {
 		const view = s.view as Record<string, unknown> & { phase: string };
 		const key = `${s.round}:${view.phase}`;
 		if (bot.acted.has(key)) return;
-		const act = (action: unknown) => {
-			bot.acted.add(key);
-			setTimeout(() => bot.ws.send(JSON.stringify({ t: "act", action } satisfies ClientMessage)), 300 + Math.random() * 1500);
-		};
-		switch (view.phase) {
-			case "write": {
-				const writers = (view.writers as string[] | undefined) ?? (typeof view.subject === "string" ? [view.subject] : [me.id]);
-				if (writers.includes(me.id) && !view.mine) act({ type: "write", text: pick(game === "cliche" ? WORDS : LINES) });
-				break;
-			}
-			case "match": {
-				const options = (view.options as { key: string }[]).filter((o) => o.key !== view.own);
-				if (view.author !== me.id && options.length && view.mine === null) act({ type: "match", option: pick(options).key });
-				break;
-			}
-			case "guess": {
-				if (view.subject !== me.id && view.mine === null) act({ type: "guess", canton: pick(CANTONS) });
-				break;
-			}
-			case "vote": {
-				const options = (view.options as { key: string }[]).filter((o) => o.key !== view.own);
-				if (options.length && view.mine === null) act({ type: "vote", option: pick(options).key });
-				break;
-			}
-		}
+		const action = botMove(game, view, me.id, Math.random);
+		if (!action) return;
+		bot.acted.add(key);
+		setTimeout(() => bot.ws.send(JSON.stringify({ t: "act", action } satisfies ClientMessage)), 300 + Math.random() * 1500);
 	};
 
 	for (let i = 0; i < count; i++) {
-		bots.push(connect(NAMES[i % NAMES.length] as string, CANTONS[i % CANTONS.length] as CantonCode, secret()));
+		bots.push(connect(NAMES[i % NAMES.length] as string, BOT_CANTONS[i % BOT_CANTONS.length] as CantonCode, secret()));
 		await new Promise((r) => setTimeout(r, 150));
 	}
 

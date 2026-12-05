@@ -13,6 +13,7 @@ import { Icon } from "../ui/icons";
 import {
 	AnswerForm,
 	ApertusSays,
+	AvatarStack,
 	type GameViewProps,
 	OptionKey,
 	PointsBadge,
@@ -200,21 +201,7 @@ function RevealPhase({ view, room, screen, me }: GameViewProps<Extract<ImpostorV
 										<Icon name="medal" className="size-4" /> {t.games.impostor.robotAward}
 									</Chip>
 								)}
-								<span className="ml-auto flex -space-x-2">
-									{o.voters.map((id, j) => {
-										const voter = playerById(room, id);
-										return (
-											<motion.span
-												key={id}
-												initial={{ scale: 0, y: -30 }}
-												animate={{ scale: 1, y: 0 }}
-												transition={{ ...spec.motion.snap, delay: 0.3 + j * 0.12 }}
-											>
-												<Avatar id={id} name={voter?.name ?? "?"} size={28} />
-											</motion.span>
-										);
-									})}
-								</span>
+								<AvatarStack room={room} ids={o.voters} drop className="ml-auto" />
 							</div>
 						</motion.div>
 					);

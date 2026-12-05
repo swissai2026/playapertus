@@ -11,6 +11,7 @@ import { Icon } from "../ui/icons";
 import {
 	AnswerForm,
 	ApertusSays,
+	AvatarStack,
 	type GameViewProps,
 	OptionKey,
 	PointsBadge,
@@ -220,11 +221,7 @@ function RevealPhase({ view, room, screen, me }: GameViewProps<Extract<Telephone
 						<OptionKey letter={answer.key} />
 						<Icon name="check" className="size-5 shrink-0" />
 						<span className="min-w-0 flex-1 truncate">{answer.text}</span>
-						<span className="flex -space-x-2">
-							{answer.voters.map((id) => (
-								<Avatar key={id} id={id} name={playerById(room, id)?.name ?? "?"} size={28} />
-							))}
-						</span>
+						<AvatarStack room={room} ids={answer.voters} />
 						<Chip className="bg-white text-good">{t.games.telephone.matched}</Chip>
 					</div>
 				)}
@@ -232,11 +229,7 @@ function RevealPhase({ view, room, screen, me }: GameViewProps<Extract<Telephone
 					<div key={o.key} className="card flex items-center gap-3 px-4 py-3">
 						<OptionKey letter={o.key} />
 						<span className="min-w-0 flex-1 truncate text-muted">{o.text}</span>
-						<span className="flex -space-x-2">
-							{o.voters.map((id) => (
-								<Avatar key={id} id={id} name={playerById(room, id)?.name ?? "?"} size={28} />
-							))}
-						</span>
+						<AvatarStack room={room} ids={o.voters} />
 					</div>
 				))}
 			</motion.div>

@@ -30,7 +30,7 @@ export function HowToPlay({ game, screen = false, aside }: { game: GameId; scree
 				<GameIcon game={game} className={cx("size-16 shrink-0", screen && "size-24")} />
 				<div className="flex-1">
 					<div className="label">{t.howTo.title}</div>
-					<h2 className={cx("text-3xl sm:text-4xl", screen && "text-7xl")}>{pick(GAMES[game].name, locale)}</h2>
+					<h2 className={cx("text-balance text-3xl sm:text-4xl", screen && "text-7xl")}>{pick(GAMES[game].name, locale)}</h2>
 				</div>
 				{aside}
 			</div>
