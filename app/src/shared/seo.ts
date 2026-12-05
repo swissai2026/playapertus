@@ -114,7 +114,8 @@ const COPY: Record<Locale, Copy> = {
 	},
 };
 
-const lang = (locale: Locale) => (locale === "en" ? "" : `?l=${locale}`);
+/** The site's social card in a language, drawn at build time by scripts/og.ts. */
+const card = (locale: Locale) => `/og/${locale}.png`;
 
 /** Title, description and social card for a path. Unknown paths are the 404 page. */
 export function pageMeta(pathname: string, locale: Locale): PageMeta {
@@ -127,12 +128,12 @@ export function pageMeta(pathname: string, locale: Locale): PageMeta {
 		noindex,
 		image,
 	});
-	const site = `/og/site.png${lang(locale)}`;
+	const site = card(locale);
 	switch (path) {
 		case "/":
 			return make(c.home, "/", site);
 		case "/data":
-			return make(c.data, "/data", `/og/data.png${lang(locale)}`);
+			return make(c.data, "/data", site);
 		case "/daily":
 			return make(c.daily, "/daily", site);
 		case "/me":
@@ -143,7 +144,7 @@ export function pageMeta(pathname: string, locale: Locale): PageMeta {
 			return make(c.terms, "/terms", site);
 	}
 	const handle = path.match(/^\/u\/([a-z0-9_]{3,20})$/i)?.[1]?.toLowerCase();
-	if (handle) return make(c.profile(handle), `/u/${handle}`, `/og/u/${handle}.png${lang(locale)}`);
+	if (handle) return make(c.profile(handle), `/u/${handle}`, site);
 	if (path.startsWith("/p/")) return make(c.party, path, site, true);
 	const shared = path.startsWith("/r/") ? decodeResult(path.slice(3)) : null;
 	if (shared) {
@@ -154,7 +155,7 @@ export function pageMeta(pathname: string, locale: Locale): PageMeta {
 			shared.beat,
 			shared.name,
 		);
-		return { title: `${title} | ${SITE_NAME}`, description, path, noindex: true, image: `/og/r/${path.slice(3)}.png` };
+		return { title: `${title} | ${SITE_NAME}`, description, path, noindex: true, image: card(shared.locale) };
 	}
 	return make(c.notFound, path, site, true);
 }

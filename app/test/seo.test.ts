@@ -34,14 +34,14 @@ describe("page meta", () => {
 		expect(pageMeta("/data", "en").noindex).toBe(false);
 	});
 
-	it("points profiles and result links at their own card", () => {
-		expect(pageMeta("/u/Lea_ge14", "de").image).toBe("/og/u/lea_ge14.png?l=de");
-		expect(pageMeta("/r/bluff-1-4-1-en-Ann", "en").image).toBe("/og/r/bluff-1-4-1-en-Ann.png");
+	it("shares the site card in the page's language", () => {
+		expect(pageMeta("/u/Lea_ge14", "de").image).toBe("/og/de.png");
+		expect(pageMeta("/r/bluff-1-4-1-fr-Ann", "en").image).toBe("/og/fr.png");
 	});
 
 	it("writes absolute urls", () => {
 		const tags = metaTags(pageMeta("/data", "en"), "https://example.org", "en");
-		expect(tags.find((t) => t.id === "og:image")?.value).toBe("https://example.org/og/data.png");
+		expect(tags.find((t) => t.id === "og:image")?.value).toBe("https://example.org/og/en.png");
 		expect(tags.find((t) => t.id === "canonical")?.value).toBe("https://example.org/data");
 	});
 });

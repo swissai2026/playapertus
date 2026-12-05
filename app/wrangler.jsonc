@@ -13,7 +13,6 @@
 		"run_worker_first": [
 			"/api/*",
 			"/parties/*",
-			"/og/*",
 			"/robots.txt",
 			"/sitemap.xml",
 			"/",

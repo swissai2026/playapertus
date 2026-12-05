@@ -22,7 +22,6 @@ import {
 import { upsertPlayer } from "./db/store";
 import { confirmEmail, emailSchema, peekToken, removeEmail, startConfirmation, startSignIn, verifySignIn } from "./emailAuth";
 import { mailerFor } from "./mail";
-import { ogResponse } from "./og";
 import { profileSchema } from "./schemas";
 import { seoResponse } from "./seo";
 import { endAllSessions, endSession, existingSession, PLAYER_HEADER, session, startSession } from "./session";
@@ -232,8 +231,6 @@ export default {
 	async fetch(request, env, ctx) {
 		const url = new URL(request.url);
 		if (url.pathname.startsWith("/api/")) return api(request, env, ctx, url.pathname);
-		const card = await ogResponse(request, env, ctx);
-		if (card) return card;
 		const seo = await seoResponse(request, env);
 		if (seo) return seo;
 		const party = await routePartykitRequest(request, env, {

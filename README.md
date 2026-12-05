@@ -80,7 +80,7 @@ bun run db:migrate
 bun run dev
 ```
 
-Checks: `bun run lint`, `bun run typecheck`, `bun run test`. Deploy with `npx vite build && npx wrangler deploy`.
+Checks: `bun run lint`, `bun run typecheck`, `bun run test`. Deploy with `bun run build && npx wrangler deploy`.
 
 ## More
 
