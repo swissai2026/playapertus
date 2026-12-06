@@ -8,12 +8,41 @@ describe("sameWord", () => {
 		expect(sameWord("stop", "stops")).toBe(true);
 	});
 
-	it("compares answers of several words word by word, as far as the shorter goes", () => {
+	it("finds every word of the shorter answer in the longer one, in any order", () => {
 		expect(sameWord("make noise", "Make noises")).toBe(true);
 		expect(sameWord("make", "make noise")).toBe(true);
 		expect(sameWord("the bells", "bells")).toBe(true);
+		expect(sameWord("Cows", "meeting cows")).toBe(true);
 		expect(sameWord("make noise", "make a cake")).toBe(false);
-		expect(sameWord("noise", "make noise")).toBe(false);
+	});
+
+	it("reads number words as digits in every language", () => {
+		expect(sameWord("15", "fifteen")).toBe(true);
+		expect(sameWord("5", "five")).toBe(true);
+		expect(sameWord("quinze", "15 minutes")).toBe(true);
+		expect(sameWord("fünf", "5")).toBe(true);
+		expect(sameWord("dieci", "10")).toBe(true);
+		expect(sameWord("100", "1000")).toBe(false);
+		expect(sameWord("15", "5")).toBe(false);
+	});
+
+	it("forgives a typo in a long word, not a different short one", () => {
+		expect(sameWord("fastnacht", "Fasnacht")).toBe(true);
+		expect(sameWord("caras", "carac")).toBe(true);
+		expect(sameWord("Läckerli", "Leckerli")).toBe(true);
+		expect(sameWord("nice", "rice")).toBe(false);
+		expect(sameWord("freundlich", "gründlich")).toBe(false);
+	});
+
+	it("splits words at hyphens and apostrophes", () => {
+		expect(sameWord("l'église", "église")).toBe(true);
+		expect(sameWord("peut-être", "peut être")).toBe(true);
+	});
+
+	it("keeps an answer apart from its negation", () => {
+		expect(sameWord("no pets", "pets")).toBe(false);
+		expect(sameWord("no", "no")).toBe(true);
+		expect(sameWord("never", "Never")).toBe(true);
 	});
 
 	it("does not match short or different words", () => {
